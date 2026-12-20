@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northwind Air — Turn the House Comfortable | Website Concept by Lodixo</title>
+<meta name="description" content="Northwind Air heating and cooling concept website. Drag the thermostat, scroll through the seasons, size a system and book a tune-up.">
+<style>
+:root{
+  --bg:#0b1226; --bg2:#101a38; --ink:#f4f7ff; --muted:#c3cdea; --line:rgba(196,210,245,.22);
+  --accent:#5eead4; --accent2:#38bdf8; --amber:#fbbf24; --ice:#7dd3fc;
+  --window:#fde68a; --card:rgba(255,255,255,.055); --angle:13.5deg; --prog:55%;
+  --snowOp:0; --heatOp:0; --fanDur:2.6s; --season:0;
+  --radius:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(1100px 620px at 85% -10%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 60%),
+    radial-gradient(900px 700px at -10% 55%,rgba(56,189,248,.16),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 42%,#0a0f22);
+  color:var(--ink);line-height:1.55;overflow-x:hidden;padding-bottom:92px;
+  transition:background .4s linear;
+}
+::selection{background:var(--accent);color:#0b1226}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:10px}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+h1,h2{line-height:.98;letter-spacing:-.03em;font-weight:900}
+h2{font-size:clamp(2.6rem,7.5vw,5.6rem)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);font-size:clamp(1.02rem,2vw,1.22rem);max-width:34rem}
+section{padding:clamp(72px,11vw,140px) 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:.55rem;border:0;cursor:pointer;font:inherit;font-weight:850;
+  padding:1rem 1.6rem;border-radius:999px;background:var(--accent);color:#0b1226;text-decoration:none;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .3s;box-shadow:0 14px 34px -12px color-mix(in srgb,var(--accent) 75%,transparent)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(14px);background:rgba(10,15,34,.66);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.65rem;font-weight:900;font-size:1.18rem;text-decoration:none;letter-spacing:-.02em}
+.logo .fan{width:36px;height:36px;flex:none}
+.logo em{font-style:normal;color:var(--accent)}
+.nav nav{display:flex;gap:1.6rem;font-weight:700;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--muted)} .nav nav a:hover{color:var(--ink)}
+.nav .btn{padding:.6rem 1.15rem}
+@media(max-width:760px){.nav nav{display:none}}
+.fanBlades{transform-origin:50% 50%;animation:spin var(--fanDur) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- hero / thermostat stage ---------- */
+.hero{padding-top:clamp(120px,16vw,168px)}
+.heroGrid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+@media(max-width:920px){.heroGrid{grid-template-columns:1fr}}
+h1{font-size:clamp(3.1rem,9vw,6.8rem)}
+h1 .swap{color:var(--accent);transition:color .3s}
+.heroCopy{display:grid;gap:1.4rem;justify-items:start}
+.heroMeta{display:flex;gap:.7rem;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.86rem;font-weight:750;color:var(--muted);background:rgba(255,255,255,.04)}
+.chip b{color:var(--ink)}
+.stage{position:relative}
+.houseCard{position:relative;border:1px solid var(--line);border-radius:36px;padding:clamp(.8rem,2.5vw,1.6rem);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+.houseCard::after{content:"";position:absolute;inset:auto 8% -26px;height:44px;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 55%,transparent),transparent);filter:blur(14px);z-index:-1}
+.houseSvg{width:100%;height:auto;display:block}
+.win{fill:var(--window);transition:fill .35s}
+.duct{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 14;opacity:.95;animation:flow 1.1s linear infinite;transition:stroke .3s}
+.duct.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.puff{fill:var(--accent);opacity:.9;transition:fill .3s}
+.snowLayer{opacity:var(--snowOp);transition:opacity .3s}
+.heatLayer{opacity:var(--heatOp);transition:opacity .3s}
+.flake{fill:#e0f2fe;animation:fall 3.4s linear infinite}
+@keyframes fall{0%{transform:translateY(-14px)}100%{transform:translateY(120px)}}
+.wave{fill:none;stroke:#fdba74;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 12;animation:rise 1.6s linear infinite}
+@keyframes rise{to{stroke-dashoffset:-44}}
+/* dial */
+.dialDock{display:flex;align-items:center;gap:1.2rem;margin-top:-8px;flex-wrap:wrap}
+.dial{--size:min(64vw,300px);width:var(--size);height:var(--size);flex:none;position:relative;border-radius:50%;cursor:grab;touch-action:none;
+  background:conic-gradient(from 225deg,var(--ice) 0%,var(--accent) var(--prog),rgba(255,255,255,.10) var(--prog),rgba(255,255,255,.10) 75%,transparent 75%);
+  box-shadow:0 30px 60px -22px rgba(0,0,0,.85),0 0 0 1px var(--line),0 0 70px -18px color-mix(in srgb,var(--accent) 80%,transparent);
+  animation:breathe 4.5s ease-in-out infinite}
+.dial:active{cursor:grabbing}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+.dialInner{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#1d2a52,#0d1530 72%);
+  display:grid;place-content:center;text-align:center;border:1px solid var(--line)}
+.dialNeedle{position:absolute;inset:0;transform:rotate(var(--angle));pointer-events:none}
+.dialNeedle::before{content:"";position:absolute;top:3.5%;left:50%;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);
+  background:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 65%,transparent),0 4px 14px rgba(0,0,0,.6)}
+.tempBig{font-size:clamp(3.6rem,12vw,5.4rem);font-weight:900;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.tempBig sup{font-size:.38em;color:var(--accent)}
+.dialMode{font-weight:850;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--accent)}
+.comfortLabel{font-weight:800;color:var(--muted)}
+.dialSide{display:grid;gap:.8rem;flex:1;min-width:210px}
+.stepRow{display:flex;gap:.7rem}
+.step{width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);
+  font-size:1.7rem;font-weight:900;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s}
+.step:hover{background:var(--accent);color:#0b1226;transform:scale(1.1)}
+.step:active{transform:scale(.94)}
+.hint{color:var(--muted);font-size:.92rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(90deg,#38bdf8,#5eead4 45%,#fbbf24 78%,#f97316)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#f4f7ff;
+  border:6px solid #0b1226;box-shadow:0 0 0 3px var(--accent),0 8px 20px rgba(0,0,0,.55);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f4f7ff;border:5px solid #0b1226;box-shadow:0 0 0 3px var(--accent)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-weight:750;font-variant-numeric:tabular-nums}
+/* sticky mini thermostat */
+.miniStat{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;display:flex;align-items:center;gap:.9rem;
+  background:rgba(13,21,48,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:.55rem .7rem .55rem 1.2rem;
+  box-shadow:0 24px 50px -18px rgba(0,0,0,.85)}
+.miniStat .t{font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums}
+.miniStat .m{font-size:.72rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.miniStat button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:1.3rem;font-weight:900;cursor:pointer}
+.miniStat button:hover{background:var(--accent);color:#0b1226}
+/* ---------- comfort zones ---------- */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+@media(max-width:820px){.zones{grid-template-columns:1fr}}
+.zone{border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;background:var(--card);transition:transform .35s cubic-bezier(.34,1.4,.64,1),border-color .3s,background .3s}
+.zone .ic{font-size:2rem;line-height:1}
+.zone h3{font-size:1.45rem;margin:.6rem 0 .35rem}
+.zone p{color:var(--muted);font-size:.97rem}
+.zone.active{transform:translateY(-10px) scale(1.02);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.bigSlider{margin-top:2.8rem;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.3rem,3.5vw,2.2rem);background:var(--card)}
+.bigSlider label{font-weight:850;display:flex;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.bigSlider label output{font-variant-numeric:tabular-nums;color:var(--accent)}
+/* ---------- seasons (scroll morph) ---------- */
+.seasons{padding:0}
+.seasonTrack{height:260vh;position:relative}
+.seasonSticky{position:sticky;top:0;min-height:100svh;display:grid;align-items:center;padding:96px 0 110px}
+.seasonGrid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media(max-width:920px){.seasonGrid{grid-template-columns:1fr}.seasonSticky{padding-top:84px}}
+.seasonName{font-size:clamp(3.4rem,10vw,7rem);font-weight:900;line-height:.95;letter-spacing:-.03em}
+.modePill{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;font-weight:850;background:rgba(255,255,255,.05)}
+.modeDot{width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 16px var(--amber);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.45)}}
+.seasonBar{height:12px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:1.8rem;overflow:hidden}
+.seasonFill{height:100%;width:calc(var(--season)*100%);border-radius:999px;background:linear-gradient(90deg,#38bdf8,#5eead4,#fbbf24)}
+.scene{border:1px solid var(--line);border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#16224a,#0d1530)}
+.scene svg{width:100%;height:auto;display:block}
+.sun{transform:translate(calc(var(--season)*300px),calc(120px - var(--season)*150px));transition:none}
+.sunRays{transform-origin:center;animation:spin 26s linear infinite}
+.roofSnow,.groundSnow{opacity:calc(1 - var(--season)*1.6)}
+.leaves{opacity:calc(.25 + var(--season)*.75)}
+/* ---------- sizing ---------- */
+.sizeGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);margin-top:2.8rem;align-items:start}
+@media(max-width:920px){.sizeGrid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.4rem,3.5vw,2.2rem);background:var(--card)}
+.panel h3{font-size:1.25rem;margin-bottom:1rem}
+.field{margin-bottom:1.9rem}.field:last-child{margin-bottom:0}
+.field label{font-weight:850;display:flex;justify-content:space-between;margin-bottom:.9rem}
+.field label output{color:var(--accent);font-variant-numeric:tabular-nums}
+.pills{display:flex;gap:.55rem;flex-wrap:wrap}
+.pill{border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:800;padding:.65rem 1.05rem;border-radius:999px;cursor:pointer;transition:all .22s}
+.pill:hover{transform:translateY(-2px)}
+.pill[aria-pressed=true]{background:var(--accent);color:#0b1226;border-color:var(--accent)}
+.toggle{display:flex;border:2px solid var(--line);border-radius:999px;padding:4px}
+.toggle button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:850;padding:.75rem;border-radius:999px;cursor:pointer;transition:all .25s}
+.toggle button[aria-pressed=true]{background:var(--accent);color:#0b1226}
+.resultNum{font-size:clamp(3rem,8vw,4.6rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.resultNum small{font-size:.34em;color:var(--accent);letter-spacing:0}
+.estRow{display:flex;justify-content:space-between;gap:1rem;padding:.95rem 0;border-top:1px solid var(--line);font-weight:750}
+.estRow b{font-variant-numeric:tabular-nums}
+.costBar{height:20px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin:.5rem 0 .4rem}
+.costFill{height:100%;width:55%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,var(--accent),#fbbf24);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.note{color:var(--muted);font-size:.88rem}
+/* ---------- maintenance strip ---------- */
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+@media(max-width:820px){.care{grid-template-columns:1fr}}
+.careCard{border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;background:var(--card)}
+.careCard h3{margin:.7rem 0 .35rem;font-size:1.2rem}.careCard p{color:var(--muted);font-size:.95rem}
+.gauge{width:74px;height:44px}
+.gaugeNeedle{transform-origin:37px 40px;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(38deg)}}
+.filterLines line{stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:4 7;animation:flow 1s linear infinite}
+/* ---------- booking ---------- */
+.bookGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);margin-top:2.8rem;align-items:start}
+@media(max-width:920px){.bookGrid{grid-template-columns:1fr}}
+.payoff{text-align:center;min-height:340px;display:grid;place-content:center;gap:.7rem;justify-items:center}
+.miniDial{width:190px;height:190px;border-radius:50%;position:relative;border:1px solid var(--line);
+  background:conic-gradient(from 225deg,var(--ice),var(--accent) 55%,rgba(255,255,255,.1) 55%,rgba(255,255,255,.1) 75%,transparent 75%);
+  box-shadow:0 0 60px -16px color-mix(in srgb,var(--accent) 75%,transparent)}
+.miniDialInner{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#1d2a52,#0d1530 72%);display:grid;place-content:center}
+.miniNeedle{position:absolute;inset:0;transform:rotate(-120deg)}
+.miniNeedle::before{content:"";position:absolute;top:4%;left:50%;width:13px;height:13px;border-radius:50%;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 4px var(--accent)}
+.payoff.done .miniNeedle{animation:settle 1.5s cubic-bezier(.22,1.4,.36,1) forwards}
+@keyframes settle{0%{transform:rotate(-120deg)}55%{transform:rotate(46deg)}78%{transform:rotate(4deg)}100%{transform:rotate(13.5deg)}}
+.check{width:64px;height:64px}
+.check circle{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:190;stroke-dashoffset:190}
+.check path{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.payoff.done .check circle{animation:draw .7s ease forwards}
+.payoff.done .check path{animation:draw .5s .55s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.shake{animation:shake .45s ease}
+@keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}}
+footer{border-top:1px solid var(--line);padding:2.6rem 0 3rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Northwind Air home">
+      <svg class="fan" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="var(--accent)" stroke-width="3"/><g class="fanBlades" fill="var(--accent)"><path d="M24 24c-2-8 2-14 8-15 1 7-2 13-8 15Z"/><path d="M24 24c8-2 14 2 15 8-7 1-13-2-15-8Z"/><path d="M24 24c2 8-2 14-8 15-1-7 2-13 8-15Z"/><path d="M24 24c-8 2-14-2-15-8 7-1 13 2 15 8Z"/></g><circle cx="24" cy="24" r="4" fill="#f4f7ff"/></svg>
+      Northwind<em>Air</em>
+    </a>
+    <nav aria-label="Main">
+      <a href="#comfort">Comfort</a><a href="#seasons">Seasons</a><a href="#size">Size it</a><a href="#book">Tune-up</a>
+    </nav>
+    <a class="btn" href="#book">Book a tune-up</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- BEAT 1 + 2 : hero thermostat -->
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div class="heroCopy">
+      <p class="eyebrow">Heating &amp; cooling, without the guesswork</p>
+      <h1>Turn the house <span class="swap" id="swapWord">comfortable.</span></h1>
+      <p class="lede">This whole page is a thermostat. Grab the dial — drag it cold and watch the house freeze, drag it warm and feel it glow. That is exactly how a right-sized system should respond: instantly, evenly, everywhere.</p>
+      <div class="heroMeta">
+        <span class="chip"><b>Heat</b> in winter</span>
+        <span class="chip"><b>Cool</b> in summer</span>
+        <span class="chip"><b>One</b> system, all year</span>
+      </div>
+      <a class="btn" href="#seasons">Scroll into the seasons ↓</a>
+    </div>
+
+    <div class="stage">
+      <div class="houseCard">
+        <svg class="houseSvg" viewBox="0 0 560 380" role="img" aria-label="Cross-section of a house with air flowing through ducts to every room">
+          <!-- snow / heat layers -->
+          <g class="snowLayer" aria-hidden="true">
+            <circle class="flake" cx="70" cy="20" r="4"/><circle class="flake" cx="150" cy="6" r="3" style="animation-delay:.7s"/>
+            <circle class="flake" cx="250" cy="16" r="4" style="animation-delay:1.3s"/><circle class="flake" cx="350" cy="4" r="3" style="animation-delay:.4s"/>
+            <circle class="flake" cx="450" cy="18" r="4" style="animation-delay:1.8s"/><circle class="flake" cx="520" cy="8" r="3" style="animation-delay:2.4s"/>
+          </g>
+          <g class="heatLayer" aria-hidden="true">
+            <path class="wave" d="M90 120q10-22 0-44"/><path class="wave" d="M280 105q10-22 0-44" style="animation-delay:.4s"/>
+            <path class="wave" d="M470 120q10-22 0-44" style="animation-delay:.8s"/>
+          </g>
+          <!-- roof + shell -->
+          <path d="M60 150 L280 42 L500 150" fill="none" stroke="#f4f7ff" stroke-width="10" stroke-linecap="round"/>
+          <path d="M92 150 V330 H468 V150" fill="rgba(255,255,255,.045)" stroke="rgba(196,210,245,.5)" stroke-width="3"/>
+          <line x1="92" y1="242" x2="468" y2="242" stroke="rgba(196,210,245,.35)" stroke-width="3"/>
+          <line x1="280" y1="150" x2="280" y2="242" stroke="rgba(196,210,245,.35)" stroke-width="3"/>
+          <!-- windows -->
+          <rect class="win" x="128" y="172" width="66" height="48" rx="8"/><rect class="win" x="366" y="172" width="66" height="48" rx="8"/>
+          <rect class="win" x="128" y="262" width="66" height="48" rx="8"/><rect class="win" x="366" y="262" width="66" height="48" rx="8"/>
+          <!-- door + sofa hint -->
+          <rect x="258" y="262" width="44" height="68" rx="8" fill="rgba(255,255,255,.12)"/>
+          <!-- ducts -->
+          <path class="duct" id="ductA" d="M280 330 V196 M280 196 H160 M280 196 H400"/>
+          <path class="duct" id="ductB" d="M280 286 H160 M280 286 H400"/>
+          <!-- airflow particles -->
+          <g aria-hidden="true">
+            <circle class="puff" r="6"><animateMotion dur="2.6s" repeatCount="indefinite" path="M280 330 V196 H160"/></circle>
+            <circle class="puff" r="5"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M280 330 V196 H400"/></circle>
+            <circle class="puff" r="5"><animateMotion dur="2.1s" begin=".6s" repeatCount="indefinite" path="M280 330 V286 H160"/></circle>
+            <circle class="puff" r="6"><animateMotion dur="2.1s" begin="1.6s" repeatCount="indefinite" path="M280 330 V286 H400"/></circle>
+          </g>
+          <!-- furnace / AC unit -->
+          <g>
+            <rect x="238" y="306" width="84" height="52" rx="12" fill="#16224a" stroke="var(--accent)" stroke-width="3"/>
+            <g class="fanBlades" style="transform-origin:280px 332px" fill="var(--accent)">
+              <path d="M280 332c-1.5-7 1.5-12 7-13 .8 6-1.5 11-7 13Z"/><path d="M280 332c7-1.5 12 1.5 13 7-6 .8-11-1.5-13-7Z"/>
+              <path d="M280 332c1.5 7-1.5 12-7 13-.8-6 1.5-11 7-13Z"/><path d="M280 332c-7 1.5-12-1.5-13-7 6-.8 11 1.5 13 7Z"/>
+            </g>
+            <circle cx="280" cy="332" r="4" fill="#f4f7ff"/>
+          </g>
+          <text x="280" y="372" text-anchor="middle" fill="#c3cdea" font-size="14" font-weight="700">One system · every room · even air</text>
+        </svg>
+      </div>
+
+      <div class="dialDock">
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Thermostat temperature in degrees Fahrenheit"
+             aria-valuemin="50" aria-valuemax="90" aria-valuenow="72" aria-valuetext="72 degrees, just right">
+          <div class="dialNeedle" aria-hidden="true"></div>
+          <div class="dialInner">
+            <div class="dialMode" id="dialMode">Holding</div>
+            <div class="tempBig"><span class="tempNum">72</span><sup>°F</sup></div>
+            <div class="comfortLabel" id="comfortLabel">Just right</div>
+          </div>
+        </div>
+        <div class="dialSide">
+          <div class="stepRow">
+            <button class="step" type="button" data-step="-1" aria-label="One degree colder">−</button>
+            <button class="step" type="button" data-step="1" aria-label="One degree warmer">+</button>
+          </div>
+          <p class="hint"><strong>Drag the dial</strong> in a circle, use the buttons, the slider, or your arrow keys. Give it a flick — it has momentum, like a real thermostat wheel.</p>
+          <div>
+            <input type="range" id="tempSlider" min="50" max="90" step="1" value="72" aria-label="Temperature slider, 50 to 90 degrees Fahrenheit">
+            <div class="scale"><span>50° icy</span><span>72° just right</span><span>90° toasty</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEAT 2 : comfort zones -->
+<section id="comfort">
+  <div class="wrap">
+    <p class="eyebrow">Beat two · find your zone</p>
+    <h2>Too cold. Just right.<br>Too hot.</h2>
+    <p class="lede" style="margin-top:1.2rem">Most comfort complaints are not about the thermostat — they are about uneven air. One room roasting, one room freezing. Balanced ducts and a correctly sized system hold the whole house in the middle zone.</p>
+
+    <div class="bigSlider">
+      <label for="tempSlider2">Set the house temperature <output><span class="tempNum">72</span>°F · <span class="comfortWord">Just right</span></output></label>
+      <input type="range" id="tempSlider2" min="50" max="90" step="1" value="72">
+      <div class="scale"><span>50°F</span><span>66°F</span><span>76°F</span><span>90°F</span></div>
+    </div>
+
+    <div class="zones">
+      <article class="zone" data-zone="cold"><div class="ic" aria-hidden="true">❄</div><h3>Too cold</h3>
+        <p>Below 66°F the system works overtime and dry air cracks wood, skin and patience. Short, frequent cycles usually mean an oversized unit or a clogged filter.</p></article>
+      <article class="zone active" data-zone="just"><div class="ic" aria-hidden="true">◎</div><h3>Just right</h3>
+        <p>66–76°F is the comfort band for most homes. Steady, quiet, low-speed airflow keeps every room within a degree of the setpoint — and the bill predictable.</p></article>
+      <article class="zone" data-zone="hot"><div class="ic" aria-hidden="true">☀</div><h3>Too hot</h3>
+        <p>Above 76°F humidity climbs and sleep suffers. If the AC runs non-stop and never catches up, the coil, refrigerant charge or sizing needs a proper check.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- BEAT 3 : seasons scroll morph -->
+<section class="seasons" id="seasons">
+  <div class="seasonTrack" id="seasonTrack">
+    <div class="seasonSticky">
+      <div class="wrap seasonGrid">
+        <div>
+          <p class="eyebrow">Beat three · keep scrolling</p>
+          <div class="seasonName" id="seasonName">Winter</div>
+          <p class="lede" id="seasonCopy" style="margin-top:1rem">Snow on the roof, heat rising through the ducts. The furnace carries the house while the outdoor unit rests.</p>
+          <div><span class="modePill"><span class="modeDot" id="modeDot"></span><span id="seasonMode">Mode: HEAT — air flowing up</span></span></div>
+          <div class="seasonBar" aria-hidden="true"><div class="seasonFill"></div></div>
+          <p class="hint" style="margin-top:.7rem">Scroll drives the year. Halfway through, the system flips itself from heating to cooling — watch the duct flow reverse.</p>
+        </div>
+        <div class="scene">
+          <svg viewBox="0 0 560 420" role="img" aria-label="A house morphing from snowy winter to sunny summer as you scroll">
+            <g class="sun" aria-hidden="true">
+              <g class="sunRays" stroke="#fbbf24" stroke-width="6" stroke-linecap="round">
+                <line x1="70" y1="6" x2="70" y2="26"/><line x1="70" y1="114" x2="70" y2="134"/>
+                <line x1="6" y1="70" x2="26" y2="70"/><line x1="114" y1="70" x2="134" y2="70"/>
+                <line x1="25" y1="25" x2="39" y2="39"/><line x1="101" y1="101" x2="115" y2="115"/>
+                <line x1="115" y1="25" x2="101" y2="39"/><line x1="39" y1="101" x2="25" y2="115"/>
+              </g>
+              <circle cx="70" cy="70" r="34" fill="#fbbf24"/>
+            </g>
+            <path d="M110 220 L280 118 L450 220" fill="none" stroke="#f4f7ff" stroke-width="11" stroke-linecap="round"/>
+            <path class="roofSnow" d="M118 212 L280 116 L442 212" fill="none" stroke="#e0f2fe" stroke-width="16" stroke-linecap="round"/>
+            <path d="M140 220 V356 H420 V220" fill="rgba(255,255,255,.05)" stroke="rgba(196,210,245,.5)" stroke-width="3"/>
+            <rect class="win" x="176" y="250" width="58" height="46" rx="8"/><rect class="win" x="326" y="250" width="58" height="46" rx="8"/>
+            <rect x="258" y="282" width="44" height="74" rx="8" fill="rgba(255,255,255,.12)"/>
+            <path class="duct" id="seasonDuct" d="M280 356 V238 M280 238 H205 M280 238 H355"/>
+            <g aria-hidden="true">
+              <circle class="puff" r="6"><animateMotion id="seasonPuff1" dur="2.4s" repeatCount="indefinite" path="M280 356 V238 H205"/></circle>
+              <circle class="puff" r="5"><animateMotion id="seasonPuff2" dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M280 356 V238 H355"/></circle>
+            </g>
+            <!-- tree -->
+            <line x1="486" y1="356" x2="486" y2="292" stroke="#a78b71" stroke-width="9" stroke-linecap="round"/>
+            <g class="leaves" fill="#34d399"><circle cx="486" cy="262" r="36"/><circle cx="458" cy="284" r="24"/><circle cx="514" cy="284" r="24"/></g>
+            <ellipse class="groundSnow" cx="280" cy="372" rx="258" ry="26" fill="#e0f2fe"/>
+            <rect x="22" y="356" width="516" height="10" rx="5" fill="rgba(196,210,245,.35)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEAT 4 : sizing -->
+<section id="size">
+  <div class="wrap">
+    <p class="eyebrow">Beat four · size it right</p>
+    <h2>Big house?<br>Right-sized system.</h2>
+    <p class="lede" style="margin-top:1.2rem">Too small and it never catches up. Too big and it short-cycles, wastes energy and leaves humidity behind. Slide your home size and see the concept estimate move.</p>
+
+    <div class="sizeGrid">
+      <div class="panel">
+        <div class="field">
+          <label for="sqft">Home size <output><span id="sqftOut">1,800</span> sq ft</output></label>
+          <input type="range" id="sqft" min="600" max="4000" step="100" value="1800">
+          <div class="scale"><span>600</span><span>2,300</span><span>4,000 sq ft</span></div>
+        </div>
+        <div class="field">
+          <h3 id="roomsLabel">Rooms to heat &amp; cool</h3>
+          <div class="pills" id="rooms" role="group" aria-labelledby="roomsLabel">
+            <button class="pill" type="button" data-rooms="2" aria-pressed="false">2</button>
+            <button class="pill" type="button" data-rooms="3" aria-pressed="false">3</button>
+            <button class="pill" type="button" data-rooms="4" aria-pressed="true">4</button>
+            <button class="pill" type="button" data-rooms="5" aria-pressed="false">5</button>
+            <button class="pill" type="button" data-rooms="6" aria-pressed="false">6</button>
+            <button class="pill" type="button" data-rooms="8" aria-pressed="false">8+</button>
+          </div>
+        </div>
+        <div class="field">
+          <h3 id="effLabel">Efficiency</h3>
+          <div class="toggle" id="eff" role="group" aria-labelledby="effLabel">
+            <button type="button" data-eff="std" aria-pressed="true">Standard</button>
+            <button type="button" data-eff="high" aria-pressed="false">High-efficiency</button>
+          </div>
+          <p class="note" style="margin-top:.8rem">High-efficiency units cost more up front and sip energy every month after. Watch the monthly bar.</p>
+        </div>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <p class="eyebrow">Recommended system</p>
+        <div class="resultNum"><span id="tonsOut">3.0</span><small> tons</small></div>
+        <p class="note"><span id="btuOut">36,000</span> BTU/hr of heating &amp; cooling capacity for this home.</p>
+        <div class="estRow"><span>Concept estimate range</span><b>$<span id="estLow">12,600</span> – $<span id="estHigh">17,400</span></b></div>
+        <div class="estRow"><span>Estimated running cost</span><b>$<span id="monthlyOut">198</span>/mo</b></div>
+        <div class="costBar" aria-hidden="true"><div class="costFill" id="costFill"></div></div>
+        <p class="note">Concept estimate only — a real quote needs a load calculation, duct inspection and local pricing. No prices here are a promise.</p>
+        <a class="btn" href="#book" style="margin-top:1.3rem">Book the tune-up →</a>
+      </div>
+    </div>
+
+    <div class="care">
+      <article class="careCard">
+        <svg class="gauge" viewBox="0 0 74 44" aria-hidden="true"><path d="M6 40 A32 32 0 0 1 68 40" fill="none" stroke="rgba(196,210,245,.4)" stroke-width="5" stroke-linecap="round"/><line class="gaugeNeedle" x1="37" y1="40" x2="37" y2="14" stroke="var(--amber)" stroke-width="4" stroke-linecap="round"/><circle cx="37" cy="40" r="5" fill="#f4f7ff"/></svg>
+        <h3>Seasonal tune-up</h3><p>Coils cleaned, refrigerant checked, safeties tested — twice a year, before the season that stresses the system most.</p>
+      </article>
+      <article class="careCard">
+        <svg class="gauge filterLines" viewBox="0 0 74 44" aria-hidden="true"><line x1="8" y1="10" x2="66" y2="10"/><line x1="8" y1="22" x2="66" y2="22"/><line x1="8" y1="34" x2="66" y2="34"/></svg>
+        <h3>Filters &amp; airflow</h3><p>A clogged filter can cut airflow by a third. Fresh filters and balanced vents are the cheapest comfort upgrade there is.</p>
+      </article>
+      <article class="careCard">
+        <svg class="gauge" viewBox="0 0 74 44" aria-hidden="true"><g class="fanBlades" style="transform-origin:37px 22px" fill="var(--accent)"><path d="M37 22c-1.5-7 1.5-12 7-13 .8 6-1.5 11-7 13Z"/><path d="M37 22c7-1.5 12 1.5 13 7-6 .8-11-1.5-13-7Z"/><path d="M37 22c1.5 7-1.5 12-7 13-.8-6 1.5-11 7-13Z"/><path d="M37 22c-7 1.5-12-1.5-13-7 6-.8 11 1.5 13 7Z"/></g><circle cx="37" cy="22" r="4" fill="#f4f7ff"/></svg>
+        <h3>Honest repairs</h3><p>Diagnosis first, options in writing, repair-versus-replace maths shown plainly. If it can be fixed sensibly, we say so.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BEAT 5 : booking -->
+<section id="book">
+  <div class="wrap">
+    <p class="eyebrow">Beat five · book a tune-up</p>
+    <h2>Pick a day.<br>Settle the house.</h2>
+    <div class="bookGrid">
+      <div class="panel" id="bookPanel">
+        <div class="field">
+          <h3 id="dayLabel">Choose a day</h3>
+          <div class="pills" id="days" role="group" aria-labelledby="dayLabel">
+            <button class="pill" type="button" data-day="Monday" aria-pressed="false">Mon</button>
+            <button class="pill" type="button" data-day="Tuesday" aria-pressed="false">Tue</button>
+            <button class="pill" type="button" data-day="Wednesday" aria-pressed="false">Wed</button>
+            <button class="pill" type="button" data-day="Thursday" aria-pressed="false">Thu</button>
+            <button class="pill" type="button" data-day="Friday" aria-pressed="false">Fri</button>
+            <button class="pill" type="button" data-day="Saturday" aria-pressed="false">Sat</button>
+          </div>
+        </div>
+        <div class="field">
+          <h3 id="timeLabel">Choose a time</h3>
+          <div class="pills" id="times" role="group" aria-labelledby="timeLabel">
+            <button class="pill" type="button" data-time="8:00 AM" aria-pressed="false">8:00 AM</button>
+            <button class="pill" type="button" data-time="10:00 AM" aria-pressed="false">10:00 AM</button>
+            <button class="pill" type="button" data-time="12:00 PM" aria-pressed="false">12:00 PM</button>
+            <button class="pill" type="button" data-time="2:00 PM" aria-pressed="false">2:00 PM</button>
+            <button class="pill" type="button" data-time="4:00 PM" aria-pressed="false">4:00 PM</button>
+          </div>
+        </div>
+        <button class="btn" type="button" id="confirmBtn" style="width:100%;justify-content:center">Confirm tune-up</button>
+        <p class="note" id="bookHint" style="margin-top:.9rem">Pick a day and a time, then confirm. Concept demo — nothing is really booked.</p>
+      </div>
+
+      <div class="panel payoff" id="payoff" aria-live="polite">
+        <div class="miniDial" aria-hidden="true">
+          <div class="miniNeedle"></div>
+          <div class="miniDialInner"><div class="tempBig" style="font-size:2.9rem"><span class="tempNum">72</span><sup>°F</sup></div></div>
+        </div>
+        <svg class="check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3 id="payoffTitle" style="font-size:1.5rem">The house is waiting…</h3>
+        <p class="note" id="payoffText" style="max-width:22rem">Confirm a slot and watch the dial spin home to its setpoint — the whole house settling into “just right”.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong style="color:var(--ink)">Northwind Air</strong><br>Heating · Cooling · Tune-ups · Honest sizing</div>
+    <div>Website concept by Lodixo.<br>Concept brand and concept estimates — no real bookings, reviews or results.</div>
+  </div>
+</footer>
+
+<div class="miniStat" aria-label="Thermostat quick controls">
+  <div><div class="t"><span class="tempNum">72</span>°F</div><div class="m" id="miniMode">Holding · Just right</div></div>
+  <button type="button" data-step="-1" aria-label="One degree colder">−</button>
+  <button type="button" data-step="1" aria-label="One degree warmer">+</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var root = document.documentElement;
+var temp = 72, MIN = 50, MAX = 90;
+var dial = document.getElementById("dial");
+var sliders = [document.getElementById("tempSlider"), document.getElementById("tempSlider2")];
+
+function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
+function lerp(a,b,t){ return a + (b-a)*t; }
+function mix(c1,c2,t){ return [Math.round(lerp(c1[0],c2[0],t)),Math.round(lerp(c1[1],c2[1],t)),Math.round(lerp(c1[2],c2[2],t))]; }
+function rgb(c){ return "rgb("+c[0]+","+c[1]+","+c[2]+")"; }
+
+function zoneOf(t){ return t < 66 ? "cold" : (t > 76 ? "hot" : "just"); }
+var zoneWord = {cold:"Too cold", just:"Just right", hot:"Too hot"};
+var modeWord = {cold:"Cooling", just:"Holding", hot:"Heating"};
+var swapWord = {cold:"icy-cool.", just:"comfortable.", hot:"toasty-warm."};
+
+function render(){
+  var t = temp, frac = (t-MIN)/(MAX-MIN), zone = zoneOf(t);
+  /* colour system: ice cyan -> mint -> amber, on a deep navy that stays dark for contrast */
+  var accent = t <= 71 ? mix([56,189,248],[94,234,212],(t-MIN)/21)
+                       : mix([94,234,212],[251,191,36],(t-71)/19);
+  var win = t <= 71 ? mix([186,230,253],[253,230,138],(t-MIN)/21)
+                    : mix([253,230,138],[251,146,60],(t-71)/19);
+  root.style.setProperty("--accent", rgb(accent));
+  root.style.setProperty("--window", rgb(win));
+  root.style.setProperty("--angle", (-135 + frac*270) + "deg");
+  root.style.setProperty("--prog", (frac*75) + "%");
+  root.style.setProperty("--snowOp", clamp((66-t)/14,0,1).toFixed(2));
+  root.style.setProperty("--heatOp", clamp((t-76)/12,0,1).toFixed(2));
+  root.style.setProperty("--fanDur", (3.4 - Math.abs(t-71)/19*2.4).toFixed(2) + "s");
+  root.style.setProperty("--bg2", t < 66 ? "#0d1b3d" : (t > 76 ? "#1d1633" : "#101a38"));
+
+  var shown = Math.round(t);
+  document.querySelectorAll(".tempNum").forEach(function(el){ el.textContent = shown; });
+  document.querySelectorAll(".comfortWord").forEach(function(el){ el.textContent = zoneWord[zone]; });
+  document.getElementById("comfortLabel").textContent = zoneWord[zone];
+  document.getElementById("dialMode").textContent = modeWord[zone];
+  document.getElementById("miniMode").textContent = modeWord[zone] + " · " + zoneWord[zone];
+  document.getElementById("swapWord").textContent = swapWord[zone];
+  sliders.forEach(function(s){ if (document.activeElement !== s) s.value = shown; });
+  dial.setAttribute("aria-valuenow", shown);
+  dial.setAttribute("aria-valuetext", shown + " degrees, " + zoneWord[zone].toLowerCase());
+  document.querySelectorAll(".zone").forEach(function(z){
+    z.classList.toggle("active", z.getAttribute("data-zone") === zone);
+  });
+}
+function setTemp(t){ temp = clamp(t, MIN, MAX); render(); }
+
+/* tweened temperature (buttons, keys, booking settle) */
+var tweenId = null;
+function tweenTemp(target, dur){
+  if (reduced || !dur){ setTemp(target); return; }
+  cancelAnimationFrame(tweenId);
+  var from = temp, start = null;
+  function frame(ts){
+    if (!start) start = ts;
+    var p = clamp((ts-start)/dur, 0, 1), e = 1 - Math.pow(1-p, 3);
+    setTemp(lerp(from, target, e));
+    if (p < 1) tweenId = requestAnimationFrame(frame);
+  }
+  tweenId = requestAnimationFrame(frame);
+}
+
+document.querySelectorAll("[data-step]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    tweenTemp(Math.round(temp) + parseInt(btn.getAttribute("data-step"),10), 320);
+  });
+});
+sliders.forEach(function(s){
+  s.addEventListener("input", function(){ cancelAnimationFrame(tweenId); setTemp(parseFloat(s.value)); });
+});
+dial.addEventListener("keydown", function(e){
+  var d = {ArrowUp:1, ArrowRight:1, ArrowDown:-1, ArrowLeft:-1}[e.key];
+  if (d){ e.preventDefault(); tweenTemp(Math.round(temp)+d, 220); }
+  if (e.key === "Home"){ e.preventDefault(); tweenTemp(MIN, 500); }
+  if (e.key === "End"){ e.preventDefault(); tweenTemp(MAX, 500); }
+});
+
+/* drag the dial, with flick momentum */
+var dragging = false, lastT = 0, velocity = 0, lastStamp = 0;
+function angleToTemp(e){
+  var r = dial.getBoundingClientRect();
+  var x = e.clientX - (r.left + r.width/2), y = e.clientY - (r.top + r.height/2);
+  var deg = Math.atan2(x, -y) * 180/Math.PI;          /* 0 at top, clockwise + */
+  deg = clamp(deg, -135, 135);
+  return MIN + ((deg + 135)/270) * (MAX-MIN);
+}
+dial.addEventListener("pointerdown", function(e){
+  dragging = true; velocity = 0; cancelAnimationFrame(tweenId);
+  dial.setPointerCapture(e.pointerId);
+  lastT = angleToTemp(e); lastStamp = performance.now();
+  setTemp(lastT);
+});
+dial.addEventListener("pointermove", function(e){
+  if (!dragging) return;
+  var now = performance.now(), t = angleToTemp(e);
+  if (now > lastStamp) velocity = (t - lastT) / ((now-lastStamp)/1000);
+  lastT = t; lastStamp = now; setTemp(t);
+});
+function endDrag(){
+  if (!dragging) return; dragging = false;
+  if (reduced || Math.abs(velocity) < 4){ tweenTemp(Math.round(temp), 200); return; }
+  var v = clamp(velocity, -60, 60), prev = performance.now();
+  (function glide(now){
+    var dt = Math.min(0.05, (now-prev)/1000); prev = now;
+    v *= Math.pow(0.12, dt);                            /* friction */
+    setTemp(temp + v*dt);
+    if (Math.abs(v) > 2 && temp > MIN && temp < MAX) requestAnimationFrame(glide);
+    else tweenTemp(Math.round(temp), 240);
+  })(performance.now());
+}
+dial.addEventListener("pointerup", endDrag);
+dial.addEventListener("pointercancel", endDrag);
+
+/* ---------- seasons: scroll-continuous morph ---------- */
+var track = document.getElementById("seasonTrack");
+var seasonName = document.getElementById("seasonName");
+var seasonCopy = document.getElementById("seasonCopy");
+var seasonMode = document.getElementById("seasonMode");
+var modeDot = document.getElementById("modeDot");
+var seasonDuct = document.getElementById("seasonDuct");
+var copy = [
+  ["Winter","Snow on the roof, heat rising through the ducts. The furnace carries the house while the outdoor unit rests."],
+  ["Spring","The thaw. One system hands over to the other — this is tune-up season, before summer puts the AC to work."],
+  ["Summer","Sun high, snow gone, cool air now pouring down through the same ducts. Same house, same system, opposite job."]
+];
+var seasonTicking = false;
+function updateSeason(){
+  seasonTicking = false;
+  var r = track.getBoundingClientRect();
+  var total = r.height - window.innerHeight;
+  var p = total > 0 ? clamp(-r.top/total, 0, 1) : 0;
+  root.style.setProperty("--season", p.toFixed(3));
+  var idx = p < 0.38 ? 0 : (p < 0.68 ? 1 : 2);
+  if (seasonName.textContent !== copy[idx][0]){
+    seasonName.textContent = copy[idx][0];
+    seasonCopy.textContent = copy[idx][1];
+  }
+  var cooling = p >= 0.5;
+  seasonMode.textContent = cooling ? "Mode: COOL — air flowing down" : "Mode: HEAT — air flowing up";
+  modeDot.style.background = cooling ? "#38bdf8" : "#fbbf24";
+  modeDot.style.boxShadow = cooling ? "0 0 16px #38bdf8" : "0 0 16px #fbbf24";
+  seasonDuct.classList.toggle("rev", cooling);
+  document.getElementById("ductA").classList.toggle("rev", cooling);
+  document.getElementById("ductB").classList.toggle("rev", cooling);
+}
+window.addEventListener("scroll", function(){
+  if (!seasonTicking){ seasonTicking = true; requestAnimationFrame(updateSeason); }
+}, {passive:true});
+window.addEventListener("resize", updateSeason);
+
+/* ---------- sizing calculator ---------- */
+var sqft = document.getElementById("sqft"), rooms = 4, eff = "std";
+var shownVals = {tons:3, low:12600, high:17400, monthly:198};
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function tweenVals(target){
+  var from = {tons:shownVals.tons, low:shownVals.low, high:shownVals.high, monthly:shownVals.monthly};
+  var start = null, dur = reduced ? 0 : 650;
+  function frame(ts){
+    if (!start) start = ts;
+    var p = dur ? clamp((ts-start)/dur,0,1) : 1, e = 1 - Math.pow(1-p,3);
+    ["tons","low","high","monthly"].forEach(function(k){ shownVals[k] = lerp(from[k], target[k], e); });
+    document.getElementById("tonsOut").textContent = shownVals.tons.toFixed(1);
+    document.getElementById("btuOut").textContent = fmt(shownVals.tons*12000);
+    document.getElementById("estLow").textContent = fmt(shownVals.low);
+    document.getElementById("estHigh").textContent = fmt(shownVals.high);
+    document.getElementById("monthlyOut").textContent = fmt(shownVals.monthly);
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function calcSize(){
+  var s = parseInt(sqft.value,10);
+  document.getElementById("sqftOut").textContent = fmt(s);
+  var tons = clamp(Math.round((s/600 + (rooms-4)*0.18)*2)/2, 1.5, 5);
+  var mult = eff === "high" ? 1.18 : 1;
+  var monthly = s * (eff === "high" ? 0.075 : 0.11) * (1 + (rooms-4)*0.03);
+  tweenVals({tons:tons, low:tons*4200*mult, high:tons*5800*mult, monthly:monthly});
+  document.getElementById("costFill").style.width = clamp(monthly/4.4, 8, 100) + "%";
+}
+sqft.addEventListener("input", calcSize);
+function pillGroup(id, attr, cb){
+  var box = document.getElementById(id);
+  box.querySelectorAll(".pill").forEach(function(b){
+    b.addEventListener("click", function(){
+      box.querySelectorAll(".pill").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); cb(b.getAttribute(attr));
+    });
+  });
+}
+pillGroup("rooms","data-rooms",function(v){ rooms = parseInt(v,10); calcSize(); });
+document.getElementById("eff").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.getElementById("eff").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true"); eff = b.getAttribute("data-eff"); calcSize();
+  });
+});
+
+/* ---------- booking payoff ---------- */
+var chosenDay = null, chosenTime = null;
+pillGroup("days","data-day",function(v){ chosenDay = v; });
+pillGroup("times","data-time",function(v){ chosenTime = v; });
+document.getElementById("confirmBtn").addEventListener("click", function(){
+  var panel = document.getElementById("bookPanel"), payoff = document.getElementById("payoff");
+  if (!chosenDay || !chosenTime){
+    document.getElementById("bookHint").textContent = "Almost — pick " +
+      (!chosenDay && !chosenTime ? "a day and a time" : (!chosenDay ? "a day" : "a time")) + " first, then confirm.";
+    panel.classList.remove("shake"); void panel.offsetWidth; panel.classList.add("shake");
+    return;
+  }
+  payoff.classList.remove("done"); void payoff.offsetWidth; payoff.classList.add("done");
+  document.getElementById("payoffTitle").textContent = "Tune-up set for " + chosenDay + ", " + chosenTime;
+  document.getElementById("payoffText").textContent =
+    "Concept booking only — no real appointment was made. In a live site this is where the confirmation, reminder and technician details would land.";
+  document.getElementById("bookHint").textContent = "Booked (concept): " + chosenDay + " at " + chosenTime + ". The house settles to 72°F.";
+  tweenTemp(72, reduced ? 0 : 1400);
+});
+
+if (reduced) document.querySelectorAll("svg").forEach(function(s){ if (s.pauseAnimations) s.pauseAnimations(); });
+render(); updateSeason(); calcSize();
+})();
+</script>
+</body>
+</html>

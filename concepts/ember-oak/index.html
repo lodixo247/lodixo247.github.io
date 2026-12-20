@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oak — Steakhouse Concept by Lodixo</title>
+<meta name="description" content="Ember & Oak is a steakhouse website concept by Lodixo. Scroll to sear the steak, pick your doneness, build your plate, and reserve a table.">
+<style>
+:root{
+  --char:#16100c; --char2:#211712; --char3:#2c1e15;
+  --cream:#f6ead8; --cream-dim:#d8c6ab; --muted:#b8a58c;
+  --ember:#ff6a2b; --ember2:#e63e14; --flame:#ffb03a;
+  --brass:#c9a15c; --pink:#d94f5c; --line:rgba(246,234,216,.16);
+  --centre:#c93b47; --sear:0;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--char);color:var(--cream);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+::selection{background:var(--ember);color:#1a0e06}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}
+em{font-style:italic;color:var(--flame)}
+.kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.68rem;font-weight:700;color:var(--brass)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+section{position:relative;padding:clamp(4.5rem,10vh,7.5rem) 0}
+.big{font-size:clamp(2.9rem,9vw,6.4rem)}
+.lede{color:var(--cream-dim);font-size:clamp(1rem,2.4vw,1.2rem);max-width:34rem}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px;border-radius:4px}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto;z-index:50;background:linear-gradient(rgba(18,12,8,.92),rgba(18,12,8,.75));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1rem}
+.logo{font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em;color:var(--cream);text-decoration:none}
+.logo b{color:var(--ember);font-weight:400}
+.navlinks{display:flex;gap:1.6rem;align-items:center}
+.navlinks a{color:var(--cream-dim);text-decoration:none;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+.navlinks a:hover{color:var(--flame)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff7ec;border:0;border-radius:999px;padding:.85rem 1.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;text-decoration:none;box-shadow:0 10px 30px rgba(230,62,20,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(230,62,20,.5)}
+.btn.small{padding:.55rem 1.1rem}
+@media(max-width:680px){.navlinks a:not(.btn){display:none}}
+
+/* ---------- embers & smoke ---------- */
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ember{position:absolute;bottom:-10px;border-radius:50%;background:radial-gradient(circle,#ffd98a,var(--ember) 60%,transparent 72%);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:.95}60%{opacity:.7}100%{transform:translate(var(--drift,30px),-92vh) scale(.25);opacity:0}}
+.smoke{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,234,216,.20),transparent 68%);filter:blur(14px);pointer-events:none;animation:smokeUp 6s ease-in infinite}
+@keyframes smokeUp{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.85}100%{transform:translateY(-190px) translateX(38px) scale(1.7);opacity:0}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:7rem;background:radial-gradient(900px 520px at 78% 88%,rgba(230,62,20,.28),transparent 62%),radial-gradient(700px 420px at 12% 8%,rgba(201,161,92,.10),transparent 60%),var(--char)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(3.4rem,10vw,7rem)}
+.hero .lede{margin:1.4rem 0 2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.ghost{color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:.85rem 1.5rem;text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:border-color .25s,color .25s}
+.ghost:hover{border-color:var(--flame);color:var(--flame)}
+.hero-facts{display:flex;gap:2.2rem;margin-top:2.6rem;flex-wrap:wrap}
+.hero-facts div b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--flame)}
+.hero-facts div span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.grill-stage{position:relative}
+.grill-stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.flame{transform-origin:50% 100%;animation:lick 1.15s ease-in-out infinite alternate}
+.flame.f2{animation-duration:.9s;animation-delay:.2s}.flame.f3{animation-duration:1.35s;animation-delay:.45s}
+@keyframes lick{from{transform:scaleY(.82) skewX(-3deg)}to{transform:scaleY(1.14) skewX(4deg)}}
+.coal-glow{animation:pulseGlow 2.6s ease-in-out infinite alternate}
+@keyframes pulseGlow{from{opacity:.55}to{opacity:1}}
+.hero-steak{animation:breathe 4.5s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.scroll-hint{position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);z-index:3;text-align:center}
+.scroll-hint::after{content:"";display:block;width:1px;height:38px;margin:.5rem auto 0;background:linear-gradient(var(--flame),transparent);animation:drip 1.8s ease-in infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:1.2rem}.hero{padding-top:5.6rem;min-height:0}.hero .lede{margin:1rem 0 1.4rem}.hero-facts{margin-top:1.5rem;gap:1.4rem}.hero-facts div b{font-size:1.3rem}.grill-stage{max-width:440px;margin:0 auto;width:100%}.scroll-hint{display:none}.hero-facts{flex-wrap:nowrap}.hero-facts div span{font-size:.6rem}}
+
+/* ---------- sear lab ---------- */
+.sear-sec{background:linear-gradient(180deg,var(--char),var(--char2) 30%,var(--char2) 72%,var(--char))}
+.sear-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.sear-pin{position:sticky;top:96px}
+.sear-card{background:radial-gradient(520px 340px at 50% 92%,rgba(230,62,20,.30),transparent 65%),var(--char3);border:1px solid var(--line);border-radius:26px;padding:1.4rem;position:relative;overflow:hidden}
+.sear-card svg{width:100%;height:auto;display:block}
+.flip-wrap{transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,-.25,.3,1.3)}
+.flip-wrap.flipped{transform:rotateX(360deg)}
+.temp-read{display:flex;align-items:baseline;gap:.6rem;margin-top:.4rem}
+.temp-read b{font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--flame);font-variant-numeric:tabular-nums}
+.temp-read span{color:var(--muted);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.stage-word{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--cream)}
+.progress-track{height:6px;border-radius:99px;background:rgba(246,234,216,.12);overflow:hidden;margin:1rem 0 .4rem}
+.progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--flame),var(--ember),var(--ember2))}
+.doneness{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.6rem 0 .8rem}
+.doneness button{background:transparent;color:var(--cream-dim);border:1px solid var(--line);border-radius:999px;padding:.6rem 1.05rem;font-size:.82rem;font-weight:600;transition:all .25s}
+.doneness button:hover{border-color:var(--flame);color:var(--cream)}
+.doneness button[aria-pressed="true"]{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff7ec;border-color:transparent;box-shadow:0 8px 22px rgba(230,62,20,.4)}
+.done-note{color:var(--cream-dim);min-height:3.2em;max-width:30rem}
+.done-note b{color:var(--flame);font-weight:600}
+.method{margin-top:2.2rem;display:grid;gap:0}
+.method li{list-style:none;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.05rem 0;border-top:1px solid var(--line)}
+.method li:last-child{border-bottom:1px solid var(--line)}
+.method .n{font-family:var(--serif);font-style:italic;color:var(--ember);font-size:1.3rem}
+.method h3{font-size:1.25rem;margin-bottom:.2rem}
+.method p{color:var(--cream-dim);font-size:.95rem}
+.cut-label{position:absolute;top:1.1rem;left:1.3rem;z-index:3}
+.cut-label .kicker{color:var(--flame)}
+.cut-label div{font-family:var(--serif);font-size:1.5rem}
+@media(max-width:860px){.sear-grid{grid-template-columns:1fr}.sear-pin{top:74px}}
+
+/* ---------- menu ---------- */
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:.7rem 1.3rem;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:all .25s}
+.tabs button:hover{color:var(--cream);border-color:var(--flame)}
+.tabs button[aria-selected="true"]{background:var(--cream);color:#241207;border-color:var(--cream)}
+.js .panel{display:none}
+.js .panel.active{display:block}
+.panel h3.course{font-size:2rem;margin:1.6rem 0 1rem}
+.js .panel h3.course{display:none}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.dish{background:var(--char2);border:1px solid var(--line);border-radius:18px;padding:1.35rem 1.5rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.dish:hover{border-color:rgba(255,176,58,.55);transform:translateY(-3px)}
+.dish::before{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--ember),var(--flame));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.dish:hover::before{transform:scaleX(1)}
+.dish .row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.dish h4{font-family:var(--serif);font-weight:400;font-size:1.4rem}
+.price{font-family:var(--serif);color:var(--flame);font-size:1.3rem;white-space:nowrap}
+.dish p{color:var(--cream-dim);font-size:.94rem;margin-top:.35rem}
+.tag{display:inline-block;margin-top:.8rem;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);border:1px solid rgba(201,161,92,.45);border-radius:99px;padding:.25rem .7rem}
+.grill-it{margin-top:.9rem;background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:.5rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;transition:all .25s}
+.grill-it:hover{border-color:var(--ember);color:var(--flame)}
+.grill-it.on{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff7ec;border-color:transparent}
+.panel.active .dish{animation:dishIn .55s cubic-bezier(.2,.9,.3,1.15) both}
+.panel.active .dish:nth-child(2){animation-delay:.07s}.panel.active .dish:nth-child(3){animation-delay:.14s}.panel.active .dish:nth-child(4){animation-delay:.21s}
+@keyframes dishIn{from{opacity:0;transform:translateX(var(--dir,36px)) rotate(var(--tilt,1.2deg))}to{opacity:1;transform:none}}
+@media(max-width:760px){.dishes{grid-template-columns:1fr}}
+
+/* ---------- plate builder ---------- */
+.plate-sec{background:radial-gradient(800px 480px at 50% 40%,rgba(230,62,20,.14),transparent 65%),var(--char)}
+.plate-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.plate-stage{position:relative;max-width:560px;margin:0 auto;width:100%}
+.plate-stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 34px 50px rgba(0,0,0,.55))}
+.side-item{position:absolute;width:27%;transform:scale(0) rotate(-14deg);opacity:0;transition:transform .55s cubic-bezier(.2,1.4,.4,1),opacity .3s;pointer-events:none}
+.side-item.show{transform:scale(1) rotate(0deg);opacity:1}
+.side-item svg{width:100%;height:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.5))}
+#side-mash{left:-2%;top:6%} #side-greens{right:-2%;top:4%}
+#side-fries{left:0;bottom:2%} #side-mush{right:0;bottom:4%}
+#side-sauce{left:50%;bottom:-4%;width:22%;transform:translateX(-50%) scale(0)}
+#side-sauce.show{transform:translateX(-50%) scale(1)}
+.slice{transition:transform 1s cubic-bezier(.2,.9,.3,1.1)}
+.plate-stage.fanned .slice{transform:translateX(var(--fan)) rotate(var(--fanr))}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.chips button{background:var(--char2);border:1px solid var(--line);color:var(--cream-dim);border-radius:14px;padding:.75rem 1rem;font-size:.88rem;font-weight:600;transition:all .25s;text-align:left}
+.chips button small{display:block;color:var(--muted);font-weight:400;font-size:.76rem}
+.chips button:hover{border-color:var(--flame)}
+.chips button[aria-pressed="true"]{border-color:var(--ember);color:var(--cream);background:linear-gradient(160deg,rgba(255,106,43,.22),rgba(230,62,20,.08));box-shadow:0 10px 26px rgba(230,62,20,.25)}
+.chips button[aria-pressed="true"] small{color:var(--flame)}
+.plate-total{display:flex;align-items:baseline;gap:1rem;border-top:1px solid var(--line);padding-top:1.3rem}
+.plate-total b{font-family:var(--serif);font-size:3.2rem;font-weight:400;color:var(--flame);font-variant-numeric:tabular-nums}
+.plate-total span{color:var(--muted);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.plate-note{color:var(--cream-dim);margin-top:.4rem;min-height:1.6em}
+@media(max-width:860px){.plate-grid{grid-template-columns:1fr}}
+
+/* ---------- reserve ---------- */
+.reserve-sec{background:linear-gradient(180deg,var(--char),#1d120b)}
+.reserve-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.book-card{background:var(--char2);border:1px solid var(--line);border-radius:24px;padding:1.8rem;position:relative;overflow:hidden}
+.book-card h3{font-size:1.7rem;margin-bottom:1.2rem}
+.field{margin-bottom:1.5rem}
+.field>span{display:block;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);margin-bottom:.6rem;font-weight:700}
+.stepper{display:flex;align-items:center;gap:1.2rem}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:1.4rem;line-height:1;transition:all .2s}
+.stepper button:hover{border-color:var(--ember);color:var(--flame);transform:scale(1.08)}
+.stepper b{font-family:var(--serif);font-size:2.4rem;font-weight:400;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.stepper small{color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pills button{background:transparent;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:.6rem 1.05rem;font-weight:600;font-size:.88rem;transition:all .22s}
+.pills button:hover{border-color:var(--flame);color:var(--cream)}
+.pills button[aria-pressed="true"]{background:var(--cream);color:#241207;border-color:var(--cream)}
+.pills button:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.confirm-btn{width:100%;padding:1.05rem;font-size:.9rem}
+.res-card{margin-top:0;max-height:0;padding-top:0;padding-bottom:0;border-width:0;overflow:hidden;transition:max-height .6s,margin .6s,padding .6s,opacity .4s,transform .55s cubic-bezier(.2,1.5,.4,1);border:1.5px dashed rgba(201,161,92,.55);border-radius:18px;padding:1.5rem;position:relative;background:radial-gradient(400px 200px at 85% 0%,rgba(255,106,43,.16),transparent 60%),var(--char3);opacity:0;transform:translateY(24px) rotate(-1.5deg);pointer-events:none}
+.res-card.stamped{opacity:1;transform:none;pointer-events:auto;max-height:340px;margin-top:1.6rem;padding-top:1.5rem;padding-bottom:1.5rem;border-width:1.5px}
+.res-card .kicker{color:var(--flame)}
+.res-card h4{font-family:var(--serif);font-weight:400;font-size:1.9rem;margin:.35rem 0 .6rem}
+.res-card p{color:var(--cream-dim)}
+.stamp{position:absolute;top:1rem;right:1rem;width:104px;height:104px;border:3px solid var(--ember);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--ember);font-weight:800;letter-spacing:.14em;font-size:.66rem;text-transform:uppercase;transform:rotate(14deg) scale(2.4);opacity:0;padding:.6rem}
+.res-card.stamped .stamp{animation:stampIn .5s .25s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn{to{transform:rotate(-12deg) scale(1);opacity:.92}}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.burst i{position:absolute;left:50%;top:55%;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#ffd98a,var(--ember));opacity:0}
+.burst.go i{animation:burstOut .95s ease-out both}
+@keyframes burstOut{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}}
+.hours{display:grid;gap:0;margin-top:2rem}
+.hours li{list-style:none;display:flex;justify-content:space-between;padding:.8rem 0;border-top:1px solid var(--line);color:var(--cream-dim)}
+.hours li:last-child{border-bottom:1px solid var(--line)}
+.hours b{color:var(--cream);font-weight:600}
+@media(max-width:860px){.reserve-grid{grid-template-columns:1fr}.stamp{width:88px;height:88px}}
+
+footer{border-top:1px solid var(--line);padding:2.6rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer .logo{font-size:1.15rem}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .ember,.smoke{display:none}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Ember <b>&amp;</b> Oak</a>
+    <div class="navlinks">
+      <a href="#sear">The Fire</a><a href="#menu">Menu</a><a href="#plate">Build a Plate</a>
+      <a class="btn small" href="#reserve">Reserve</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ BEAT 1 · HERO ============ -->
+<header class="hero" id="top">
+  <div class="embers" data-embers="26" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Wood-fired steakhouse · Est. on oak &amp; ember</p>
+      <h1>Fire does<br>the <em>talking.</em></h1>
+      <p class="lede">One cut, one bed of oak coals, nothing to hide behind. Scroll — and you cook it yourself: sear, flip, rest, slice. Then build the plate and book the table.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#reserve">Reserve a table</a>
+        <a class="ghost" href="#menu">See the menu</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>900°F</b><span>Coal bed</span></div>
+        <div><b>28 days</b><span>Dry-aged cuts</span></div>
+        <div><b>1 flip</b><span>Then patience</span></div>
+      </div>
+    </div>
+    <div class="grill-stage" aria-hidden="true">
+      <div class="smoke" style="width:130px;height:130px;left:38%;top:6%"></div>
+      <div class="smoke" style="width:90px;height:90px;left:58%;top:14%;animation-delay:2.2s"></div>
+      <div class="smoke" style="width:70px;height:70px;left:24%;top:18%;animation-delay:4s"></div>
+      <svg viewBox="0 0 560 470" role="img" aria-label="A raw marbled steak over glowing oak coals with flames">
+        <defs>
+          <radialGradient id="rawMeat" cx="42%" cy="38%" r="78%">
+            <stop offset="0%" stop-color="#c8453f"/><stop offset="55%" stop-color="#a52c31"/><stop offset="100%" stop-color="#7c1d24"/>
+          </radialGradient>
+          <radialGradient id="coal" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#ffb03a"/><stop offset="45%" stop-color="#e63e14"/><stop offset="100%" stop-color="#33150c"/>
+          </radialGradient>
+          <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#e63e14"/><stop offset="55%" stop-color="#ff6a2b"/><stop offset="100%" stop-color="#ffd98a"/>
+          </linearGradient>
+          <clipPath id="heroClip"><path d="M110 282 C118 208 212 162 322 164 C422 166 472 214 464 274 C456 326 380 352 284 350 C188 348 102 332 110 282 Z"/></clipPath>
+        </defs>
+        <!-- coals -->
+        <g class="coal-glow">
+          <ellipse cx="150" cy="408" rx="72" ry="30" fill="url(#coal)"/><ellipse cx="280" cy="424" rx="86" ry="34" fill="url(#coal)"/>
+          <ellipse cx="412" cy="406" rx="74" ry="30" fill="url(#coal)"/><ellipse cx="215" cy="392" rx="52" ry="24" fill="url(#coal)" opacity=".85"/>
+          <ellipse cx="348" cy="390" rx="54" ry="24" fill="url(#coal)" opacity=".85"/>
+        </g>
+        <!-- flames -->
+        <path class="flame"    d="M170 402 C146 348 178 322 172 272 C198 312 216 336 204 402 Z" fill="url(#flameG)" opacity=".9"/>
+        <path class="flame f2" d="M278 416 C248 350 288 316 280 252 C314 304 334 344 318 416 Z" fill="url(#flameG)"/>
+        <path class="flame f3" d="M392 402 C370 352 400 326 396 280 C420 318 434 348 424 402 Z" fill="url(#flameG)" opacity=".9"/>
+        <path class="flame f2" d="M282 410 C266 368 288 348 284 312 C302 342 310 370 302 410 Z" fill="#ffe3a3" opacity=".95"/>
+        <!-- grill bars -->
+        <g stroke="#0d0906" stroke-width="9" stroke-linecap="round" opacity=".88">
+          <line x1="70" y1="352" x2="492" y2="352"/><line x1="62" y1="378" x2="500" y2="378"/>
+        </g>
+        <!-- steak -->
+        <ellipse cx="286" cy="366" rx="190" ry="26" fill="#000" opacity=".45"/>
+        <g class="hero-steak">
+          <path d="M110 282 C118 208 212 162 322 164 C422 166 472 214 464 274 C456 326 380 352 284 350 C188 348 102 332 110 282 Z" fill="url(#rawMeat)"/>
+          <g clip-path="url(#heroClip)">
+            <path d="M132 238 C190 182 300 162 392 186 C436 198 462 228 466 262" stroke="#f3e2c8" stroke-width="17" fill="none" opacity=".95"/>
+            <path d="M132 238 C190 182 300 162 392 186" stroke="#e8cf9f" stroke-width="5" fill="none" opacity=".8"/>
+            <g stroke="#f7e8d2" fill="none" stroke-linecap="round" opacity=".5">
+              <path d="M168 252 q58 -30 124 -14" stroke-width="5"/><path d="M196 296 q72 -22 148 -2" stroke-width="4.5"/>
+              <path d="M232 216 q54 -16 108 0" stroke-width="4"/><path d="M176 322 q58 16 124 6" stroke-width="4"/>
+              <path d="M318 318 q44 -6 80 -30" stroke-width="4"/><path d="M214 268 q30 22 74 20" stroke-width="3.5"/>
+              <path d="M262 240 q26 -20 62 -18" stroke-width="3.5"/><path d="M150 286 q22 14 52 12" stroke-width="3.5"/>
+            </g>
+            <ellipse cx="258" cy="238" rx="128" ry="46" fill="#ffffff" opacity=".09"/>
+            <path d="M110 316 C200 352 380 352 464 300 L464 360 L110 360Z" fill="#4a1013" opacity=".35"/>
+          </g>
+        </g>
+        <!-- flames licking in front -->
+        <path class="flame"    d="M128 396 C104 336 140 308 134 252 C164 300 180 336 166 396 Z" fill="url(#flameG)" opacity=".92"/>
+        <path class="flame f3" d="M438 396 C416 340 448 314 444 262 C472 306 484 342 474 396 Z" fill="url(#flameG)" opacity=".92"/>
+        <path class="flame f2" d="M282 412 C258 356 292 332 286 284 C314 330 326 366 314 412 Z" fill="url(#flameG)" opacity=".95"/>
+        <path class="flame"    d="M286 408 C272 372 292 354 288 324 C304 352 310 380 302 408 Z" fill="#ffe3a3"/>
+      </svg>
+    </div>
+  </div>
+  <p class="scroll-hint">Scroll to sear</p>
+</header>
+
+<!-- ============ BEAT 2 · SCROLL SEARS IT ============ -->
+<section class="sear-sec" id="sear">
+  <div class="wrap">
+    <p class="kicker reveal">The fire · scroll cooks it</p>
+    <h2 class="big reveal" style="margin:.6rem 0 2.6rem">You hold<br>the <em>tongs.</em></h2>
+    <div class="sear-grid">
+      <div class="sear-pin">
+        <div class="sear-card" id="searCard">
+          <div class="embers" data-embers="14" aria-hidden="true"></div>
+          <div class="cut-label"><span class="kicker">On the grill</span><div id="cutName">Ribeye · 16 oz</div></div>
+          <div class="flip-wrap" id="flipWrap">
+          <svg viewBox="0 0 560 420" role="img" aria-label="Steak searing on the grill; grill marks darken as you scroll">
+            <defs>
+              <radialGradient id="searMeat" cx="44%" cy="40%" r="80%">
+                <stop offset="0%" stop-color="#b03a34"/><stop offset="60%" stop-color="#8e2a28"/><stop offset="100%" stop-color="#5f1d1c"/>
+              </radialGradient>
+              <radialGradient id="cookedMeat" cx="46%" cy="42%" r="80%">
+                <stop offset="0%" stop-color="#8a4a26"/><stop offset="58%" stop-color="#6b3418"/><stop offset="100%" stop-color="#3f1e0d"/>
+              </radialGradient>
+              <clipPath id="searClip"><path id="searShape" d="M96 236 C84 158 156 96 262 86 C376 75 466 132 472 212 C477 284 406 332 292 338 C188 343 106 306 96 236 Z"/></clipPath>
+            </defs>
+            <g class="coal-glow">
+              <ellipse cx="160" cy="372" rx="76" ry="28" fill="url(#coal)"/><ellipse cx="290" cy="386" rx="90" ry="32" fill="url(#coal)"/>
+              <ellipse cx="420" cy="370" rx="76" ry="28" fill="url(#coal)"/>
+            </g>
+            <path class="flame"    d="M150 368 C128 320 156 296 152 252 C176 288 190 314 180 368 Z" fill="url(#flameG)" opacity=".85"/>
+            <path class="flame f2" d="M292 382 C264 322 300 292 294 234 C326 282 344 320 330 382 Z" fill="url(#flameG)"/>
+            <path class="flame f3" d="M424 368 C404 324 430 300 428 258 C450 292 462 322 454 368 Z" fill="url(#flameG)" opacity=".85"/>
+            <g id="steakGroup">
+              <path id="searBase" d="M96 236 C84 158 156 96 262 86 C376 75 466 132 472 212 C477 284 406 332 292 338 C188 343 106 306 96 236 Z" fill="url(#searMeat)"/>
+              <path id="cookedLayer" d="M96 236 C84 158 156 96 262 86 C376 75 466 132 472 212 C477 284 406 332 292 338 C188 343 106 306 96 236 Z" fill="url(#cookedMeat)" opacity="0"/>
+              <g clip-path="url(#searClip)">
+                <g stroke="#f7e8d2" fill="none" stroke-linecap="round" opacity=".4">
+                  <path d="M160 190 q66 -34 140 -12" stroke-width="7"/><path d="M188 252 q80 -26 162 -2" stroke-width="6"/>
+                  <path d="M236 146 q56 -16 110 4" stroke-width="5"/><path d="M176 292 q62 20 132 8" stroke-width="5"/>
+                </g>
+                <g id="grillMarks" stroke="#241005" stroke-linecap="round">
+                  <line x1="150" y1="330" x2="252" y2="92"  stroke-width="17" opacity="0"/>
+                  <line x1="222" y1="340" x2="324" y2="84"  stroke-width="17" opacity="0"/>
+                  <line x1="294" y1="342" x2="396" y2="92"  stroke-width="17" opacity="0"/>
+                  <line x1="364" y1="330" x2="458" y2="122" stroke-width="17" opacity="0"/>
+                </g>
+                <g id="sizzle" fill="#ffd98a"></g>
+                <ellipse id="butterGloss" cx="286" cy="196" rx="118" ry="58" fill="#ffdf9e" opacity="0"/>
+              </g>
+              <g id="butter" opacity="0">
+                <rect x="248" y="150" width="78" height="46" rx="10" fill="#ffe9b0" transform="rotate(-8 287 173)"/>
+                <rect x="248" y="150" width="78" height="16" rx="8" fill="#fff6d8" transform="rotate(-8 287 173)"/>
+              </g>
+            </g>
+            <g stroke="#0d0906" stroke-width="8" stroke-linecap="round" opacity=".8">
+              <line x1="58" y1="330" x2="504" y2="330"/>
+            </g>
+          </svg>
+          </div>
+          <div class="temp-read"><b id="tempNum">38°F</b><span>Core temp · <span id="tempTarget">target 130°F</span></span></div>
+          <p class="stage-word" id="stageWord">Raw, salted, waiting for courage.</p>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="searFill"></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="lede reveal">Keep scrolling and the crust forms in real time — marks brand in, the steak flips at the halfway point, then rests under melting butter. Pick a doneness and the centre answers.</p>
+        <div class="doneness reveal" role="group" aria-label="Choose doneness">
+          <button type="button" data-done="rare"   aria-pressed="false">Rare</button>
+          <button type="button" data-done="medrare" aria-pressed="true">Medium rare</button>
+          <button type="button" data-done="medium" aria-pressed="false">Medium</button>
+          <button type="button" data-done="medwell" aria-pressed="false">Medium well</button>
+          <button type="button" data-done="well"   aria-pressed="false">Well done</button>
+        </div>
+        <p class="done-note" id="doneNote"><b>Medium rare · 130°F.</b> Warm red centre, the way oak fire intended. The sliced steak on your plate below follows this choice.</p>
+        <ul class="method">
+          <li class="reveal"><span class="n">01</span><div><h3>Salted an hour ahead</h3><p>Coarse salt draws moisture out, then pulls it back in seasoned. The surface goes on dry — dry is what crusts.</p></div></li>
+          <li class="reveal"><span class="n">02</span><div><h3>Over coals, not flames</h3><p>White oak burned down to a glowing bed. Flames lick for flavour; the coals do the cooking at roughly 900°F.</p></div></li>
+          <li class="reveal"><span class="n">03</span><div><h3>One flip. Then patience.</h3><p>Turned once when the marks release on their own. Fussing tears the crust — we don't fuss.</p></div></li>
+          <li class="reveal"><span class="n">04</span><div><h3>Rested, buttered, sliced thick</h3><p>Ten minutes under herb butter so the juices settle, then cut against the grain in thumb-thick slices.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEAT 3 · MENU AS COURSES ============ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <div>
+        <p class="kicker reveal">The menu · course by course</p>
+        <h2 class="big reveal" style="margin-top:.6rem">Eat in<br><em>acts.</em></h2>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="Menu courses">
+        <button type="button" role="tab" data-tab="starters" aria-selected="true">Starters</button>
+        <button type="button" role="tab" data-tab="cuts" aria-selected="false">Cuts</button>
+        <button type="button" role="tab" data-tab="sides" aria-selected="false">Sides</button>
+        <button type="button" role="tab" data-tab="desserts" aria-selected="false">Desserts</button>
+      </div>
+    </div>
+
+    <div class="panel active" data-panel="starters">
+      <h3 class="course">Starters</h3>
+      <div class="dishes">
+        <article class="dish"><div class="row"><h4>Charred Bone Marrow</h4><span class="price">$18</span></div><p>Roasted in the bone over embers, parsley–shallot salad, grilled sourdough for dragging.</p><span class="tag">From the coals</span></article>
+        <article class="dish"><div class="row"><h4>Ember Caesar</h4><span class="price">$15</span></div><p>Whole romaine kissed by the grill, white anchovy, sourdough crumb, aged parmesan snow.</p></article>
+        <article class="dish"><div class="row"><h4>Steak Tartare, Smoked Yolk</h4><span class="price">$19</span></div><p>Hand-cut fillet, capers, mustard seed, yolk cured in oak smoke, rye crisp.</p><span class="tag">House signature</span></article>
+        <article class="dish"><div class="row"><h4>Burnt Onion Soup</h4><span class="price">$14</span></div><p>Onions blackened in their skins, beef broth, gruyère toast floated on top.</p></article>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="cuts">
+      <h3 class="course">Cuts — put one on the grill</h3>
+      <div class="dishes">
+        <article class="dish"><div class="row"><h4>Ribeye · 16 oz</h4><span class="price">$58</span></div><p>The marbled one. Fat renders into the fire and comes back as flavour. Best at medium rare.</p><button type="button" class="grill-it on" data-cut="Ribeye · 16 oz" data-shape="ribeye">On the grill now</button></article>
+        <article class="dish"><div class="row"><h4>New York Strip · 14 oz</h4><span class="price">$52</span></div><p>Firmer bite, deep beef flavour, a fat cap that crisps like bacon over the coals.</p><button type="button" class="grill-it" data-cut="New York Strip · 14 oz" data-shape="strip">Put it on the grill</button></article>
+        <article class="dish"><div class="row"><h4>Filet Mignon · 10 oz</h4><span class="price">$64</span></div><p>The tender one — lean, tall, butter-soft. We baste it twice so the fire still speaks.</p><button type="button" class="grill-it" data-cut="Filet Mignon · 10 oz" data-shape="filet">Put it on the grill</button></article>
+        <article class="dish"><div class="row"><h4>Porterhouse for Two · 32 oz</h4><span class="price">$118</span></div><p>Strip on one side of the bone, filet on the other. Carved at the table, argued over happily.</p><button type="button" class="grill-it" data-cut="Porterhouse for Two · 32 oz" data-shape="porter">Put it on the grill</button></article>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="sides">
+      <h3 class="course">Sides</h3>
+      <div class="dishes">
+        <article class="dish"><div class="row"><h4>Bone-Marrow Mash</h4><span class="price">$13</span></div><p>Potatoes whipped with roasted marrow and brown butter. Dangerously smooth.</p></article>
+        <article class="dish"><div class="row"><h4>Charred Greens</h4><span class="price">$11</span></div><p>Broccolini and kale blistered over coals, chilli, lemon, toasted almonds.</p></article>
+        <article class="dish"><div class="row"><h4>Ember Fries</h4><span class="price">$10</span></div><p>Thick-cut, twice-cooked, smoked salt, aioli with a whisper of ash.</p></article>
+        <article class="dish"><div class="row"><h4>Wild Mushrooms</h4><span class="price">$14</span></div><p>Cast-iron seared, thyme, sherry, a knob of butter at the very end.</p></article>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="desserts">
+      <h3 class="course">Desserts</h3>
+      <div class="dishes">
+        <article class="dish"><div class="row"><h4>Burnt Basque Cheesecake</h4><span class="price">$13</span></div><p>Caramelised top, molten middle — the fire's last word, and it's sweet.</p><span class="tag">House signature</span></article>
+        <article class="dish"><div class="row"><h4>Smoked Chocolate Pot</h4><span class="price">$12</span></div><p>Dark chocolate set with oak-smoked cream, cocoa-nib crunch, sea salt.</p></article>
+        <article class="dish"><div class="row"><h4>Grilled Peaches</h4><span class="price">$11</span></div><p>Peaches over dying embers, mascarpone, honey, thyme.</p></article>
+        <article class="dish"><div class="row"><h4>Affogato, Ember Style</h4><span class="price">$9</span></div><p>Vanilla gelato drowned in espresso with a torched marshmallow on top.</p></article>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:2rem">Choosing a cut swaps the steak on the grill above — scroll back and watch your pick sear.</p>
+  </div>
+</section>
+
+<!-- ============ BEAT 4 · BUILD YOUR PLATE ============ -->
+<section class="plate-sec" id="plate">
+  <div class="wrap">
+    <p class="kicker reveal">Build your plate</p>
+    <h2 class="big reveal" style="margin:.6rem 0 2.6rem">Sliced. <em>Yours.</em></h2>
+    <div class="plate-grid">
+      <div class="plate-stage" id="plateStage">
+        <svg viewBox="0 0 560 460" role="img" aria-label="Sliced steak fanned on a plate; centre colour follows your doneness">
+          <defs>
+            <radialGradient id="plateG" cx="50%" cy="42%" r="70%">
+              <stop offset="0%" stop-color="#f8efe0"/><stop offset="78%" stop-color="#e9dbc4"/><stop offset="100%" stop-color="#cbb491"/>
+            </radialGradient>
+            <radialGradient id="crustG" cx="50%" cy="45%" r="72%">
+              <stop offset="0%" stop-color="#7a3c1a"/><stop offset="100%" stop-color="#3c1c0b"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="280" cy="238" rx="252" ry="196" fill="#e9dbc4"/>
+          <ellipse cx="280" cy="230" rx="252" ry="196" fill="#f6ead8"/>
+          <ellipse cx="280" cy="230" rx="196" ry="146" fill="none" stroke="#d9c6a6" stroke-width="3"/>
+          <ellipse cx="280" cy="252" rx="168" ry="104" fill="#a52c31" opacity=".14"/>
+          <g id="slices"></g>
+          <g stroke="#5c7a3a" stroke-width="4" stroke-linecap="round" opacity=".9">
+            <path d="M196 168 q10 -16 26 -20"/><path d="M228 156 q12 -14 28 -16"/><path d="M330 150 q14 -10 30 -8"/>
+          </g>
+          <circle cx="210" cy="146" r="5" fill="#7da24e"/><circle cx="244" cy="138" r="5" fill="#7da24e"/><circle cx="352" cy="140" r="5" fill="#7da24e"/>
+        </svg>
+        <div class="side-item show" id="side-mash" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="88" rx="52" ry="19" fill="#3a2417"/><path d="M16 86 C14 58 36 42 60 42 C84 42 104 60 102 86 C84 98 34 98 16 86Z" fill="#f3e2c0"/><path d="M38 58 q22 -14 44 0" stroke="#e2c491" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="48" y="26" width="26" height="15" rx="4" fill="#ffe9b0" transform="rotate(-7 61 33)"/></svg></div>
+        <div class="side-item" id="side-greens" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="88" rx="48" ry="17" fill="#2c1e15"/><g stroke="#5c7a3a" stroke-width="7" stroke-linecap="round"><path d="M34 84 q-4 -30 10 -46"/><path d="M56 86 q0 -34 12 -50"/><path d="M78 84 q6 -28 20 -40"/></g><g fill="#7da24e"><circle cx="44" cy="34" r="11"/><circle cx="70" cy="32" r="12"/><circle cx="99" cy="42" r="10"/></g><circle cx="58" cy="52" r="4" fill="#e63e14"/><circle cx="82" cy="60" r="4" fill="#e63e14"/></svg></div>
+        <div class="side-item" id="side-fries" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="#f0b84e" stroke="#c98a2b" stroke-width="2"><rect x="30" y="26" width="13" height="62" rx="4" transform="rotate(-12 36 57)"/><rect x="50" y="18" width="13" height="70" rx="4" transform="rotate(-3 56 53)"/><rect x="70" y="24" width="13" height="64" rx="4" transform="rotate(8 76 56)"/><rect x="40" y="34" width="13" height="56" rx="4" transform="rotate(-18 46 62)"/><rect x="82" y="36" width="13" height="52" rx="4" transform="rotate(16 88 62)"/></g><path d="M24 78 L96 78 L88 106 L32 106 Z" fill="#8e2a28"/></svg></div>
+        <div class="side-item" id="side-mush" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="90" rx="48" ry="17" fill="#2c1e15"/><g><path d="M22 78 a20 15 0 0 1 40 0Z" fill="#8a5a34"/><rect x="36" y="76" width="12" height="16" rx="5" fill="#e8d3ae"/><path d="M58 72 a22 16 0 0 1 44 0Z" fill="#a06a3c"/><rect x="74" y="70" width="13" height="18" rx="5" fill="#e8d3ae"/><path d="M40 92 a17 12 0 0 1 34 0Z" fill="#754a28"/></g><path d="M34 60 q6 -6 12 0M72 54 q6 -6 12 0" stroke="#f3e2c0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
+        <div class="side-item" id="side-sauce" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="82" rx="44" ry="20" fill="#2c1e15"/><ellipse cx="60" cy="76" rx="38" ry="16" fill="#5a2c14"/><ellipse cx="48" cy="71" rx="16" ry="6" fill="#8a4a26" opacity=".8"/><path d="M60 60 q4 -14 14 -20" stroke="#5c7a3a" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+      </div>
+      <div>
+        <p class="lede reveal">The steak is rested and sliced — centre exactly as you ordered it above. Now dress the plate. Every side lands with a pop; the total keeps up.</p>
+        <div class="chips reveal" role="group" aria-label="Add sides and sauce">
+          <button type="button" data-side="mash"   data-price="13" aria-pressed="true">Bone-Marrow Mash<small>+$13 · whipped, brown butter</small></button>
+          <button type="button" data-side="greens" data-price="11" aria-pressed="false">Charred Greens<small>+$11 · chilli &amp; lemon</small></button>
+          <button type="button" data-side="fries"  data-price="10" aria-pressed="false">Ember Fries<small>+$10 · smoked salt</small></button>
+          <button type="button" data-side="mush"   data-price="14" aria-pressed="false">Wild Mushrooms<small>+$14 · cast-iron seared</small></button>
+          <button type="button" data-side="sauce"  data-price="6"  aria-pressed="false">Peppercorn Sauce<small>+$6 · cognac cream</small></button>
+        </div>
+        <div class="plate-total"><b id="plateTotal">$71</b><span>Your plate · <span id="plateCut">Ribeye</span></span></div>
+        <p class="plate-note" id="plateNote">Ribeye with bone-marrow mash. A classic for a reason.</p>
+        <a class="btn" href="#reserve" style="margin-top:1.2rem">Reserve and eat it for real</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEAT 5 · RESERVE ============ -->
+<section class="reserve-sec" id="reserve">
+  <div class="embers" data-embers="16" aria-hidden="true"></div>
+  <div class="wrap reserve-grid">
+    <div>
+      <p class="kicker reveal">Reservations</p>
+      <h2 class="big reveal" style="margin:.6rem 0 1.4rem">Claim a seat<br>by the <em>fire.</em></h2>
+      <p class="lede reveal">Parties of seven or more, call us and we'll push the oak tables together. Everyone else — pick a size, a day, a time, and watch the stamp come down.</p>
+      <ul class="hours reveal">
+        <li><span>Tuesday – Thursday</span><b>5 pm – 10 pm</b></li>
+        <li><span>Friday – Saturday</span><b>5 pm – 11 pm</b></li>
+        <li><span>Sunday</span><b>4 pm – 9 pm</b></li>
+        <li><span>Monday</span><b>Coals rest</b></li>
+      </ul>
+    </div>
+    <div class="book-card reveal">
+      <h3>Book a table</h3>
+      <div class="field"><span>Party size</span>
+        <div class="stepper">
+          <button type="button" id="partyMinus" aria-label="One fewer guest">−</button>
+          <b id="partyNum">2</b>
+          <button type="button" id="partyPlus" aria-label="One more guest">+</button>
+          <small id="partyWord">guests · a table for two by the coals</small>
+        </div>
+      </div>
+      <div class="field"><span>Day</span>
+        <div class="pills" id="dayPills" role="group" aria-label="Choose a day">
+          <button type="button" aria-pressed="true">Tonight</button>
+          <button type="button" aria-pressed="false">Tomorrow</button>
+          <button type="button" aria-pressed="false">Friday</button>
+          <button type="button" aria-pressed="false">Saturday</button>
+          <button type="button" aria-pressed="false">Sunday</button>
+        </div>
+      </div>
+      <div class="field"><span>Time</span>
+        <div class="pills" id="timePills" role="group" aria-label="Choose a time">
+          <button type="button" aria-pressed="false">5:30 pm</button>
+          <button type="button" aria-pressed="false">6:30 pm</button>
+          <button type="button" aria-pressed="true">7:30 pm</button>
+          <button type="button" aria-pressed="false">8:30 pm</button>
+          <button type="button" disabled title="Fully booked">9:30 pm</button>
+        </div>
+      </div>
+      <button type="button" class="btn confirm-btn" id="confirmBtn">Confirm reservation</button>
+      <div class="res-card" id="resCard" aria-live="polite">
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <p class="kicker">Ember &amp; Oak · Reservation</p>
+        <h4 id="resTitle">Table for 2 — Tonight, 7:30 pm</h4>
+        <p id="resBody">Your ribeye will meet the coals when you sit down. Arrive hungry; leave quiet and happy.</p>
+        <div class="stamp">Seared<br>&amp; sealed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">Ember <b style="color:var(--ember)">&amp;</b> Oak</span><br>Wood-fired steakhouse — a website concept.</div>
+    <div>Menu · The Fire · Build a Plate · Reserve<br><strong style="color:var(--cream-dim)">Website concept by Lodixo</strong></div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- embers ---- */
+if(!reduced) $$('[data-embers]').forEach(box=>{
+  const n=+box.dataset.embers;
+  for(let i=0;i<n;i++){
+    const e=document.createElement('span'); e.className='ember';
+    const s=3+Math.random()*6;
+    e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--drift:${(Math.random()*120-60).toFixed(0)}px;animation-duration:${(4.5+Math.random()*5).toFixed(2)}s;animation-delay:${(-Math.random()*8).toFixed(2)}s`;
+    box.appendChild(e);
+  }
+});
+
+/* ---- reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---- doneness state ---- */
+const DONE={
+  rare:   {label:'Rare',        temp:120, centre:'#b91f2e', inner:'#d94f5c', note:'<b>Rare · 120°F.</b> Cool red centre, seared hard outside. For purists who trust the fire.'},
+  medrare:{label:'Medium rare', temp:130, centre:'#c93b47', inner:'#e06a72', note:'<b>Medium rare · 130°F.</b> Warm red centre, the way oak fire intended. The sliced steak on your plate below follows this choice.'},
+  medium: {label:'Medium',      temp:140, centre:'#c65a4e', inner:'#dd8a76', note:'<b>Medium · 140°F.</b> Warm pink throughout, firmer bite, juices still running.'},
+  medwell:{label:'Medium well', temp:150, centre:'#a96a52', inner:'#c08b6d', note:'<b>Medium well · 150°F.</b> A blush of pink at the very middle. We baste extra to keep it juicy.'},
+  well:   {label:'Well done',   temp:160, centre:'#8a5a40', inner:'#a3765a', note:'<b>Well done · 160°F.</b> Cooked through, no pink — sliced thinner and buttered generously, no judgement.'}
+};
+let doneness='medrare', cutPrice=58, cutShort='Ribeye';
+function paintSlices(){
+  const d=DONE[doneness];
+  $$('#slices .centre').forEach(c=>c.setAttribute('fill',d.centre));
+  $$('#slices .inner').forEach(c=>c.setAttribute('fill',d.inner));
+  $('#tempTarget').textContent='target '+d.temp+'°F';
+}
+$$('.doneness button').forEach(b=>b.addEventListener('click',()=>{
+  doneness=b.dataset.done;
+  $$('.doneness button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#doneNote').innerHTML=DONE[doneness].note;
+  paintSlices(); updateStage(true);
+}));
+
+/* ---- sliced steak (built once, fanned on view) ---- */
+(function buildSlices(){
+  const g=$('#slices'), NS='http://www.w3.org/2000/svg';
+  for(let i=0;i<6;i++){
+    const x=168+i*42, slice=document.createElementNS(NS,'g');
+    slice.setAttribute('class','slice');
+    slice.style.setProperty('--fan',((i-2.5)*13)+'px');
+    slice.style.setProperty('--fanr',((i-2.5)*3.2)+'deg');
+    slice.style.transformOrigin=x+'px 300px';
+    slice.innerHTML=
+      `<path d="M${x} 168 C${x+34} 160 ${x+52} 196 ${x+48} 244 C${x+44} 292 ${x+22} 316 ${x-2} 310 C${x-26} 304 ${x-34} 262 ${x-28} 220 C${x-22} 188 ${x-16} 174 ${x} 168Z" fill="url(#crustG)"/>
+       <path class="inner" d="M${x+1} 182 C${x+26} 176 ${x+40} 204 ${x+37} 242 C${x+34} 280 ${x+18} 300 ${x-1} 296 C${x-19} 292 ${x-25} 258 ${x-20} 224 C${x-15} 198 ${x-11} 186 ${x+1} 182Z" fill="#e06a72"/>
+       <path class="centre" d="M${x+6} 200 C${x+20} 198 ${x+26} 220 ${x+24} 244 C${x+22} 270 ${x+14} 284 ${x+3} 282 C${x-8} 280 ${x-12} 258 ${x-10} 234 C${x-8} 214 ${x-4} 202 ${x+6} 200Z" fill="#c93b47"/>
+       <ellipse cx="${x+2}" cy="226" rx="7" ry="16" fill="#ffffff" opacity=".18"/>
+       <path d="M${x-8} 206 q14 -8 28 -2M${x-10} 268 q16 6 30 0" stroke="#f7e8d2" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>`;
+    g.appendChild(slice);
+  }
+})();
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#plateStage').classList.add('fanned');o.disconnect()}}),{threshold:.35}).observe($('#plateStage'));
+
+/* ---- sizzle bubbles ---- */
+const sizzle=$('#sizzle'), NS='http://www.w3.org/2000/svg', bubbles=[];
+for(let i=0;i<26;i++){
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',140+Math.random()*300); c.setAttribute('cy',130+Math.random()*180);
+  c.setAttribute('r',2+Math.random()*3.5); c.setAttribute('opacity',0);
+  sizzle.appendChild(c); bubbles.push(c);
+}
+
+/* ---- scroll-driven sear ---- */
+const marks=$$('#grillMarks line'), cooked=$('#cookedLayer'), butter=$('#butter'),
+      gloss=$('#butterGloss'), flipWrap=$('#flipWrap'), tempNum=$('#tempNum'),
+      stageWord=$('#stageWord'), searFill=$('#searFill'), searSec=$('#sear');
+let searP=0, flipped=false;
+function stageText(p){
+  if(p<.14) return 'Raw, salted, waiting for courage.';
+  if(p<.38) return 'Sizzling — the first marks brand in.';
+  if(p<.55) return 'The flip. One turn, no fussing.';
+  if(p<.78) return 'Second side crusting, fat rendering.';
+  if(p<.94) return 'Resting under melting herb butter.';
+  return 'Rested. Ready to slice — keep scrolling.';
+}
+function updateStage(force){
+  const p=searP, target=DONE[doneness].temp;
+  marks.forEach((m,i)=>m.setAttribute('opacity',Math.max(0,Math.min(.92,(p*1.5-i*.16)*1.6)).toFixed(2)));
+  cooked.setAttribute('opacity',(p*.92).toFixed(2));
+  const temp=Math.round(38+(target-38)*Math.min(1,p*1.06));
+  tempNum.textContent=temp+'°F';
+  stageWord.textContent=stageText(p);
+  searFill.style.width=(p*100).toFixed(1)+'%';
+  const shouldFlip=p>=.5;
+  if(shouldFlip!==flipped||force){flipped=shouldFlip;flipWrap.classList.toggle('flipped',flipped);}
+  const rest=Math.max(0,Math.min(1,(p-.76)/.18));
+  butter.setAttribute('opacity',rest.toFixed(2));
+  butter.setAttribute('transform',`translate(0 ${(1-rest)*-26}) scale(1 ${1-rest*.45})`);
+  butter.style.transformOrigin='287px 196px';
+  gloss.setAttribute('opacity',(rest*.5).toFixed(2));
+  bubbles.forEach((b,i)=>{
+    const on=p>.1&&p<.9;
+    b.setAttribute('opacity',on?(0.25+0.6*Math.abs(Math.sin(Date.now()/260+i*1.7))).toFixed(2):0);
+  });
+}
+let ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(()=>{
+    const r=searSec.getBoundingClientRect(), vh=innerHeight;
+    searP=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height*.72)));
+    updateStage(); ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+/* keep sizzle alive while reading */
+if(!reduced) setInterval(()=>{if(searP>.1&&searP<.9)updateStage()},240);
+
+/* ---- menu tabs (direction-aware) ---- */
+const tabBtns=$$('.tabs button'), panels=$$('.panel'); let tabIdx=0;
+tabBtns.forEach((b,i)=>b.addEventListener('click',()=>{
+  const dir=i>=tabIdx?1:-1; tabIdx=i;
+  tabBtns.forEach(x=>x.setAttribute('aria-selected',x===b));
+  panels.forEach(p=>{
+    const on=p.dataset.panel===b.dataset.tab;
+    p.classList.toggle('active',on);
+    if(on){p.style.setProperty('--dir',(36*dir)+'px');p.style.setProperty('--tilt',(1.2*dir)+'deg');
+      p.querySelectorAll('.dish').forEach(d=>{d.style.animation='none';void d.offsetWidth;d.style.animation=''});}
+  });
+}));
+
+/* ---- choosing a cut swaps the grill steak ---- */
+const SHAPES={
+  ribeye:'M96 236 C84 158 156 96 262 86 C376 75 466 132 472 212 C477 284 406 332 292 338 C188 343 106 306 96 236 Z',
+  strip:'M84 226 C96 160 190 118 300 118 C410 118 478 162 478 222 C478 282 404 318 288 318 C176 318 74 286 84 226 Z',
+  filet:'M188 232 C180 148 232 92 292 92 C354 92 396 150 390 232 C384 306 344 340 290 340 C236 340 196 308 188 232 Z',
+  porter:'M78 240 C66 150 150 82 272 74 C398 66 488 128 490 216 C492 296 412 348 290 350 C178 352 88 316 78 240 Z'
+};
+const CUT_PRICE={'Ribeye · 16 oz':58,'New York Strip · 14 oz':52,'Filet Mignon · 10 oz':64,'Porterhouse for Two · 32 oz':118};
+$$('.grill-it').forEach(b=>b.addEventListener('click',()=>{
+  $$('.grill-it').forEach(x=>{x.classList.toggle('on',x===b);x.textContent=x===b?'On the grill now':'Put it on the grill'});
+  $('#cutName').textContent=b.dataset.cut;
+  const d=SHAPES[b.dataset.shape];
+  ['#searShape','#searBase','#cookedLayer'].forEach(s=>$(s).setAttribute('d',d));
+  cutPrice=CUT_PRICE[b.dataset.cut]; cutShort=b.dataset.cut.split(' ·')[0];
+  $('#plateCut').textContent=cutShort;
+  flipWrap.animate(reduced?[]:[{transform:'scale(.96)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:520,easing:'ease-out'});
+  updatePlate();
+}));
+
+/* ---- plate builder ---- */
+const SIDE_NAME={mash:'bone-marrow mash',greens:'charred greens',fries:'ember fries',mush:'wild mushrooms',sauce:'peppercorn sauce'};
+let shownTotal=71;
+function updatePlate(){
+  let total=cutPrice; const chosen=[];
+  $$('.chips button').forEach(b=>{
+    const on=b.getAttribute('aria-pressed')==='true';
+    $('#side-'+b.dataset.side).classList.toggle('show',on);
+    if(on){total+=+b.dataset.price;chosen.push(SIDE_NAME[b.dataset.side]);}
+  });
+  const from=shownTotal, t0=performance.now();
+  (function tween(t){
+    const k=reduced?1:Math.min(1,(t-t0)/550), e=1-Math.pow(1-k,3);
+    shownTotal=Math.round(from+(total-from)*e);
+    $('#plateTotal').textContent='$'+shownTotal;
+    if(k<1) requestAnimationFrame(tween);
+  })(t0);
+  $('#plateNote').textContent=chosen.length
+    ? `${cutShort} with ${chosen.join(', ')}. ${chosen.length>=4?'A full plate — come hungry.':'Nicely judged.'}`
+    : `${cutShort}, naked. The fire approves of your confidence.`;
+}
+$$('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+  updatePlate();
+}));
+
+/* ---- reservation ---- */
+let party=2, day='Tonight', time='7:30 pm';
+const partyWords={1:'guest · a stool at the chef\u2019s counter',2:'guests · a table for two by the coals',3:'guests · a corner booth',4:'guests · a booth, room for sides',5:'guests · a round oak table',6:'guests · the big table by the fire'};
+function setParty(n){
+  party=Math.max(1,Math.min(6,n));
+  $('#partyNum').textContent=party;
+  $('#partyWord').textContent=partyWords[party];
+  $('#partyNum').animate(reduced?[]:[{transform:'scale(1.35)',color:'#ffb03a'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+}
+$('#partyMinus').addEventListener('click',()=>setParty(party-1));
+$('#partyPlus').addEventListener('click',()=>setParty(party+1));
+function pillGroup(id,set){
+  $$(id+' button').forEach(b=>b.addEventListener('click',()=>{
+    $$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b)); set(b.textContent.trim());
+  }));
+}
+pillGroup('#dayPills',v=>day=v);
+pillGroup('#timePills',v=>time=v);
+/* ember burst particles */
+const burst=$('#burst');
+for(let i=0;i<26;i++){
+  const s=document.createElement('i'), a=Math.random()*Math.PI*2, d=70+Math.random()*150;
+  s.style.setProperty('--bx',(Math.cos(a)*d).toFixed(0)+'px');
+  s.style.setProperty('--by',(Math.sin(a)*d-50).toFixed(0)+'px');
+  s.style.animationDelay=(Math.random()*.15).toFixed(2)+'s';
+  burst.appendChild(s);
+}
+$('#confirmBtn').addEventListener('click',()=>{
+  const card=$('#resCard');
+  $('#resTitle').textContent=`Table for ${party} — ${day}, ${time}`;
+  $('#resBody').textContent=`Your ${cutShort.toLowerCase()}, ${DONE[doneness].label.toLowerCase()}, will meet the coals when you sit down. Arrive hungry; leave quiet and happy.`;
+  card.classList.remove('stamped'); burst.classList.remove('go');
+  void card.offsetWidth;
+  card.classList.add('stamped');
+  if(!reduced) burst.classList.add('go');
+  card.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+});
+
+paintSlices(); updatePlate();
+</script>
+</body>
+</html>

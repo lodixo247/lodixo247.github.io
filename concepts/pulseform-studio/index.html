@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulseform Studio — Find your rhythm</title>
+<meta name="description" content="Pulseform Studio is a boutique fitness studio concept built around one idea: training that moves to your heartbeat.">
+<style>
+:root{
+  --bg:#faf7f1;
+  --bg-2:#f1ebff;
+  --ink:#1b1233;
+  --muted:#4d4566;
+  --violet:#5b21e6;
+  --violet-deep:#3d0fa8;
+  --coral:#e01e37;
+  --coral-bright:#ff4757;
+  --pulse:#5b21e6;
+  --pulse-2:#ff4757;
+  --card:#ffffff;
+  --line:#ddd3f5;
+  --radius:26px;
+  --shadow:0 24px 60px rgba(61,15,168,.14);
+  --font:"Arial Narrow","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:"Helvetica Neue",Arial,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);line-height:1.55;overflow-x:hidden;
+  background-image:
+    radial-gradient(720px 420px at 88% -60px,rgba(91,33,230,.16),transparent 65%),
+    radial-gradient(560px 380px at -120px 34%,rgba(255,71,87,.12),transparent 65%),
+    radial-gradient(640px 420px at 108% 72%,rgba(91,33,230,.12),transparent 65%);
+}
+::selection{background:var(--violet);color:#fff}
+a{color:var(--violet-deep)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--font);text-transform:uppercase;letter-spacing:-.015em;line-height:.94;margin:0}
+h2{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;font-size:.78rem;color:var(--violet-deep);
+}
+.eyebrow::before{content:"";width:34px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--pulse),var(--pulse-2))}
+.lede{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:34rem}
+section{padding:clamp(4.5rem,10vw,8rem) 0;position:relative}
+
+/* ---------- header: the heartbeat follows you ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,247,241,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);
+  font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem}
+.logo .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--violet),var(--coral-bright));box-shadow:0 8px 20px rgba(91,33,230,.35)}
+.logo .dot svg{width:20px;height:20px}
+nav{display:flex;gap:1.4rem;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}
+nav a:hover{color:var(--violet-deep);text-decoration:underline;text-underline-offset:4px}
+.bpm-pill{
+  margin-left:1rem;display:flex;align-items:center;gap:.6rem;background:var(--ink);color:#fff;
+  border-radius:99px;padding:.35rem .9rem .35rem .55rem;font-weight:800;font-size:.9rem;white-space:nowrap;
+}
+.bpm-pill canvas{width:74px;height:22px;display:block}
+.bpm-pill .heart-mini{color:var(--coral-bright);display:inline-block;will-change:transform}
+@media(max-width:760px){nav{display:none}.bpm-pill{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(2.6rem,6vw,4.5rem);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+h1{font-size:clamp(3.4rem,11vw,7.6rem);font-weight:800;margin:.7rem 0 1.1rem}
+h1 .beat-word{
+  background:linear-gradient(92deg,var(--violet) 10%,var(--coral) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:99px;
+  padding:1rem 1.7rem;font-weight:800;text-decoration:none;font-size:1rem;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:linear-gradient(92deg,var(--violet),var(--coral));color:#fff;box-shadow:0 16px 34px rgba(224,30,55,.28)}
+.btn-ghost{background:#fff;color:var(--violet-deep);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--violet)}
+.pulse-panel{
+  background:linear-gradient(160deg,#22104d,#3d0fa8 58%,#7a1030);
+  border-radius:calc(var(--radius) + 8px);padding:1.4rem 1.4rem 1.1rem;color:#fff;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.pulse-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),
+             repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.pulse-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;position:relative;z-index:1}
+.pulse-head .label{letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#d9ccff}
+.bpm-big{font-family:var(--font);font-weight:800;font-size:clamp(3.2rem,8vw,5rem);line-height:.9}
+.bpm-big small{font-size:1rem;letter-spacing:.2em;color:#ffb3ba}
+.heart-big{width:64px;height:64px;color:var(--coral-bright);filter:drop-shadow(0 0 18px rgba(255,71,87,.75));will-change:transform}
+#heroPulse{width:100%;height:190px;display:block;position:relative;z-index:1}
+.pulse-foot{display:flex;justify-content:space-between;gap:1rem;position:relative;z-index:1;
+  font-size:.85rem;color:#e6dcff;font-weight:700}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.1rem 1.2rem}
+.stat b{font-family:var(--font);font-size:2.1rem;display:block;line-height:1;color:var(--violet-deep)}
+.stat span{color:var(--muted);font-weight:700;font-size:.9rem}
+.ticker{margin-top:3.2rem;border-block:2px solid var(--ink);padding:.65rem 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-block;animation:tick 22s linear infinite;
+  font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:1.05rem}
+.ticker-track i{color:var(--coral);font-style:normal;margin:0 .9rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- reps ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,5vw,4rem);align-items:center}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.rep-stage{
+  background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) + 8px);
+  box-shadow:var(--shadow);padding:clamp(1.3rem,3vw,2.2rem);position:relative;overflow:hidden;
+}
+.ring-wrap{position:relative;width:min(300px,72vw);margin:0 auto}
+.ring-wrap svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bg-2);stroke-width:15}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:15;stroke-linecap:round;
+  stroke-dasharray:754;stroke-dashoffset:754;transition:stroke-dashoffset .45s cubic-bezier(.2,.9,.3,1.2)}
+.ring-centre{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-centre .count{font-family:var(--font);font-weight:800;font-size:4.6rem;line-height:.9}
+.ring-centre .of{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
+.barbell{display:block;width:min(340px,80vw);margin:.4rem auto 0;will-change:transform}
+.rep-readout{display:flex;justify-content:center;gap:2.2rem;margin-top:.6rem;text-align:center}
+.rep-readout b{font-family:var(--font);font-size:1.7rem;display:block;line-height:1;color:var(--violet-deep)}
+.rep-readout span{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rep-actions{display:flex;gap:.8rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap}
+#repBtn{
+  border:0;border-radius:99px;padding:1.15rem 2.6rem;color:#fff;font-family:var(--font);
+  font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:1.25rem;
+  background:linear-gradient(92deg,var(--violet),var(--coral));
+  box-shadow:0 18px 38px rgba(224,30,55,.32);transition:transform .12s ease;
+}
+#repBtn:active{transform:scale(.94)}
+#resetBtn{background:#fff;border:2px solid var(--line);border-radius:99px;padding:1rem 1.5rem;font-weight:800;color:var(--violet-deep)}
+.rep-msg{text-align:center;font-weight:800;color:var(--violet-deep);min-height:1.6em;margin:1rem 0 0}
+.kbd-hint{text-align:center;color:var(--muted);font-size:.88rem;margin:.2rem 0 0}
+kbd{background:var(--bg-2);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:.05rem .45rem;font-family:inherit;font-weight:800}
+.burst-dot{position:absolute;width:11px;height:11px;border-radius:50%;pointer-events:none;z-index:5}
+.confetti{position:fixed;width:10px;height:15px;pointer-events:none;z-index:90;border-radius:2px}
+
+/* ---------- intensity + classes ---------- */
+.intensity-band{background:linear-gradient(180deg,var(--bg-2),transparent 85%)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.4rem;background:#fff;border:1px solid var(--line);
+  border-radius:99px;padding:.4rem;margin-top:1.8rem;box-shadow:0 10px 28px rgba(61,15,168,.08)}
+.seg button{border:0;background:transparent;border-radius:99px;padding:.8rem 1.5rem;font-weight:800;
+  font-family:var(--font);text-transform:uppercase;letter-spacing:.06em;font-size:1rem;color:var(--muted);
+  transition:background .25s ease,color .25s ease,transform .15s ease}
+.seg button[aria-pressed="true"]{background:linear-gradient(92deg,var(--pulse),var(--pulse-2));color:#fff;transform:scale(1.04)}
+.zone-line{font-weight:800;color:var(--violet-deep);margin-top:1rem;font-size:1.05rem}
+.class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.2rem}
+@media(max-width:880px){.class-grid{grid-template-columns:1fr}}
+.class-card{
+  background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:1.6rem;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.15),border-color .3s ease,box-shadow .3s ease,opacity .3s ease;
+  position:relative;overflow:hidden;
+}
+.class-card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;
+  background:linear-gradient(90deg,var(--violet),var(--coral-bright));opacity:.25;transition:opacity .3s ease}
+.class-card h3{font-size:1.7rem;margin:.4rem 0 .5rem}
+.class-card p{color:var(--muted);margin:.3rem 0 1rem}
+.class-card .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{background:var(--bg-2);color:var(--violet-deep);font-weight:800;font-size:.8rem;
+  border-radius:99px;padding:.3rem .75rem}
+.match-tag{position:absolute;top:1.1rem;right:1.1rem;background:var(--coral);color:#fff;font-weight:800;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:.32rem .7rem;
+  opacity:0;transform:translateY(-6px) rotate(3deg);transition:opacity .3s ease,transform .3s ease}
+.class-card.match{border-color:var(--pulse);transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow)}
+.class-card.match::before{opacity:1}
+.class-card.match .match-tag{opacity:1;transform:translateY(0) rotate(3deg)}
+.class-card.dim{opacity:.55}
+.schedule{margin-top:3rem;background:var(--ink);color:#fff;border-radius:calc(var(--radius) + 8px);
+  padding:clamp(1.4rem,3.5vw,2.4rem);box-shadow:var(--shadow)}
+.schedule h3{font-size:clamp(1.6rem,4vw,2.3rem)}
+.day-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.4rem}
+.day-tabs button{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:99px;
+  padding:.6rem 1.25rem;font-weight:800;transition:background .25s ease,border-color .25s ease,transform .15s ease}
+.day-tabs button[aria-pressed="true"]{background:linear-gradient(92deg,var(--violet),var(--coral));border-color:transparent;transform:scale(1.05)}
+.sched-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.sched-list li{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.95rem 1.2rem}
+.sched-list .time{font-family:var(--font);font-weight:800;font-size:1.25rem;min-width:6.2rem}
+.sched-list .name{font-weight:800}
+.sched-list .lane{margin-left:auto;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffb3ba}
+.sched-list.slide-in li{animation:slideIn .5s cubic-bezier(.2,.9,.3,1.1) both}
+.sched-list.slide-in li:nth-child(2){animation-delay:.06s}
+.sched-list.slide-in li:nth-child(3){animation-delay:.12s}
+.sched-list.slide-in li:nth-child(4){animation-delay:.18s}
+@keyframes slideIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+.coach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:3rem}
+@media(max-width:880px){.coach-grid{grid-template-columns:1fr}}
+.coach{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.coach .step{font-family:var(--font);font-weight:800;font-size:2rem;color:var(--coral)}
+.coach h3{font-size:1.25rem;margin:.3rem 0 .4rem}
+.coach p{color:var(--muted);margin:0}
+
+/* ---------- membership ---------- */
+.toggle-row{display:flex;align-items:center;gap:1rem;margin-top:1.8rem;flex-wrap:wrap;font-weight:800}
+.switch{position:relative;width:76px;height:40px;border-radius:99px;border:0;background:var(--violet);flex:none}
+.switch::after{content:"";position:absolute;top:5px;left:5px;width:30px;height:30px;border-radius:50%;
+  background:#fff;transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.switch[aria-checked="true"]{background:var(--coral)}
+.switch[aria-checked="true"]::after{transform:translateX(36px)}
+.save-badge{background:var(--coral);color:#fff;border-radius:99px;padding:.35rem .9rem;font-size:.85rem;
+  transform:rotate(-3deg);display:inline-block;transition:transform .3s ease,opacity .3s ease;opacity:.35}
+.save-badge.on{opacity:1;transform:rotate(-3deg) scale(1.12)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.2rem;align-items:stretch}
+@media(max-width:880px){.plan-grid{grid-template-columns:1fr}}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:1.8rem;
+  display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.plan h3{font-size:1.55rem}
+.plan .who{color:var(--muted);margin:.4rem 0 1.1rem}
+.price{font-family:var(--font);font-weight:800;font-size:3.4rem;line-height:1;color:var(--violet-deep);
+  display:inline-block;will-change:transform}
+.price small{font-size:1rem;color:var(--muted);letter-spacing:.06em}
+.price.flip{animation:flip .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(88deg) scale(.94)}100%{transform:rotateX(0)}}
+.billed{color:var(--muted);font-weight:700;font-size:.9rem;min-height:1.4em;margin:.35rem 0 1rem}
+.plan ul{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;gap:.55rem;color:var(--muted);font-weight:600}
+.plan ul li::before{content:"♥ ";color:var(--coral);font-weight:800}
+.plan .pick{margin-top:auto;border:2px solid var(--violet);background:#fff;color:var(--violet-deep);
+  border-radius:99px;padding:.9rem 1.4rem;font-weight:800;transition:background .25s ease,color .25s ease,transform .15s ease}
+.plan .pick:hover{transform:translateY(-2px)}
+.plan.chosen{border-color:var(--coral);transform:translateY(-8px);box-shadow:var(--shadow)}
+.plan.chosen .pick{background:linear-gradient(92deg,var(--violet),var(--coral));color:#fff;border-color:transparent}
+.plan-summary{margin-top:1.6rem;background:var(--bg-2);border:1px dashed var(--violet);border-radius:20px;
+  padding:1.1rem 1.4rem;font-weight:800;color:var(--violet-deep);font-size:1.05rem}
+
+/* ---------- booking ---------- */
+.book-band{background:linear-gradient(180deg,transparent,var(--bg-2) 30%,var(--bg-2))}
+.includes{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.8rem}
+.includes li{display:flex;gap:.8rem;align-items:flex-start;font-weight:600;color:var(--muted)}
+.includes b{color:var(--ink)}
+.includes .tick{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--violet),var(--coral-bright));font-weight:800;font-size:.85rem;margin-top:.1rem}
+.book-card{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) + 8px);
+  box-shadow:var(--shadow);padding:clamp(1.4rem,3.5vw,2.3rem);position:relative;overflow:hidden}
+.book-card h3{font-size:1.6rem;margin-bottom:.4rem}
+.pick-label{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;color:var(--muted);margin:1.3rem 0 .6rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pills button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:.65rem 1.2rem;font-weight:800;
+  color:var(--ink);transition:background .22s ease,color .22s ease,border-color .22s ease,transform .15s ease}
+.pills button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff;transform:scale(1.06)}
+#confirmBtn{width:100%;margin-top:1.8rem;border:0;border-radius:99px;padding:1.15rem;color:#fff;
+  font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem;
+  background:linear-gradient(92deg,var(--violet),var(--coral));box-shadow:0 18px 38px rgba(224,30,55,.3);
+  transition:transform .15s ease}
+#confirmBtn:active{transform:scale(.97)}
+.booking-result{margin-top:1.5rem;border:2px dashed var(--line);border-radius:20px;padding:1.2rem 1.4rem;
+  color:var(--muted);font-weight:700;position:relative;transition:border-color .3s ease,background .3s ease}
+.booking-result strong{color:var(--ink);font-family:var(--font);text-transform:uppercase;font-size:1.25rem;display:block}
+.booking-result.stamped{border:2px solid var(--violet);background:#f6f1ff;color:var(--ink)}
+.stamp{
+  position:absolute;right:1rem;top:50%;transform:translateY(-50%) rotate(14deg) scale(2.4);
+  border:4px solid var(--coral);color:var(--coral);border-radius:12px;padding:.3rem .8rem;
+  font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:1rem;
+  opacity:0;pointer-events:none;background:rgba(255,255,255,.75);
+}
+.booking-result.stamped .stamp{animation:stampIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stampIn{to{opacity:1;transform:translateY(-50%) rotate(-9deg) scale(1)}}
+@media(max-width:560px){.stamp{position:static;display:inline-block;margin-top:.7rem;transform:rotate(-4deg) scale(1.6)}
+  .booking-result.stamped .stamp{animation-name:stampInSm}
+  @keyframes stampInSm{to{opacity:1;transform:rotate(-4deg) scale(1)}}}
+
+footer{border-top:1px solid var(--line);padding:2.4rem 0 3rem;color:var(--muted);font-weight:600}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
+footer b{color:var(--ink);font-family:var(--font);text-transform:uppercase;letter-spacing:.05em}
+
+.reveal-line{height:6px;border-radius:99px;margin-top:1.2rem;width:120px;
+  background:linear-gradient(90deg,var(--pulse),var(--pulse-2));
+  transform-origin:left;animation:growLine 2.6s ease-in-out infinite alternate}
+@keyframes growLine{from{transform:scaleX(.55)}to{transform:scaleX(1.25)}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Pulseform Studio home">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12L15 12h7"/></svg></span>
+      Pulseform
+    </a>
+    <nav aria-label="Sections">
+      <a href="#train">Train</a><a href="#classes">Classes</a><a href="#membership">Membership</a><a href="#book">First class</a>
+    </nav>
+    <div class="bpm-pill" aria-label="Live pulse of this page">
+      <canvas id="miniPulse" width="148" height="44" aria-hidden="true"></canvas>
+      <span class="heart-mini" id="heartMini" aria-hidden="true">♥</span>
+      <span class="num"><span id="bpmMini">72</span> BPM</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- BEAT 1 · HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Boutique fitness studio</span>
+        <h1>Find your <span class="beat-word">rhythm.</span></h1>
+        <p class="lede">This whole page has a heartbeat — and so does every Pulseform class. Strength, tempo and mobility sessions are coached to your pulse, so you always know exactly how hard you are working.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#book">Book your first class</a>
+          <a class="btn btn-ghost" href="#train">Try a rep first ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b class="num" data-count="4">4</b><span>class formats</span></div>
+          <div class="stat"><b class="num" data-count="45">45</b><span>minutes per session</span></div>
+          <div class="stat"><b class="num" data-count="3">3</b><span>intensity lanes</span></div>
+        </div>
+      </div>
+      <div class="pulse-panel" aria-label="Live pulse visualisation">
+        <div class="pulse-head">
+          <div>
+            <div class="label">The page's pulse — scroll and it climbs</div>
+            <div class="bpm-big num"><span id="bpmBig">72</span> <small>BPM</small></div>
+          </div>
+          <svg class="heart-big" id="heartBig" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>
+        </div>
+        <canvas id="heroPulse" width="900" height="380" aria-hidden="true"></canvas>
+        <div class="pulse-foot"><span id="zoneLabel">Resting — warming up</span><span>♥ in sync with the line</span></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+      Strength <i>♥</i> Tempo <i>♥</i> Mobility <i>♥</i> Conditioning <i>♥</i> Coached to your pulse <i>♥</i>
+      Strength <i>♥</i> Tempo <i>♥</i> Mobility <i>♥</i> Conditioning <i>♥</i> Coached to your pulse <i>♥</i>
+    </div></div></div>
+  </section>
+
+  <!-- BEAT 2 · DO THE REPS -->
+  <section id="train">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Beat two · feel it</span>
+        <h2>Do the reps.</h2>
+        <div class="reveal-line" aria-hidden="true"></div>
+        <p class="lede" style="margin-top:1.2rem">No watching from the sidelines. Hit the button — or tap your spacebar — and watch your pulse spike with every rep, then settle as you recover. Ten reps fills the ring.</p>
+        <p class="lede">That spike-and-settle is exactly how a Pulseform session is built: short efforts, real recovery, a coach watching the line with you.</p>
+      </div>
+      <div class="rep-stage" id="repStage">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b21e6"/><stop offset="1" stop-color="#ff4757"/>
+            </linearGradient></defs>
+            <circle class="ring-bg" cx="130" cy="130" r="120"/>
+            <circle class="ring-fg" id="ringFg" cx="130" cy="130" r="120"/>
+          </svg>
+          <div class="ring-centre">
+            <span class="count num" id="repCount">0</span>
+            <span class="of">of 10 reps</span>
+          </div>
+        </div>
+        <svg class="barbell" id="barbell" viewBox="0 0 340 90" aria-hidden="true">
+          <rect x="30" y="41" width="280" height="8" rx="4" fill="#1b1233"/>
+          <rect x="38" y="14" width="18" height="62" rx="6" fill="#5b21e6"/>
+          <rect x="60" y="24" width="14" height="42" rx="6" fill="#ff4757"/>
+          <rect x="284" y="14" width="18" height="62" rx="6" fill="#5b21e6"/>
+          <rect x="266" y="24" width="14" height="42" rx="6" fill="#ff4757"/>
+          <circle cx="170" cy="45" r="13" fill="#faf7f1" stroke="#1b1233" stroke-width="5"/>
+        </svg>
+        <div class="rep-readout">
+          <div><b class="num" id="kcalOut">0.0</b><span>demo kcal</span></div>
+          <div><b class="num" id="repBpm">72</b><span>pulse now</span></div>
+          <div><b class="num" id="setOut">0</b><span>sets done</span></div>
+        </div>
+        <div class="rep-actions">
+          <button id="repBtn" type="button">Rep! 💪</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+        <p class="rep-msg" id="repMsg" aria-live="polite">Your first rep is waiting.</p>
+        <p class="kbd-hint">Tip: press <kbd>Space</kbd> while this section is on screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 3 · INTENSITY + CLASSES -->
+  <section id="classes" class="intensity-band">
+    <div class="wrap">
+      <span class="eyebrow">Beat three · choose your lane</span>
+      <h2>Pick your intensity.</h2>
+      <p class="lede" style="margin-top:1rem">One dial controls the whole studio. Turn it and the page's heartbeat, the target zone and the classes that fit you all change together.</p>
+
+      <div class="seg" role="group" aria-label="Intensity">
+        <button type="button" data-intensity="low" aria-pressed="false">🌿 Low</button>
+        <button type="button" data-intensity="moderate" aria-pressed="true">🔥 Moderate</button>
+        <button type="button" data-intensity="beast" aria-pressed="false">⚡ Beast</button>
+      </div>
+      <p class="zone-line" id="zoneLine" aria-live="polite">Moderate lane — target zone 120–140 BPM. Strong, sustainable, sweaty.</p>
+
+      <div class="class-grid" id="classGrid">
+        <article class="class-card" data-lane="low">
+          <span class="match-tag">Your lane</span>
+          <span class="eyebrow">Mobility</span>
+          <h3>Flow &amp; Restore</h3>
+          <p>Breath-led mobility, joint strength and deep stretching. The session your body thanks you for tomorrow.</p>
+          <div class="meta"><span class="chip">45 min</span><span class="chip">Low impact</span><span class="chip">All levels</span></div>
+        </article>
+        <article class="class-card match" data-lane="moderate">
+          <span class="match-tag">Your lane</span>
+          <span class="eyebrow">Strength</span>
+          <h3>Pulse Strength</h3>
+          <p>Barbell and dumbbell work in coached sets, paced by your pulse so rest is earned, not guessed.</p>
+          <div class="meta"><span class="chip">45 min</span><span class="chip">Weights</span><span class="chip">Coached form</span></div>
+        </article>
+        <article class="class-card" data-lane="beast">
+          <span class="match-tag">Your lane</span>
+          <span class="eyebrow">Conditioning</span>
+          <h3>Tempo Beast</h3>
+          <p>Sleds, ropes and intervals at the top of your zone. Short, loud and over before you can negotiate.</p>
+          <div class="meta"><span class="chip">40 min</span><span class="chip">Intervals</span><span class="chip">High burn</span></div>
+        </article>
+      </div>
+
+      <div class="schedule">
+        <h3>This week at the studio</h3>
+        <div class="day-tabs" role="group" aria-label="Schedule day">
+          <button type="button" data-day="mon" aria-pressed="true">Mon</button>
+          <button type="button" data-day="wed" aria-pressed="false">Wed</button>
+          <button type="button" data-day="fri" aria-pressed="false">Fri</button>
+          <button type="button" data-day="sat" aria-pressed="false">Sat</button>
+        </div>
+        <ul class="sched-list" id="schedList">
+          <li><span class="time num">6:00 AM</span><span class="name">Pulse Strength</span><span class="lane">Moderate</span></li>
+          <li><span class="time num">7:15 AM</span><span class="name">Flow &amp; Restore</span><span class="lane">Low</span></li>
+          <li><span class="time num">12:15 PM</span><span class="name">Tempo Beast</span><span class="lane">Beast</span></li>
+          <li><span class="time num">5:45 PM</span><span class="name">Pulse Strength</span><span class="lane">Moderate</span></li>
+        </ul>
+      </div>
+
+      <div class="coach-grid">
+        <div class="coach"><span class="step">01</span><h3>We read the line</h3><p>Your coach watches effort, not ego — sets start and stop on your pulse, so progress is measured, not vibes.</p></div>
+        <div class="coach"><span class="step">02</span><h3>Form before load</h3><p>Small classes mean every lift gets eyes on it. Weight goes up only when the movement earns it.</p></div>
+        <div class="coach"><span class="step">03</span><h3>Recover on purpose</h3><p>Low-lane days are programmed in, not skipped. The settle after the spike is where you get stronger.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 4 · MEMBERSHIP -->
+  <section id="membership">
+    <div class="wrap">
+      <span class="eyebrow">Beat four · join the rhythm</span>
+      <h2>Membership, your tempo.</h2>
+      <div class="toggle-row">
+        <span id="monthlyLabel">Monthly</span>
+        <button class="switch" id="billingSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle annual billing"></button>
+        <span id="annualLabel">Annual</span>
+        <span class="save-badge" id="saveBadge">Save ~20% a year</span>
+      </div>
+
+      <div class="plan-grid" id="planGrid">
+        <article class="plan" data-plan="Starter">
+          <h3>Starter</h3><p class="who">Two classes a week, steady rhythm.</p>
+          <div><span class="price num" data-monthly="59" data-annual="47">$59<small>/mo</small></span></div>
+          <p class="billed">Billed monthly. Pause anytime.</p>
+          <ul><li>8 classes a month</li><li>All three intensity lanes</li><li>First-class assessment included</li></ul>
+          <button class="pick" type="button">Choose Starter</button>
+        </article>
+        <article class="plan chosen" data-plan="All-In">
+          <h3>All-In</h3><p class="who">Unlimited classes. The full heartbeat.</p>
+          <div><span class="price num" data-monthly="89" data-annual="71">$89<small>/mo</small></span></div>
+          <p class="billed">Billed monthly. Pause anytime.</p>
+          <ul><li>Unlimited classes</li><li>Priority booking window</li><li>Monthly pulse-zone review</li></ul>
+          <button class="pick" type="button">Choose All-In</button>
+        </article>
+        <article class="plan" data-plan="Coach+">
+          <h3>Coach+</h3><p class="who">Unlimited, plus a coach in your corner.</p>
+          <div><span class="price num" data-monthly="139" data-annual="111">$139<small>/mo</small></span></div>
+          <p class="billed">Billed monthly. Pause anytime.</p>
+          <ul><li>Everything in All-In</li><li>Two 1-to-1 sessions a month</li><li>Personal training plan</li></ul>
+          <button class="pick" type="button">Choose Coach+</button>
+        </article>
+      </div>
+      <p class="plan-summary" id="planSummary" aria-live="polite">You picked <strong>All-In</strong> at <strong class="num">$89/mo</strong>, billed monthly. First class is on us either way.</p>
+    </div>
+  </section>
+
+  <!-- BEAT 5 · BOOK -->
+  <section id="book" class="book-band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Beat five · the payoff</span>
+        <h2>Book your first class.</h2>
+        <div class="reveal-line" aria-hidden="true"></div>
+        <p class="lede" style="margin-top:1.2rem">Pick a day, pick a time, and feel the line jump. Your first session includes:</p>
+        <ul class="includes">
+          <li><span class="tick">✓</span><span><b>A pulse-zone assessment</b> — we find your lanes before you lift anything.</span></li>
+          <li><span class="tick">✓</span><span><b>A full coached class</b> in the lane that fits you today, not someday.</span></li>
+          <li><span class="tick">✓</span><span><b>A simple next-step plan</b> — which classes, how often, and why.</span></li>
+          <li><span class="tick">✓</span><span><b>No pressure to join</b> — the rhythm sells itself, or it doesn't.</span></li>
+        </ul>
+      </div>
+      <div class="book-card">
+        <h3>First class, free</h3>
+        <p style="color:var(--muted);margin:0">Choose a slot and confirm — watch the pulse.</p>
+        <p class="pick-label">Day</p>
+        <div class="pills" id="dayPills" role="group" aria-label="Booking day">
+          <button type="button" aria-pressed="true">Monday</button>
+          <button type="button" aria-pressed="false">Wednesday</button>
+          <button type="button" aria-pressed="false">Friday</button>
+          <button type="button" aria-pressed="false">Saturday</button>
+        </div>
+        <p class="pick-label">Time</p>
+        <div class="pills" id="timePills" role="group" aria-label="Booking time">
+          <button type="button" aria-pressed="true">6:00 AM</button>
+          <button type="button" aria-pressed="false">12:15 PM</button>
+          <button type="button" aria-pressed="false">5:45 PM</button>
+          <button type="button" aria-pressed="false">7:00 PM</button>
+        </div>
+        <button id="confirmBtn" type="button">Confirm my first class ♥</button>
+        <div class="booking-result" id="bookingResult" aria-live="polite">
+          <strong>Your booking card</strong>
+          <span id="bookingText">Nothing booked yet — your slot will stamp in here.</span>
+          <span class="stamp" aria-hidden="true">Booked ♥</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Pulseform Studio</b> — find your rhythm.</span>
+    <span>Website concept by Lodixo</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- heartbeat engine ---------- */
+var lanes = {
+  low:      {bpm:94,  amp:.55, c1:"#7c4dff", c2:"#ff8a5c", label:"Resting — warming up",
+             zone:"Low lane — target zone 85–105 BPM. Breathe, move, restore."},
+  moderate: {bpm:128, amp:.82, c1:"#5b21e6", c2:"#ff4757", label:"In the zone — strong and steady",
+             zone:"Moderate lane — target zone 120–140 BPM. Strong, sustainable, sweaty."},
+  beast:    {bpm:162, amp:1.08,c1:"#e01e37", c2:"#ff8a00", label:"Beast mode — top of the zone",
+             zone:"Beast lane — target zone 150–175 BPM. Short, loud, glorious."}
+};
+var lane = "moderate";
+var bpm = 72, spike = 0, scrollBoost = 0, phase = 0, ampBoost = 0;
+var hero = $("#heroPulse"), mini = $("#miniPulse");
+var hctx = hero.getContext("2d"), mctx = mini.getContext("2d");
+
+function ecg(p){
+  p = p - Math.floor(p);
+  function g(c,w,a){var d=Math.abs(p-c); d=Math.min(d,1-d); return a*Math.exp(-(d*d)/(w*w));}
+  return g(.12,.035,.16) + g(.205,.012,-.14) + g(.23,.010,1) + g(.258,.014,-.3) + g(.42,.05,.26);
+}
+function drawPulse(ctx,w,h,beats,amp,lineWidth){
+  var mid=h*.58, grad=ctx.createLinearGradient(0,0,w,0);
+  grad.addColorStop(0,lanes[lane].c1); grad.addColorStop(1,lanes[lane].c2);
+  ctx.clearRect(0,0,w,h);
+  ctx.beginPath();
+  for(var x=0;x<=w;x+=3){
+    var p = phase - (1-x/w)*beats;
+    var y = mid - ecg(p)*amp*h*.42;
+    if(x===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle=grad; ctx.lineWidth=lineWidth; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.shadowColor=lanes[lane].c2; ctx.shadowBlur=reduced?0:16;
+  ctx.stroke(); ctx.shadowBlur=0;
+  /* leading dot at the live edge */
+  var ly = mid - ecg(phase)*amp*h*.42;
+  ctx.beginPath(); ctx.arc(w-4,ly,lineWidth*1.15,0,Math.PI*2);
+  ctx.fillStyle="#fff"; ctx.fill();
+}
+function fitCanvas(c){
+  var r=c.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+  c.width=Math.max(300,Math.round(r.width*d)); c.height=Math.round(r.height*d);
+}
+function fitAll(){fitCanvas(hero); fitCanvas(mini);}
+window.addEventListener("resize",fitAll); fitAll();
+
+var heartBig=$("#heartBig"), heartMini=$("#heartMini");
+var bpmBig=$("#bpmBig"), bpmMini=$("#bpmMini"), repBpm=$("#repBpm"), zoneLabel=$("#zoneLabel");
+var last=performance.now(), lastText=0;
+function frame(now){
+  var dt=Math.min(.05,(now-last)/1000); last=now;
+  var target = 72 + (lanes[lane].bpm-72)*.55 + scrollBoost;
+  bpm += (target+spike-bpm)*Math.min(1,dt*2.4);
+  spike *= Math.pow(.35,dt); if(spike<.05)spike=0;
+  ampBoost *= Math.pow(.3,dt);
+  phase += dt*(reduced?0:bpm/60);
+  var amp = lanes[lane].amp + ampBoost;
+  drawPulse(hctx,hero.width,hero.height,2.6,amp,Math.max(4,hero.width/220));
+  drawPulse(mctx,mini.width,mini.height,2.2,amp,3.4);
+  var beat = Math.max(0,ecg(phase));
+  var s = 1 + beat*.28;
+  heartBig.style.transform="scale("+s.toFixed(3)+")";
+  heartMini.style.transform="scale("+(1+beat*.45).toFixed(3)+")";
+  if(now-lastText>120){
+    lastText=now;
+    var shown=Math.round(bpm);
+    bpmBig.textContent=shown; bpmMini.textContent=shown; repBpm.textContent=shown;
+    zoneLabel.textContent = spike>14 ? "Rep spike — feel that?" :
+      (scrollBoost>10 ? "Climbing as you scroll…" : lanes[lane].label);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* scroll raises the baseline, continuously */
+var ticking=false;
+window.addEventListener("scroll",function(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(function(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    scrollBoost = max>0 ? Math.min(20,(window.scrollY/max)*20) : 0;
+    ticking=false;
+  });
+},{passive:true});
+
+/* hero counters count up when seen */
+if("IntersectionObserver" in window && !reduced){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return; io.unobserve(e.target);
+      var end=+e.target.getAttribute("data-count"), t0=performance.now();
+      (function step(t){
+        var k=Math.min(1,(t-t0)/900);
+        e.target.textContent=Math.round(end*(1-Math.pow(1-k,3)));
+        if(k<1)requestAnimationFrame(step);
+      })(t0);
+    });
+  },{threshold:.6});
+  $$("[data-count]").forEach(function(el){el.textContent="0";io.observe(el);});
+}
+
+/* ---------- beat 2: reps ---------- */
+var reps=0, sets=0, GOAL=10;
+var repCount=$("#repCount"), ringFg=$("#ringFg"), kcalOut=$("#kcalOut"),
+    setOut=$("#setOut"), repMsg=$("#repMsg"), barbell=$("#barbell"), repStage=$("#repStage");
+var CIRC=754;
+var cheers=["That's one. The line felt it.","Two — rhythm building.","Three. Shoulders down, breathe.",
+  "Four — halfway to the burn.","Five. Right in the pocket.","Six — pulse climbing nicely.",
+  "Seven. Strong reps only.","Eight — nearly there.","Nine. One more for the ring."];
+function burst(big){
+  if(reduced)return;
+  var r=repStage.getBoundingClientRect();
+  var n=big?70:14;
+  for(var i=0;i<n;i++){
+    var d=document.createElement("span");
+    var colors=["#5b21e6","#ff4757","#ff8a00","#7c4dff"];
+    if(big){d.className="confetti"; d.style.left=(r.left+r.width/2)+"px"; d.style.top=(r.top+r.height*.35)+"px";}
+    else{d.className="burst-dot"; d.style.left="50%"; d.style.top="34%";}
+    d.style.background=colors[i%colors.length];
+    (big?document.body:repStage).appendChild(d);
+    var ang=Math.random()*Math.PI*2, dist=(big?160:70)+Math.random()*(big?260:90);
+    var dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist-(big?140:40);
+    d.animate([
+      {transform:"translate(-50%,-50%) rotate(0deg)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+(dy+(big?320:60))+"px)) rotate("+(Math.random()*540-270)+"deg)",opacity:0}
+    ],{duration:big?1500:750,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=(function(el){return function(){el.remove()}})(d);
+  }
+}
+function doRep(){
+  reps++;
+  spike=Math.min(46,spike+17); ampBoost=Math.min(.5,ampBoost+.22);
+  repCount.textContent=reps;
+  ringFg.style.strokeDashoffset=(CIRC*(1-Math.min(reps,GOAL)/GOAL)).toFixed(1);
+  kcalOut.textContent=(reps*3.2).toFixed(1);
+  if(!reduced){
+    barbell.animate([
+      {transform:"translateY(0) rotate(0deg)"},
+      {transform:"translateY(-26px) rotate(-2.5deg)",offset:.45},
+      {transform:"translateY(0) rotate(0deg)"}
+    ],{duration:480,easing:"cubic-bezier(.2,.9,.3,1.2)"});
+    repCount.animate([{transform:"scale(1.35)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"});
+  }
+  if(reps===GOAL){
+    sets++; setOut.textContent=sets;
+    repMsg.textContent="🎉 Ring closed — set "+sets+" done. That is a Pulseform finish.";
+    burst(true);
+  }else if(reps>GOAL){
+    repMsg.textContent="Bonus rep "+reps+" — beast energy. Reset whenever you're ready.";
+    burst(false);
+  }else{
+    repMsg.textContent=cheers[reps-1]||"Keep going.";
+    burst(false);
+  }
+}
+$("#repBtn").addEventListener("click",doRep);
+$("#resetBtn").addEventListener("click",function(){
+  reps=0; repCount.textContent="0"; kcalOut.textContent="0.0";
+  ringFg.style.strokeDashoffset=CIRC;
+  repMsg.textContent="Fresh set. Your first rep is waiting.";
+});
+var trainVisible=false;
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(e){trainVisible=e[0].isIntersecting;},{threshold:.35})
+    .observe($("#train"));
+}
+document.addEventListener("keydown",function(e){
+  if(e.code!=="Space"||e.repeat||!trainVisible)return;
+  var t=e.target;
+  if(t&&(/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(t.tagName)))return;
+  e.preventDefault(); doRep();
+});
+
+/* ---------- beat 3: intensity + schedule ---------- */
+var zoneLine=$("#zoneLine");
+$$("[data-intensity]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    lane=btn.getAttribute("data-intensity");
+    $$("[data-intensity]").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+    document.documentElement.style.setProperty("--pulse",lanes[lane].c1);
+    document.documentElement.style.setProperty("--pulse-2",lanes[lane].c2);
+    zoneLine.textContent=lanes[lane].zone;
+    spike+=10; ampBoost=Math.min(.5,ampBoost+.18);
+    $$(".class-card").forEach(function(card){
+      var match=card.getAttribute("data-lane")===lane;
+      card.classList.toggle("match",match);
+      card.classList.toggle("dim",!match);
+    });
+  });
+});
+/* dim non-matching cards to match the default lane */
+$$(".class-card").forEach(function(c){if(!c.classList.contains("match"))c.classList.add("dim")});
+
+var schedule={
+  mon:[["6:00 AM","Pulse Strength","Moderate"],["7:15 AM","Flow & Restore","Low"],
+       ["12:15 PM","Tempo Beast","Beast"],["5:45 PM","Pulse Strength","Moderate"]],
+  wed:[["6:00 AM","Tempo Beast","Beast"],["7:15 AM","Pulse Strength","Moderate"],
+       ["12:15 PM","Flow & Restore","Low"],["6:30 PM","Pulse Strength","Moderate"]],
+  fri:[["6:00 AM","Pulse Strength","Moderate"],["12:15 PM","Tempo Beast","Beast"],
+       ["5:45 PM","Flow & Restore","Low"],["7:00 PM","Tempo Beast","Beast"]],
+  sat:[["8:00 AM","Flow & Restore","Low"],["9:30 AM","Pulse Strength","Moderate"],
+       ["11:00 AM","Tempo Beast","Beast"],["12:30 PM","Open Studio","All lanes"]]
+};
+var schedList=$("#schedList");
+$$("[data-day]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    $$("[data-day]").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+    var rows=schedule[btn.getAttribute("data-day")];
+    schedList.innerHTML=rows.map(function(r){
+      return '<li><span class="time num">'+r[0]+'</span><span class="name">'+r[1]+
+             '</span><span class="lane">'+r[2]+'</span></li>';
+    }).join("");
+    schedList.classList.remove("slide-in"); void schedList.offsetWidth;
+    schedList.classList.add("slide-in");
+  });
+});
+
+/* ---------- beat 4: membership ---------- */
+var annual=false, chosenPlan="All-In";
+var billingSwitch=$("#billingSwitch"), saveBadge=$("#saveBadge"), planSummary=$("#planSummary");
+function planPrice(name){
+  var el=$('.plan[data-plan="'+name+'"] .price');
+  return +(annual?el.getAttribute("data-annual"):el.getAttribute("data-monthly"));
+}
+function refreshSummary(){
+  planSummary.innerHTML="You picked <strong>"+chosenPlan+"</strong> at <strong class=\"num\">$"+
+    planPrice(chosenPlan)+"/mo</strong>, billed "+(annual?"annually":"monthly")+
+    ". First class is on us either way.";
+}
+function tweenPrice(el,to){
+  var from=parseInt(el.textContent.replace(/[^0-9]/g,""),10)||to, t0=performance.now();
+  el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
+  (function step(t){
+    var k=reduced?1:Math.min(1,(t-t0)/550);
+    var v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+    el.innerHTML="$"+v+"<small>/mo</small>";
+    if(k<1)requestAnimationFrame(step);
+  })(t0);
+}
+billingSwitch.addEventListener("click",function(){
+  annual=!annual;
+  billingSwitch.setAttribute("aria-checked",annual?"true":"false");
+  saveBadge.classList.toggle("on",annual);
+  $$(".plan").forEach(function(plan){
+    var price=$(".price",plan);
+    tweenPrice(price,+(annual?price.getAttribute("data-annual"):price.getAttribute("data-monthly")));
+    $(".billed",plan).textContent=annual
+      ? "Billed annually — $"+(+(price.getAttribute("data-annual"))*12)+" a year."
+      : "Billed monthly. Pause anytime.";
+  });
+  refreshSummary();
+});
+$$(".plan .pick").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var plan=btn.closest(".plan");
+    chosenPlan=plan.getAttribute("data-plan");
+    $$(".plan").forEach(function(p){p.classList.toggle("chosen",p===plan)});
+    spike+=8;
+    refreshSummary();
+  });
+});
+
+/* ---------- beat 5: booking ---------- */
+function pillGroup(id){
+  var group=$(id);
+  $$("button",group).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      $$("button",group).forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+    });
+  });
+  return function(){var sel=$('button[aria-pressed="true"]',group);return sel?sel.textContent.trim():"";};
+}
+var getDay=pillGroup("#dayPills"), getTime=pillGroup("#timePills");
+$("#confirmBtn").addEventListener("click",function(){
+  var result=$("#bookingResult");
+  $("#bookingText").textContent=getDay()+" at "+getTime()+" — "+chosenPlan+
+    " plan, "+lane+" lane. Arrive ten minutes early; we will find your rhythm together.";
+  result.classList.remove("stamped"); void result.offsetWidth;
+  result.classList.add("stamped");
+  spike=44; ampBoost=.55;               /* the flourish: flatline-to-heartbeat jump */
+  burst(true);
+});
+})();
+</script>
+</body>
+</html>

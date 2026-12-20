@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildroot Garden Studio — A garden, grown on screen</title>
+<meta name="description" content="Wildroot Garden Studio concept: watch one garden plot grow as you scroll, turn the season wheel, and design your own plot.">
+<style>
+  :root{
+    --paper:#faf6ec;
+    --paper-2:#f3ecd9;
+    --ink:#22301f;
+    --moss:#2e4a2c;
+    --moss-deep:#1f3520;
+    --terra:#9c3f1f;
+    --terra-bright:#c65a2e;
+    --sand:#e7dcc0;
+    --line:#d8cba6;
+    --g:1;               /* growth 0..1 — full garden if JS never runs */
+    --plot-scale:1;
+    /* season palette (spring default) */
+    --lawn:#a9c97e;
+    --leaf:#4e8a45;
+    --leaf-2:#7fb35f;
+    --leaf-3:#35663a;
+    --bloom:#e58bb1;
+    --soil:#8a6248;
+    --particle:#f0a8c4;
+    --sky:#eef3df;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  body[data-season="summer"]{--lawn:#7fb35f;--leaf:#2f7a3d;--leaf-2:#57a047;--leaf-3:#1f5c33;--bloom:#f2b544;--particle:#f6cf6b;--sky:#fdf3d3}
+  body[data-season="autumn"]{--lawn:#c9a95e;--leaf:#c96a2b;--leaf-2:#e09a3c;--leaf-3:#9c4a22;--bloom:#b5502a;--particle:#e08a3c;--sky:#f7e8cf}
+  body[data-season="winter"]{--lawn:#dfe7e4;--leaf:#7d968a;--leaf-2:#a9beb2;--leaf-3:#55705f;--bloom:#cfe0ea;--particle:#ffffff;--sky:#e8eef2}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+  ::selection{background:var(--terra-bright);color:#fff}
+  a{color:var(--moss)}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;height:58px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:0 clamp(16px,4vw,44px);
+    background:rgba(250,246,236,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--moss-deep);text-decoration:none;letter-spacing:.01em}
+  .brand svg{width:26px;height:26px;flex:none}
+  .brand small{display:block;font-family:var(--sans);font-size:.58rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--terra)}
+  nav{display:flex;gap:clamp(10px,2.4vw,28px);align-items:center}
+  nav a{text-decoration:none;font-size:.86rem;font-weight:600;color:var(--moss)}
+  nav a:hover{color:var(--terra)}
+  nav .nav-cta{background:var(--moss);color:var(--paper);padding:8px 16px;border-radius:999px}
+  nav .nav-cta:hover{background:var(--terra);color:#fff}
+  @media(max-width:640px){nav a:not(.nav-cta){display:none}}
+
+  /* ---------- layout: sticky garden + scrolling story ---------- */
+  .layout{display:block;max-width:1500px;margin:0 auto}
+  @media(min-width:960px){.layout{display:grid;grid-template-columns:1.08fr .92fr}}
+
+  .stage-wrap{position:sticky;top:58px;z-index:20;background:var(--paper)}
+  @media(min-width:960px){
+    .stage-wrap{top:58px;height:calc(100vh - 58px);display:flex;align-items:center;padding:20px 8px 20px clamp(20px,3vw,48px)}
+  }
+  .stage{
+    position:relative;overflow:hidden;width:100%;
+    height:42vh;min-height:300px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--sky),var(--paper-2));
+    transition:background .8s ease;
+  }
+  @media(min-width:960px){
+    .stage{height:min(78vh,720px);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 60px -30px rgba(46,74,44,.45)}
+  }
+  .stage svg.garden{position:absolute;inset:0;width:100%;height:100%}
+  .plot-scaler{transform-box:fill-box;transform-origin:50% 55%;transform:scale(var(--plot-scale));transition:transform .35s ease}
+  .badge{
+    position:absolute;z-index:6;display:flex;align-items:center;gap:8px;
+    background:rgba(250,246,236,.94);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.78rem;font-weight:700;color:var(--moss-deep);
+    box-shadow:0 6px 18px -8px rgba(46,74,44,.5);
+  }
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--terra-bright);animation:pulse 1.6s ease-in-out infinite}
+  .badge-growth{top:14px;left:14px}
+  .badge-season{top:14px;right:14px;text-transform:capitalize}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+
+  /* falling particles (petals / motes / leaves / snow) */
+  .particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+  .particle{
+    position:absolute;top:-5%;background:var(--particle);
+    border-radius:70% 0 70% 0;opacity:.9;
+    animation:fall linear infinite;will-change:transform;
+  }
+  body[data-season="winter"] .particle,body[data-season="summer"] .particle{border-radius:50%}
+  @keyframes fall{
+    0%{transform:translate3d(0,-6vh,0) rotate(0deg)}
+    25%{transform:translate3d(26px,18vh,0) rotate(120deg)}
+    50%{transform:translate3d(-18px,42vh,0) rotate(230deg)}
+    75%{transform:translate3d(22px,66vh,0) rotate(320deg)}
+    100%{transform:translate3d(-8px,92vh,0) rotate(430deg)}
+  }
+
+  /* ---------- SVG garden internals ---------- */
+  .leaf{fill:var(--leaf);transition:fill .8s ease}
+  .leaf2{fill:var(--leaf-2);transition:fill .8s ease}
+  .leaf3{fill:var(--leaf-3);transition:fill .8s ease}
+  .bloom{fill:var(--bloom);transition:fill .8s ease}
+  .lawn{fill:var(--lawn);opacity:calc(var(--g)*.95);transition:fill .8s ease}
+  .soil{fill:var(--soil)}
+  .survey{opacity:calc(1 - var(--g)*.95)}
+  .seeds{opacity:calc(1 - var(--g)*1.5)}
+  .seed{fill:#5d4028;transform-box:fill-box;transform-origin:center;animation:seedpulse 1.8s ease-in-out infinite}
+  @keyframes seedpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
+  .grow{
+    transform-box:fill-box;transform-origin:50% 92%;
+    transform:scale(calc(clamp(0,(var(--g) - var(--d,0))*3.6,1)));
+  }
+  .sway{transform-box:fill-box;transform-origin:50% 92%;animation:sway 3.6s ease-in-out infinite alternate}
+  .sway.slow{animation-duration:5.2s}
+  .sway.fast{animation-duration:2.6s}
+  @keyframes sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+  .stone{
+    transform-box:fill-box;transform-origin:center;
+    transform:scale(calc(clamp(0,(var(--g) - var(--d,0))*5,1)));
+  }
+  .lights{opacity:calc(clamp(0,(var(--g) - .68)*3.2,1))}
+  .bulb{fill:#ffd98a;transform-box:fill-box;transform-origin:center;animation:bulb 2.2s ease-in-out infinite alternate}
+  @keyframes bulb{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.25)}}
+  .hero-sprout{transform-box:fill-box;transform-origin:50% 100%;animation:sproutbob 2.8s ease-in-out infinite}
+  @keyframes sproutbob{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.14) rotate(2deg)}}
+  .sun{transform-box:fill-box;transform-origin:center;animation:sunspin 46s linear infinite}
+  @keyframes sunspin{to{transform:rotate(360deg)}}
+
+  .feature{opacity:0;transform:scale(.65);transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.2,1.5,.4,1)}
+  .feature.on{opacity:calc(clamp(0,var(--g)*1.7,1));transform:scale(1)}
+  .ripple{fill:none;stroke:#bfe0ea;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ripple 2.6s ease-out infinite}
+  .ripple.r2{animation-delay:1.3s}
+  @keyframes ripple{0%{transform:scale(.25);opacity:.95}100%{transform:scale(1.15);opacity:0}}
+  .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate}
+  .flame.f2{animation-duration:.34s;animation-delay:.12s}
+  @keyframes flicker{from{transform:scaleY(.82) rotate(-3deg)}to{transform:scaleY(1.16) rotate(3deg)}}
+  .ember{fill:#ffb25e;animation:bulb 1.1s ease-in-out infinite alternate}
+
+  /* ---------- story beats ---------- */
+  .story{padding:0 clamp(20px,4.5vw,64px)}
+  .beat{
+    min-height:74vh;display:flex;flex-direction:column;justify-content:center;
+    padding:56px 0;max-width:620px;
+  }
+  @media(min-width:960px){.beat{min-height:calc(100vh - 58px);padding:64px 0}}
+  .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--terra);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--terra-bright)}
+  h1,h2{font-family:var(--serif);font-weight:700;color:var(--moss-deep);line-height:1.04;letter-spacing:-.01em}
+  h1{font-size:clamp(2.9rem,8.5vw,5.4rem)}
+  h2{font-size:clamp(2.5rem,7vw,4.4rem)}
+  h1 em,h2 em{font-style:italic;color:var(--terra)}
+  .lede{margin-top:22px;font-size:clamp(1.02rem,2.4vw,1.18rem);color:#3d4a38;max-width:46ch}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{border:1.5px solid var(--moss);color:var(--moss-deep);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:700;background:rgba(255,255,255,.35)}
+  .scroll-hint{margin-top:40px;font-weight:800;color:var(--terra);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;display:flex;align-items:center;gap:10px}
+  .scroll-hint .arrow{display:inline-block;animation:bob 1.4s ease-in-out infinite;font-size:1.1rem}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  .growth-meter{margin-top:34px}
+  .growth-num{font-family:var(--serif);font-size:clamp(3.4rem,9vw,5.6rem);font-weight:700;color:var(--moss);line-height:1}
+  .growth-num small{font-size:.38em;color:var(--terra)}
+  .growth-bar{height:12px;border-radius:999px;background:var(--sand);overflow:hidden;margin-top:14px;max-width:440px}
+  .growth-fill{height:100%;width:calc(var(--g)*100%);border-radius:999px;background:linear-gradient(90deg,var(--leaf-2),var(--leaf-3))}
+  .steps{margin-top:36px;display:grid;gap:0;max-width:520px}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step b{font-family:var(--serif);font-size:1.3rem;color:var(--terra)}
+  .step h3{font-size:1rem;color:var(--moss-deep)}
+  .step p{font-size:.92rem;color:#4a5744}
+  .care-note{margin-top:24px;background:var(--paper-2);border-left:4px solid var(--terra-bright);border-radius:0 14px 14px 0;padding:16px 20px;font-size:.94rem;max-width:520px}
+  .care-note strong{color:var(--moss-deep)}
+
+  /* season wheel */
+  .season-word{font-family:var(--serif);font-style:italic;font-size:clamp(2.6rem,8vw,4.6rem);color:var(--terra);line-height:1.05;margin-top:8px;text-transform:capitalize}
+  .wheel-row{display:flex;align-items:center;gap:clamp(20px,4vw,40px);margin-top:34px;flex-wrap:wrap}
+  .dial{
+    position:relative;width:168px;height:168px;border-radius:50%;flex:none;
+    background:conic-gradient(from -45deg,#a9c97e 0 90deg,#57a047 90deg 180deg,#e09a3c 180deg 270deg,#cfe0ea 270deg 360deg);
+    border:6px solid var(--paper);box-shadow:0 16px 34px -16px rgba(46,74,44,.55),inset 0 0 0 1px var(--line);
+  }
+  .dial .needle{
+    position:absolute;left:50%;top:50%;width:4px;height:66px;border-radius:4px;
+    background:var(--moss-deep);transform-origin:50% 100%;
+    transform:translate(-50%,-100%) rotate(var(--angle,45deg));
+    transition:transform .9s cubic-bezier(.3,1.4,.4,1);
+  }
+  .dial .hub{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:var(--terra);border:4px solid var(--paper);transform:translate(-50%,-50%)}
+  .dial span{position:absolute;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--moss-deep)}
+  .dial .d-spring{top:16px;right:22px}.dial .d-summer{bottom:16px;right:16px}
+  .dial .d-autumn{bottom:16px;left:14px}.dial .d-winter{top:16px;left:20px}
+  .season-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .season-btn{
+    border:1.5px solid var(--moss);background:transparent;color:var(--moss-deep);
+    border-radius:14px;padding:13px 20px;font-size:1rem;font-weight:700;text-align:left;
+    transition:background .25s,color .25s,transform .15s;
+  }
+  .season-btn:hover{transform:translateY(-2px)}
+  .season-btn[aria-pressed="true"]{background:var(--moss);color:var(--paper)}
+  .season-desc{margin-top:26px;font-size:1.02rem;color:#3d4a38;max-width:46ch;min-height:3.2em}
+
+  /* design your plot */
+  .toggles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px;max-width:540px}
+  @media(max-width:430px){.toggles{grid-template-columns:1fr}}
+  .toggle{
+    border:1.5px solid var(--line);background:rgba(255,255,255,.45);border-radius:18px;
+    padding:16px 18px;text-align:left;transition:border-color .25s,background .25s,transform .15s;color:var(--ink);
+  }
+  .toggle:hover{transform:translateY(-2px);border-color:var(--leaf-2)}
+  .toggle .t-name{font-family:var(--serif);font-size:1.18rem;font-weight:700;color:var(--moss-deep);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .toggle .t-state{font-family:var(--sans);font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);border:1.5px solid var(--terra);border-radius:999px;padding:3px 9px}
+  .toggle p{font-size:.86rem;color:#4a5744;margin-top:5px}
+  .toggle .t-price{font-weight:800;color:var(--moss);margin-top:9px;font-size:.92rem}
+  .toggle[aria-pressed="true"]{background:#eef3df;border-color:var(--moss)}
+  .toggle[aria-pressed="true"] .t-state{background:var(--moss);border-color:var(--moss);color:var(--paper)}
+  .slider-block{margin-top:34px;max-width:540px}
+  .slider-block label{font-weight:800;color:var(--moss-deep);display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
+  .slider-block output{color:var(--terra);font-family:var(--serif);font-size:1.15rem}
+  input[type="range"]{width:100%;margin-top:14px;accent-color:var(--terra);height:32px;cursor:pointer}
+  .estimate{margin-top:30px;background:var(--moss-deep);color:var(--paper);border-radius:22px;padding:26px 28px;max-width:540px}
+  .estimate .e-label{font-size:.7rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#cfe0b8}
+  .estimate .e-num{font-family:var(--serif);font-size:clamp(2.6rem,8vw,4rem);font-weight:700;line-height:1.1}
+  .estimate p{font-size:.86rem;color:#d9e4c8;margin-top:6px}
+
+  /* booking */
+  .picker-label{margin-top:32px;font-size:.72rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--terra)}
+  .picker{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .pick{
+    border:1.5px solid var(--moss);background:transparent;color:var(--moss-deep);
+    border-radius:999px;padding:11px 20px;font-weight:700;font-size:.95rem;
+    transition:background .25s,color .25s,transform .15s;
+  }
+  .pick:hover{transform:translateY(-2px)}
+  .pick[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+  .confirm{
+    margin-top:38px;background:var(--terra);color:#fff;border:none;border-radius:999px;
+    padding:18px 38px;font-size:1.08rem;font-weight:800;letter-spacing:.01em;
+    box-shadow:0 18px 34px -14px rgba(156,63,31,.7);transition:transform .15s,background .25s;
+  }
+  .confirm:hover{transform:translateY(-2px) scale(1.02);background:var(--terra-bright)}
+  .confirm:active{transform:scale(.98)}
+  .stamp-zone{margin-top:34px;min-height:150px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .stamp{
+    width:148px;height:148px;border-radius:50%;flex:none;position:relative;
+    border:4px solid var(--moss);color:var(--moss-deep);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    font-family:var(--serif);font-weight:700;padding:14px;line-height:1.25;
+    opacity:0;transform:scale(2.1) rotate(-24deg);pointer-events:none;
+  }
+  .stamp::after{content:"";position:absolute;inset:7px;border:1.5px dashed var(--leaf-2);border-radius:50%}
+  .stamp small{font-family:var(--sans);font-size:.6rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+  .stamp.stamped{animation:stampin .55s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes stampin{
+    0%{opacity:0;transform:scale(2.1) rotate(-24deg)}
+    60%{opacity:1;transform:scale(.94) rotate(-9deg)}
+    100%{opacity:1;transform:scale(1) rotate(-8deg)}
+  }
+  .stamp-msg{font-size:1rem;color:#3d4a38;max-width:34ch}
+  .stamp-msg strong{color:var(--moss-deep)}
+  .fineprint{margin-top:18px;font-size:.82rem;color:#5c6a55}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:20px;
+    padding:38px clamp(20px,4.5vw,64px) 48px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:.9rem;color:#4a5744;max-width:1500px;margin-left:auto;margin-right:auto;
+  }
+  footer .f-brand{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--moss-deep)}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .particles{display:none}
+    .stamp{opacity:1;transform:rotate(-8deg)}
+  }
+</style>
+</head>
+<body data-season="spring">
+
+<header>
+  <a class="brand" href="#top" aria-label="Wildroot Garden Studio home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36 C20 24 20 14 20 6" stroke="#2e4a2c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 18 C12 18 6 12 5 4 C13 4 19 9 20 18Z" fill="#4e8a45"/><path d="M20 13 C27 13 33 8 35 1 C27 1 21 5 20 13Z" fill="#c65a2e"/></svg>
+    <span>Wildroot<small>Garden Studio</small></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#grow">Grow</a>
+    <a href="#seasons">Seasons</a>
+    <a href="#design">Design</a>
+    <a class="nav-cta" href="#book">Book a walk-through</a>
+  </nav>
+</header>
+
+<div class="layout" id="top">
+
+  <!-- ======== THE GARDEN (sticky stage) ======== -->
+  <div class="stage-wrap">
+    <div class="stage" id="stage" role="img" aria-label="Illustrated garden plot that grows as you scroll: bare soil, stone path, planting, trees and evening lights.">
+      <div class="badge badge-growth"><span class="dot" aria-hidden="true"></span>Growth <span id="growthBadge">100%</span></div>
+      <div class="badge badge-season" id="seasonBadge">Spring</div>
+      <div class="particles" id="particles" aria-hidden="true"></div>
+
+      <svg class="garden" viewBox="0 0 640 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <g id="shrub">
+            <circle class="leaf3" cx="-16" cy="2" r="17"/><circle class="leaf" cx="14" cy="0" r="19"/>
+            <circle class="leaf2" cx="0" cy="-14" r="16"/><circle class="bloom" cx="-8" cy="-8" r="4"/>
+            <circle class="bloom" cx="12" cy="-14" r="3.4"/><circle class="bloom" cx="4" cy="4" r="3"/>
+          </g>
+          <g id="flower">
+            <path d="M0 0 C-2 -14 2 -24 0 -34" stroke="#35663a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path class="leaf2" d="M0 -12 C-12 -14 -17 -22 -17 -28 C-8 -27 -1 -21 0 -12Z"/>
+            <circle class="bloom" cx="0" cy="-42" r="7"/><circle class="bloom" cx="-8" cy="-36" r="5.5"/>
+            <circle class="bloom" cx="8" cy="-36" r="5.5"/><circle cx="0" cy="-38" r="3.6" fill="#f2b544"/>
+          </g>
+          <g id="tree">
+            <rect x="-4" y="-6" width="8" height="26" rx="3" fill="#6b4a30"/>
+            <circle class="leaf3" cx="-26" cy="-26" r="30"/><circle class="leaf" cx="26" cy="-28" r="32"/>
+            <circle class="leaf2" cx="0" cy="-52" r="34"/><circle class="leaf" cx="-8" cy="-30" r="24"/>
+            <circle class="bloom" cx="-20" cy="-46" r="4"/><circle class="bloom" cx="18" cy="-58" r="4"/>
+            <circle class="bloom" cx="6" cy="-26" r="3.4"/>
+          </g>
+          <g id="grass">
+            <path d="M0 0 C-3 -12 -8 -18 -13 -22 M0 0 C0 -13 1 -20 0 -27 M0 0 C3 -12 8 -17 13 -21"
+                  stroke="#4e8a45" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <!-- sun -->
+        <g class="sun" transform="translate(562 74)">
+          <g stroke="#e8a33c" stroke-width="4" stroke-linecap="round">
+            <line x1="0" y1="-40" x2="0" y2="-30"/><line x1="0" y1="30" x2="0" y2="40"/>
+            <line x1="-40" y1="0" x2="-30" y2="0"/><line x1="30" y1="0" x2="40" y2="0"/>
+            <line x1="-28" y1="-28" x2="-21" y2="-21"/><line x1="21" y1="21" x2="28" y2="28"/>
+            <line x1="28" y1="-28" x2="21" y2="-21"/><line x1="-21" y1="21" x2="-28" y2="28"/>
+          </g>
+          <circle r="21" fill="#f6c453"/>
+        </g>
+
+        <g class="plot-scaler">
+          <!-- plot -->
+          <rect class="soil" x="66" y="66" width="508" height="412" rx="30"/>
+          <rect class="lawn" x="66" y="66" width="508" height="412" rx="30"/>
+          <!-- soil beds -->
+          <ellipse cx="180" cy="160" rx="96" ry="52" fill="#7a5439" opacity=".55"/>
+          <ellipse cx="470" cy="392" rx="104" ry="56" fill="#7a5439" opacity=".5"/>
+          <ellipse cx="492" cy="150" rx="76" ry="44" fill="#7a5439" opacity=".45"/>
+
+          <!-- survey lines + stakes (fade as it grows) -->
+          <g class="survey" stroke="#faf6ec" stroke-width="2" stroke-dasharray="7 8" opacity=".9">
+            <line x1="66" y1="169" x2="574" y2="169"/><line x1="66" y1="272" x2="574" y2="272"/>
+            <line x1="66" y1="375" x2="574" y2="375"/>
+            <line x1="193" y1="66" x2="193" y2="478"/><line x1="320" y1="66" x2="320" y2="478"/>
+            <line x1="447" y1="66" x2="447" y2="478"/>
+          </g>
+          <g class="survey" fill="#c65a2e">
+            <circle cx="66" cy="66" r="7"/><circle cx="574" cy="66" r="7"/>
+            <circle cx="66" cy="478" r="7"/><circle cx="574" cy="478" r="7"/>
+          </g>
+          <text class="survey" x="84" y="96" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#faf6ec">plot 01 — surveyed</text>
+
+          <!-- seeds (hero) -->
+          <g class="seeds">
+            <circle class="seed" cx="150" cy="210" r="5"/><circle class="seed" cx="250" cy="150" r="5" style="animation-delay:.3s"/>
+            <circle class="seed" cx="420" cy="210" r="5" style="animation-delay:.6s"/><circle class="seed" cx="500" cy="320" r="5" style="animation-delay:.9s"/>
+            <circle class="seed" cx="180" cy="380" r="5" style="animation-delay:.45s"/><circle class="seed" cx="350" cy="420" r="5" style="animation-delay:.75s"/>
+          </g>
+
+          <!-- hero sprout, centre -->
+          <g transform="translate(320 300)">
+            <g class="hero-sprout">
+              <path d="M0 26 C0 8 0 -6 0 -20" stroke="#35663a" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path class="leaf" d="M0 -8 C-26 -10 -38 -26 -40 -44 C-20 -42 -3 -28 0 -8Z"/>
+              <path class="leaf2" d="M0 -18 C22 -20 34 -34 36 -52 C18 -50 3 -36 0 -18Z"/>
+            </g>
+            <ellipse cx="0" cy="30" rx="34" ry="8" fill="#6b4a30" opacity=".5"/>
+          </g>
+
+          <!-- stone path, pops in stone by stone -->
+          <g fill="#e9dfc6" stroke="#c9b98d" stroke-width="2">
+            <ellipse class="stone" style="--d:.04" cx="320" cy="456" rx="40" ry="15"/>
+            <ellipse class="stone" style="--d:.10" cx="306" cy="424" rx="37" ry="14"/>
+            <ellipse class="stone" style="--d:.16" cx="322" cy="382" rx="35" ry="13"/>
+            <ellipse class="stone" style="--d:.22" cx="304" cy="342" rx="33" ry="13"/>
+            <ellipse class="stone" style="--d:.28" cx="354" cy="302" rx="29" ry="12"/>
+            <ellipse class="stone" style="--d:.30" cx="298" cy="268" rx="30" ry="12"/>
+            <ellipse class="stone" style="--d:.36" cx="316" cy="232" rx="28" ry="11"/>
+            <ellipse class="stone" style="--d:.42" cx="300" cy="198" rx="26" ry="11"/>
+            <ellipse class="stone" style="--d:.48" cx="314" cy="166" rx="24" ry="10"/>
+            <ellipse class="stone" style="--d:.54" cx="306" cy="136" rx="22" ry="9"/>
+          </g>
+
+          <!-- FEATURE: raised beds -->
+          <g class="feature on" id="feat-beds">
+            <g>
+              <rect x="96" y="330" width="128" height="34" rx="7" fill="#8a5a3b"/>
+              <rect x="96" y="374" width="128" height="34" rx="7" fill="#8a5a3b"/>
+              <rect x="96" y="418" width="128" height="34" rx="7" fill="#8a5a3b"/>
+              <g class="leaf2"><circle cx="118" cy="347" r="8"/><circle cx="146" cy="347" r="8"/><circle cx="174" cy="347" r="8"/><circle cx="202" cy="347" r="8"/></g>
+              <g class="leaf"><circle cx="118" cy="391" r="8"/><circle cx="146" cy="391" r="8"/><circle cx="174" cy="391" r="8"/><circle cx="202" cy="391" r="8"/></g>
+              <g class="bloom"><circle cx="118" cy="435" r="6"/><circle cx="146" cy="435" r="6"/><circle cx="174" cy="435" r="6"/><circle cx="202" cy="435" r="6"/></g>
+            </g>
+          </g>
+
+          <!-- FEATURE: pond -->
+          <g class="feature" id="feat-pond">
+            <ellipse cx="478" cy="392" rx="86" ry="52" fill="#7fb8c9"/>
+            <ellipse cx="478" cy="392" rx="86" ry="52" fill="none" stroke="#a8d2de" stroke-width="4"/>
+            <circle class="ripple" cx="452" cy="384" r="26"/>
+            <circle class="ripple r2" cx="506" cy="402" r="20"/>
+            <ellipse class="leaf2" cx="442" cy="410" rx="15" ry="7"/>
+            <ellipse class="leaf" cx="518" cy="376" rx="13" ry="6"/>
+            <circle class="bloom" cx="452" cy="406" r="5"/>
+            <g fill="#c9b98d"><circle cx="398" cy="368" r="9"/><circle cx="560" cy="420" r="10"/><circle cx="540" cy="352" r="8"/></g>
+          </g>
+
+          <!-- FEATURE: pergola -->
+          <g class="feature" id="feat-pergola">
+            <rect x="428" y="96" width="128" height="96" rx="8" fill="#a9744a" opacity=".28"/>
+            <g fill="#8a5a3b">
+              <rect x="428" y="96" width="128" height="11" rx="5"/><rect x="428" y="120" width="128" height="11" rx="5"/>
+              <rect x="428" y="144" width="128" height="11" rx="5"/><rect x="428" y="168" width="128" height="11" rx="5"/>
+              <rect x="434" y="92" width="11" height="104" rx="4"/><rect x="539" y="92" width="11" height="104" rx="4"/>
+            </g>
+            <g class="leaf"><circle cx="440" cy="100" r="13"/><circle cx="548" cy="104" r="12"/><circle cx="492" cy="94" r="11"/></g>
+            <g class="bloom"><circle cx="452" cy="94" r="4"/><circle cx="536" cy="96" r="4"/><circle cx="500" cy="88" r="3.4"/></g>
+          </g>
+
+          <!-- FEATURE: fire pit -->
+          <g class="feature" id="feat-fire">
+            <circle cx="176" cy="160" r="46" fill="#d9c9a3"/>
+            <g fill="#9a8a6d">
+              <circle cx="176" cy="118" r="10"/><circle cx="212" cy="136" r="10"/><circle cx="218" cy="172" r="10"/>
+              <circle cx="196" cy="200" r="10"/><circle cx="156" cy="200" r="10"/><circle cx="134" cy="172" r="10"/><circle cx="140" cy="136" r="10"/>
+            </g>
+            <rect x="150" y="176" width="52" height="10" rx="5" fill="#6b4a30" transform="rotate(-14 176 181)"/>
+            <rect x="150" y="176" width="52" height="10" rx="5" fill="#7d5636" transform="rotate(16 176 181)"/>
+            <path class="flame" d="M176 116 C192 140 194 158 176 178 C158 158 160 140 176 116Z" fill="#e07b2e"/>
+            <path class="flame f2" d="M176 136 C186 152 187 164 176 178 C165 164 166 152 176 136Z" fill="#f6c453"/>
+            <circle class="ember" cx="160" cy="128" r="3"/><circle class="ember" cx="194" cy="120" r="2.6"/><circle class="ember" cx="182" cy="106" r="2.2"/>
+          </g>
+
+          <!-- planting layers: shrubs, flowers, grass, trees -->
+          <g class="plant" style="--d:.30" transform="translate(140 250)"><g class="grow"><g class="sway"><use href="#shrub"/></g></g></g>
+          <g class="plant" style="--d:.38" transform="translate(238 300) scale(.85)"><g class="grow"><g class="sway fast"><use href="#shrub"/></g></g></g>
+          <g class="plant" style="--d:.44" transform="translate(420 290) scale(.9)"><g class="grow"><g class="sway slow"><use href="#shrub"/></g></g></g>
+          <g class="plant" style="--d:.52" transform="translate(522 262) scale(.8)"><g class="grow"><g class="sway"><use href="#shrub"/></g></g></g>
+          <g class="plant" style="--d:.58" transform="translate(128 118) scale(.75)"><g class="grow"><g class="sway fast"><use href="#shrub"/></g></g></g>
+          <g class="plant" style="--d:.64" transform="translate(388 448) scale(.8)"><g class="grow"><g class="sway slow"><use href="#shrub"/></g></g></g>
+
+          <g class="plant" style="--d:.40" transform="translate(196 226)"><g class="grow"><g class="sway fast"><use href="#flower"/></g></g></g>
+          <g class="plant" style="--d:.48" transform="translate(448 226) scale(1.1)"><g class="grow"><g class="sway"><use href="#flower"/></g></g></g>
+          <g class="plant" style="--d:.56" transform="translate(262 420)"><g class="grow"><g class="sway slow"><use href="#flower"/></g></g></g>
+          <g class="plant" style="--d:.62" transform="translate(368 180) scale(.9)"><g class="grow"><g class="sway fast"><use href="#flower"/></g></g></g>
+          <g class="plant" style="--d:.68" transform="translate(120 300) scale(.9)"><g class="grow"><g class="sway"><use href="#flower"/></g></g></g>
+
+          <g class="plant" style="--d:.34" transform="translate(356 330)"><g class="grow"><g class="sway fast"><use href="#grass"/></g></g></g>
+          <g class="plant" style="--d:.46" transform="translate(250 180)"><g class="grow"><g class="sway"><use href="#grass"/></g></g></g>
+          <g class="plant" style="--d:.54" transform="translate(492 320)"><g class="grow"><g class="sway slow"><use href="#grass"/></g></g></g>
+          <g class="plant" style="--d:.60" transform="translate(160 448)"><g class="grow"><g class="sway fast"><use href="#grass"/></g></g></g>
+
+          <g class="plant" style="--d:.66" transform="translate(118 124) scale(.88)"><g class="grow"><g class="sway slow"><use href="#tree"/></g></g></g>
+          <g class="plant" style="--d:.76" transform="translate(505 168) scale(.92)"><g class="grow"><g class="sway"><use href="#tree"/></g></g></g>
+          <g class="plant" style="--d:.84" transform="translate(258 128) scale(.78)"><g class="grow"><g class="sway slow"><use href="#tree"/></g></g></g>
+
+          <!-- evening string lights along the path -->
+          <g class="lights">
+            <path d="M262 452 Q320 420 378 452" fill="none" stroke="#6b4a30" stroke-width="2" stroke-dasharray="3 5"/>
+            <path d="M252 330 Q310 300 368 330" fill="none" stroke="#6b4a30" stroke-width="2" stroke-dasharray="3 5"/>
+            <path d="M258 214 Q314 186 370 214" fill="none" stroke="#6b4a30" stroke-width="2" stroke-dasharray="3 5"/>
+            <g>
+              <circle class="bulb" cx="282" cy="440" r="6"/><circle class="bulb" cx="320" cy="434" r="6" style="animation-delay:.4s"/><circle class="bulb" cx="358" cy="440" r="6" style="animation-delay:.8s"/>
+              <circle class="bulb" cx="274" cy="320" r="6" style="animation-delay:.2s"/><circle class="bulb" cx="310" cy="312" r="6" style="animation-delay:.6s"/><circle class="bulb" cx="346" cy="320" r="6" style="animation-delay:1s"/>
+              <circle class="bulb" cx="280" cy="205" r="6" style="animation-delay:.3s"/><circle class="bulb" cx="314" cy="198" r="6" style="animation-delay:.7s"/><circle class="bulb" cx="348" cy="205" r="6" style="animation-delay:1.1s"/>
+            </g>
+          </g>
+
+          <rect x="66" y="66" width="508" height="412" rx="30" fill="none" stroke="#2e4a2c" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ======== STORY ======== -->
+  <main class="story">
+
+    <!-- BEAT 1 -->
+    <section class="beat" id="hero">
+      <p class="eyebrow">Wildroot Garden Studio</p>
+      <h1>A garden, <em>grown</em> on screen.</h1>
+      <p class="lede">This is one bare plot, surveyed and staked. Keep scrolling and watch it become a garden — path, planting, canopy, evening light — before a single spade touches real soil.</p>
+      <div class="chips">
+        <span class="chip">Native-first planting</span>
+        <span class="chip">Pollinator friendly</span>
+        <span class="chip">Four-season structure</span>
+      </div>
+      <p class="scroll-hint">Scroll to grow it <span class="arrow" aria-hidden="true">↓</span></p>
+    </section>
+
+    <!-- BEAT 2 -->
+    <section class="beat" id="grow">
+      <p class="eyebrow">How a Wildroot garden grows</p>
+      <h2>Stones first.<br>Then <em>green.</em></h2>
+      <div class="growth-meter" aria-live="off">
+        <div class="growth-num"><span id="growthNum">100</span><small>% grown</small></div>
+        <div class="growth-bar" aria-hidden="true"><div class="growth-fill"></div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><div><h3>Survey &amp; soil</h3><p>We map sun, slope and drainage first, then feed the soil — compost and mulch before any plant goes in.</p></div></div>
+        <div class="step"><b>02</b><div><h3>Paths &amp; beds</h3><p>Stone by stone, the route through the garden is laid where feet naturally want to go.</p></div></div>
+        <div class="step"><b>03</b><div><h3>Planting in layers</h3><p>Canopy trees, then shrubs, then perennials and grasses — each layer sheltering the next.</p></div></div>
+      </div>
+      <p class="care-note"><strong>Care note:</strong> new planting gets deep water twice a week for its first season. After that, a native-first garden mostly looks after itself.</p>
+    </section>
+
+    <!-- BEAT 3 -->
+    <section class="beat" id="seasons">
+      <p class="eyebrow">Turn the season wheel</p>
+      <h2>One garden.<br>Four moods.</h2>
+      <p class="season-word" id="seasonWord">Spring</p>
+      <div class="wheel-row">
+        <div class="dial" id="dial" aria-hidden="true">
+          <span class="d-spring">Spr</span><span class="d-summer">Sum</span>
+          <span class="d-autumn">Aut</span><span class="d-winter">Win</span>
+          <div class="needle" id="needle"></div><div class="hub"></div>
+        </div>
+        <div class="season-btns" role="group" aria-label="Choose a season">
+          <button type="button" class="season-btn" data-season="spring" aria-pressed="true">🌸 Spring</button>
+          <button type="button" class="season-btn" data-season="summer" aria-pressed="false">☀️ Summer</button>
+          <button type="button" class="season-btn" data-season="autumn" aria-pressed="false">🍂 Autumn</button>
+          <button type="button" class="season-btn" data-season="winter" aria-pressed="false">❄️ Winter</button>
+        </div>
+      </div>
+      <p class="season-desc" id="seasonDesc">Blossom and first green. Petals drift, bulbs open, and the plot wakes up layer by layer.</p>
+    </section>
+
+    <!-- BEAT 4 -->
+    <section class="beat" id="design">
+      <p class="eyebrow">Design your plot</p>
+      <h2>Tap it in.<br>Watch it <em>appear.</em></h2>
+      <p class="lede">Add the features you love and see them land in the garden, with a running concept estimate.</p>
+
+      <div class="toggles">
+        <button type="button" class="toggle" data-feature="fire" data-price="2400" aria-pressed="false">
+          <span class="t-name">Fire pit <span class="t-state">Add</span></span>
+          <p>A stone circle for long evenings, set into the top bed.</p>
+          <p class="t-price">+ $2,400</p>
+        </button>
+        <button type="button" class="toggle" data-feature="pond" data-price="5200" aria-pressed="false">
+          <span class="t-name">Pond <span class="t-state">Add</span></span>
+          <p>Still water, lily pads and a ripple that never sits still.</p>
+          <p class="t-price">+ $5,200</p>
+        </button>
+        <button type="button" class="toggle" data-feature="pergola" data-price="6800" aria-pressed="false">
+          <span class="t-name">Pergola <span class="t-state">Add</span></span>
+          <p>Timber shade with climbing green over the top corner.</p>
+          <p class="t-price">+ $6,800</p>
+        </button>
+        <button type="button" class="toggle" data-feature="beds" data-price="1900" aria-pressed="true">
+          <span class="t-name">Raised beds <span class="t-state">Added</span></span>
+          <p>Three kitchen beds along the sunny edge, ready to sow.</p>
+          <p class="t-price">+ $1,900</p>
+        </button>
+      </div>
+
+      <div class="slider-block">
+        <label for="yardSize">Your yard size <output id="yardOut" for="yardSize">2,400 sq ft</output></label>
+        <input type="range" id="yardSize" min="800" max="6000" step="200" value="2400" aria-describedby="yardHint">
+        <p class="fineprint" id="yardHint">Slide to scale the plot — the estimate follows your yard.</p>
+      </div>
+
+      <div class="estimate">
+        <p class="e-label">Concept estimate</p>
+        <p class="e-num" id="estimateNum">$6,633</p>
+        <p>Estimate only, for this concept design. A real quote follows a site visit, soil check and plant list.</p>
+      </div>
+    </section>
+
+    <!-- BEAT 5 -->
+    <section class="beat" id="book">
+      <p class="eyebrow">Book a walk-through</p>
+      <h2>Walk it before<br>we <em>plant</em> it.</h2>
+      <p class="lede">Pick a day and a time. We walk your plot together, talk sun and soil, and sketch the first idea on the spot.</p>
+
+      <p class="picker-label" id="dayLabel">Choose a day</p>
+      <div class="picker" role="group" aria-labelledby="dayLabel" id="dayPicker">
+        <button type="button" class="pick" data-day="Monday" aria-pressed="false">Mon</button>
+        <button type="button" class="pick" data-day="Tuesday" aria-pressed="false">Tue</button>
+        <button type="button" class="pick" data-day="Wednesday" aria-pressed="false">Wed</button>
+        <button type="button" class="pick" data-day="Thursday" aria-pressed="false">Thu</button>
+        <button type="button" class="pick" data-day="Friday" aria-pressed="false">Fri</button>
+        <button type="button" class="pick" data-day="Saturday" aria-pressed="true">Sat</button>
+      </div>
+
+      <p class="picker-label" id="timeLabel">Choose a time</p>
+      <div class="picker" role="group" aria-labelledby="timeLabel" id="timePicker">
+        <button type="button" class="pick" data-time="9:00 AM" aria-pressed="false">9:00 AM</button>
+        <button type="button" class="pick" data-time="11:30 AM" aria-pressed="true">11:30 AM</button>
+        <button type="button" class="pick" data-time="3:00 PM" aria-pressed="false">3:00 PM</button>
+        <button type="button" class="pick" data-time="5:30 PM" aria-pressed="false">5:30 PM</button>
+      </div>
+
+      <div>
+        <button type="button" class="confirm" id="confirmBtn">Confirm my walk-through 🌱</button>
+      </div>
+
+      <div class="stamp-zone">
+        <div class="stamp" id="stamp" aria-hidden="true">
+          <small>Wildroot</small>
+          <span id="stampText">Sat · 11:30 AM</span>
+          <small>Walk-through</small>
+        </div>
+        <p class="stamp-msg" id="stampMsg" role="status">Your pick: <strong>Saturday at 11:30 AM</strong>. Hit confirm and we will stamp it in.</p>
+      </div>
+      <p class="fineprint">Concept demo — this form does not send anything yet. A live version would email the studio and add the visit to your calendar.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div>
+    <p class="f-brand">Wildroot Garden Studio</p>
+    <p>Native-first gardens, designed to be lived in through all four seasons.</p>
+  </div>
+  <div>
+    <p>Website concept by Lodixo</p>
+    <p>All prices shown are concept estimates.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
+
+  /* ---------- scroll-driven growth ---------- */
+  var growSection = document.getElementById("grow");
+  var growthNum = document.getElementById("growthNum");
+  var growthBadge = document.getElementById("growthBadge");
+  var ticking = false;
+
+  function updateGrowth(){
+    ticking = false;
+    if (reduced){
+      root.style.setProperty("--g", "1");
+      growthNum.textContent = "100";
+      growthBadge.textContent = "100%";
+      return;
+    }
+    var end = growSection.offsetTop + growSection.offsetHeight * 0.35;
+    var g = clamp(window.scrollY / Math.max(end, 1), 0, 1);
+    root.style.setProperty("--g", g.toFixed(3));
+    var pct = Math.round(g * 100);
+    growthNum.textContent = pct;
+    growthBadge.textContent = pct + "%";
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(updateGrowth); }
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  window.addEventListener("resize", onScroll);
+  updateGrowth();
+
+  /* ---------- falling particles ---------- */
+  var particleBox = document.getElementById("particles");
+  if (!reduced && particleBox){
+    for (var i = 0; i < 26; i++){
+      var p = document.createElement("span");
+      p.className = "particle";
+      var size = 6 + Math.random() * 9;
+      p.style.width = size + "px";
+      p.style.height = (size * 0.82) + "px";
+      p.style.left = (Math.random() * 98) + "%";
+      p.style.animationDuration = (6.5 + Math.random() * 6) + "s";
+      p.style.animationDelay = (-Math.random() * 12) + "s";
+      p.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+      particleBox.appendChild(p);
+    }
+  }
+
+  /* ---------- season wheel ---------- */
+  var seasons = {
+    spring:{ angle:45,  desc:"Blossom and first green. Petals drift, bulbs open, and the plot wakes up layer by layer." },
+    summer:{ angle:135, desc:"Deep green and gold. Long light, full canopy, and the garden at its loudest and happiest." },
+    autumn:{ angle:225, desc:"Copper, rust and falling leaves. Seed heads stand tall while the beds are put to bed." },
+    winter:{ angle:315, desc:"Frost on the path, snow on the canopy. Structure carries the garden until spring returns." }
+  };
+  var seasonWord = document.getElementById("seasonWord");
+  var seasonDesc = document.getElementById("seasonDesc");
+  var seasonBadge = document.getElementById("seasonBadge");
+  var needle = document.getElementById("needle");
+  var seasonBtns = document.querySelectorAll(".season-btn");
+
+  function setSeason(name){
+    document.body.setAttribute("data-season", name);
+    seasonWord.textContent = name;
+    seasonDesc.textContent = seasons[name].desc;
+    seasonBadge.textContent = name;
+    needle.style.setProperty("--angle", seasons[name].angle + "deg");
+    seasonBtns.forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-season") === name ? "true" : "false");
+    });
+  }
+  seasonBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){ setSeason(btn.getAttribute("data-season")); });
+  });
+
+  /* ---------- design your plot: toggles, slider, estimate ---------- */
+  var BASE = 4800; /* concept base: survey, path, planting plan */
+  var estimateEl = document.getElementById("estimateNum");
+  var yard = document.getElementById("yardSize");
+  var yardOut = document.getElementById("yardOut");
+  var toggles = document.querySelectorAll(".toggle");
+  var shownEstimate = 6633;
+  var estimateFrame = null;
+
+  function formatMoney(n){
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  function targetEstimate(){
+    var total = BASE;
+    toggles.forEach(function(t){
+      if (t.getAttribute("aria-pressed") === "true"){
+        total += parseInt(t.getAttribute("data-price"), 10) || 0;
+      }
+    });
+    var sizeFactor = 0.75 + (parseInt(yard.value, 10) / 6000) * 0.6;
+    return total * sizeFactor;
+  }
+  function tweenEstimate(){
+    var target = targetEstimate();
+    if (reduced){
+      shownEstimate = target;
+      estimateEl.textContent = formatMoney(target);
+      return;
+    }
+    if (estimateFrame) cancelAnimationFrame(estimateFrame);
+    var from = shownEstimate, start = null, dur = 650;
+    function step(ts){
+      if (!start) start = ts;
+      var t = clamp((ts - start) / dur, 0, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      shownEstimate = from + (target - from) * eased;
+      estimateEl.textContent = formatMoney(shownEstimate);
+      if (t < 1) estimateFrame = requestAnimationFrame(step);
+    }
+    estimateFrame = requestAnimationFrame(step);
+  }
+
+  toggles.forEach(function(t){
+    t.addEventListener("click", function(){
+      var on = t.getAttribute("aria-pressed") !== "true";
+      t.setAttribute("aria-pressed", on ? "true" : "false");
+      t.querySelector(".t-state").textContent = on ? "Added" : "Add";
+      var group = document.getElementById("feat-" + t.getAttribute("data-feature"));
+      if (group) group.classList.toggle("on", on);
+      tweenEstimate();
+    });
+  });
+
+  function updateYard(){
+    var v = parseInt(yard.value, 10);
+    yardOut.textContent = v.toLocaleString("en-US") + " sq ft";
+    var scale = 0.86 + ((v - 800) / 5200) * 0.22;
+    root.style.setProperty("--plot-scale", scale.toFixed(3));
+    tweenEstimate();
+  }
+  yard.addEventListener("input", updateYard);
+  updateYard();
+
+  /* ---------- booking picker + leaf stamp ---------- */
+  var chosenDay = "Saturday", chosenTime = "11:30 AM";
+  var stamp = document.getElementById("stamp");
+  var stampText = document.getElementById("stampText");
+  var stampMsg = document.getElementById("stampMsg");
+
+  function wirePicker(id, attr, setter){
+    var box = document.getElementById(id);
+    box.querySelectorAll(".pick").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        box.querySelectorAll(".pick").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+        setter(btn.getAttribute(attr));
+        stampMsg.innerHTML = "Your pick: <strong>" + chosenDay + " at " + chosenTime + "</strong>. Hit confirm and we will stamp it in.";
+      });
+    });
+  }
+  wirePicker("dayPicker", "data-day", function(v){ chosenDay = v; });
+  wirePicker("timePicker", "data-time", function(v){ chosenTime = v; });
+
+  document.getElementById("confirmBtn").addEventListener("click", function(){
+    stampText.textContent = chosenDay.slice(0, 3) + " · " + chosenTime;
+    stamp.classList.remove("stamped");
+    void stamp.offsetWidth; /* restart the stamp animation */
+    stamp.classList.add("stamped");
+    stampMsg.innerHTML = "<strong>Stamped in.</strong> See you " + chosenDay + " at " + chosenTime +
+      " — bring your questions, we will bring the sketchbook. 🌱";
+  });
+})();
+</script>
+</body>
+</html>
