@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Noir Interiors — Website concept by Lodixo</title><meta name="description" content="Atelier Noir Interiors: an animated website concept by Lodixo.">
+<style>:root{--bg:#f3ead9;--ink:#241a12;--acc:#c97b3f;--acc2:#d9b98a;--stage:linear-gradient(150deg,#3a2a1c,#6b4a2a);--card:#fffaf0;--panel:#241a12;--panelink:#f7ecd9;--display:'Palatino Linotype',Palatino,serif;--sans:Georgia,serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:var(--sans);background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer}::selection{background:var(--acc);color:#fff}
+#progress{position:fixed;top:0;left:0;height:5px;background:var(--acc);width:0;z-index:99}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,54px);backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.logo{font-family:var(--display);font-size:24px;letter-spacing:.02em}.logo b{color:var(--acc)}
+.navlinks{display:flex;gap:26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.navlinks a{text-decoration:none;opacity:.75}.navlinks a:hover{opacity:1;color:var(--acc)}
+.panel .cta{background:var(--acc);color:#fff}.cta{white-space:nowrap;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;font-weight:700;transition:.3s}.cta:hover{background:var(--acc);color:#fff;transform:translateY(-2px)}
+section{padding:clamp(80px,11vw,150px) clamp(20px,6vw,84px);position:relative}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--acc);margin-bottom:20px}
+h1{font-family:var(--display);font-size:clamp(58px,10.5vw,150px);line-height:.92;letter-spacing:-.02em;font-weight:var(--dw,700)}
+h1 em,h2 em{color:var(--acc);font-style:var(--ei,italic)}
+h2{font-family:var(--display);font-size:clamp(42px,6.5vw,88px);line-height:.98;letter-spacing:-.015em;max-width:12ch}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.65;opacity:.78;max-width:52ch;margin-top:24px}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:130px}
+.stage{min-height:520px;border-radius:36px;background:var(--stage);position:relative;overflow:hidden;box-shadow:0 40px 90px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
+.stage:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 42%),radial-gradient(circle at 78% 80%,color-mix(in srgb,var(--acc2) 30%,transparent),transparent 40%);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,4%) rotate(8deg) scale(1.08)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes marquee{to{transform:translateX(-50%)}}@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes shimmer{to{background-position:200% center}}@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.marquee{overflow:hidden;background:var(--ink);color:var(--bg);padding:16px 0;transform:rotate(-1.2deg) scale(1.02)}
+.marquee div{display:flex;gap:48px;width:max-content;animation:marquee 22s linear infinite;font-family:var(--display);font-size:22px;white-space:nowrap}
+.stats{display:flex;gap:clamp(20px,4vw,54px);margin-top:44px;flex-wrap:wrap}.stat b{font-family:var(--display);font-size:42px;display:block;color:var(--acc)}.stat>span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:52px}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:26px;padding:32px;transition:.35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 30px 50px -25px color-mix(in srgb,var(--ink) 40%,transparent)}
+.card .num{font-family:var(--display);font-size:54px;color:var(--acc);opacity:.9}.card h3{font-size:23px;margin:14px 0 10px}.card p{line-height:1.65;opacity:.75}
+.panel:before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent),transparent 65%);top:-180px;right:-110px;animation:drift 6s ease-in-out infinite alternate;pointer-events:none}
+.panel>*{position:relative;z-index:1}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;animation:shimmer 3s linear infinite}
+.bigout{animation:pulse 3.2s ease-in-out infinite;transform-origin:left center}
+.panel{background:var(--panel);color:var(--panelink);border-radius:38px;padding:clamp(30px,5vw,64px);margin-top:50px;position:relative;overflow:hidden}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.chip{border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;border-radius:999px;padding:12px 20px;font-weight:700;transition:.25s}
+.chip:hover{transform:translateY(-2px)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+label.lab{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin:26px 0 12px;opacity:.8}
+input[type=range]{width:100%;accent-color:var(--acc);height:36px;cursor:pointer}
+.bigout{font-family:var(--display);font-size:clamp(44px,6vw,76px);color:var(--acc);line-height:1}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.js .reveal{opacity:0;transform:translateY(46px)}.js .reveal.in{opacity:1;transform:none;transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}
+.stamp{display:inline-block;border:3px solid var(--acc);color:var(--acc);border-radius:14px;padding:14px 22px;font-family:var(--display);font-size:28px;transform:rotate(-6deg) scale(2.4);opacity:0;margin-top:26px}
+.stamp.show{opacity:1;transform:rotate(-6deg) scale(1);transition:.45s cubic-bezier(.2,1.6,.4,1)}
+footer{padding:60px clamp(20px,6vw,84px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);opacity:.85}
+.badge{position:absolute;z-index:3;background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);animation:floaty 4s ease-in-out infinite}
+@media(max-width:860px){.logo{font-size:17px}.cta{padding:10px 16px}.hero,.split{grid-template-columns:1fr}.stage{min-height:430px}.navlinks{display:none}h1{font-size:64px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
+
+.roomscene{position:absolute;inset:9% 8%;z-index:2;border-radius:22px;background:var(--wall,#e8dcc8);transition:background .8s;overflow:hidden}
+.window{position:absolute;left:7%;top:9%;width:34%;height:52%;border-radius:120px 120px 12px 12px;background:linear-gradient(180deg,#bfe3ff,#fff3cf);border:8px solid rgba(255,255,255,.8);transition:.8s;overflow:hidden}
+.window i{position:absolute;width:52px;height:52px;border-radius:50%;background:#ffd76a;left:14%;top:12%;animation:pulse 3s infinite;transition:.8s}
+.night .window{background:linear-gradient(180deg,#141c3a,#2c3a6e)}.night .window i{background:#f4f0dc;box-shadow:0 0 30px #fff}
+.archshape{position:absolute;right:8%;top:8%;width:26%;height:64%;border-radius:130px 130px 0 0;background:var(--acc2);opacity:.85;transition:.8s}
+.sofa{position:absolute;left:16%;bottom:14%;width:62%;height:24%;background:var(--sofa,#7a4a2b);border-radius:34px 34px 18px 18px;transition:.8s;box-shadow:0 26px 30px -18px rgba(0,0,0,.5)}
+.sofa:before,.sofa:after{content:"";position:absolute;top:-34%;width:46%;height:62%;background:inherit;border-radius:26px;filter:brightness(1.12)}
+.sofa:before{left:3%}.sofa:after{right:3%}
+.cushion{position:absolute;bottom:38%;width:15%;height:15%;border-radius:12px;background:var(--acc);transform:rotate(-8deg);transition:.8s;z-index:3}
+.lamp{position:absolute;right:13%;bottom:14%;width:8px;height:42%;background:#333;z-index:3}
+.lamp:before{content:"";position:absolute;left:50%;top:-54px;transform:translateX(-50%);border:34px solid transparent;border-bottom:56px solid var(--acc);filter:drop-shadow(0 0 24px var(--acc))}
+.rug{position:absolute;left:12%;bottom:5%;width:72%;height:11%;border-radius:50%;background:var(--acc);opacity:.5;transition:.8s}
+.plant{position:absolute;left:5%;bottom:10%;font-size:64px;z-index:3;animation:bob 4.4s ease-in-out infinite}
+</style></head><body><div id="progress"></div><nav><div class="logo">ATELIER<b>&nbsp;NOIR</b></div><div class="navlinks"><a href="#styles">Styles</a><a href="#process">Process</a><a href="#book">Book</a></div><button class="cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book now</button></nav>
+<section class="hero"><div><p class="eyebrow">Interior design studio</p><h1>One room. <em>Every</em> mood it could be.</h1>
+<p class="lede">Most studios show you a finished room. We hand you the dials — style, light, budget — and let the room change in front of you before a single cushion is bought.</p>
+<div class="stats"><div class="stat"><b><span data-count="4">0</span></b><span>Live styles below</span></div><div class="stat"><b><span data-count="2">0</span></b><span>Times of day</span></div><div class="stat"><b>1</b><span>Room, transformed</span></div></div></div>
+<div class="stage" id="sceneStage"><div class="roomscene" id="roomscene"><div class="window"><i></i></div><div class="archshape"></div>
+<div class="rug"></div><div class="sofa"></div><div class="cushion" style="left:30%"></div><div class="cushion" style="left:56%;transform:rotate(9deg)"></div>
+<div class="plant">🪴</div><div class="lamp"></div></div><span class="badge" style="top:24px;left:24px" id="styleBadge">Warm Minimal</span></div></section>
+<div class="marquee"><div><span>Warm minimal ✦</span><span>Bold colour ✦</span><span>Calm coastal ✦</span><span>After-dark glamour ✦</span><span>Warm minimal ✦</span><span>Bold colour ✦</span><span>Calm coastal ✦</span><span>After-dark glamour ✦</span></div></div>
+<section id="styles" class="reveal"><p class="eyebrow">Play with the room</p><h2>Change the style. <em>Keep</em> the room.</h2>
+<div class="panel"><div class="controls">
+<button type="button" class="chip style on" data-name="Warm Minimal" data-wall="#e8dcc8" data-sofa="#7a4a2b" data-acc="#c97b3f" data-acc2="#d9b98a">Warm Minimal</button>
+<button type="button" class="chip style" data-name="Bold Colour" data-wall="#2e1a47" data-sofa="#e63b7a" data-acc="#ffb340" data-acc2="#37c8b4">Bold Colour</button>
+<button type="button" class="chip style" data-name="Calm Coastal" data-wall="#dcefe9" data-sofa="#3e7d8c" data-acc="#f2a65a" data-acc2="#a8d5c5">Calm Coastal</button>
+<button type="button" class="chip style" data-name="After-Dark Glamour" data-wall="#191919" data-sofa="#5b2333" data-acc="#d4af37" data-acc2="#7a1f2b">After-Dark Glamour</button></div>
+<div class="controls"><button type="button" class="chip" id="dayNight">🌙 See it at night</button></div>
+<label class="lab">Transformation budget · <span id="budOut">$8,000</span></label><input type="range" id="budget" min="2000" max="40000" step="500" value="8000">
+<p class="lede" id="budTxt">Paint, lighting and textiles — the fastest mood change money can buy.</p></div></section>
+<section id="process" class="reveal"><p class="eyebrow">How it works</p><h2>Designed around <em>your</em> evenings.</h2>
+<div class="grid"><article class="card reveal"><div class="num">01</div><h3>Live with it first</h3><p>We model your actual room in the styles above, at the hours you actually sit in it.</p></article><article class="card reveal"><div class="num">02</div><h3>One shopping list</h3><p>Every piece sourced, priced and sequenced — no mystery markups, no duplicate deliveries.</p></article><article class="card reveal"><div class="num">03</div><h3>Install day</h3><p>Furniture placed, art hung, lamps aimed. You walk into the render.</p></article></div></section>
+<section id="book" class="reveal"><p class="eyebrow">Your move</p><h2>Book a <em>room</em> consultation.</h2><p class="lede">Bring photos of the room that frustrates you most. Leave with a direction you can see.</p>
+<div class="panel"><label class="lab">Pick a day</label><div class="controls"><button type="button" class="chip day">Mon</button><button type="button" class="chip day">Tue</button><button type="button" class="chip day">Wed</button><button type="button" class="chip day">Thu</button><button type="button" class="chip day">Fri</button><button type="button" class="chip day">Sat</button></div><label class="lab">Pick a time</label><div class="controls"><button type="button" class="chip time">9:00 AM</button><button type="button" class="chip time">11:30 AM</button><button type="button" class="chip time">2:00 PM</button><button type="button" class="chip time">4:30 PM</button></div>
+<button type="button" class="cta" id="confirm">Confirm my visit →</button><br><span class="stamp" id="stamp">Booked</span></div></section>
+
+<footer><span>Atelier Noir Interiors</span><span>Website concept by <b>Lodixo</b> — a design concept, not a real business listing.</span></footer>
+<script>
+document.documentElement.classList.add('js');
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+document.querySelectorAll('[data-parallax]').forEach(e=>{const r=e.parentElement.getBoundingClientRect();e.style.transform=`translateY(${(r.top-innerHeight/2)*parseFloat(e.dataset.parallax)}px)`})},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll('[data-count]').forEach(c=>{if(c.done)return;c.done=1;const t=+c.dataset.count,s=performance.now();const tick=n=>{const p=Math.min(1,(n-s)/1500);c.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}}),{threshold:.25});
+document.querySelectorAll('.reveal,.hero').forEach(e=>io.observe(e));
+function chipGroup(sel,fn){document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{document.querySelectorAll(sel).forEach(x=>x.classList.remove('on'));b.classList.add('on');fn&&fn(b)})}
+let day='',time='';
+chipGroup('.day',b=>day=b.textContent);chipGroup('.time',b=>time=b.textContent);
+const cf=document.getElementById('confirm');if(cf)cf.onclick=()=>{const s=document.getElementById('stamp');s.textContent=(day&&time)?`Booked · ${day} ${time}`:'Pick a day + time';s.classList.remove('show');void s.offsetWidth;s.classList.add('show')};
+
+chipGroup('.style',b=>{const r=document.documentElement.style;r.setProperty('--wall',b.dataset.wall);r.setProperty('--sofa',b.dataset.sofa);
+document.getElementById('roomscene').style.setProperty('--acc',b.dataset.acc);document.getElementById('roomscene').style.setProperty('--acc2',b.dataset.acc2);
+document.getElementById('styleBadge').textContent=b.dataset.name});
+const dn=document.getElementById('dayNight');dn.onclick=()=>{const s=document.getElementById('sceneStage');s.classList.toggle('night');
+dn.textContent=s.classList.contains('night')?'☀️ Back to daylight':'🌙 See it at night'};
+budget.oninput=()=>{const v=+budget.value;budOut.textContent='$'+v.toLocaleString();
+budTxt.textContent=v<6000?'Paint, lighting and textiles — the fastest mood change money can buy.':v<18000?'New sofa, layered lighting and art — the room gets a new personality.':'Full transformation: joinery, statement pieces, styled to the last book.'};
+</script></body></html>
