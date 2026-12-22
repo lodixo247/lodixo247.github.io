@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardcoat Garage Floors — Epoxy Floor Coating, Visualised &amp; Priced</title>
+<meta name="description" content="Drag the before/after, try flake finishes on a real floor photo, and price your garage by the square foot. A Lodixo website concept.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%23ff6a00%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#14161a; --ink2:#1d2026; --paper:#f4f1ea; --paper2:#ebe6da;
+  --text:#ece9e2; --muted:#b8bbc2; --dark:#17191d; --darkmuted:#4b4f57;
+  --orange:#ff6a00; --orange-d:#c74e00; --line:rgba(236,233,226,.16); --line-d:rgba(23,25,29,.16);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;line-height:1.02;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--orange);color:#1a0e02;font-weight:700;padding:.95rem 1.6rem;border-radius:999px;border:0;cursor:pointer;font-size:1rem;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#ff7d22}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--orange);color:#ffb27a}
+/* reveal (only hidden when JS runs) */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.12s}.js .rv.d2{transition-delay:.24s}.js .rv.d3{transition-delay:.36s}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(20,22,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:2rem;padding:.85rem 0}
+.logo{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:1.25rem;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.logo i{width:26px;height:26px;background:var(--orange);display:inline-block;clip-path:polygon(0 100%,0 35%,50% 0,100% 35%,100% 100%,72% 100%,72% 62%,28% 62%,28% 100%);animation:logopulse 3.2s ease-in-out infinite}
+@keyframes logopulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86)}}
+.logo span{color:var(--orange)}
+.nav nav{display:flex;gap:1.6rem;margin-left:auto}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;position:relative;padding:.2rem 0}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .3s}
+.nav nav a:hover{color:var(--text)} .nav nav a:hover::after{width:100%}
+.nav .btn{padding:.6rem 1.2rem;font-size:.92rem}
+@media(max-width:820px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+/* hero */
+.hero{padding:3.2rem 0 4rem;position:relative;background:radial-gradient(900px 480px at 85% -10%,rgba(255,106,0,.16),transparent 60%),var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6vw,4.9rem);font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--orange)}
+.hero p.lead{color:var(--muted);font-size:1.13rem;max-width:34rem;margin:1.3rem 0 1.8rem}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap}
+.stats{display:flex;gap:2.4rem;margin-top:2.6rem;flex-wrap:wrap}
+.stat b{font-family:Archivo,Inter,sans-serif;font-size:2rem;font-weight:800;display:block;color:#fff}
+.stat b sup{color:var(--orange);font-size:1.1rem}
+.stat>span{color:var(--muted);font-size:.85rem}
+/* before/after */
+.ba{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 70px rgba(0,0,0,.55);touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{filter:saturate(1.15) contrast(1.05)}
+.ba .before-wrap{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos,55%)) 0 0)}
+.ba .before{filter:grayscale(.9) brightness(.66) contrast(.82) sepia(.35)}
+.ba .stains{position:absolute;inset:0;background:radial-gradient(220px 90px at 30% 82%,rgba(30,24,16,.55),transparent 70%),radial-gradient(160px 70px at 68% 90%,rgba(20,16,10,.5),transparent 70%),radial-gradient(120px 60px at 52% 74%,rgba(40,32,20,.45),transparent 70%)}
+.ba .tag{position:absolute;top:14px;z-index:4;font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:.18em;font-size:.75rem;padding:.42rem .8rem;border-radius:999px}
+.ba .tag.before-tag{left:14px;background:rgba(20,18,14,.85);color:#e8ddc9}
+.ba .tag.after-tag{right:14px;background:var(--orange);color:#1a0e02}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,55%);width:3px;background:#fff;z-index:5;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.6)}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:#14161a;display:grid;place-items:center;font-weight:900;font-size:1.05rem;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ba.hint .handle{animation:hintslide 2.2s ease-in-out 2}
+@keyframes hintslide{0%,100%{left:var(--pos,55%)}30%{left:calc(var(--pos,55%) - 9%)}65%{left:calc(var(--pos,55%) + 9%)}}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:6;cursor:ew-resize;margin:0}
+.ba-cap{color:var(--muted);font-size:.85rem;margin-top:.7rem}
+.ba-cap b{color:var(--text)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:2rem}}
+/* ticker */
+.ticker{background:var(--orange);color:#1a0e02;overflow:hidden;padding:.65rem 0;font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.ticker-track{display:flex;gap:3rem;width:max-content;animation:tick 26s linear infinite;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:5rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:900;text-transform:uppercase;margin:.6rem 0 .8rem}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.light{background:var(--paper);color:var(--dark)}
+.light .sec-head p{color:var(--darkmuted)}
+.sec-head p.eyebrow{color:var(--orange)}
+.light .sec-head p.eyebrow,.light p.eyebrow{color:var(--orange-d)}
+/* visualizer */
+.viz{display:grid;grid-template-columns:1.5fr 1fr;gap:2.4rem;align-items:start}
+.viz-stage{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;box-shadow:0 24px 55px rgba(20,16,8,.28)}
+.viz-stage img{width:100%;height:100%;object-fit:cover;transition:filter .7s}
+.viz-tint{position:absolute;inset:0;mix-blend-mode:multiply;transition:background .7s;pointer-events:none}
+.viz-flake{position:absolute;inset:0;pointer-events:none;opacity:.5;transition:opacity .5s;background-image:radial-gradient(rgba(255,255,255,.9) 1.2px,transparent 1.6px),radial-gradient(rgba(10,10,12,.85) 1.2px,transparent 1.6px),radial-gradient(rgba(255,160,80,.8) 1px,transparent 1.4px);background-size:26px 26px,34px 34px,44px 44px;background-position:0 0,12px 18px,24px 6px}
+.viz-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%);transform:translateX(-120%);animation:shine 5.5s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.viz-name{position:absolute;left:16px;bottom:16px;background:rgba(16,18,22,.88);color:#fff;padding:.7rem 1.05rem;border-radius:12px}
+.viz-name b{font-family:Archivo,Inter,sans-serif;font-size:1.15rem;display:block}
+.viz-name span{color:#ffb27a;font-weight:700;font-size:.9rem}
+.swatches{display:grid;gap:.8rem}
+.swatch{display:flex;align-items:center;gap:1rem;text-align:left;background:#fff;border:2px solid var(--line-d);border-radius:14px;padding:.8rem 1rem;cursor:pointer;font:inherit;transition:border-color .25s,transform .25s}
+.swatch:hover{transform:translateX(5px)}
+.swatch[aria-pressed=true]{border-color:var(--orange-d);box-shadow:0 10px 26px rgba(199,78,0,.18)}
+.swatch .chip{width:52px;height:52px;border-radius:10px;flex:none;position:relative;overflow:hidden}
+.swatch .chip::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.95) 1.3px,transparent 1.7px),radial-gradient(rgba(0,0,0,.8) 1.3px,transparent 1.7px);background-size:13px 13px,17px 17px;background-position:0 0,6px 8px}
+.swatch b{font-family:Archivo,Inter,sans-serif;font-size:1.05rem;display:block}
+.swatch small{color:var(--darkmuted)}
+.swatch .price{margin-left:auto;font-weight:800;color:var(--orange-d);white-space:nowrap}
+.viz-note{color:var(--darkmuted);font-size:.88rem;margin-top:1rem}
+@media(max-width:900px){.viz{grid-template-columns:1fr}}
+/* process */
+.process{position:relative}
+.progress-rail{height:5px;background:var(--line);border-radius:99px;margin-bottom:2.4rem;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffb27a);border-radius:99px;transition:width .15s linear}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.step{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,border-color .35s}
+.step:hover{transform:translateY(-8px);border-color:rgba(255,106,0,.55)}
+.step .ph{aspect-ratio:4/3;overflow:hidden}
+.step img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.step:hover img{transform:scale(1.09)}
+.step .body{padding:1.2rem 1.25rem 1.4rem}
+.step .num{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:2.1rem;color:transparent;-webkit-text-stroke:1.6px var(--orange);line-height:1}
+.step h3{font-size:1.25rem;margin:.45rem 0 .4rem;text-transform:uppercase}
+.step p{color:var(--muted);font-size:.94rem}
+.step .when{display:inline-block;margin-top:.8rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffb27a;border:1px solid rgba(255,106,0,.45);padding:.3rem .65rem;border-radius:999px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4rem;align-items:start}
+.calc-card{background:#fff;border:1px solid var(--line-d);border-radius:var(--r);padding:1.8rem;box-shadow:0 20px 45px rgba(20,16,8,.12)}
+.calc-card h3{font-size:1.15rem;text-transform:uppercase;margin-bottom:1rem}
+.presets{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.preset{font:inherit;font-weight:700;border:2px solid var(--line-d);background:var(--paper);border-radius:12px;padding:.7rem 1.05rem;cursor:pointer;transition:all .25s}
+.preset small{display:block;font-weight:600;color:var(--darkmuted);font-size:.78rem}
+.preset[aria-pressed=true]{border-color:var(--orange-d);background:#fff3e8;transform:translateY(-2px)}
+input[type=range].big{width:100%;appearance:none;-webkit-appearance:none;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--fill,30%),#ddd5c6 var(--fill,30%));outline-offset:4px}
+input[type=range].big::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#17191d;border:4px solid var(--orange);cursor:grab;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+input[type=range].big::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#17191d;border:4px solid var(--orange);cursor:grab}
+.sqft-row{display:flex;justify-content:space-between;align-items:baseline;margin:.7rem 0 1.6rem}
+.sqft-row b{font-family:Archivo,Inter,sans-serif;font-size:1.7rem}
+.sqft-row span{color:var(--darkmuted);font-weight:600}
+.toggle{display:flex;align-items:center;gap:.8rem;font-weight:600;cursor:pointer;padding:.9rem 0;border-top:1px dashed var(--line-d)}
+.toggle input{width:22px;height:22px;accent-color:var(--orange-d)}
+.quote{background:var(--ink);color:var(--text);border-radius:var(--r);padding:2rem;position:sticky;top:96px;overflow:hidden}
+.quote::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 90% -20%,rgba(255,106,0,.35),transparent 65%)}
+.quote>*{position:relative}
+.quote .lab{letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#ffb27a}
+.quote .range{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:clamp(2rem,4.5vw,2.9rem);margin:.5rem 0 .3rem;color:#fff}
+.quote p{color:var(--muted);font-size:.94rem}
+.quote ul{list-style:none;margin:1.2rem 0;display:grid;gap:.55rem;color:var(--muted);font-size:.95rem}
+.quote li::before{content:"✓ ";color:var(--orange);font-weight:900}
+.quote .btn{width:100%;justify-content:center}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.quote{position:static}}
+/* specs */
+.spec-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:3rem;align-items:center}
+.spec-photo{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/5}
+.spec-photo img{width:100%;height:100%;object-fit:cover;animation:slowzoom 14s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+.spec-photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(16,18,22,.88);color:#fff;border-radius:12px;padding:.85rem 1rem;font-size:.92rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.95rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
+th.hl,td.hl{color:#ffb27a;font-weight:700}
+td{color:var(--muted)} td:first-child{color:var(--text);font-weight:600}
+.bar{height:7px;background:rgba(236,233,226,.14);border-radius:99px;margin-top:.45rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar.grey i{background:#8a8f98}
+.in .bar i{width:var(--w)}
+@media(max-width:900px){.spec-grid{grid-template-columns:1fr}.spec-photo{aspect-ratio:16/10}}
+/* booking + faq */
+.book-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.4rem}
+.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:.92rem}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{font:inherit;padding:.85rem 1rem;border:2px solid var(--line-d);border-radius:12px;background:#fff;color:var(--dark);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,106,0,.4);border-color:var(--orange-d)}
+.form-msg{grid-column:1/-1;font-weight:700;display:none;padding:1rem 1.1rem;border-radius:12px;background:#e9f7ee;color:#14532d;border:1px solid #9fd8ae}
+.form-msg.show{display:block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.faq-item{border:1px solid var(--line-d);border-radius:14px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;background:none;border:0;font:inherit;font-weight:700;padding:1.05rem 1.2rem;cursor:pointer;color:var(--dark)}
+.faq-q .plus{font-family:Archivo,Inter,sans-serif;font-size:1.4rem;color:var(--orange-d);transition:transform .35s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.faq-a p{padding:0 1.2rem 1.15rem;color:var(--darkmuted)}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:2.6rem 0 3rem;color:var(--muted);font-size:.92rem}
+.foot{display:flex;gap:2rem;flex-wrap:wrap;justify-content:space-between}
+footer b{color:var(--text)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Hardcoat Garage Floors home"><i aria-hidden="true"></i>HARD<span>COAT</span></a>
+    <nav aria-label="Sections">
+      <a href="#visualizer">Visualizer</a><a href="#process">Process</a><a href="#quote">Quote</a><a href="#specs">Durability</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#book">Get my quote</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO : quote/visualizer-first, before-after is the hero device -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rv">Epoxy garage floor coating</p>
+      <h1 class="rv d1">Your garage floor, <em>armour-plated.</em></h1>
+      <p class="lead rv d2">Drag the handle. That dull, oil-stained slab on the left becomes a sealed, flake-finished floor you can hose clean — ground, repaired and coated in about two days.</p>
+      <div class="hero-ctas rv d3">
+        <a class="btn" href="#quote">Price my garage →</a>
+        <a class="btn ghost" href="#visualizer">Try the finishes</a>
+      </div>
+      <div class="stats rv d3">
+        <div class="stat"><b><span data-count="15">15</span><sup>yrs</sup></b><span>typical coating life*</span></div>
+        <div class="stat"><b><span data-count="2">2</span><sup>days</sup></b><span>grind to walk-on*</span></div>
+        <div class="stat"><b><span data-count="4">4</span><sup>×</sup></b><span>thicker than floor paint*</span></div>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="ba hint" id="ba" style="--pos:55%">
+        <img class="after" src="https://images.pexels.com/photos/10198873/pexels-photo-10198873.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Garage with a glossy dark coated floor and a blue sports car" fetchpriority="high">
+        <div class="before-wrap" aria-hidden="true">
+          <img class="before" src="https://images.pexels.com/photos/10198873/pexels-photo-10198873.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+          <div class="stains"></div>
+        </div>
+        <span class="tag before-tag">BEFORE</span>
+        <span class="tag after-tag">AFTER</span>
+        <div class="handle" aria-hidden="true"><div class="knob">⇔</div></div>
+        <input type="range" id="baRange" min="4" max="96" value="55" aria-label="Before and after comparison slider. Left side is the dull stained concrete, right side is the coated floor.">
+      </div>
+      <p class="ba-cap"><b>Drag to compare.</b> Illustrative before/after treatment on a stock photo — the left side shows the dull, stained look of bare concrete; the right is the sealed coated finish.</p>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+  <span>Diamond-ground prep</span><span>•</span><span>Full-flake finish</span><span>•</span><span>Hot-tyre resistant</span><span>•</span><span>Oil wipes off</span><span>•</span><span>Walk on in 24 hrs*</span><span>•</span><span>Anti-slip texture</span><span>•</span>
+</div></div>
+
+<!-- VISUALIZER -->
+<section class="light" id="visualizer">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Finish visualizer</p>
+      <h2>Pick a flake. Watch the floor change.</h2>
+      <p>Five full-flake blends over a real coated-floor photo. Tap a swatch — the tint, the name and your quote all update together.</p>
+    </div>
+    <div class="viz">
+      <figure class="viz-stage rv">
+        <img id="vizImg" src="https://images.pexels.com/photos/36230779/pexels-photo-36230779.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Large glossy coated concrete floor reflecting overhead lights" loading="lazy">
+        <div class="viz-tint" id="vizTint"></div>
+        <div class="viz-flake" id="vizFlake"></div>
+        <div class="viz-shine" aria-hidden="true"></div>
+        <figcaption class="viz-name"><b id="vizName">Graphite Flake</b><span id="vizPrice">$6.50 / sq ft installed*</span></figcaption>
+      </figure>
+      <div class="rv d1">
+        <div class="swatches" id="swatches" role="group" aria-label="Flake finish choices"></div>
+        <p class="viz-note">Illustrative colour treatment over a stock photo — real flake samples are shown at the measure-up visit, because screens lie and samples don't.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">How it goes down</p>
+      <h2>Four steps. No shortcuts in step one.</h2>
+      <p>Coatings fail when prep is skipped. Ours starts with a diamond grinder, not a mop and a hope.</p>
+    </div>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="procFill"></div></div>
+    <div class="steps">
+      <article class="step rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/21326314/pexels-photo-21326314.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Angle grinder throwing sparks in a workshop" loading="lazy"></div>
+        <div class="body"><div class="num">01</div><h3>Grind</h3><p>Diamond-grinding strips old paint and opens the concrete pores so the coating bites in instead of sitting on top.</p><span class="when">Day 1 · morning</span></div>
+      </article>
+      <article class="step rv d1">
+        <div class="ph"><img src="https://images.pexels.com/photos/40114906/pexels-photo-40114906.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Hand working wet cement into a repair" loading="lazy"></div>
+        <div class="body"><div class="num">02</div><h3>Repair</h3><p>Cracks, spalls and oil-soaked patches are cut out and filled flush. A coating can only be as sound as the slab under it.</p><span class="when">Day 1 · midday</span></div>
+      </article>
+      <article class="step rv d2">
+        <div class="ph"><img src="https://images.pexels.com/photos/37556460/pexels-photo-37556460.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Worker holding a long-handled coating roller" loading="lazy"></div>
+        <div class="body"><div class="num">03</div><h3>Coat</h3><p>Base coat rolled wall to wall, flake broadcast to full coverage, then a clear topcoat seals the texture in.</p><span class="when">Day 1 · afternoon</span></div>
+      </article>
+      <article class="step rv d3">
+        <div class="ph"><img src="https://images.pexels.com/photos/36230779/pexels-photo-36230779.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Finished glossy coated floor reflecting the lights" loading="lazy"></div>
+        <div class="body"><div class="num">04</div><h3>Cure</h3><p>Walk on it the next day, park on it once fully cured. The gloss you see here is the finish doing its job.</p><span class="when">Day 2 · walk-on*</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="light" id="quote">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Square-foot quote</p>
+      <h2>Price it before anyone visits.</h2>
+      <p>Pick your garage size, slide to your square footage, choose the finish you just visualised. The range updates live.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-card rv">
+        <h3>1 · Garage size</h3>
+        <div class="presets" id="presets" role="group" aria-label="Garage size presets">
+          <button type="button" class="preset" data-sqft="240" aria-pressed="false">1-car<small>≈ 240 sq ft</small></button>
+          <button type="button" class="preset" data-sqft="440" aria-pressed="true">2-car<small>≈ 440 sq ft</small></button>
+          <button type="button" class="preset" data-sqft="660" aria-pressed="false">3-car<small>≈ 660 sq ft</small></button>
+          <button type="button" class="preset" data-sqft="900" aria-pressed="false">Workshop<small>≈ 900 sq ft</small></button>
+        </div>
+        <h3>2 · Exact area</h3>
+        <input type="range" class="big" id="sqft" min="120" max="1200" step="10" value="440" aria-label="Garage area in square feet">
+        <div class="sqft-row"><b><span id="sqftOut">440</span> sq ft</b><span id="finishOut">Graphite Flake · $6.50/sq ft*</span></div>
+        <label class="toggle"><input type="checkbox" id="repair"> Slab needs crack &amp; patch repair <span style="color:var(--darkmuted);font-weight:600">(+$0.90/sq ft*)</span></label>
+        <label class="toggle"><input type="checkbox" id="stem"> Coat the stem walls / step edge too <span style="color:var(--darkmuted);font-weight:600">(+$180 flat*)</span></label>
+      </div>
+      <aside class="quote rv d1" aria-live="polite">
+        <p class="lab">Illustrative installed range*</p>
+        <p class="range" id="quoteRange">$2,574 – $3,146</p>
+        <p id="quoteDetail">440 sq ft · Graphite Flake · grind, repair allowance, base + flake + topcoat.</p>
+        <ul>
+          <li>Diamond-ground prep included</li>
+          <li>Full-flake broadcast, clear topcoat</li>
+          <li>Anti-slip texture as standard</li>
+          <li>Final price confirmed after measure-up</li>
+        </ul>
+        <a class="btn" href="#book">Book a measure-up →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- DURABILITY -->
+<section id="specs">
+  <div class="wrap spec-grid">
+    <figure class="spec-photo rv">
+      <img src="https://images.pexels.com/photos/4489717/pexels-photo-4489717.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Mechanic working under a lifted car in a bright garage" loading="lazy">
+      <figcaption>A working garage is the test: jacks, dropped tools, hot tyres, oil. The floor either shrugs it off or shows it forever.</figcaption>
+    </figure>
+    <div class="rv d1">
+      <p class="eyebrow">Durability, honestly</p>
+      <h2 class="disp" style="font-size:clamp(2rem,4vw,3rem);font-weight:900;text-transform:uppercase;margin:.6rem 0 1.4rem">Epoxy system vs. floor paint</h2>
+      <table>
+        <thead><tr><th scope="col">What matters</th><th scope="col" class="hl">Hardcoat epoxy*</th><th scope="col">DIY floor paint*</th></tr></thead>
+        <tbody>
+          <tr><td>Service life</td><td class="hl">10–15 yrs<div class="bar" style="--w:92%"><i></i></div></td><td>1–3 yrs<div class="bar grey" style="--w:20%"><i></i></div></td></tr>
+          <tr><td>Hot-tyre pickup</td><td class="hl">Resistant<div class="bar" style="--w:88%"><i></i></div></td><td>Common<div class="bar grey" style="--w:30%"><i></i></div></td></tr>
+          <tr><td>Oil &amp; chemical stains</td><td class="hl">Wipes off sealed surface<div class="bar" style="--w:90%"><i></i></div></td><td>Soaks in, marks stay<div class="bar grey" style="--w:35%"><i></i></div></td></tr>
+          <tr><td>Prep it demands</td><td class="hl">Diamond grind (we do it)</td><td>Etch &amp; pray (you do it)</td></tr>
+          <tr><td>Cost per year of life</td><td class="hl">Lower over time<div class="bar" style="--w:85%"><i></i></div></td><td>Cheap now, repaint often<div class="bar grey" style="--w:40%"><i></i></div></td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:1rem">*Typical published ranges for professionally installed epoxy systems vs. single-part floor paints. Your slab's moisture and condition decide the real number — that's what the measure-up is for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING + FAQ -->
+<section class="light" id="book">
+  <div class="wrap book-grid">
+    <div class="rv">
+      <p class="eyebrow">Book a measure-up</p>
+      <h2 class="disp" style="font-size:clamp(2rem,4vw,3rem);font-weight:900;text-transform:uppercase;margin:.6rem 0 .8rem">Thirty minutes. Exact price.</h2>
+      <p style="color:var(--darkmuted);margin-bottom:1.8rem">We measure, moisture-test the slab, and leave a fixed quote with real flake samples. No pressure, no obligation.</p>
+      <form id="bookForm" novalidate>
+        <div class="field"><label for="fName">Your name</label><input type="text" id="fName" required autocomplete="name" placeholder="Jordan Miller"></div>
+        <div class="field"><label for="fPhone">Phone</label><input type="tel" id="fPhone" required autocomplete="tel" placeholder="(555) 010-2030"></div>
+        <div class="field"><label for="fEmail">Email</label><input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="fDate">Preferred date</label><input type="date" id="fDate"></div>
+        <div class="field"><label for="fFinish">Finish you're eyeing</label>
+          <select id="fFinish"></select></div>
+        <div class="field"><label for="fSize">Garage size</label>
+          <select id="fSize"><option>1-car</option><option selected>2-car</option><option>3-car</option><option>Workshop / other</option></select></div>
+        <div class="field full"><label for="fNotes">Anything about the slab we should know?</label>
+          <textarea id="fNotes" rows="3" placeholder="Cracks by the door, old paint peeling, oil stains under the truck…"></textarea></div>
+        <p class="form-msg" id="formMsg" role="status"></p>
+        <div class="field full"><button class="btn" type="submit" style="justify-content:center">Request my measure-up →</button></div>
+      </form>
+    </div>
+    <div class="rv d1" id="faq">
+      <p class="eyebrow">Straight answers</p>
+      <h2 class="disp" style="font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:900;text-transform:uppercase;margin:.6rem 0 1.6rem">Before you ask</h2>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">How long until I can park on it?<span class="plus">+</span></button><div class="faq-a"><p>Typically walk-on in about 24 hours and vehicles after full cure — often around 72 hours depending on temperature and the system used. We confirm exact timings for your slab at booking.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Is a glossy floor slippery when wet?<span class="plus">+</span></button><div class="faq-a"><p>Full-flake texture plus an anti-slip additive in the topcoat gives real grip — it's the reason flake finishes are the garage standard, not a smooth showroom gloss.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">What if my concrete is cracked or stained?<span class="plus">+</span></button><div class="faq-a"><p>That's most garages. Grinding removes surface contamination, cracks are routed and filled, and oil-soaked spots are treated before coating. Severe moisture is the one deal-breaker — we test for it first.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Why not just use a DIY epoxy kit?<span class="plus">+</span></button><div class="faq-a"><p>Kit coatings are thinner, water-based, and go over etched — not ground — concrete. They look great for a season, then hot tyres lift them. The difference is prep and film thickness, which is most of what you're paying for.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">How do I clean it?<span class="plus">+</span></button><div class="faq-a"><p>Sweep or blow out the grit, then mop with warm water and a little mild detergent. Oil and road salt sit on the sealed surface instead of soaking in, so they wipe straight off.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>HARDCOAT Garage Floors</b><br>Epoxy &amp; flake floor coating — visualise it, price it, book it.</div>
+    <div>*Illustrative figures for concept purposes; final pricing after an on-site measure-up.<br>Photography: Pexels (licensed stock).</div>
+    <div><b>Website concept by Lodixo</b></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ticker: duplicate for seamless loop */
+var tick=document.getElementById("ticker"); tick.innerHTML+=tick.innerHTML;
+
+/* finishes — single source of truth for visualizer, calculator, form */
+var FINISHES=[
+ {id:"graphite",name:"Graphite Flake",desc:"Charcoal, slate & white — hides everything",rate:6.50,tint:"rgba(38,42,52,.55)",chip:"#3a3f4a",filter:"brightness(.82) saturate(.7)"},
+ {id:"granite",name:"Granite Grey",desc:"The classic light-grey garage look",rate:6.20,tint:"rgba(120,128,140,.38)",chip:"#9aa1ab",filter:"brightness(1) saturate(.55)"},
+ {id:"sandstone",name:"Sandstone",desc:"Warm tan & cream, brightens dark garages",rate:6.80,tint:"rgba(196,154,96,.42)",chip:"#c8a06a",filter:"brightness(1.02) sepia(.35) saturate(.9)"},
+ {id:"midnight",name:"Midnight Blue",desc:"Deep navy with silver flake sparkle",rate:7.10,tint:"rgba(24,44,96,.52)",chip:"#22365e",filter:"brightness(.8) saturate(1.1) hue-rotate(8deg)"},
+ {id:"terracotta",name:"Terracotta Blend",desc:"Rust, clay & stone — workshop warmth",rate:7.10,tint:"rgba(160,74,44,.45)",chip:"#a85a38",filter:"brightness(.92) sepia(.45) saturate(1.15)"}
+];
+var finish=FINISHES[0];
+
+/* visualizer */
+var sw=document.getElementById("swatches"), vizImg=document.getElementById("vizImg"),
+    vizTint=document.getElementById("vizTint"), vizName=document.getElementById("vizName"),
+    vizPrice=document.getElementById("vizPrice"), fFinish=document.getElementById("fFinish");
+FINISHES.forEach(function(f,i){
+  var b=document.createElement("button"); b.type="button"; b.className="swatch";
+  b.setAttribute("aria-pressed", i===0 ? "true":"false"); b.dataset.id=f.id;
+  b.innerHTML='<span class="chip" style="background:'+f.chip+'"></span><span><b>'+f.name+'</b><small>'+f.desc+'</small></span><span class="price">$'+f.rate.toFixed(2)+'/sq ft*</span>';
+  b.addEventListener("click",function(){setFinish(f);});
+  sw.appendChild(b);
+  var o=document.createElement("option"); o.value=f.id; o.textContent=f.name; fFinish.appendChild(o);
+});
+function setFinish(f){
+  finish=f;
+  sw.querySelectorAll(".swatch").forEach(function(el){el.setAttribute("aria-pressed", el.dataset.id===f.id ? "true":"false");});
+  vizTint.style.background=f.tint; vizImg.style.filter=f.filter;
+  vizName.textContent=f.name; vizPrice.textContent="$"+f.rate.toFixed(2)+" / sq ft installed*";
+  fFinish.value=f.id; updateQuote(true);
+}
+fFinish.addEventListener("change",function(){
+  var f=FINISHES.filter(function(x){return x.id===fFinish.value;})[0]; if(f) setFinish(f);
+});
+
+/* before/after drag */
+var ba=document.getElementById("ba"), baRange=document.getElementById("baRange");
+function setBA(v){ ba.style.setProperty("--pos", v+"%"); baRange.value=v; }
+baRange.addEventListener("input",function(){ ba.classList.remove("hint"); setBA(+baRange.value); });
+function baFromEvent(e){ var r=ba.getBoundingClientRect(); var x=(e.touches?e.touches[0].clientX:e.clientX); setBA(Math.min(96,Math.max(4,(x-r.left)/r.width*100))); }
+var dragging=false;
+ba.addEventListener("pointerdown",function(e){dragging=true;ba.classList.remove("hint");baFromEvent(e);});
+window.addEventListener("pointermove",function(e){if(dragging)baFromEvent(e);});
+window.addEventListener("pointerup",function(){dragging=false;});
+
+/* calculator */
+var sqft=document.getElementById("sqft"), sqftOut=document.getElementById("sqftOut"),
+    finishOut=document.getElementById("finishOut"), rangeEl=document.getElementById("quoteRange"),
+    detailEl=document.getElementById("quoteDetail"), repair=document.getElementById("repair"),
+    stem=document.getElementById("stem"), presets=document.getElementById("presets");
+var shownLow=0, shownHigh=0, animId=null;
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function tweenQuote(low,high){
+  if(reduced){shownLow=low;shownHigh=high;rangeEl.textContent=money(low)+" – "+money(high);return;}
+  var fromL=shownLow, fromH=shownHigh, t0=performance.now();
+  if(animId) cancelAnimationFrame(animId);
+  function frame(t){ var p=Math.min(1,(t-t0)/650), e=1-Math.pow(1-p,3);
+    shownLow=fromL+(low-fromL)*e; shownHigh=fromH+(high-fromH)*e;
+    rangeEl.textContent=money(shownLow)+" – "+money(shownHigh);
+    if(p<1) animId=requestAnimationFrame(frame); }
+  animId=requestAnimationFrame(frame);
+}
+function updateQuote(animate){
+  var area=+sqft.value;
+  sqft.style.setProperty("--fill", ((area-120)/(1200-120)*100)+"%");
+  sqftOut.textContent=area.toLocaleString("en-US");
+  finishOut.textContent=finish.name+" · $"+finish.rate.toFixed(2)+"/sq ft*";
+  var per=finish.rate+(repair.checked?0.90:0);
+  var mid=area*per+(stem.checked?180:0);
+  tweenQuote(mid*0.90, mid*1.10);
+  detailEl.textContent=area.toLocaleString("en-US")+" sq ft · "+finish.name+(repair.checked?" · incl. crack & patch repair":"")+(stem.checked?" · incl. stem walls":"")+" · grind, base + flake + topcoat.";
+}
+sqft.addEventListener("input",function(){
+  presets.querySelectorAll(".preset").forEach(function(p){p.setAttribute("aria-pressed", +p.dataset.sqft===+sqft.value ? "true":"false");});
+  updateQuote(true);
+});
+presets.querySelectorAll(".preset").forEach(function(p){
+  p.addEventListener("click",function(){
+    presets.querySelectorAll(".preset").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    p.setAttribute("aria-pressed","true"); sqft.value=p.dataset.sqft; updateQuote(true);
+  });
+});
+repair.addEventListener("change",function(){updateQuote(true);});
+stem.addEventListener("change",function(){updateQuote(true);});
+
+/* reveal + counters + spec bars */
+function countUp(el){
+  var target=+el.dataset.count; if(reduced){el.textContent=target;return;}
+  var t0=performance.now();
+  function f(t){var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+}
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting) return;
+    en.target.classList.add("in");
+    en.target.querySelectorAll("[data-count]").forEach(countUp);
+    io.unobserve(en.target);
+  });
+},{threshold:.18});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+/* safety: never leave content stuck hidden if IO misfires */
+function rvCheck(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.96&&r.bottom>0){el.classList.add("in");el.querySelectorAll("[data-count]").forEach(countUp);}});}
+window.addEventListener("scroll",rvCheck,{passive:true});window.addEventListener("load",rvCheck);setTimeout(rvCheck,600);setTimeout(rvCheck,1800);
+
+/* process progress line follows scroll through the section */
+var proc=document.getElementById("process"), fill=document.getElementById("procFill");
+function procProgress(){
+  var r=proc.getBoundingClientRect(), vh=window.innerHeight;
+  var p=Math.min(1,Math.max(0,(vh-r.top)/(r.height+vh*0.4)));
+  fill.style.width=(p*100)+"%";
+}
+window.addEventListener("scroll",procProgress,{passive:true}); procProgress();
+
+/* FAQ accordion */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q=item.querySelector(".faq-q"), a=item.querySelector(".faq-a");
+  q.addEventListener("click",function(){
+    var open=item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(o){
+      o.classList.remove("open"); o.querySelector(".faq-a").style.maxHeight="0";
+      o.querySelector(".faq-q").setAttribute("aria-expanded","false");
+    });
+    if(!open){ item.classList.add("open"); a.style.maxHeight=a.scrollHeight+"px"; q.setAttribute("aria-expanded","true"); }
+  });
+});
+
+/* booking form (concept: validates + confirms, sends nothing) */
+document.getElementById("bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("fName").value.trim(),
+      phone=document.getElementById("fPhone").value.trim(),
+      msg=document.getElementById("formMsg");
+  if(!name||!phone){
+    msg.textContent="Add your name and a phone number and we'll take it from there.";
+    msg.style.background="#fdecec"; msg.style.color="#7a1d1d"; msg.style.borderColor="#f0b4b4";
+  }else{
+    msg.textContent="Thanks, "+name.split(" ")[0]+" — your "+finish.name+" measure-up request is in. (Concept site: nothing was actually sent.)";
+    msg.style.background="#e9f7ee"; msg.style.color="#14532d"; msg.style.borderColor="#9fd8ae";
+  }
+  msg.classList.add("show");
+});
+
+/* init */
+vizTint.style.background=finish.tint; vizImg.style.filter=finish.filter;
+updateQuote(false);
+})();
+</script>
+</body>
+</html>

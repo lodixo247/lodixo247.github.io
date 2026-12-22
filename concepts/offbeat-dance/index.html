@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offbeat Dance Co. — Class Timetable, Styles &amp; Free First Class</title>
+<meta name="description" content="Offbeat Dance Co. concept website: a timetable-first dance studio. Ballet, hip-hop, salsa, contemporary and breaking — first class free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171221; --ink2:#221836; --cream:#fff6ec; --paper:#fffaf2;
+  --coral:#ff5c39; --lime:#c8f04e; --violet:#7b5cff; --pink:#ff4d8d;
+  --mut:#4a4258; --line:#e5d9c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:"Space Grotesk",system-ui,sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+h1,h2,.anton{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--lime);color:var(--ink);font-weight:700;
+  padding:1rem 1.7rem;border-radius:999px;text-decoration:none;border:2px solid var(--lime);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
+.btn.ghost:hover{background:var(--cream);color:var(--ink)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:.85rem 4vw;background:rgba(23,18,33,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,246,236,.14)}
+.logo{font-family:"Anton";font-size:1.35rem;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.logo em{font-style:normal;color:var(--lime)}
+nav .links{display:flex;gap:1.8rem;font-weight:600;font-size:.95rem}
+nav .links a{text-decoration:none;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-5px;height:3px;width:0;background:var(--coral);transition:width .3s}
+nav .links a:hover::after{width:100%}
+nav .cta{white-space:nowrap;background:var(--coral);color:var(--ink);padding:.55rem 1.15rem;border-radius:999px;font-weight:700;text-decoration:none}
+@media(max-width:760px){nav .links{display:none}.logo{font-size:1.05rem}nav .cta{padding:.5rem .9rem;font-size:.9rem}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(23,18,33,.88) 8%,rgba(23,18,33,.45) 52%,rgba(23,18,33,.12)),linear-gradient(transparent 55%,rgba(23,18,33,.9))}
+.hero-in{position:relative;z-index:2;padding:9rem 0 4.5rem;width:min(1240px,92vw);margin-inline:auto}
+.beat{display:flex;gap:.55rem;align-items:center;margin-bottom:1.2rem}
+.beat i{width:13px;height:13px;border-radius:50%;background:var(--lime);animation:beat .5s infinite alternate ease-in-out}
+.beat i:nth-child(2){background:var(--coral);animation-delay:.125s}
+.beat i:nth-child(3){background:var(--pink);animation-delay:.25s}
+.beat i:nth-child(4){background:var(--violet);animation-delay:.375s}
+.beat span{margin-left:.7rem;font-weight:700;letter-spacing:.24em;font-size:.78rem;text-transform:uppercase}
+@keyframes beat{from{transform:scale(.55);opacity:.55}to{transform:scale(1.25);opacity:1}}
+.hero h1{font-size:clamp(3.4rem,11.5vw,9.5rem);line-height:.92}
+.hero h1 .out{color:transparent;-webkit-text-stroke:3px var(--cream)}
+.hero h1 .hot{color:var(--coral)}
+.hero p.lede{max-width:34rem;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.55;margin:1.6rem 0 2.2rem;color:#f3e9dc}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.hero-note{font-size:.9rem;color:#e8dccb}
+.hero-note b{color:var(--lime)}
+.scroll-cue{position:absolute;right:4vw;bottom:2.2rem;z-index:2;writing-mode:vertical-rl;letter-spacing:.3em;
+  font-size:.72rem;font-weight:700;text-transform:uppercase;animation:cue 1.6s infinite ease-in-out}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@media(max-width:760px){.scroll-cue{display:none}.hero h1 .out{-webkit-text-stroke-width:2px}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--lime);color:var(--ink);transform:rotate(-1.4deg) scale(1.03);overflow:hidden;
+  padding:.85rem 0;border-block:3px solid var(--ink);position:relative;z-index:3;margin-top:-1.2rem}
+.marquee .track{display:flex;gap:2.6rem;width:max-content;animation:slide 22s linear infinite;
+  font-family:"Anton";text-transform:uppercase;font-size:1.5rem;white-space:nowrap}
+.marquee .track span{display:flex;gap:2.6rem;align-items:center}
+.marquee .dot{color:var(--coral)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:6.5rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,4.8rem);line-height:.95}
+.sec-head p{max-width:26rem;line-height:1.6}
+
+/* ---------- timetable ---------- */
+#timetable{background:var(--paper);color:var(--ink)}
+#timetable .eyebrow{color:#b23a1d}
+#timetable .sec-head p{color:var(--mut)}
+.day-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.day-tabs button{font:inherit;font-weight:700;font-size:1rem;padding:.8rem 1.35rem;border-radius:999px;cursor:pointer;
+  border:2px solid var(--ink);background:transparent;color:var(--ink);transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.day-tabs button:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.day-tabs button[aria-selected="true"]{background:var(--ink);color:var(--lime);transform:rotate(-1.5deg) scale(1.05)}
+.filters{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.filter-group{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.filter-group .flabel{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-right:.3rem}
+.chip{font:inherit;font-size:.88rem;font-weight:600;padding:.45rem .95rem;border-radius:999px;cursor:pointer;
+  border:2px solid var(--line);background:#fff;color:var(--ink);transition:all .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.tt-grid{display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start}
+.count{font-weight:700;margin-bottom:.9rem}
+.count b{color:#b23a1d}
+ul.rows{list-style:none;border-top:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:74px 1fr auto auto 76px auto;gap:1.1rem;align-items:center;
+  padding:1.05rem .8rem;border-bottom:1px solid var(--line);cursor:pointer;position:relative;
+  transition:background .2s,transform .2s}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime);transition:width .25s}
+.row:hover{background:#fff;transform:translateX(6px)}
+.row:hover::before,.row.selected::before{width:7px}
+.row.selected{background:#fff;box-shadow:0 10px 30px rgba(23,18,33,.12)}
+.row .time{font-family:"Anton";font-size:1.3rem}
+.row .cname{font-weight:700;font-size:1.08rem;line-height:1.25}
+.row .cname small{display:block;font-weight:500;color:var(--mut);font-size:.86rem;margin-top:.15rem}
+.tag{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.32rem .7rem;border-radius:999px;color:var(--ink)}
+.t-ballet{background:#ffd6e7}.t-hiphop{background:var(--lime)}.t-salsa{background:#ffc46b}
+.t-contemporary{background:#cfc2ff}.t-breaking{background:#9be7ff}
+.row .level{font-size:.92rem;color:var(--mut);font-weight:600}
+.row .spots{font-size:.88rem;font-weight:700;color:#b23a1d}
+.row .book{font-weight:700;background:var(--ink);color:var(--cream);padding:.55rem 1.1rem;border-radius:999px;transition:all .2s}
+.row:hover .book,.row.selected .book{background:var(--coral);color:var(--ink)}
+.row.pop{animation:pop .45s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) rotate(.6deg)}to{opacity:1;transform:none}}
+.empty{display:none;padding:2.4rem;text-align:center;font-weight:600;color:var(--mut);border:2px dashed var(--line);border-radius:18px}
+.panel{position:sticky;top:6rem;background:var(--ink);color:var(--cream);border-radius:24px;padding:1.9rem;
+  box-shadow:0 24px 50px rgba(23,18,33,.28);overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0 0 auto;height:8px;
+  background:repeating-linear-gradient(90deg,var(--lime) 0 34px,var(--coral) 34px 68px,var(--pink) 68px 102px,var(--violet) 102px 136px)}
+.panel .eyebrow{color:var(--lime)}
+.panel h3{font-family:"Anton";text-transform:uppercase;font-size:1.9rem;line-height:1.05;margin:.7rem 0 .4rem}
+.panel .meta{color:#e8dccb;line-height:1.7;font-size:.98rem}
+.panel .meta b{color:var(--cream)}
+.panel .free{display:inline-block;background:var(--lime);color:var(--ink);font-weight:700;border-radius:999px;
+  padding:.3rem .85rem;margin:1rem 0;font-size:.88rem;animation:beat .5s infinite alternate ease-in-out}
+.panel .btn{width:100%;justify-content:center}
+.panel .fine{font-size:.82rem;color:#cdbfa9;margin-top:.9rem;line-height:1.5}
+.panel.flash{animation:flash .55s ease}
+@keyframes flash{0%{transform:scale(1)}35%{transform:scale(1.035) rotate(-.7deg)}100%{transform:scale(1)}}
+@media(max-width:980px){.tt-grid{grid-template-columns:1fr}.panel{position:static}}
+@media(max-width:640px){
+  .row{grid-template-columns:58px 1fr auto;gap:.7rem;padding:.95rem .4rem}
+  .row .time{font-size:1.05rem}.row .level,.row .spots{display:none}
+  .row .book{grid-column:3;padding:.45rem .9rem}
+  .day-tabs button{padding:.65rem .95rem;font-size:.92rem}
+}
+
+/* ---------- styles accordion ---------- */
+#styles{background:var(--ink)}
+#styles .eyebrow{color:var(--coral)}
+#styles .sec-head p{color:#e8dccb}
+.acc{display:flex;gap:.7rem;height:560px}
+.strip{position:relative;flex:1;border-radius:22px;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;
+  transition:flex 0.7s cubic-bezier(.65,0,.25,1);min-width:0;background:var(--ink2)}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.72);
+  transition:transform .8s cubic-bezier(.65,0,.25,1),filter .5s}
+.strip.open{flex:3.4}
+.strip.open img{transform:scale(1.06);filter:saturate(1.05) brightness(.92)}
+.strip .veil{position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(23,18,33,.92))}
+.strip .s-in{position:absolute;inset:auto 0 0;padding:1.6rem;color:var(--cream)}
+.strip .s-num{font-weight:700;color:var(--lime);letter-spacing:.2em;font-size:.8rem}
+.strip h3{font-family:"Anton";text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.6rem);line-height:1;margin:.35rem 0}
+.strip p{max-width:26rem;line-height:1.55;color:#f3e9dc;opacity:0;transform:translateY(14px);
+  transition:opacity .45s .15s,transform .45s .15s}
+.strip .s-meta{margin-top:.9rem;font-weight:700;color:var(--lime);opacity:0;transition:opacity .45s .3s}
+.strip.open p,.strip.open .s-meta{opacity:1;transform:none}
+.strip:not(.open) h3{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(1.3rem,2.2vw,1.9rem)}
+.strip:not(.open) .s-in{display:flex;flex-direction:column;align-items:center}
+@media(max-width:760px){
+  .acc{flex-direction:column;height:auto}
+  .strip{height:118px;flex:none;transition:height .6s cubic-bezier(.65,0,.25,1)}
+  .strip.open{height:380px;flex:none}
+  .strip:not(.open) h3{writing-mode:horizontal-tb;transform:none}
+  .strip:not(.open) .s-in{align-items:flex-start}
+}
+
+/* ---------- instructors ---------- */
+#crew{background:var(--cream);color:var(--ink)}
+#crew .eyebrow{color:#b23a1d}
+#crew .sec-head p{color:var(--mut)}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.card{background:#fff;border-radius:22px;overflow:hidden;border:2px solid var(--ink);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.card:nth-child(odd){transform:rotate(-1.1deg)}
+.card:nth-child(even){transform:rotate(1.1deg) translateY(14px)}
+.card:hover{transform:rotate(0) translateY(-8px);box-shadow:0 22px 40px rgba(23,18,33,.18)}
+.card .ph{height:300px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover img{transform:scale(1.09) rotate(1deg)}
+.card .c-in{padding:1.25rem 1.35rem 1.5rem}
+.card h3{font-family:"Anton";text-transform:uppercase;font-size:1.45rem}
+.card .role{font-weight:700;color:#b23a1d;margin:.25rem 0 .6rem}
+.card p{color:var(--mut);line-height:1.55;font-size:.95rem}
+@media(max-width:980px){.crew{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.crew{grid-template-columns:1fr}.card:nth-child(even){transform:rotate(1deg)}}
+
+/* ---------- pricing ---------- */
+#passes{background:var(--ink2)}
+#passes .eyebrow{color:var(--lime)}
+#passes .sec-head p{color:#e8dccb}
+.toggle{display:inline-flex;background:var(--ink);border:2px solid #4a3a6b;border-radius:999px;padding:.35rem;position:relative;margin-bottom:2.4rem}
+.toggle button{font:inherit;font-weight:700;color:#cdbfa9;background:transparent;border:0;cursor:pointer;
+  padding:.7rem 1.6rem;border-radius:999px;position:relative;z-index:1;transition:color .3s}
+.toggle button[aria-pressed="true"]{color:var(--ink)}
+.toggle .thumb{position:absolute;top:.35rem;bottom:.35rem;border-radius:999px;background:var(--lime);
+  transition:left .45s cubic-bezier(.65,0,.25,1),width .45s cubic-bezier(.65,0,.25,1)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.plan{background:var(--ink);border:2px solid #4a3a6b;border-radius:24px;padding:2rem;position:relative;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s}
+.plan:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--lime)}
+.plan.hot{border-color:var(--coral)}
+.plan .badge{position:absolute;top:-15px;right:1.4rem;background:var(--coral);color:var(--ink);font-weight:700;
+  padding:.35rem .95rem;border-radius:999px;transform:rotate(3deg);font-size:.85rem}
+.plan h3{font-family:"Anton";text-transform:uppercase;font-size:1.6rem}
+.plan .price{font-family:"Anton";font-size:3.6rem;margin:1rem 0 .2rem;display:inline-block;transform-origin:50% 100%}
+.plan .price.flip{animation:flip .55s cubic-bezier(.65,0,.25,1)}
+@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(88deg) scale(.94)}100%{transform:rotateX(0)}}
+.plan .per{color:#cdbfa9;font-weight:600}
+.plan ul{list-style:none;margin:1.4rem 0 1.8rem;line-height:2;color:#f3e9dc}
+.plan ul li::before{content:"●";color:var(--lime);font-size:.6rem;margin-right:.7rem;vertical-align:middle}
+.plan .btn{width:100%;justify-content:center}
+.illustrative{margin-top:1.6rem;color:#cdbfa9;font-size:.9rem}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+
+/* ---------- trial form ---------- */
+#trial{background:var(--paper);color:var(--ink);padding:0}
+.trial-grid{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.trial-photo{position:relative;overflow:hidden;min-height:340px}
+.trial-photo img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;will-change:transform}
+.trial-photo .stamp{position:absolute;left:2rem;bottom:2rem;background:var(--lime);color:var(--ink);
+  font-family:"Anton";text-transform:uppercase;font-size:1.5rem;padding:.8rem 1.3rem;border-radius:14px;
+  transform:rotate(-4deg);border:3px solid var(--ink)}
+.trial-form{padding:5rem 8%}
+.trial-form .eyebrow{color:#b23a1d}
+.trial-form h2{font-size:clamp(2.4rem,5vw,4rem);line-height:.98;margin:.8rem 0 1rem}
+.trial-form>p{color:var(--mut);line-height:1.6;margin-bottom:2rem}
+form{display:grid;gap:1.1rem}
+label{font-weight:700;font-size:.92rem;display:grid;gap:.45rem}
+input,select{font:inherit;padding:.95rem 1.1rem;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 4px rgba(123,92,255,.18)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+form .btn{justify-content:center;font-size:1.05rem;cursor:pointer}
+.success{display:none;background:var(--ink);color:var(--cream);border-radius:18px;padding:1.6rem;line-height:1.6}
+.success b{color:var(--lime)}
+.success.show{display:block;animation:pop .5s cubic-bezier(.34,1.4,.64,1)}
+@media(max-width:900px){.trial-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);padding:4.5rem 0 2.5rem;overflow:hidden}
+footer .big{font-family:"Anton";text-transform:uppercase;font-size:clamp(3rem,10vw,8.5rem);line-height:.95;
+  color:transparent;-webkit-text-stroke:2px #4a3a6b;white-space:nowrap}
+footer .cols{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-top:2.6rem;color:#cdbfa9;line-height:1.8}
+footer a{text-decoration:none;font-weight:600;color:var(--cream)}
+footer .legal{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid #372a52;font-size:.88rem;color:#a593c4;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* reveal (only when JS runs) */
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.js .rv.d1.in{transition-delay:.1s}.js .rv.d2.in{transition-delay:.2s}.js .rv.d3.in{transition-delay:.3s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+  .marquee .track{animation:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">Off<em>beat</em> Dance Co.</a>
+  <div class="links">
+    <a href="#timetable">Timetable</a><a href="#styles">Styles</a>
+    <a href="#crew">Instructors</a><a href="#passes">Passes</a>
+  </div>
+  <a class="cta" href="#trial">First class free</a>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline preload="metadata"
+    poster="https://images.pexels.com/photos/1839062/pexels-photo-1839062.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    aria-label="Dancers rehearsing a hip-hop routine in the studio">
+    <source src="https://videos.pexels.com/video-files/8688453/8688453-sd_640_360_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-in">
+    <div class="beat" aria-hidden="true"><i></i><i></i><i></i><i></i><span>120 BPM · every day</span></div>
+    <h1>Find your<br><span class="out">off</span><span class="hot">beat</span>.</h1>
+    <p class="lede">Ballet at sunrise, hip-hop at lunch, salsa after dark. One studio, five styles,
+      and a timetable built around real life — pick a slot below and your first class is on us.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#timetable">See this week’s classes ↓</a>
+      <span class="hero-note"><b>First class free</b> · no card, no partner needed</span>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll to the timetable</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+<section id="timetable">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">The weekly timetable</p>
+        <h2>Pick a day.<br>Pick a beat.</h2>
+      </div>
+      <p>Every class is 60 minutes unless marked. Tap any row and it drops straight into the
+        booking panel — filter by style or level to find your slot faster.</p>
+    </div>
+
+    <div class="day-tabs" role="tablist" aria-label="Day of week" id="dayTabs"></div>
+
+    <div class="filters">
+      <div class="filter-group" id="styleFilters"><span class="flabel">Style</span></div>
+      <div class="filter-group" id="levelFilters"><span class="flabel">Level</span></div>
+    </div>
+
+    <div class="tt-grid">
+      <div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <ul class="rows" id="rows">
+<li class="row" data-day="Mon" data-style="Ballet" data-level="Beginner" data-name="Sunrise Barre" data-time="07:00" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Sunrise Barre on Mon at 07:00">
+      <span class="time">07:00</span>
+      <span class="cname">Sunrise Barre<small>Mara Voss · Studio A</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">Beginner</span>
+      <span class="spots">6 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Mon" data-style="Hip-Hop" data-level="All levels" data-name="Lunch-Break Groove" data-time="12:15" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Lunch-Break Groove on Mon at 12:15">
+      <span class="time">12:15</span>
+      <span class="cname">Lunch-Break Groove<small>Jay Okafor · Studio B</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">All levels</span>
+      <span class="spots">9 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Mon" data-style="Ballet" data-level="Beginner" data-name="Ballet Foundations" data-time="17:30" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Ballet Foundations on Mon at 17:30">
+      <span class="time">17:30</span>
+      <span class="cname">Ballet Foundations<small>Mara Voss · Studio A</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">Beginner</span>
+      <span class="spots">4 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Mon" data-style="Hip-Hop" data-level="Intermediate" data-name="Hip-Hop Choreo Lab" data-time="18:45" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Hip-Hop Choreo Lab on Mon at 18:45">
+      <span class="time">18:45</span>
+      <span class="cname">Hip-Hop Choreo Lab<small>Jay Okafor · Studio B</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">7 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Mon" data-style="Contemporary" data-level="All levels" data-name="Contemporary Flow" data-time="20:00" data-inst="Lena Park" tabindex="0" role="button" aria-label="Select Contemporary Flow on Mon at 20:00">
+      <span class="time">20:00</span>
+      <span class="cname">Contemporary Flow<small>Lena Park · Studio A</small></span>
+      <span class="tag t-contemporary">Contemporary</span>
+      <span class="level">All levels</span>
+      <span class="spots">8 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Tue" data-style="Contemporary" data-level="Beginner" data-name="Morning Contemporary" data-time="07:00" data-inst="Lena Park" tabindex="0" role="button" aria-label="Select Morning Contemporary on Tue at 07:00">
+      <span class="time">07:00</span>
+      <span class="cname">Morning Contemporary<small>Lena Park · Studio B</small></span>
+      <span class="tag t-contemporary">Contemporary</span>
+      <span class="level">Beginner</span>
+      <span class="spots">10 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Tue" data-style="Salsa" data-level="Beginner" data-name="Salsa Footwork Basics" data-time="12:15" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Salsa Footwork Basics on Tue at 12:15">
+      <span class="time">12:15</span>
+      <span class="cname">Salsa Footwork Basics<small>Ruth Adeyemi · Studio A</small></span>
+      <span class="tag t-salsa">Salsa</span>
+      <span class="level">Beginner</span>
+      <span class="spots">12 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Tue" data-style="Breaking" data-level="Intermediate" data-name="Breaking & Floorwork" data-time="17:30" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Breaking & Floorwork on Tue at 17:30">
+      <span class="time">17:30</span>
+      <span class="cname">Breaking & Floorwork<small>Ruth Adeyemi · Studio B</small></span>
+      <span class="tag t-breaking">Breaking</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">5 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Tue" data-style="Salsa" data-level="Intermediate" data-name="Salsa Partnerwork" data-time="18:45" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Salsa Partnerwork on Tue at 18:45">
+      <span class="time">18:45</span>
+      <span class="cname">Salsa Partnerwork<small>Ruth Adeyemi · Studio A</small></span>
+      <span class="tag t-salsa">Salsa</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">6 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Tue" data-style="Ballet" data-level="Advanced" data-name="Advanced Ballet Technique" data-time="20:00" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Advanced Ballet Technique on Tue at 20:00">
+      <span class="time">20:00</span>
+      <span class="cname">Advanced Ballet Technique<small>Mara Voss · Studio B</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">Advanced</span>
+      <span class="spots">3 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Wed" data-style="Ballet" data-level="All levels" data-name="Sunrise Barre" data-time="07:00" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Sunrise Barre on Wed at 07:00">
+      <span class="time">07:00</span>
+      <span class="cname">Sunrise Barre<small>Mara Voss · Studio A</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">All levels</span>
+      <span class="spots">8 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Wed" data-style="Hip-Hop" data-level="Beginner" data-name="Hip-Hop Foundations" data-time="12:15" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Hip-Hop Foundations on Wed at 12:15">
+      <span class="time">12:15</span>
+      <span class="cname">Hip-Hop Foundations<small>Jay Okafor · Studio B</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">Beginner</span>
+      <span class="spots">11 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Wed" data-style="Contemporary" data-level="Intermediate" data-name="Contemporary Choreo" data-time="17:30" data-inst="Lena Park" tabindex="0" role="button" aria-label="Select Contemporary Choreo on Wed at 17:30">
+      <span class="time">17:30</span>
+      <span class="cname">Contemporary Choreo<small>Lena Park · Studio A</small></span>
+      <span class="tag t-contemporary">Contemporary</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">6 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Wed" data-style="Hip-Hop" data-level="Advanced" data-name="Hip-Hop Choreo Lab" data-time="18:45" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Hip-Hop Choreo Lab on Wed at 18:45">
+      <span class="time">18:45</span>
+      <span class="cname">Hip-Hop Choreo Lab<small>Jay Okafor · Studio B</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">Advanced</span>
+      <span class="spots">4 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Wed" data-style="Salsa" data-level="All levels" data-name="Salsa Social Prep" data-time="20:00" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Salsa Social Prep on Wed at 20:00">
+      <span class="time">20:00</span>
+      <span class="cname">Salsa Social Prep<small>Ruth Adeyemi · Studio A</small></span>
+      <span class="tag t-salsa">Salsa</span>
+      <span class="level">All levels</span>
+      <span class="spots">14 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Thu" data-style="Contemporary" data-level="All levels" data-name="Morning Contemporary" data-time="07:00" data-inst="Lena Park" tabindex="0" role="button" aria-label="Select Morning Contemporary on Thu at 07:00">
+      <span class="time">07:00</span>
+      <span class="cname">Morning Contemporary<small>Lena Park · Studio B</small></span>
+      <span class="tag t-contemporary">Contemporary</span>
+      <span class="level">All levels</span>
+      <span class="spots">9 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Thu" data-style="Ballet" data-level="Beginner" data-name="Ballet Foundations" data-time="12:15" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Ballet Foundations on Thu at 12:15">
+      <span class="time">12:15</span>
+      <span class="cname">Ballet Foundations<small>Mara Voss · Studio A</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">Beginner</span>
+      <span class="spots">7 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Thu" data-style="Salsa" data-level="Beginner" data-name="Salsa Footwork Basics" data-time="17:30" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Salsa Footwork Basics on Thu at 17:30">
+      <span class="time">17:30</span>
+      <span class="cname">Salsa Footwork Basics<small>Ruth Adeyemi · Studio B</small></span>
+      <span class="tag t-salsa">Salsa</span>
+      <span class="level">Beginner</span>
+      <span class="spots">10 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Thu" data-style="Breaking" data-level="Beginner" data-name="Breaking & Floorwork" data-time="18:45" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Breaking & Floorwork on Thu at 18:45">
+      <span class="time">18:45</span>
+      <span class="cname">Breaking & Floorwork<small>Ruth Adeyemi · Studio A</small></span>
+      <span class="tag t-breaking">Breaking</span>
+      <span class="level">Beginner</span>
+      <span class="spots">8 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Thu" data-style="Contemporary" data-level="Intermediate" data-name="Contemporary Flow" data-time="20:00" data-inst="Lena Park" tabindex="0" role="button" aria-label="Select Contemporary Flow on Thu at 20:00">
+      <span class="time">20:00</span>
+      <span class="cname">Contemporary Flow<small>Lena Park · Studio B</small></span>
+      <span class="tag t-contemporary">Contemporary</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">5 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Fri" data-style="Ballet" data-level="Intermediate" data-name="Sunrise Barre" data-time="07:00" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Sunrise Barre on Fri at 07:00">
+      <span class="time">07:00</span>
+      <span class="cname">Sunrise Barre<small>Mara Voss · Studio A</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">6 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Fri" data-style="Hip-Hop" data-level="All levels" data-name="Lunch-Break Groove" data-time="12:15" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Lunch-Break Groove on Fri at 12:15">
+      <span class="time">12:15</span>
+      <span class="cname">Lunch-Break Groove<small>Jay Okafor · Studio B</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">All levels</span>
+      <span class="spots">13 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Fri" data-style="Hip-Hop" data-level="Intermediate" data-name="Hip-Hop Choreo Lab" data-time="17:30" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Hip-Hop Choreo Lab on Fri at 17:30">
+      <span class="time">17:30</span>
+      <span class="cname">Hip-Hop Choreo Lab<small>Jay Okafor · Studio A</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">7 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Fri" data-style="Salsa" data-level="Advanced" data-name="Salsa Partnerwork" data-time="18:45" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Salsa Partnerwork on Fri at 18:45">
+      <span class="time">18:45</span>
+      <span class="cname">Salsa Partnerwork<small>Ruth Adeyemi · Studio B</small></span>
+      <span class="tag t-salsa">Salsa</span>
+      <span class="level">Advanced</span>
+      <span class="spots">4 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Fri" data-style="Breaking" data-level="All levels" data-name="Open Floor Jam" data-time="20:00" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Open Floor Jam on Fri at 20:00">
+      <span class="time">20:00</span>
+      <span class="cname">Open Floor Jam<small>Jay Okafor · Studio A</small></span>
+      <span class="tag t-breaking">Breaking</span>
+      <span class="level">All levels</span>
+      <span class="spots">16 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sat" data-style="Ballet" data-level="All levels" data-name="Weekend Ballet" data-time="09:00" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Weekend Ballet on Sat at 09:00">
+      <span class="time">09:00</span>
+      <span class="cname">Weekend Ballet<small>Mara Voss · Studio B</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">All levels</span>
+      <span class="spots">9 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sat" data-style="Hip-Hop" data-level="Beginner" data-name="Family Groove" data-time="10:30" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Family Groove on Sat at 10:30">
+      <span class="time">10:30</span>
+      <span class="cname">Family Groove<small>Jay Okafor · Studio A</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">Beginner</span>
+      <span class="spots">15 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sat" data-style="Contemporary" data-level="Advanced" data-name="Contemporary Choreo" data-time="12:00" data-inst="Lena Park" tabindex="0" role="button" aria-label="Select Contemporary Choreo on Sat at 12:00">
+      <span class="time">12:00</span>
+      <span class="cname">Contemporary Choreo<small>Lena Park · Studio B</small></span>
+      <span class="tag t-contemporary">Contemporary</span>
+      <span class="level">Advanced</span>
+      <span class="spots">5 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sat" data-style="Salsa" data-level="Intermediate" data-name="Salsa Social Prep" data-time="14:00" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Salsa Social Prep on Sat at 14:00">
+      <span class="time">14:00</span>
+      <span class="cname">Salsa Social Prep<small>Ruth Adeyemi · Studio A</small></span>
+      <span class="tag t-salsa">Salsa</span>
+      <span class="level">Intermediate</span>
+      <span class="spots">11 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sun" data-style="Contemporary" data-level="Beginner" data-name="Slow Contemporary" data-time="10:00" data-inst="Lena Park" tabindex="0" role="button" aria-label="Select Slow Contemporary on Sun at 10:00">
+      <span class="time">10:00</span>
+      <span class="cname">Slow Contemporary<small>Lena Park · Studio B</small></span>
+      <span class="tag t-contemporary">Contemporary</span>
+      <span class="level">Beginner</span>
+      <span class="spots">12 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sun" data-style="Ballet" data-level="All levels" data-name="Ballet Foundations" data-time="11:30" data-inst="Mara Voss" tabindex="0" role="button" aria-label="Select Ballet Foundations on Sun at 11:30">
+      <span class="time">11:30</span>
+      <span class="cname">Ballet Foundations<small>Mara Voss · Studio A</small></span>
+      <span class="tag t-ballet">Ballet</span>
+      <span class="level">All levels</span>
+      <span class="spots">8 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sun" data-style="Hip-Hop" data-level="Beginner" data-name="Hip-Hop Foundations" data-time="13:00" data-inst="Jay Okafor" tabindex="0" role="button" aria-label="Select Hip-Hop Foundations on Sun at 13:00">
+      <span class="time">13:00</span>
+      <span class="cname">Hip-Hop Foundations<small>Jay Okafor · Studio B</small></span>
+      <span class="tag t-hiphop">Hip-Hop</span>
+      <span class="level">Beginner</span>
+      <span class="spots">10 spots</span>
+      <span class="book">Book</span>
+    </li>
+<li class="row" data-day="Sun" data-style="Salsa" data-level="All levels" data-name="Salsa Footwork Basics" data-time="15:00" data-inst="Ruth Adeyemi" tabindex="0" role="button" aria-label="Select Salsa Footwork Basics on Sun at 15:00">
+      <span class="time">15:00</span>
+      <span class="cname">Salsa Footwork Basics<small>Ruth Adeyemi · Studio A</small></span>
+      <span class="tag t-salsa">Salsa</span>
+      <span class="level">All levels</span>
+      <span class="spots">13 spots</span>
+      <span class="book">Book</span>
+    </li>
+
+        </ul>
+        <div class="empty" id="empty">No classes match that mix — loosen a filter and the beat comes back.</div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite">
+        <p class="eyebrow">Your booking</p>
+        <h3 id="pName">Tap a class to start</h3>
+        <p class="meta" id="pMeta">Choose any row in the timetable and we’ll hold the details here,
+          ready for your free trial.</p>
+        <span class="free">First class free</span>
+        <a class="btn" href="#trial" id="pCta">Claim my free class</a>
+        <p class="fine">Arrive 10 minutes early. Trainers for hip-hop and breaking, socks or
+          ballet shoes for ballet and contemporary, smooth-soled shoes for salsa.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="styles">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Five styles, one floor</p>
+        <h2>What will<br>you move like?</h2>
+      </div>
+      <p>Open a strip. Each style runs beginner to advanced every week, so you can start
+        where you are and cross-train when you’re ready.</p>
+    </div>
+    <div class="acc" id="acc">
+      <button class="strip open" aria-expanded="true">
+        <img src="https://images.pexels.com/photos/5153999/pexels-photo-5153999.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Ballet dancers stretching at the barre in a bright studio" loading="lazy">
+        <span class="veil"></span>
+        <span class="s-in"><span class="s-num">01</span><h3>Ballet</h3>
+          <p>Barre, alignment and line. The technique underneath everything else — taught
+            kindly, drilled properly, never precious.</p>
+          <span class="s-meta">Mon–Sun · from 07:00</span></span>
+      </button>
+      <button class="strip" aria-expanded="false">
+        <img src="https://images.pexels.com/photos/5368982/pexels-photo-5368982.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hip-hop dancer holding a one-handed freeze against a concrete wall" loading="lazy">
+        <span class="veil"></span>
+        <span class="s-in"><span class="s-num">02</span><h3>Hip-Hop</h3>
+          <p>Groove first, choreography second. Foundations, musicality and routines you’ll
+            actually remember on the bus home.</p>
+          <span class="s-meta">Mon–Sun · lunch &amp; evening</span></span>
+      </button>
+      <button class="strip" aria-expanded="false">
+        <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=1200&q=80&auto=format&fit=crop" alt="Couples dancing together across a social dance floor seen from above" loading="lazy">
+        <span class="veil"></span>
+        <span class="s-in"><span class="s-num">03</span><h3>Salsa</h3>
+          <p>Footwork, partnerwork and the confidence to walk onto any social floor.
+            No partner needed — we rotate every song.</p>
+          <span class="s-meta">Tue–Sun · evenings</span></span>
+      </button>
+      <button class="strip" aria-expanded="false">
+        <img src="https://images.pexels.com/photos/3949681/pexels-photo-3949681.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Contemporary dancer mid-leap in a raw warehouse studio" loading="lazy">
+        <span class="veil"></span>
+        <span class="s-in"><span class="s-num">04</span><h3>Contemporary</h3>
+          <p>Floorwork, release and big travelling phrases. For dancers who want to move
+            like weather, not machinery.</p>
+          <span class="s-meta">Mon–Sun · morning &amp; evening</span></span>
+      </button>
+      <button class="strip" aria-expanded="false">
+        <img src="https://images.pexels.com/photos/8028386/pexels-photo-8028386.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Breaker spinning low on the floor outdoors" loading="lazy">
+        <span class="veil"></span>
+        <span class="s-in"><span class="s-num">05</span><h3>Breaking</h3>
+          <p>Toprock, footwork, freezes. Strength and style built step by step, with
+            Friday’s open floor to try it all.</p>
+          <span class="s-meta">Tue · Thu · Fri jam</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="crew">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Your instructors</p>
+        <h2>Learn from<br>the obsessed.</h2>
+      </div>
+      <p>Four resident teachers, one shared rule: nobody stands at the back feeling lost.
+        Every class is capped so you get seen.</p>
+    </div>
+    <div class="crew">
+      <article class="card rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/5149589/pexels-photo-5149589.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ballet instructor mid-turn at the barre" loading="lazy"></div>
+        <div class="c-in"><h3>Mara Voss</h3><p class="role">Ballet</p>
+          <p>Former company dancer who believes turnout is earned, not inherited.
+            Runs the sunrise barre and advanced technique.</p></div>
+      </article>
+      <article class="card rv d1">
+        <div class="ph"><img src="https://images.pexels.com/photos/11063273/pexels-photo-11063273.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hip-hop instructor hitting a floor move in front of graffiti" loading="lazy"></div>
+        <div class="c-in"><h3>Jay Okafor</h3><p class="role">Hip-Hop &amp; Breaking</p>
+          <p>Battle-tested, beginner-friendly. Jay’s choreo lab is where routines get
+            built, broken and rebuilt better.</p></div>
+      </article>
+      <article class="card rv d2">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=800&q=80&auto=format&fit=crop" alt="Contemporary instructor arching through a phrase under studio light" loading="lazy"></div>
+        <div class="c-in"><h3>Lena Park</h3><p class="role">Contemporary</p>
+          <p>Floorwork specialist. Lena’s flow classes start on the ground and end
+            somewhere you didn’t expect.</p></div>
+      </article>
+      <article class="card rv d3">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=800&q=80&auto=format&fit=crop" alt="Instructor leading a class across a sunlit studio floor" loading="lazy"></div>
+        <div class="c-in"><h3>Ruth Adeyemi</h3><p class="role">Salsa &amp; Floorwork</p>
+          <p>Social-floor regular who teaches leading and following to everyone.
+            Ruth gets beginners dancing in week one.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="passes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Passes</p>
+        <h2>Pay for rhythm,<br>not rent.</h2>
+      </div>
+      <p>Monthly if you’re building a habit, class packs if your schedule dances around.
+        Flip the switch — prices update in place.</p>
+    </div>
+    <div class="toggle" id="priceToggle" role="group" aria-label="Billing type">
+      <span class="thumb" id="thumb"></span>
+      <button aria-pressed="true" data-mode="monthly">Monthly</button>
+      <button aria-pressed="false" data-mode="pack">Class packs</button>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>Starter</h3>
+        <span class="price" data-monthly="$69" data-pack="$75">$69</span>
+        <span class="per" data-monthly="/ month · 8 classes" data-pack="/ 5-class pack">/ month · 8 classes</span>
+        <ul><li>Any style, any level</li><li>Book up to 7 days ahead</li><li>Pause for one month a year</li></ul>
+        <a class="btn ghost" href="#trial">Start free, then decide</a>
+      </article>
+      <article class="plan hot rv d1">
+        <span class="badge">Most popular</span>
+        <h3>Unlimited</h3>
+        <span class="price" data-monthly="$119" data-pack="$130">$119</span>
+        <span class="per" data-monthly="/ month · every class" data-pack="/ 10-class pack">/ month · every class</span>
+        <ul><li>Every class on the timetable</li><li>Friday open floor included</li><li>Guest pass every month</li></ul>
+        <a class="btn" href="#trial">Start free, then decide</a>
+      </article>
+      <article class="plan rv d2">
+        <h3>All-In</h3>
+        <span class="price" data-monthly="$149" data-pack="$220">$149</span>
+        <span class="per" data-monthly="/ month · classes + coaching" data-pack="/ 20-class pack">/ month · classes + coaching</span>
+        <ul><li>Everything in Unlimited</li><li>Monthly 1-to-1 coaching</li><li>Priority booking window</li></ul>
+        <a class="btn ghost" href="#trial">Start free, then decide</a>
+      </article>
+    </div>
+    <p class="illustrative">Illustrative concept pricing. Your first class is free on every plan — no card taken at trial.</p>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="trial-grid">
+    <div class="trial-photo">
+      <img id="trialImg" src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=1200&q=80&auto=format&fit=crop" alt="A class moving across the studio floor in daylight" loading="lazy">
+      <span class="stamp">First class free</span>
+    </div>
+    <div class="trial-form">
+      <p class="eyebrow">Free trial</p>
+      <h2>Book your<br>first class.</h2>
+      <p>Tell us who’s coming and which slot caught your eye. We’ll confirm by email —
+        bring water, we’ll bring the music.</p>
+      <form id="trialForm" novalidate>
+        <div class="form-row">
+          <label>Your name<input name="name" required autocomplete="name" placeholder="Alex Rivera"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" placeholder="alex@example.com"></label>
+        </div>
+        <label>Choose your class
+          <select name="class" id="classSelect" required>
+            <option value="">Pick from the timetable…</option>
+<option>Mon 07:00 — Sunrise Barre (Ballet, Beginner)</option><option>Mon 12:15 — Lunch-Break Groove (Hip-Hop, All levels)</option><option>Mon 17:30 — Ballet Foundations (Ballet, Beginner)</option><option>Mon 18:45 — Hip-Hop Choreo Lab (Hip-Hop, Intermediate)</option><option>Mon 20:00 — Contemporary Flow (Contemporary, All levels)</option><option>Tue 07:00 — Morning Contemporary (Contemporary, Beginner)</option><option>Tue 12:15 — Salsa Footwork Basics (Salsa, Beginner)</option><option>Tue 17:30 — Breaking & Floorwork (Breaking, Intermediate)</option><option>Tue 18:45 — Salsa Partnerwork (Salsa, Intermediate)</option><option>Tue 20:00 — Advanced Ballet Technique (Ballet, Advanced)</option><option>Wed 07:00 — Sunrise Barre (Ballet, All levels)</option><option>Wed 12:15 — Hip-Hop Foundations (Hip-Hop, Beginner)</option><option>Wed 17:30 — Contemporary Choreo (Contemporary, Intermediate)</option><option>Wed 18:45 — Hip-Hop Choreo Lab (Hip-Hop, Advanced)</option><option>Wed 20:00 — Salsa Social Prep (Salsa, All levels)</option><option>Thu 07:00 — Morning Contemporary (Contemporary, All levels)</option><option>Thu 12:15 — Ballet Foundations (Ballet, Beginner)</option><option>Thu 17:30 — Salsa Footwork Basics (Salsa, Beginner)</option><option>Thu 18:45 — Breaking & Floorwork (Breaking, Beginner)</option><option>Thu 20:00 — Contemporary Flow (Contemporary, Intermediate)</option><option>Fri 07:00 — Sunrise Barre (Ballet, Intermediate)</option><option>Fri 12:15 — Lunch-Break Groove (Hip-Hop, All levels)</option><option>Fri 17:30 — Hip-Hop Choreo Lab (Hip-Hop, Intermediate)</option><option>Fri 18:45 — Salsa Partnerwork (Salsa, Advanced)</option><option>Fri 20:00 — Open Floor Jam (Breaking, All levels)</option><option>Sat 09:00 — Weekend Ballet (Ballet, All levels)</option><option>Sat 10:30 — Family Groove (Hip-Hop, Beginner)</option><option>Sat 12:00 — Contemporary Choreo (Contemporary, Advanced)</option><option>Sat 14:00 — Salsa Social Prep (Salsa, Intermediate)</option><option>Sun 10:00 — Slow Contemporary (Contemporary, Beginner)</option><option>Sun 11:30 — Ballet Foundations (Ballet, All levels)</option><option>Sun 13:00 — Hip-Hop Foundations (Hip-Hop, Beginner)</option><option>Sun 15:00 — Salsa Footwork Basics (Salsa, All levels)</option>
+          </select>
+        </label>
+        <label>Experience
+          <select name="level">
+            <option>Complete beginner</option><option>Some experience</option>
+            <option>Intermediate</option><option>Advanced</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Claim my free class →</button>
+        <div class="success" id="success" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Offbeat Dance Co.</div>
+    <div class="cols">
+      <div><a href="#timetable">Timetable</a><br><a href="#styles">Styles</a><br><a href="#passes">Passes</a></div>
+      <div>Studio A &amp; B<br>Classes seven days a week<br>First class free, always</div>
+      <div>Ballet · Hip-Hop · Salsa<br>Contemporary · Breaking<br><a href="#trial">Book a free trial</a></div>
+    </div>
+    <div class="legal">
+      <span>© Offbeat Dance Co. — a concept studio.</span>
+      <span>Website concept by Lodixo · Photography: Pexels &amp; Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* marquee */
+const words=['Ballet','Hip-Hop','Salsa','Contemporary','Breaking','First class free'];
+const chunk='<span>'+words.map(w=>w+' <i class="dot">●</i>').join(' ')+'</span>';
+document.getElementById('marqueeTrack').innerHTML=chunk+chunk;
+
+/* hero + trial parallax */
+const vid=document.querySelector('.hero video'), tImg=document.getElementById('trialImg');
+if(reduced && vid){vid.removeAttribute('autoplay');vid.pause();}
+let ticking=false;
+addEventListener('scroll',()=>{
+  if(ticking||reduced)return; ticking=true;
+  requestAnimationFrame(()=>{
+    const y=scrollY;
+    if(vid&&y<innerHeight) vid.style.transform=`translateY(${y*.22}px) scale(1.02)`;
+    const r=tImg.parentElement.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight)
+      tImg.style.transform=`translateY(${(r.top-innerHeight/2)*-.08}px)`;
+    ticking=false;
+  });
+},{passive:true});
+
+/* ---------- timetable ---------- */
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const dayNames={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+const styles=['All','Ballet','Hip-Hop','Salsa','Contemporary','Breaking'];
+const levels=['All','Beginner','Intermediate','Advanced','All levels'];
+let curDay=days[(new Date().getDay()+6)%7], curStyle='All', curLevel='All';
+const rows=[...document.querySelectorAll('.row')];
+const tabsEl=document.getElementById('dayTabs');
+
+days.forEach(d=>{
+  const b=document.createElement('button');
+  b.textContent=d;b.setAttribute('role','tab');
+  b.setAttribute('aria-selected',d===curDay);
+  b.onclick=()=>{curDay=d;
+    tabsEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    applyFilter();};
+  tabsEl.appendChild(b);
+});
+function buildChips(elId,items,set){
+  const el=document.getElementById(elId);
+  items.forEach(it=>{
+    const b=document.createElement('button');
+    b.className='chip';b.textContent=it;
+    b.setAttribute('aria-pressed',it==='All');
+    b.onclick=()=>{set(it);
+      el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      applyFilter();};
+    el.appendChild(b);
+  });
+}
+buildChips('styleFilters',styles,v=>curStyle=v);
+buildChips('levelFilters',levels,v=>curLevel=v);
+
+const countEl=document.getElementById('count'), emptyEl=document.getElementById('empty');
+function applyFilter(){
+  let shown=0;
+  rows.forEach(r=>{
+    const ok=r.dataset.day===curDay
+      &&(curStyle==='All'||r.dataset.style===curStyle)
+      &&(curLevel==='All'||r.dataset.level===curLevel);
+    r.style.display=ok?'':'none';
+    if(ok){r.classList.remove('pop');void r.offsetWidth;
+      r.style.animationDelay=(shown*55)+'ms';r.classList.add('pop');shown++;}
+  });
+  countEl.innerHTML=`<b>${shown}</b> class${shown===1?'':'es'} on ${dayNames[curDay]}`+
+    (curStyle!=='All'?` · ${curStyle}`:'')+(curLevel!=='All'?` · ${curLevel}`:'');
+  emptyEl.style.display=shown?'none':'block';
+}
+applyFilter();
+
+/* booking panel */
+const panel=document.getElementById('panel'),pName=document.getElementById('pName'),
+      pMeta=document.getElementById('pMeta'),select=document.getElementById('classSelect');
+function selectRow(r,scroll){
+  rows.forEach(x=>x.classList.toggle('selected',x===r));
+  const label=`${r.dataset.day} ${r.dataset.time} — ${r.dataset.name} (${r.dataset.style}, ${r.dataset.level})`;
+  pName.textContent=r.dataset.name;
+  pMeta.innerHTML=`<b>${dayNames[r.dataset.day]} · ${r.dataset.time}</b><br>`+
+    `${r.dataset.style} · ${r.dataset.level}<br>with <b>${r.dataset.inst}</b>`;
+  [...select.options].forEach(o=>{if(o.text===label)select.value=o.value||o.text;});
+  select.value=label;
+  panel.classList.remove('flash');void panel.offsetWidth;panel.classList.add('flash');
+  if(scroll&&innerWidth<980)panel.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+}
+rows.forEach(r=>{
+  r.addEventListener('click',()=>selectRow(r,true));
+  r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectRow(r,true);}});
+});
+
+/* ---------- accordion ---------- */
+const strips=[...document.querySelectorAll('.strip')];
+function openStrip(s){strips.forEach(x=>{const on=x===s;
+  x.classList.toggle('open',on);x.setAttribute('aria-expanded',on);});}
+strips.forEach(s=>{
+  s.addEventListener('click',()=>openStrip(s));
+  s.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:761px)').matches)openStrip(s);});
+  s.addEventListener('focus',()=>openStrip(s));
+});
+
+/* ---------- pricing toggle ---------- */
+const toggle=document.getElementById('priceToggle'),thumb=document.getElementById('thumb');
+const tBtns=[...toggle.querySelectorAll('button')];
+function moveThumb(b){thumb.style.left=b.offsetLeft+'px';thumb.style.width=b.offsetWidth+'px';}
+moveThumb(tBtns[0]);addEventListener('resize',()=>moveThumb(tBtns.find(b=>b.getAttribute('aria-pressed')==='true')));
+tBtns.forEach(b=>b.onclick=()=>{
+  tBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));moveThumb(b);
+  const mode=b.dataset.mode;
+  document.querySelectorAll('.price,.per').forEach(el=>{
+    el.classList.remove('flip');void el.offsetWidth;
+    setTimeout(()=>{el.textContent=el.dataset[mode];},reduced?0:240);
+    el.classList.add('flip');
+  });
+});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- form ---------- */
+document.getElementById('trialForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,name=f.name.value.trim(),email=f.email.value.trim(),cls=select.value;
+  const box=document.getElementById('success');
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!cls){
+    box.innerHTML='Nearly there — add your <b>name</b>, a valid <b>email</b> and pick a <b>class</b>, then hit claim again.';
+  }else{
+    box.innerHTML=`You’re in, <b>${name.split(' ')[0]}</b>! Your free trial — <b>${cls}</b> — is noted. `+
+      `A confirmation would land at <b>${email}</b>. Arrive 10 minutes early and find the front desk.`;
+    f.querySelector('button[type=submit]').textContent='Booked — see you on the floor ✓';
+  }
+  box.classList.add('show');
+  box.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+});
+</script>
+</body>
+</html>

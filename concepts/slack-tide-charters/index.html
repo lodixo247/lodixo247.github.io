@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slack Tide Charters — Plan your day on the water</title>
+<meta name="description" content="A route-and-tide planner for private boat charters: pick a boat, a route and a departure, and see the price before you enquire. Website concept by Lodixo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --ink:#05222d; --deep:#07303f; --teal:#0b5568; --sea:#12809a;
+  --sand:#f6eedd; --paper:#fdfaf2; --coral:#ff6b4a; --gold:#f2b33d;
+  --mut:#3d5a63; --line:rgba(5,34,45,.14);
+  --r:20px; --shadow:0 24px 50px -18px rgba(5,34,45,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden;line-height:1.55}
+img,video{display:block;max-width:100%}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.04}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--teal)}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--coral);vertical-align:middle;margin-right:10px}
+section{padding:clamp(64px,9vw,110px) 0}
+.sec-head{max-width:680px;margin-bottom:clamp(30px,5vw,52px)}
+.sec-head h2{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:900;margin:.35em 0 .3em}
+.sec-head p{color:var(--mut);font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--coral);color:var(--ink);font-weight:800;
+  padding:.95rem 1.6rem;border-radius:999px;border:0;cursor:pointer;font-size:1rem;text-decoration:none;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;box-shadow:0 10px 24px -10px rgba(255,107,74,.8)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* reveal (only hidden when JS runs) */
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.js .rv.d1.in{transition-delay:.1s}.js .rv.d2.in{transition-delay:.2s}.js .rv.d3.in{transition-delay:.3s}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;overflow:hidden;background:var(--deep)}
+.hero-media{position:absolute;inset:-12% 0;z-index:0}
+.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video{opacity:0;transition:opacity 1.4s ease}
+.hero-media video.playing{opacity:1}
+.hero-shade{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(4,26,35,.55) 0%,rgba(4,26,35,.05) 34%,rgba(4,26,35,.18) 55%,rgba(4,26,35,.88) 100%)}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:22px 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;color:#fff;text-decoration:none}
+.logo .mark{width:42px;height:42px;border-radius:50%;background:var(--coral);display:grid;place-items:center;flex:none;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.topnav{display:flex;gap:1.8rem;align-items:center}
+.topnav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;position:relative}
+.topnav a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--gold);transition:width .3s}
+.topnav a:hover::after{width:100%}
+.topnav .btn{padding:.6rem 1.2rem}
+.hero-copy{position:relative;z-index:2;margin-top:auto;padding-top:8vh}
+.hero-copy .kicker{display:inline-flex;align-items:center;gap:.6rem;background:rgba(4,26,35,.55);backdrop-filter:blur(6px);
+  padding:.45rem 1rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.06em}
+.kicker .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(2.7rem,7.4vw,5.6rem);font-weight:900;max-width:13ch;margin:.35em 0 .3em;text-shadow:0 4px 30px rgba(4,26,35,.45)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{max-width:52ch;font-size:clamp(1rem,2vw,1.18rem);color:#eaf6f8;text-shadow:0 2px 14px rgba(4,26,35,.6)}
+.hero-word{display:inline-block}
+.js .hero-word{opacity:0;transform:translateY(46px) rotate(2deg)}
+.js .hero-word.in{opacity:1;transform:none;transition:all .9s cubic-bezier(.22,1,.36,1)}
+
+/* planner bar */
+.planner{position:relative;z-index:3;margin:34px 0 0;background:rgba(253,250,242,.97);color:var(--ink);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.planner-title{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.planner-title h2{font-size:1.35rem;font-weight:900}
+.planner-title span{font-size:.82rem;color:var(--mut);font-weight:600}
+.planner-grid{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+.field label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.field select,.field input,.field textarea{width:100%;padding:.85rem .9rem;border:2px solid var(--line);border-radius:12px;
+  font:inherit;font-weight:600;background:#fff;color:var(--ink);transition:border-color .2s,transform .2s}
+.field select:hover,.field input:hover{border-color:var(--sea)}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--coral)}
+.price-box{background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;min-width:168px;text-align:right}
+.price-box small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#9fd3de;font-weight:800}
+.price-box .amount{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;line-height:1.1;color:var(--gold)}
+.price-box .per{font-size:.78rem;color:#cfe8ec}
+.planner-note{font-size:.85rem;color:var(--mut)}
+.planner-note strong{color:var(--ink)}
+.planner .btn{justify-self:start}
+.wave-edge{position:relative;z-index:2;margin-top:36px;line-height:0}
+.wave-edge svg{width:200%;height:54px;animation:waveSlide 9s linear infinite}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--sand);overflow:hidden;padding:14px 0}
+.ticker-track{display:flex;gap:3.2rem;width:max-content;animation:tick 26s linear infinite;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.ticker-track span{display:flex;align-items:center;gap:3.2rem}
+.ticker-track i{color:var(--coral);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- FLEET ---------- */
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.boat-card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 14px 34px -18px rgba(5,34,45,.35);
+  border:3px solid transparent;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .45s;display:flex;flex-direction:column}
+.boat-card:hover{transform:translateY(-10px) rotate(-.4deg);box-shadow:var(--shadow)}
+.boat-card.selected{border-color:var(--coral)}
+.boat-photo{position:relative;aspect-ratio:4/2.7;overflow:hidden}
+.boat-photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.boat-card:hover .boat-photo img{transform:scale(1.12) rotate(.6deg)}
+.boat-photo .cap{position:absolute;top:14px;left:14px;background:rgba(4,26,35,.78);color:#fff;font-weight:800;
+  font-size:.8rem;padding:.4rem .8rem;border-radius:999px;backdrop-filter:blur(4px)}
+.boat-photo .picked{position:absolute;top:14px;right:14px;background:var(--coral);color:var(--ink);font-weight:800;
+  font-size:.78rem;padding:.4rem .8rem;border-radius:999px;opacity:0;transform:translateY(-8px) scale(.85);transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.boat-card.selected .picked{opacity:1;transform:none}
+.boat-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.boat-body h3{font-size:1.55rem;font-weight:900}
+.boat-body p{color:var(--mut);font-size:.96rem;flex:1}
+.specs{display:flex;flex-wrap:wrap;gap:8px}
+.specs li{list-style:none;background:var(--sand);border-radius:999px;padding:.32rem .75rem;font-size:.8rem;font-weight:700}
+.boat-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:16px}
+.boat-foot .rate{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900}
+.boat-foot .rate small{font-family:'Public Sans',sans-serif;font-size:.75rem;color:var(--mut);font-weight:700}
+.select-btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.75rem 1.3rem;font-weight:800;cursor:pointer;
+  transition:transform .25s,background .25s;font:inherit}
+.select-btn:hover{transform:translateY(-2px);background:var(--teal)}
+.boat-card.selected .select-btn{background:var(--coral);color:var(--ink)}
+
+/* ---------- ROUTES ---------- */
+.routes{background:var(--deep);color:#eaf6f8;position:relative;overflow:hidden}
+.routes .eyebrow{color:var(--gold)}
+.routes .sec-head p{color:#b9d9df}
+.route-layout{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:stretch}
+.route-list{display:flex;flex-direction:column;gap:14px}
+.route-btn{text-align:left;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);color:#fff;
+  border-radius:16px;padding:18px 20px;cursor:pointer;font:inherit;transition:all .35s cubic-bezier(.22,1,.36,1)}
+.route-btn h3{font-size:1.3rem;font-weight:900;margin-bottom:4px}
+.route-btn p{font-size:.9rem;color:#b9d9df}
+.route-btn .meta{margin-top:10px;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.route-btn:hover{transform:translateX(6px);border-color:rgba(255,255,255,.4)}
+.route-btn.active{background:var(--sand);color:var(--ink);border-color:var(--sand);transform:translateX(10px)}
+.route-btn.active p{color:var(--mut)}
+.route-btn.active .meta{color:#c24a2e}
+.route-stage{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.route-photo{position:relative;aspect-ratio:16/6.4;overflow:hidden}
+.route-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s ease,transform 1.4s ease}
+.route-photo img.on{opacity:1;transform:scale(1)}
+.route-photo .badge{position:absolute;left:18px;bottom:16px;z-index:2;background:rgba(4,26,35,.8);color:#fff;
+  padding:.5rem 1rem;border-radius:999px;font-weight:800;font-size:.88rem;backdrop-filter:blur(4px)}
+.route-map{padding:8px 22px 4px}
+.route-map svg{width:100%;height:auto;overflow:visible}
+.stop-dot{fill:var(--deep);stroke:var(--gold);stroke-width:3;transition:r .3s}
+.stop-label{fill:#eaf6f8;font:700 13px 'Public Sans',sans-serif}
+.stop-time{fill:#9fd3de;font:600 11px 'Public Sans',sans-serif}
+.boat-marker{transition:offset-path 0s}
+.route-stops{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px 22px 24px}
+.stop-card{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;opacity:.35;transform:translateY(8px);transition:all .5s ease}
+.stop-card.lit{opacity:1;transform:none;background:rgba(255,255,255,.12)}
+.stop-card b{display:block;font-size:.92rem}
+.stop-card span{font-size:.8rem;color:#9fd3de;font-weight:700}
+
+/* ---------- INCLUDED ---------- */
+.included-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.included-photo{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.included-photo img{width:100%;aspect-ratio:4/3.1;object-fit:cover;transition:transform 1.2s ease}
+.included-photo:hover img{transform:scale(1.06)}
+.included-photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(4,26,35,.8);color:#fff;
+  padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.86rem}
+.check-list{display:grid;gap:6px;margin-top:8px}
+.check-list li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:13px 14px;border-radius:14px;transition:background .3s,transform .3s}
+.check-list li:hover{background:var(--sand);transform:translateX(6px)}
+.check-list .tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);display:grid;place-items:center;margin-top:2px}
+.check-list b{display:block}
+.check-list span{color:var(--mut);font-size:.94rem}
+.stats{display:flex;gap:clamp(20px,4vw,48px);margin-top:34px;flex-wrap:wrap}
+.stat .num{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;color:var(--teal)}
+.stat .lbl{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+
+/* ---------- SUN PICKER ---------- */
+.sun-sec{background:linear-gradient(180deg,var(--sand),#fdeed3)}
+.sun-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(22px,4vw,42px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,52px);align-items:center}
+.sky{border-radius:16px;overflow:hidden;position:relative;transition:background 1s ease}
+.sky svg{width:100%;height:auto;display:block}
+.sun-readout .clock{font-family:'Fraunces',serif;font-size:clamp(2.6rem,6vw,4rem);font-weight:900;line-height:1}
+.sun-readout .verdict{font-size:1.12rem;font-weight:700;margin:.5em 0 .4em}
+.sun-readout p{color:var(--mut)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;margin:26px 0 8px;
+  background:linear-gradient(90deg,#274b73,#f2b33d 45%,#ff8a5c 78%,#7a3b5e);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;
+  background:var(--gold);border:4px solid #fff;box-shadow:0 6px 16px rgba(5,34,45,.4);cursor:grab;transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 6px 16px rgba(5,34,45,.4);cursor:grab}
+.range-labels{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--mut);letter-spacing:.06em}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1.05rem;font-weight:800;cursor:pointer;font:inherit;transition:all .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--sea)}
+.chip.active{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+
+/* ---------- ENQUIRY + FAQ ---------- */
+.enquiry-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.summary-card{background:var(--ink);color:#eaf6f8;border-radius:var(--r);padding:26px;margin-top:26px;position:relative;overflow:hidden}
+.summary-card h3{color:#fff;font-size:1.3rem;margin-bottom:12px}
+.summary-card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-size:.96rem}
+.summary-card dt{color:#9fd3de;font-weight:700}
+.summary-card dd{font-weight:700;text-align:right}
+.summary-card .total{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.3);
+  display:flex;justify-content:space-between;align-items:baseline}
+.summary-card .total b{font-family:'Fraunces',serif;font-size:2rem;color:var(--gold)}
+form.enquiry{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(22px,3.5vw,36px);display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.enquiry h3{font-size:1.5rem;font-weight:900}
+.fineprint{font-size:.82rem;color:var(--mut)}
+.form-success{display:none;text-align:center;padding:26px 6px}
+.form-success.show{display:block;animation:pop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.form-success .ring{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:var(--teal);display:grid;place-items:center;animation:bob 2.6s ease-in-out infinite}
+.faq{max-width:820px;margin-inline:auto}
+.faq-item{border-bottom:2px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer;padding:20px 4px;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:800;font-size:1.06rem;color:var(--ink)}
+.faq-q .plus{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sand);display:grid;place-items:center;
+  font-size:1.3rem;font-weight:600;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s}
+.faq-item.open .plus{transform:rotate(135deg);background:var(--coral)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1)}
+.faq-a p{padding:0 4px 22px;color:var(--mut);max-width:68ch}
+
+/* footer */
+footer{background:var(--ink);color:#b9d9df;padding:56px 0 34px}
+.foot-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:flex-start}
+footer .logo{margin-bottom:10px}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+footer a:hover{text-decoration:underline}
+.foot-note{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.86rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .topnav a:not(.btn){display:none}
+  .planner-grid{grid-template-columns:1fr 1fr}
+  .price-box{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center}
+  .fleet-grid{grid-template-columns:1fr}
+  .route-layout{grid-template-columns:1fr}
+  .route-btn.active{transform:none}
+  .route-stops{grid-template-columns:1fr 1fr}
+  .included-layout,.sun-card,.enquiry-layout{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .hero-copy{padding-top:12vh}
+}
+@media(max-width:480px){
+  .planner-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .route-stops{grid-template-columns:1fr}
+  .boat-foot{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .js .rv,.js .hero-word{opacity:1;transform:none}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO + PLANNER ============ -->
+<header class="hero" id="top">
+  <div class="hero-media" id="heroMedia">
+    <img src="https://images.pexels.com/photos/4784991/pexels-photo-4784991.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata"
+      poster="https://images.pexels.com/photos/4784991/pexels-photo-4784991.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      aria-label="Aerial film of a sailboat anchored on turquoise water">
+      <source src="https://videos.pexels.com/video-files/6346159/6346159-hd_1280_720_60fps.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-shade"></div>
+
+  <div class="wrap topbar">
+    <a class="logo" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2" stroke="#05222d" stroke-width="2.2" stroke-linecap="round"/><path d="M12 3v9M12 3l5 8h-5M12 5L8 11h4" stroke="#05222d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Slack&nbsp;Tide&nbsp;Charters
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#fleet">Fleet</a><a href="#routes">Routes</a><a href="#tides">Tides &amp; sunset</a><a href="#faq">FAQ</a>
+      <a class="btn" href="#enquire">Enquire</a>
+    </nav>
+  </div>
+
+  <div class="wrap hero-copy">
+    <span class="kicker"><span class="dot"></span> Private charters · captain included · swim stops built in</span>
+    <h1 id="heroTitle">The tide sets the timetable. <em>You</em> set the day.</h1>
+    <p class="hero-sub">Pick a boat, a route and a departure below and watch the price build itself — no quote forms, no waiting on a callback. Then send one enquiry and you're as good as cast off.</p>
+
+    <div class="planner" id="planner" aria-label="Trip planner">
+      <div class="planner-title">
+        <h2>Plan your trip</h2>
+        <span>Illustrative concept pricing — confirmed on enquiry</span>
+      </div>
+      <div class="planner-grid">
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option value="2">2 guests</option><option value="4">4 guests</option>
+            <option value="6" selected>6 guests</option><option value="8">8 guests</option>
+            <option value="10">10 guests</option><option value="12">12 guests</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hours">Hours on the water</label>
+          <select id="hours">
+            <option value="2">2 hours — harbour spin</option>
+            <option value="3">3 hours — swim &amp; cruise</option>
+            <option value="4" selected>4 hours — half day</option>
+            <option value="6">6 hours — long lunch</option>
+            <option value="8">8 hours — full day</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tripType">Trip type</label>
+          <select id="tripType">
+            <option value="cruise" selected>Coastal cruise</option>
+            <option value="swim">Swim &amp; snorkel (+$40)</option>
+            <option value="sunset">Sunset run (+$60)</option>
+            <option value="celebration">Celebration (+$90)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="boatSelect">Boat</label>
+          <select id="boatSelect">
+            <option value="sloop">Slackwater Sloop (6 max)</option>
+            <option value="cruiser" selected>Driftline Cruiser (8 max)</option>
+            <option value="flybridge">Highwater Flybridge (12 max)</option>
+          </select>
+        </div>
+        <div class="price-box" aria-live="polite">
+          <div><small>Estimated total</small><span class="per" id="pricePer">4 hrs · Driftline Cruiser</span></div>
+          <div class="amount" id="priceAmount">$580</div>
+        </div>
+      </div>
+      <p class="planner-note" id="plannerNote"><strong>Good fit.</strong> Six guests sit comfortably on the Driftline Cruiser, with room to stretch out at the swim stop.</p>
+      <a class="btn" href="#enquire">Send this plan as an enquiry
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="wave-edge" aria-hidden="true">
+    <svg viewBox="0 0 2880 54" preserveAspectRatio="none">
+      <path d="M0 32 Q90 6 180 32 T360 32 T540 32 T720 32 T900 32 T1080 32 T1260 32 T1440 32 T1620 32 T1800 32 T1980 32 T2160 32 T2340 32 T2520 32 T2700 32 T2880 32 V54 H0 Z" fill="#05222d"/>
+    </svg>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Captain &amp; fuel included <i>✦</i> Swim stops on every route <i>✦</i> Coolers &amp; ice aboard <i>✦</i> Sunset departures daily <i>✦</i> Life jackets for every guest <i>✦</i> Free reschedule for weather <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ============ FLEET ============ -->
+<section id="fleet">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The fleet</p>
+      <h2>Three boats, three ways to spend a day</h2>
+      <p>Every charter sails with a licensed captain, fuel and a cooler of ice. Choose a boat and the planner above re-prices itself around it.</p>
+    </div>
+    <div class="fleet-grid">
+      <article class="boat-card rv" data-boat="sloop">
+        <div class="boat-photo">
+          <img src="https://images.pexels.com/photos/6761417/pexels-photo-6761417.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="White sailing yacht under full sail on calm blue water" loading="lazy">
+          <span class="cap">Up to 6 guests</span><span class="picked">In your plan ✓</span>
+        </div>
+        <div class="boat-body">
+          <h3>Slackwater Sloop</h3>
+          <p>A classic sailing yacht for people who want the quiet version: canvas up, engine off, and the coast sliding past at walking pace.</p>
+          <ul class="specs"><li>36 ft sail</li><li>Shaded cockpit</li><li>Swim ladder</li><li>Bluetooth speaker</li></ul>
+          <div class="boat-foot">
+            <div class="rate">$110 <small>/ hour</small></div>
+            <button class="select-btn" type="button" data-select-boat="sloop">Plan with this boat</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="boat-card rv d1 selected" data-boat="cruiser">
+        <div class="boat-photo">
+          <img src="https://images.pexels.com/photos/296278/pexels-photo-296278.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="White motor cruiser underway on deep blue water near a green headland" loading="lazy">
+          <span class="cap">Up to 8 guests</span><span class="picked">In your plan ✓</span>
+        </div>
+        <div class="boat-body">
+          <h3>Driftline Cruiser</h3>
+          <p>The all-rounder. Fast enough to reach the far swim cove, roomy enough for a long lunch at anchor, and our most-booked boat by a mile.</p>
+          <ul class="specs"><li>34 ft motor</li><li>Bow sun pads</li><li>Snorkel kit ×8</li><li>Freshwater shower</li></ul>
+          <div class="boat-foot">
+            <div class="rate">$145 <small>/ hour</small></div>
+            <button class="select-btn" type="button" data-select-boat="cruiser">Plan with this boat</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="boat-card rv d2" data-boat="flybridge">
+        <div class="boat-photo">
+          <img src="https://images.pexels.com/photos/13132149/pexels-photo-13132149.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Large white flybridge yacht cruising on open blue water" loading="lazy">
+          <span class="cap">Up to 12 guests</span><span class="picked">In your plan ✓</span>
+        </div>
+        <div class="boat-body">
+          <h3>Highwater Flybridge</h3>
+          <p>Two decks, a proper galley and a top-deck view that turns birthdays and team days into the story everyone retells.</p>
+          <ul class="specs"><li>48 ft flybridge</li><li>Two decks</li><li>Galley &amp; grill</li><li>Paddleboards ×2</li></ul>
+          <div class="boat-foot">
+            <div class="rate">$185 <small>/ hour</small></div>
+            <button class="select-btn" type="button" data-select-boat="flybridge">Plan with this boat</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUTES ============ -->
+<section class="routes" id="routes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Routes</p>
+      <h2>Pick a route, watch it draw itself</h2>
+      <p>Three set courses, each timed around the tide so you arrive at the swim stop when the water is clearest. Tap one to trace it.</p>
+    </div>
+    <div class="route-layout">
+      <div class="route-list rv" role="tablist" aria-label="Charter routes">
+        <button class="route-btn active" type="button" data-route="0" role="tab" aria-selected="true">
+          <h3>The Cove Loop</h3>
+          <p>Headland, hidden cove, long swim, home along the cliffs.</p>
+          <p class="meta">4 hours · 4 stops · best on a rising tide</p>
+        </button>
+        <button class="route-btn" type="button" data-route="1" role="tab" aria-selected="false">
+          <h3>Sandbar &amp; Shallows</h3>
+          <p>Anchor on the sandbar, wade the shallows, picnic aboard.</p>
+          <p class="meta">3 hours · 4 stops · best near low tide</p>
+        </button>
+        <button class="route-btn" type="button" data-route="2" role="tab" aria-selected="false">
+          <h3>The Sunset Run</h3>
+          <p>Out past the point, drift with the light, back under colour.</p>
+          <p class="meta">2 hours · 4 stops · departs before dusk</p>
+        </button>
+      </div>
+
+      <div class="route-stage rv d1">
+        <div class="route-photo">
+          <img class="on" src="https://images.pexels.com/photos/4784991/pexels-photo-4784991.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Aerial view of a yacht leaving a white wake across turquoise water">
+          <img src="https://images.pexels.com/photos/5990475/pexels-photo-5990475.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Aerial view of a small boat anchored beside a pale sandbar" loading="lazy">
+          <img src="https://images.pexels.com/photos/858241/pexels-photo-858241.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A boat silhouetted on calm water under an orange and purple sunset sky" loading="lazy">
+          <span class="badge" id="routeBadge">The Cove Loop · 4 hours</span>
+        </div>
+        <div class="route-map">
+          <svg viewBox="0 0 760 190" role="img" aria-label="Stylised route line with four stops" id="routeSvg">
+            <path id="routePathBg" d="M60 140 C 200 40, 320 170, 450 80 S 640 40, 700 110" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <path id="routePath" d="M60 140 C 200 40, 320 170, 450 80 S 640 40, 700 110" fill="none" stroke="#f2b33d" stroke-width="4" stroke-linecap="round"/>
+            <g id="stopDots"></g>
+            <circle id="boatDot" r="9" fill="#ff6b4a" stroke="#fdfaf2" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="route-stops" id="routeStops"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INCLUDED ============ -->
+<section id="included">
+  <div class="wrap included-layout">
+    <figure class="included-photo rv">
+      <img src="https://images.pexels.com/photos/1482193/pexels-photo-1482193.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Sailboat at golden hour with mountains along the coast" loading="lazy">
+      <figcaption>Golden hour on the Cove Loop</figcaption>
+    </figure>
+    <div class="rv d1">
+      <p class="eyebrow">What's included</p>
+      <h2 class="serif" style="font-size:clamp(2rem,4.6vw,3.1rem);font-weight:900;margin:.35em 0 .2em">Bring a towel. We bring the rest.</h2>
+      <ul class="check-list">
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>Licensed captain &amp; fuel</b><span>No licence, no deposit worries, no fuel maths at the dock.</span></div></li>
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>Swim &amp; snorkel kit</b><span>Masks, fins and floats sized for the whole group.</span></div></li>
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>Coolers, ice &amp; drinking water</b><span>Bring your own food and drinks — glass stays ashore.</span></div></li>
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>Weather-flex rescheduling</b><span>If the sea says no, you pick a new day free of charge.</span></div></li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><div class="num" data-count="3">3</div><div class="lbl">Boats in the fleet</div></div>
+        <div class="stat"><div class="num" data-count="12">12</div><div class="lbl">Guests max</div></div>
+        <div class="stat"><div class="num"><span data-count="2">2</span>–<span data-count="8">8</span></div><div class="lbl">Hours per trip</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIDE / SUNSET PICKER ============ -->
+<section class="sun-sec" id="tides">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Tides &amp; light</p>
+      <h2>When should you cast off?</h2>
+      <p>Drag the sun across the day. We'll tell you what the water and the light are doing at that hour — and when we'd leave the dock.</p>
+    </div>
+    <div class="sun-card rv">
+      <div>
+        <div class="sky" id="sky">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Sun arc across the day">
+            <defs>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#12809a"/><stop offset="1" stop-color="#07303f"/>
+              </linearGradient>
+            </defs>
+            <path d="M40 250 A 300 300 0 0 1 600 250" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+            <circle id="sunDot" r="26" fill="#f2b33d"/>
+            <circle id="sunGlow" r="42" fill="rgba(242,179,61,.35)"/>
+            <rect x="0" y="248" width="640" height="52" fill="url(#seaGrad)"/>
+            <path id="skyWaves" d="M0 262 q20-8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linecap="round"/>
+            <g id="skyBoat" transform="translate(300,222)">
+              <path d="M-34 22 L34 22 L22 36 L-22 36 Z" fill="#05222d"/>
+              <path d="M0 22 V-26 M0-26 L22 18 H0 M0-18 L-16 18 H0" stroke="#05222d" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <label for="sunRange" style="display:block;margin-top:18px;font-weight:800">Departure time</label>
+        <input type="range" id="sunRange" min="360" max="1200" step="15" value="1020" aria-label="Departure time of day">
+        <div class="range-labels"><span>6:00 AM</span><span>NOON</span><span>8:00 PM</span></div>
+        <div class="chip-row" id="sunChips">
+          <button class="chip" type="button" data-time="480">Morning glass</button>
+          <button class="chip" type="button" data-time="780">Midday swim</button>
+          <button class="chip" type="button" data-time="1020">Golden hour</button>
+          <button class="chip" type="button" data-time="1140">Sunset run</button>
+        </div>
+      </div>
+      <div class="sun-readout" aria-live="polite">
+        <div class="clock" id="sunClock">5:00 PM</div>
+        <p class="verdict" id="sunVerdict">Golden hour — the photographer's favourite.</p>
+        <p id="sunText">The light goes warm, the breeze usually eases, and a two-hour run puts the sunset right off the bow on the way home. Our pick for couples and celebrations.</p>
+        <p style="margin-top:16px"><strong id="sunTide">Tide:</strong> <span id="sunTideText">Falling toward evening low — the cove stays deep enough to swim until dusk.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENQUIRY ============ -->
+<section id="enquire">
+  <div class="wrap enquiry-layout">
+    <div class="rv">
+      <p class="eyebrow">Booking enquiry</p>
+      <h2 class="serif" style="font-size:clamp(2rem,4.6vw,3.1rem);font-weight:900;margin:.35em 0 .3em">Your plan, ready to send</h2>
+      <p style="color:var(--mut);max-width:52ch">Everything you chose above travels with this form — boat, route, hours and the estimated total — so the reply you get back is a confirmation, not twenty questions.</p>
+      <div class="summary-card">
+        <h3>Trip summary</h3>
+        <dl>
+          <dt>Boat</dt><dd id="sumBoat">Driftline Cruiser</dd>
+          <dt>Guests</dt><dd id="sumGuests">6</dd>
+          <dt>Hours</dt><dd id="sumHours">4 hours</dd>
+          <dt>Trip type</dt><dd id="sumType">Coastal cruise</dd>
+          <dt>Route</dt><dd id="sumRoute">The Cove Loop</dd>
+          <dt>Departure</dt><dd id="sumDepart">5:00 PM</dd>
+        </dl>
+        <div class="total"><span>Estimated total</span><b id="sumTotal">$580</b></div>
+      </div>
+    </div>
+
+    <form class="enquiry rv d1" id="enquiryForm" novalidate>
+      <div id="formFields">
+        <h3>Send an enquiry</h3>
+        <div class="form-row" style="margin-top:16px">
+          <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required></div>
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required></div>
+        </div>
+        <div class="form-row" style="margin-top:14px">
+          <div class="field"><label for="fDate">Preferred date</label><input id="fDate" name="date" type="date" required></div>
+          <div class="field"><label for="fPhone">Phone (optional)</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 010-2030"></div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="fMsg">Anything we should know?</label>
+          <textarea id="fMsg" name="message" rows="3" placeholder="Birthday aboard, nervous swimmers, a cooler full of sandwiches…"></textarea>
+        </div>
+        <p class="fineprint" id="formError" role="alert" style="color:#c24a2e;font-weight:700"></p>
+        <button class="btn" type="submit" style="margin-top:6px">Send enquiry
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="fineprint" style="margin-top:12px">Concept demo — this form shows the booking flow and doesn't send or store anything. Prices are illustrative.</p>
+      </div>
+      <div class="form-success" id="formSuccess" aria-live="polite">
+        <div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 class="serif" style="font-size:1.7rem;font-weight:900">Enquiry ready to sail</h3>
+        <p style="color:var(--mut);margin-top:8px" id="successText">Thanks — in the live version this lands in the charter inbox with your full trip plan attached.</p>
+        <button class="btn" type="button" id="againBtn" style="margin-top:20px">Plan another trip</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-inline:auto;text-align:center">
+      <p class="eyebrow">Before you board</p>
+      <h2>Questions, answered at the dock</h2>
+    </div>
+    <div class="faq rv">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Do I need a boating licence?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. Every Slack Tide charter sails with a licensed captain who handles navigation, anchoring and the swim-stop timing. You're welcome to take the helm for a stretch in open water — most guests do.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What happens if the weather turns?<span class="plus">+</span></button>
+        <div class="faq-a"><p>If conditions aren't safe or simply aren't fun, you can move your trip to another day at no charge, or take a full refund. We check the forecast the evening before and message you either way.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Can we bring food and drinks?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — bring whatever you like to eat and drink, and we'll have coolers, ice and water aboard. The one rule is no glass bottles on deck; cans and cartons travel better anyway.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Are kids and non-swimmers welcome?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Absolutely. Life jackets are aboard for every guest including children, swim stops are optional, and the captain picks sheltered water when the group prefers a gentle day.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How does payment work?<span class="plus">+</span></button>
+        <div class="faq-a"><p>The planner gives you an estimated total up front. On enquiry we confirm the exact price for your date, take a small deposit to hold the boat, and the balance is due on the day — card or cash at the dock.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">
+          <span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2" stroke="#05222d" stroke-width="2.2" stroke-linecap="round"/><path d="M12 3v9M12 3l5 8h-5M12 5L8 11h4" stroke="#05222d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Slack&nbsp;Tide&nbsp;Charters
+        </a>
+        <p style="max-width:42ch">Private boat charters planned around the tide — pick a boat, a route and a departure, and see the price before you enquire.</p>
+      </div>
+      <div>
+        <p style="font-weight:800;color:#fff;margin-bottom:10px">Explore</p>
+        <p><a href="#fleet">Fleet</a> · <a href="#routes">Routes</a> · <a href="#tides">Tides &amp; sunset</a> · <a href="#enquire">Enquire</a></p>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Website concept by <a href="https://www.fiverr.com/lodixo" rel="noopener">Lodixo</a> — a design concept, not a live charter business. Prices shown are illustrative.</span>
+      <span>Photography &amp; film via Pexels.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- hero headline word cascade ---------- */
+  var title = $("#heroTitle");
+  if (title && !reduced) {
+    var nodes = Array.prototype.slice.call(title.childNodes), html = "";
+    nodes.forEach(function(n){
+      if (n.nodeType === 3) {
+        n.textContent.split(/\s+/).filter(Boolean).forEach(function(w){
+          html += '<span class="hero-word">' + w + '</span> ';
+        });
+      } else {
+        html += '<span class="hero-word"><em>' + n.textContent + '</em></span> ';
+      }
+    });
+    title.innerHTML = html;
+    $$(".hero-word", title).forEach(function(w, i){
+      setTimeout(function(){ w.classList.add("in"); }, 120 + i * 110);
+    });
+    setTimeout(function(){ $$(".hero-word", title).forEach(function(w){ w.classList.add("in"); }); }, 2200);
+  }
+
+  /* ---------- hero video fades in only once it can actually play ---------- */
+  var heroVideo = $(".hero-media video");
+  if (heroVideo) {
+    var markPlaying = function(){ heroVideo.classList.add("playing"); };
+    heroVideo.addEventListener("canplay", markPlaying);
+    heroVideo.addEventListener("playing", markPlaying);
+    if (heroVideo.readyState >= 3) markPlaying();
+    if (reduced) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
+  }
+
+  /* ---------- ticker duplicate for seamless loop ---------- */
+  var track = $("#tickerTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* ---------- scroll reveals ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.14 }) : null;
+  $$(".rv").forEach(function(el){
+    if (io && !reduced) io.observe(el); else el.classList.add("in");
+  });
+
+  /* ---------- hero parallax + drifting waves ---------- */
+  var heroMedia = $("#heroMedia"), skyWaves = $("#skyWaves"), skyBoat = $("#skyBoat"), ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      if (heroMedia && y < window.innerHeight * 1.2)
+        heroMedia.style.transform = "translateY(" + (y * 0.28) + "px) scale(1.02)";
+      ticking = false;
+    });
+  }
+  if (!reduced) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+    var t0 = performance.now();
+    (function drift(now){
+      var t = (now - t0) / 1000;
+      if (skyWaves) skyWaves.setAttribute("transform", "translate(" + (Math.sin(t * 0.7) * 14) + ",0)");
+      if (skyBoat) skyBoat.setAttribute("transform",
+        "translate(300," + (222 + Math.sin(t * 1.3) * 4) + ") rotate(" + (Math.sin(t * 0.9) * 2.2) + ")");
+      requestAnimationFrame(drift);
+    })(t0);
+  }
+
+  /* ---------- planner ---------- */
+  var BOATS = {
+    sloop:     { name: "Slackwater Sloop",    rate: 110, cap: 6 },
+    cruiser:   { name: "Driftline Cruiser",   rate: 145, cap: 8 },
+    flybridge: { name: "Highwater Flybridge", rate: 185, cap: 12 }
+  };
+  var TYPE_LABEL = { cruise: "Coastal cruise", swim: "Swim & snorkel", sunset: "Sunset run", celebration: "Celebration" };
+  var TYPE_FEE = { cruise: 0, swim: 40, sunset: 60, celebration: 90 };
+
+  var guestsEl = $("#guests"), hoursEl = $("#hours"), typeEl = $("#tripType"), boatEl = $("#boatSelect");
+  var priceEl = $("#priceAmount"), pricePer = $("#pricePer"), noteEl = $("#plannerNote");
+  var shownPrice = 580, priceAnim = null;
+
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+  function tweenPrice(to){
+    if (reduced) { shownPrice = to; priceEl.textContent = money(to); return; }
+    if (priceAnim) cancelAnimationFrame(priceAnim);
+    var from = shownPrice, start = performance.now(), dur = 650;
+    (function step(now){
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      shownPrice = Math.round(from + (to - from) * eased);
+      priceEl.textContent = money(shownPrice);
+      if (p < 1) priceAnim = requestAnimationFrame(step);
+    })(start);
+  }
+
+  var state = { route: "The Cove Loop", depart: "5:00 PM", total: 580 };
+
+  function updatePlanner(){
+    var boat = BOATS[boatEl.value];
+    var guests = parseInt(guestsEl.value, 10);
+    var hours = parseInt(hoursEl.value, 10);
+    var total = boat.rate * hours + TYPE_FEE[typeEl.value];
+    state.total = total;
+    tweenPrice(total);
+    pricePer.textContent = hours + (hours === 1 ? " hr" : " hrs") + " · " + boat.name;
+    if (guests > boat.cap) {
+      var bigger = guests <= 8 ? BOATS.cruiser : BOATS.flybridge;
+      noteEl.innerHTML = "<strong>Too many for this boat.</strong> The " + boat.name +
+        " carries " + boat.cap + " — for " + guests + " guests we'd put you on the " + bigger.name + ".";
+    } else if (guests === boat.cap) {
+      noteEl.innerHTML = "<strong>A full boat, in the best way.</strong> " + guests +
+        " guests is exactly the " + boat.name + "'s sweet spot for a lively day.";
+    } else {
+      noteEl.innerHTML = "<strong>Good fit.</strong> " + guests + " guests sit comfortably on the " +
+        boat.name + ", with room to stretch out at the swim stop.";
+    }
+    $$(".boat-card").forEach(function(card){
+      card.classList.toggle("selected", card.getAttribute("data-boat") === boatEl.value);
+    });
+    $("#sumBoat").textContent = boat.name;
+    $("#sumGuests").textContent = guests;
+    $("#sumHours").textContent = hours + (hours === 1 ? " hour" : " hours");
+    $("#sumType").textContent = TYPE_LABEL[typeEl.value];
+    $("#sumTotal").textContent = money(total);
+  }
+  [guestsEl, hoursEl, typeEl, boatEl].forEach(function(el){
+    el.addEventListener("change", updatePlanner);
+  });
+
+  $$("[data-select-boat]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      boatEl.value = btn.getAttribute("data-select-boat");
+      updatePlanner();
+      $("#planner").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    });
+  });
+
+  /* ---------- routes ---------- */
+  var ROUTES = [
+    { name: "The Cove Loop", badge: "The Cove Loop · 4 hours", hours: 4,
+      stops: [["Harbour mouth","0:00"],["The headland","0:45"],["Hidden cove swim","1:30"],["Cliff run home","3:15"]] },
+    { name: "Sandbar & Shallows", badge: "Sandbar & Shallows · 3 hours", hours: 3,
+      stops: [["Harbour mouth","0:00"],["Channel crossing","0:30"],["Sandbar anchor","1:00"],["Shallows picnic","2:00"]] },
+    { name: "The Sunset Run", badge: "The Sunset Run · 2 hours", hours: 2,
+      stops: [["Harbour mouth","0:00"],["Past the point","0:35"],["Drift & golden hour","1:00"],["Back under colour","1:40"]] }
+  ];
+  var routePath = $("#routePath"), stopDots = $("#stopDots"), boatDot = $("#boatDot");
+  var routeImgs = $$(".route-photo img"), stopsWrap = $("#routeStops"), badge = $("#routeBadge");
+  var routeAnim = null;
+
+  function drawRoute(idx){
+    var route = ROUTES[idx];
+    state.route = route.name;
+    $("#sumRoute").textContent = route.name;
+    badge.textContent = route.badge;
+    routeImgs.forEach(function(img, i){ img.classList.toggle("on", i === idx); });
+    $$(".route-btn").forEach(function(b, i){
+      b.classList.toggle("active", i === idx);
+      b.setAttribute("aria-selected", i === idx ? "true" : "false");
+    });
+    var len = routePath.getTotalLength();
+    var fractions = [0, 0.36, 0.66, 1];
+    stopDots.innerHTML = "";
+    var NS = "http://www.w3.org/2000/svg";
+    route.stops.forEach(function(stop, i){
+      var pt = routePath.getPointAtLength(len * fractions[i]);
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); c.setAttribute("r", 8);
+      c.setAttribute("class", "stop-dot"); stopDots.appendChild(c);
+      var anchor = i === 0 ? "start" : (i === route.stops.length - 1 ? "end" : "middle");
+      var t = document.createElementNS(NS, "text");
+      t.setAttribute("x", pt.x); t.setAttribute("y", pt.y - 20);
+      t.setAttribute("text-anchor", anchor); t.setAttribute("class", "stop-label");
+      t.textContent = stop[0]; stopDots.appendChild(t);
+      var tm = document.createElementNS(NS, "text");
+      tm.setAttribute("x", pt.x); tm.setAttribute("y", pt.y + 30);
+      tm.setAttribute("text-anchor", anchor); tm.setAttribute("class", "stop-time");
+      tm.textContent = stop[1] + " into the trip"; stopDots.appendChild(tm);
+    });
+    stopsWrap.innerHTML = route.stops.map(function(s){
+      return '<div class="stop-card"><span>' + s[1] + '</span><b>' + s[0] + '</b></div>';
+    }).join("");
+    var cards = $$(".stop-card", stopsWrap);
+
+    if (routeAnim) cancelAnimationFrame(routeAnim);
+    if (reduced) {
+      routePath.style.strokeDasharray = "none";
+      var end = routePath.getPointAtLength(len);
+      boatDot.setAttribute("cx", end.x); boatDot.setAttribute("cy", end.y);
+      cards.forEach(function(c){ c.classList.add("lit"); });
+      return;
+    }
+    routePath.style.strokeDasharray = len;
+    var start = performance.now(), dur = 1900;
+    (function step(now){
+      var p = Math.min(1, (now - start) / dur);
+      var eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      routePath.style.strokeDashoffset = len * (1 - eased);
+      var pt = routePath.getPointAtLength(len * eased);
+      boatDot.setAttribute("cx", pt.x); boatDot.setAttribute("cy", pt.y);
+      fractions.forEach(function(f, i){ if (eased >= f - 0.01) cards[i].classList.add("lit"); });
+      if (p < 1) routeAnim = requestAnimationFrame(step);
+    })(start);
+  }
+  $$(".route-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = parseInt(btn.getAttribute("data-route"), 10);
+      drawRoute(idx);
+      /* keep the planner honest: match hours to the route */
+      hoursEl.value = String(ROUTES[idx].hours);
+      updatePlanner();
+    });
+  });
+
+  /* draw the first route when it scrolls into view (and once now for no-scroll) */
+  var routeDrawn = false;
+  function drawOnce(){ if (!routeDrawn) { routeDrawn = true; drawRoute(0); } }
+  if ("IntersectionObserver" in window && !reduced) {
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { drawOnce(); rio.disconnect(); } });
+    }, { threshold: 0.25 });
+    rio.observe($("#routes"));
+    setTimeout(drawOnce, 4000); /* safety net so the stage is never blank */
+  } else { drawOnce(); }
+
+  /* ---------- counters ---------- */
+  var counted = false;
+  function runCounters(){
+    if (counted) return; counted = true;
+    $$("[data-count]").forEach(function(el){
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      if (reduced) { el.textContent = target; return; }
+      var start = performance.now(), dur = 1200;
+      (function step(now){
+        var p = Math.min(1, (now - start) / dur);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { runCounters(); cio.disconnect(); } });
+    }, { threshold: 0.4 });
+    cio.observe($(".stats"));
+  } else runCounters();
+
+  /* ---------- sun / tide picker ---------- */
+  var range = $("#sunRange"), clock = $("#sunClock"), verdict = $("#sunVerdict"),
+      sunText = $("#sunText"), tideText = $("#sunTideText"), sky = $("#sky"),
+      sunDot = $("#sunDot"), sunGlow = $("#sunGlow");
+  var BANDS = [
+    { until: 540,  verdict: "Morning glass — the calmest water of the day.",
+      text: "Early departures get mirror-flat water, empty coves and the best light for a swim before the breeze wakes up. Our pick for snorkellers and photographers.",
+      tide: "Rising through the morning — the cove fills and clears as you arrive.",
+      sky: "linear-gradient(180deg,#7fb8d8,#dceef2 70%)", sun: "#ffd97a" },
+    { until: 900,  verdict: "Midday swim — warm water, bright and breezy.",
+      text: "The sun is high, the water is at its warmest and the swim stops earn their keep. Bring shade, sunscreen and a long lunch; the breeze usually picks up after two.",
+      tide: "Around high water — the sandbar shrinks, so we anchor in the cove instead.",
+      sky: "linear-gradient(180deg,#4aa3c7,#bfe6ee 72%)", sun: "#fff3b0" },
+    { until: 1080, verdict: "Golden hour — the photographer's favourite.",
+      text: "The light goes warm, the breeze usually eases, and a two-hour run puts the sunset right off the bow on the way home. Our pick for couples and celebrations.",
+      tide: "Falling toward evening low — the cove stays deep enough to swim until dusk.",
+      sky: "linear-gradient(180deg,#f2a65a,#fdeed3 72%)", sun: "#ffb347" },
+    { until: 1201, verdict: "Sunset run — out in daylight, home under colour.",
+      text: "Cast off in the last of the light, drift past the point as the sky turns, and dock in the blue hour. Short, calm and quietly spectacular.",
+      tide: "Low and slack — still water, easy anchoring, glassy reflections.",
+      sky: "linear-gradient(180deg,#7a3b5e,#f28c5c 72%)", sun: "#ff7e47" }
+  ];
+  function fmtTime(mins){
+    var h = Math.floor(mins / 60), m = mins % 60;
+    var suffix = h >= 12 ? "PM" : "AM";
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ":" + (m < 10 ? "0" : "") + m + " " + suffix;
+  }
+  function updateSun(){
+    var mins = parseInt(range.value, 10);
+    var label = fmtTime(mins);
+    clock.textContent = label;
+    state.depart = label;
+    $("#sumDepart").textContent = label;
+    var band = BANDS.filter(function(b){ return mins < b.until; })[0] || BANDS[BANDS.length - 1];
+    verdict.textContent = band.verdict;
+    sunText.textContent = band.text;
+    tideText.textContent = band.tide;
+    sky.style.background = band.sky;
+    sunDot.setAttribute("fill", band.sun);
+    /* sun rides the arc: 6:00 at left horizon, 20:00 at right */
+    var p = (mins - 360) / (1200 - 360);
+    var angle = Math.PI * (1 - p);
+    var cx = 320 + Math.cos(angle) * 280;
+    var cy = 250 - Math.sin(angle) * 205;
+    sunDot.setAttribute("cx", cx); sunDot.setAttribute("cy", cy);
+    sunGlow.setAttribute("cx", cx); sunGlow.setAttribute("cy", cy);
+    $$("#sunChips .chip").forEach(function(chip){
+      chip.classList.toggle("active", parseInt(chip.getAttribute("data-time"), 10) === mins);
+    });
+  }
+  range.addEventListener("input", updateSun);
+  $$("#sunChips .chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      range.value = chip.getAttribute("data-time");
+      updateSun();
+    });
+  });
+
+  /* ---------- FAQ ---------- */
+  $$(".faq-item").forEach(function(item){
+    var q = $(".faq-q", item), a = $(".faq-a", item);
+    q.addEventListener("click", function(){
+      var open = item.classList.contains("open");
+      $$(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        $(".faq-a", other).style.maxHeight = "0px";
+        $(".faq-q", other).setAttribute("aria-expanded", "false");
+      });
+      if (!open) {
+        item.classList.add("open");
+        a.style.maxHeight = a.scrollHeight + "px";
+        q.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ---------- enquiry form ---------- */
+  var form = $("#enquiryForm");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = $("#fName").value.trim(), email = $("#fEmail").value.trim(), date = $("#fDate").value;
+    var err = $("#formError");
+    if (!name || !email || !date) {
+      err.textContent = "Please add your name, email and a preferred date so we can hold the boat.";
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent = "That email doesn't look quite right — mind checking it?";
+      return;
+    }
+    err.textContent = "";
+    $("#successText").textContent = "Thanks, " + name.split(" ")[0] + " — in the live version this lands in the charter inbox as: " +
+      BOATS[boatEl.value].name + ", " + state.route + ", departing " + state.depart +
+      ", estimated " + money(state.total) + ".";
+    $("#formFields").style.display = "none";
+    $("#formSuccess").classList.add("show");
+  });
+  $("#againBtn").addEventListener("click", function(){
+    $("#formSuccess").classList.remove("show");
+    $("#formFields").style.display = "";
+    form.reset();
+  });
+
+  /* ---------- init ---------- */
+  updatePlanner();
+  updateSun();
+})();
+</script>
+</body>
+</html>

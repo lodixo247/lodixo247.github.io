@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crumb &amp; Ember — Artisan Bakery Pre-Orders | Website concept by Lodixo</title>
+<meta name="description" content="Crumb & Ember is an artisan bakery website concept by Lodixo: pick a pickup slot, build your bake box, and order a custom cake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --cream:#fff6e9; --paper:#fffaf1; --crust:#2a160c; --crust2:#4a2a17;
+  --ember:#a83a14; --ember-d:#8a2c0d; --wheat:#e9a13b; --wheat-l:#f7cf8a;
+  --sage:#5c6b4c; --line:#e8d5ba; --shadow:0 24px 60px rgba(42,22,12,.18);
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--cream);color:var(--crust);overflow-x:hidden;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.02}
+.wrap{width:min(1240px,92%);margin:0 auto}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--ember)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--ember);color:#fff;border:0;border-radius:999px;
+  padding:.95rem 1.7rem;font-weight:800;font-size:1rem;transition:transform .25s,background .25s,box-shadow .25s;box-shadow:0 12px 28px rgba(168,58,20,.35)}
+.btn:hover{background:var(--ember-d);transform:translateY(-3px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--crust);border:2px solid var(--crust);box-shadow:none}
+.btn.ghost:hover{background:var(--crust);color:var(--cream)}
+
+/* ---------- utility bar + nav ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:var(--crust);color:var(--cream)}
+.utility{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.45rem 0;font-size:.82rem;font-weight:600}
+.oven-clock{display:flex;align-items:center;gap:.55rem;white-space:nowrap}
+.oven-dot{width:9px;height:9px;border-radius:50%;background:var(--wheat);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,161,59,.7)}70%{box-shadow:0 0 0 9px rgba(233,161,59,0)}100%{box-shadow:0 0 0 0 rgba(233,161,59,0)}}
+#clock{font-variant-numeric:tabular-nums;color:var(--wheat-l);font-weight:800}
+.utility .hide-m{color:#e8d5ba}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(255,246,233,.16)}
+.logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.55rem;white-space:nowrap;letter-spacing:-.01em;text-decoration:none}
+.logo em{color:var(--wheat);font-style:normal}
+.nav-links{display:flex;gap:1.6rem;font-weight:600;font-size:.95rem}
+.nav-links a{text-decoration:none;position:relative;padding:.2rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--wheat);border-radius:3px;transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.box-btn{white-space:nowrap;display:flex;align-items:center;gap:.55rem;background:var(--wheat);color:var(--crust);border:0;border-radius:999px;
+  padding:.6rem 1.1rem;font-weight:800;transition:transform .25s}
+.box-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.box-count{background:var(--crust);color:var(--cream);min-width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:.85rem;padding:0 .3rem}
+.box-count.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.45) rotate(8deg)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--crust)}
+.hero-media{position:absolute;inset:-6% 0;z-index:0}
+.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video{opacity:0;transition:opacity 1.2s ease}
+.hero-media video.playing{opacity:1}
+.hero-media video{animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-1.5%)}}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(42,22,12,.42),rgba(42,22,12,.08) 38%,rgba(42,22,12,.72) 78%,rgba(42,22,12,.92))}
+.steam{position:absolute;z-index:2;bottom:34%;width:10px;height:10px;border-radius:50%;background:rgba(255,246,233,.75);filter:blur(4px);animation:rise 4.5s ease-in infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.85}100%{transform:translateY(-190px) translateX(26px) scale(2.4);opacity:0}}
+.hero-inner{position:relative;z-index:3;padding:7rem 0 2.2rem;display:grid;grid-template-columns:1.25fr .85fr;gap:2.5rem;align-items:end}
+.hero .eyebrow{color:var(--wheat-l)}
+.hero h1{font-size:clamp(3rem,8.2vw,6.6rem);font-weight:900;letter-spacing:-.02em;margin:.6rem 0 1rem;text-wrap:balance}
+.hero h1 .ital{font-style:italic;color:var(--wheat-l)}
+.hero p.lede{font-size:clamp(1.05rem,2vw,1.3rem);max-width:34rem;color:#ffeeda}
+.hero-word{display:inline-block}
+.js .hero-word{animation:wordUp .9s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes wordUp{from{opacity:0;transform:translateY(46px) rotate(2deg)}to{opacity:1;transform:none}}
+.slot-card{background:rgba(255,250,241,.96);color:var(--crust);border-radius:var(--r);padding:1.4rem;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.slot-card .eyebrow{color:var(--ember-d)}
+.slot-card h2{font-size:1.5rem;margin:.25rem 0 .2rem}
+.slot-card p{font-size:.92rem;color:var(--crust2)}
+.day-pills{display:flex;gap:.5rem;margin:1rem 0 .7rem}
+.day-pills button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.55rem;font-weight:800;transition:.25s}
+.day-pills button[aria-pressed="true"]{background:var(--crust);color:var(--cream);border-color:var(--crust)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.slot{border:2px solid var(--line);background:#fff;border-radius:14px;padding:.6rem .2rem;font-weight:800;font-size:.95rem;transition:.22s;position:relative}
+.slot small{display:block;font-size:.68rem;font-weight:700;color:var(--sage);letter-spacing:.04em}
+.slot:hover:not(:disabled){border-color:var(--wheat);transform:translateY(-2px)}
+.slot[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff;transform:scale(1.04)}
+.slot[aria-pressed="true"] small{color:var(--wheat-l)}
+.slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.slot:disabled small{color:var(--ember);text-decoration:none}
+.slot-summary{margin:1rem 0;font-weight:700;background:#fbeed3;border:1px dashed var(--wheat);border-radius:14px;padding:.7rem .9rem;font-size:.95rem}
+.slot-card .btn{width:100%;justify-content:center}
+.ticker{position:relative;z-index:3;background:var(--wheat);color:var(--crust);overflow:hidden;padding:.65rem 0;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.ticker-track{display:flex;gap:2.5rem;width:max-content;animation:tick 26s linear infinite;white-space:nowrap}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- reveal system (visible without JS) ---------- */
+.js .reveal{opacity:0;transform:translateY(42px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.d1{transition-delay:.1s}.js .reveal.d2{transition-delay:.2s}.js .reveal.d3{transition-delay:.3s}
+
+/* ---------- counters ---------- */
+.counters{background:var(--paper);border-bottom:1px solid var(--line)}
+.counters .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2.2rem 0;text-align:center}
+.counter b{font-family:'Fraunces',serif;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--ember);display:block;line-height:1}
+.counter>span{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--crust2)}
+
+/* ---------- today's bake rail ---------- */
+section{padding:5.5rem 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2.3rem,5vw,3.8rem);font-weight:900;letter-spacing:-.02em}
+.sec-head p{max-width:26rem;color:var(--crust2)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.filters button{border:2px solid var(--crust);background:transparent;border-radius:999px;padding:.5rem 1.15rem;font-weight:800;transition:.25s}
+.filters button[aria-pressed="true"]{background:var(--crust);color:var(--cream);transform:translateY(-2px)}
+.rail-tools{display:flex;gap:.5rem}
+.rail-tools button{width:48px;height:48px;border-radius:50%;border:2px solid var(--crust);background:var(--paper);font-size:1.2rem;font-weight:800;transition:.25s}
+.rail-tools button:hover{background:var(--wheat);transform:scale(1.08)}
+.rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.4rem;scrollbar-width:thin;cursor:grab}
+.rail:active{cursor:grabbing}
+.card{flex:0 0 min(320px,82vw);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(42,22,12,.08);transition:transform .35s,box-shadow .35s,opacity .35s}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:var(--shadow)}
+.card.hide{display:none}
+.card .ph{height:215px;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.12) rotate(1deg)}
+.tag{position:absolute;top:.8rem;left:.8rem;background:var(--crust);color:var(--wheat-l);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px}
+.qty-badge{position:absolute;top:.8rem;right:.8rem;background:var(--ember);color:#fff;font-weight:800;border-radius:999px;padding:.3rem .75rem;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.qty-badge.show{transform:scale(1)}
+.card .body{padding:1.15rem 1.25rem 1.3rem}
+.card h3{font-size:1.45rem;margin-bottom:.3rem}
+.card p{font-size:.93rem;color:var(--crust2);min-height:2.8em}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}
+.price{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900}
+.add-btn{background:var(--ember);color:#fff;border:0;border-radius:999px;padding:.65rem 1.2rem;font-weight:800;transition:.25s}
+.add-btn:hover{background:var(--crust);transform:scale(1.06)}
+.add-btn:active{transform:scale(.94)}
+.note{font-size:.85rem;color:var(--crust2)}
+
+/* ---------- build your box ---------- */
+.box-sec{background:var(--crust);color:var(--cream);position:relative;overflow:hidden}
+.box-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.box-photo{border-radius:28px;overflow:hidden;position:relative;box-shadow:var(--shadow);height:560px}
+.box-photo img{height:100%;width:100%;object-fit:cover;transform:scale(1.12)}
+.box-photo figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(42,22,12,.85);color:var(--cream);padding:.6rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.spin-badge{position:absolute;top:1rem;right:1rem;width:104px;height:104px;border-radius:50%;background:var(--wheat);color:var(--crust);
+  display:grid;place-items:center;text-align:center;font-weight:900;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.8rem;animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.box-sec h2{font-size:clamp(2.3rem,5vw,3.8rem);font-weight:900}
+.box-sec .eyebrow{color:var(--wheat-l)}
+.box-panel{background:var(--paper);color:var(--crust);border-radius:var(--r);padding:1.6rem;margin-top:1.6rem;box-shadow:var(--shadow)}
+.fill-bar{height:14px;background:#f0ddba;border-radius:999px;overflow:hidden;margin:.6rem 0 1.1rem}
+.fill-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wheat),var(--ember));border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.box-line{display:flex;align-items:center;gap:.8rem;padding:.65rem 0;border-bottom:1px dashed var(--line)}
+.box-line img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.box-line .nm{flex:1;font-weight:700}
+.box-line .nm small{display:block;color:var(--crust2);font-weight:600}
+.stepper{display:flex;align-items:center;gap:.45rem}
+.stepper button{width:32px;height:32px;border-radius:50%;border:2px solid var(--crust);background:#fff;font-weight:900;line-height:1;transition:.2s}
+.stepper button:hover{background:var(--wheat)}
+.stepper b{min-width:1.2rem;text-align:center}
+.box-empty{padding:1.2rem 0;color:var(--crust2);font-weight:600}
+.box-total{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem;font-size:1.1rem;font-weight:800}
+.box-total b{font-family:'Fraunces',serif;font-size:2rem;color:var(--ember)}
+.box-panel .btn{width:100%;justify-content:center;margin-top:1rem}
+.reserve-ok{display:none;margin-top:1rem;background:#eef3e4;border:1px solid var(--sage);color:#33401f;border-radius:14px;padding:.9rem 1rem;font-weight:700}
+.reserve-ok.show{display:block;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;margin-top:1rem}
+.tl-track{position:absolute;left:27px;top:0;bottom:0;width:6px;background:#f0ddba;border-radius:6px;overflow:hidden}
+.tl-fill{width:100%;height:0;background:linear-gradient(180deg,var(--wheat),var(--ember));border-radius:6px}
+.tl-item{display:grid;grid-template-columns:60px 1fr;gap:1.4rem;padding:1.5rem 0;position:relative}
+.tl-dot{width:60px;height:60px;border-radius:50%;background:var(--paper);border:3px solid var(--line);display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-weight:900;font-size:.82rem;z-index:1;transition:.45s;text-align:center;line-height:1.1}
+.tl-item.lit .tl-dot{background:var(--ember);border-color:var(--ember);color:#fff;transform:scale(1.12) rotate(-4deg);box-shadow:0 12px 26px rgba(168,58,20,.4)}
+.tl-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.5rem;display:grid;grid-template-columns:1fr 190px;gap:1.4rem;align-items:center;transition:transform .4s,box-shadow .4s}
+.tl-item.lit .tl-card{transform:translateX(8px);box-shadow:0 16px 40px rgba(42,22,12,.12)}
+.tl-card h3{font-size:1.6rem;margin-bottom:.3rem}
+.tl-card p{color:var(--crust2);font-size:.96rem}
+.tl-card img{height:130px;width:100%;object-fit:cover;border-radius:16px}
+
+/* ---------- custom cake ---------- */
+.cake-sec{background:linear-gradient(180deg,var(--cream),#fbeed3)}
+.cake-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:start}
+.cake-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);position:sticky;top:130px}
+.cake-photo img{height:520px;width:100%;object-fit:cover;transition:transform 1.2s}
+.cake-photo:hover img{transform:scale(1.07)}
+.cake-form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;box-shadow:0 16px 44px rgba(42,22,12,.1)}
+.cake-form h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;margin:.4rem 0 .6rem}
+.servings{display:flex;align-items:baseline;gap:.7rem;margin:1.2rem 0 .3rem}
+.servings b{font-family:'Fraunces',serif;font-size:3.4rem;color:var(--ember);line-height:1}
+input[type=range]{width:100%;accent-color:var(--ember);height:34px;cursor:pointer}
+.flavours{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 1.2rem}
+.flavours button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:700;transition:.22s}
+.flavours button[aria-pressed="true"]{background:var(--wheat);border-color:var(--wheat);color:var(--crust);transform:translateY(-2px)}
+.estimate{display:flex;justify-content:space-between;align-items:center;background:var(--crust);color:var(--cream);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.2rem}
+.estimate b{font-family:'Fraunces',serif;font-size:2.1rem;color:var(--wheat-l)}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:800;font-size:.88rem;margin-bottom:.35rem}
+.field input,.field textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem;font:inherit;background:#fff}
+.field input:focus,.field textarea:focus{outline:3px solid var(--wheat-l);border-color:var(--wheat)}
+.form-ok{display:none;background:#eef3e4;border:1px solid var(--sage);color:#33401f;border-radius:14px;padding:1rem;font-weight:700;margin-top:1rem}
+.form-ok.show{display:block;animation:pop .5s}
+
+/* ---------- FAQ / footer ---------- */
+.faq-item{border:1px solid var(--line);background:var(--paper);border-radius:18px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;text-align:left;
+  padding:1.15rem 1.4rem;font-weight:800;font-size:1.05rem}
+.faq-q .plus{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--ember);transition:transform .35s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 1.4rem 1.2rem;color:var(--crust2)}
+footer{background:var(--crust);color:var(--cream);padding:4rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+footer h3{font-size:1.8rem;margin-bottom:.6rem}
+footer p,footer li{color:#e8d5ba}
+footer ul{list-style:none}
+footer li{padding:.25rem 0}
+.foot-base{border-top:1px solid rgba(255,246,233,.18);margin-top:2.5rem;padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem;color:#e8d5ba}
+.foot-base b{color:var(--wheat-l)}
+
+/* ---------- drawer + toast + fly dot ---------- */
+.scrim{position:fixed;inset:0;background:rgba(42,22,12,.55);opacity:0;pointer-events:none;transition:.35s;z-index:80}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,92vw);background:var(--paper);z-index:90;transform:translateX(105%);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.5rem;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:1.7rem}
+.drawer-close{width:42px;height:42px;border-radius:50%;border:2px solid var(--crust);background:#fff;font-size:1.1rem;font-weight:900}
+.drawer-body{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.drawer-foot{padding:1.3rem 1.5rem;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,140%);background:var(--crust);color:var(--cream);z-index:100;
+  padding:.9rem 1.5rem;border-radius:999px;font-weight:800;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.34,1.56,.64,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.fly{position:fixed;width:22px;height:22px;border-radius:50%;background:var(--wheat);border:3px solid var(--ember);z-index:110;pointer-events:none}
+
+@media (max-width:900px){
+  .nav-links{display:none}
+  .utility .hide-m{display:none}
+  .hero-inner{grid-template-columns:1fr;padding-top:4.5rem;gap:1.6rem}
+  .counters .wrap{grid-template-columns:repeat(2,1fr)}
+  .box-grid,.cake-grid{grid-template-columns:1fr}
+  .box-photo{height:340px}
+  .cake-photo{position:static}.cake-photo img{height:320px}
+  .tl-card{grid-template-columns:1fr}.tl-card img{height:170px}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:3.8rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .js .reveal,.js .hero-word{opacity:1;transform:none}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="utility">
+      <span class="oven-clock"><span class="oven-dot" aria-hidden="true"></span> Oven clock <span id="clock">--:--:--</span></span>
+      <span class="hide-m">Ovens on since 4:00 AM · next pull in <b id="nextPull" style="color:var(--wheat-l)">--:--</b></span>
+      <span>Pre-orders close at sellout</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="#top">Crumb <em>&amp;</em> Ember</a>
+      <div class="nav-links">
+        <a href="#bake">Today's bake</a><a href="#box">Your box</a><a href="#day">Bake day</a><a href="#cake">Custom cakes</a><a href="#faq">FAQ</a>
+      </div>
+      <button class="box-btn" id="openDrawer" aria-haspopup="dialog">🧺 Your box <span class="box-count" id="boxCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO : pre-order counter -->
+<div class="hero" id="top">
+  <div class="hero-media" id="heroMedia">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1600&auto=format&fit=crop" alt="Seeded artisan loaves on a dark bench">
+    <video id="heroVideo" autoplay muted loop playsinline
+      poster="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1600&auto=format&fit=crop"
+      aria-label="Baker's hands kneading dough on a floured bench">
+      <source src="https://assets.mixkit.co/videos/42466/42466-720.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-shade"></div>
+  <span class="steam" style="left:18%"></span><span class="steam" style="left:26%;animation-delay:1.4s"></span><span class="steam" style="left:12%;animation-delay:2.6s"></span>
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">Artisan bakery · pre-order counter</p>
+      <h1>
+        <span class="hero-word" style="animation-delay:.05s">Warm</span>
+        <span class="hero-word" style="animation-delay:.18s">at</span>
+        <span class="hero-word ital" style="animation-delay:.31s">seven.</span><br>
+        <span class="hero-word" style="animation-delay:.48s">Gone</span>
+        <span class="hero-word" style="animation-delay:.61s">by</span>
+        <span class="hero-word ital" style="animation-delay:.74s">noon.</span>
+      </h1>
+      <p class="lede">One small oven, one bake a day. Reserve your pickup slot, build your box from today's tray, and skip the sellout line entirely.</p>
+    </div>
+    <div class="slot-card" aria-label="Choose a pickup time">
+      <p class="eyebrow">Step 1 · pickup</p>
+      <h2>When are you coming?</h2>
+      <p>Slots close as each tray sells through — the grey ones already have.</p>
+      <div class="day-pills" role="group" aria-label="Pickup day">
+        <button type="button" class="day-pill" data-day="Today" aria-pressed="true">Today</button>
+        <button type="button" class="day-pill" data-day="Tomorrow" aria-pressed="false">Tomorrow</button>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div class="slot-summary" id="slotSummary">Pick a slot and we'll hold your box at the counter.</div>
+      <button class="btn" id="slotCta" type="button">Build my box ↓</button>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+</div>
+
+<div class="counters">
+  <div class="wrap">
+    <div class="counter reveal"><b><span data-count="4">0</span>:00 AM</b><span>First mix, every day</span></div>
+    <div class="counter reveal d1"><b><span data-count="18">0</span> hrs</b><span>Slow ferment</span></div>
+    <div class="counter reveal d2"><b><span data-count="2">0</span> pulls</b><span>Morning oven rounds</span></div>
+    <div class="counter reveal d3"><b><span data-count="0">0</span></b><span>Day-old loaves, ever</span></div>
+  </div>
+</div>
+
+<!-- TODAY'S BAKE RAIL -->
+<section id="bake">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Step 2 · today's tray</p><h2>Today's bake</h2></div>
+      <p>Drag the tray sideways. Tap <b>Add</b> and watch it land in your box — quantities and totals update everywhere at once.</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div class="filters" role="group" aria-label="Filter bakes">
+        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button type="button" data-filter="bread" aria-pressed="false">Bread</button>
+        <button type="button" data-filter="pastry" aria-pressed="false">Pastry</button>
+        <button type="button" data-filter="sweet" aria-pressed="false">Sweet</button>
+      </div>
+      <div class="rail-tools">
+        <button type="button" id="railPrev" aria-label="Scroll tray back">←</button>
+        <button type="button" id="railNext" aria-label="Scroll tray forward">→</button>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <p class="note">Illustrative concept menu and prices — final menu set by the bakery.</p>
+  </div>
+</section>
+
+<!-- BUILD YOUR BOX -->
+<section class="box-sec" id="box">
+  <div class="wrap box-grid">
+    <figure class="box-photo reveal">
+      <img id="boxPhoto" src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?q=80&w=1200&auto=format&fit=crop" alt="Bakery display case filled with croissants and pastries">
+      <span class="spin-badge">Baked this morning · never yesterday ·</span>
+      <figcaption>The counter case, just after the 6:45 pull</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow reveal">Step 3 · your box</p>
+      <h2 class="reveal d1">Build your box,<br>we'll keep it warm.</h2>
+      <div class="box-panel reveal d2">
+        <div style="display:flex;justify-content:space-between;font-weight:800"><span>Box fill</span><span id="fillLabel">Empty — add something warm</span></div>
+        <div class="fill-bar"><i id="fillBar"></i></div>
+        <div id="boxLines"></div>
+        <div class="box-total"><span>Total <small style="color:var(--crust2);font-weight:600">(illustrative)</small></span><b id="boxTotal">$0.00</b></div>
+        <p class="note" id="boxSlotEcho" style="margin-top:.4rem">No pickup slot chosen yet — pick one at the top.</p>
+        <button class="btn" id="reserveBtn" type="button">Reserve this box</button>
+        <div class="reserve-ok" id="reserveOk" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAKE DAY TIMELINE -->
+<section id="day">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">How the morning runs</p><h2>One bake day,<br>start to sellout</h2></div>
+      <p>Scroll — the ember line fills as the morning burns through, and each hour lights up as you reach it.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+      <div class="tl-item"><div class="tl-dot">4:00<br>AM</div><div class="tl-card"><div><h3>The mix</h3><p>Flour, water, salt, and yesterday's starter — folded by hand while the street is still dark. Nothing rushed, nothing added to hurry it.</p></div><img src="https://images.unsplash.com/photo-1595535873420-a599195b3f4a?q=80&w=700&auto=format&fit=crop" alt="Baguettes dusted with flour on a dark bench"></div></div>
+      <div class="tl-item"><div class="tl-dot">5:30<br>AM</div><div class="tl-card"><div><h3>Shape &amp; proof</h3><p>Loaves are shaped, croissants laminated and rested. This is where the layers — and the patience — come from.</p></div><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=700&auto=format&fit=crop" alt="Croissant dusted with flour on slate"></div></div>
+      <div class="tl-item"><div class="tl-dot">6:45<br>AM</div><div class="tl-card"><div><h3>First pull</h3><p>The oven door opens, the crust sings as it cools, and pre-order boxes start lining the counter with names on them.</p></div><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=700&auto=format&fit=crop" alt="Bakery counter with baguettes and loaves on display"></div></div>
+      <div class="tl-item"><div class="tl-dot">9:00<br>AM</div><div class="tl-card"><div><h3>Second pull</h3><p>Pastries and the sweet tray come out. If you pre-ordered, yours is already boxed — the walk-in queue gets what's left.</p></div><img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=80&w=700&auto=format&fit=crop" alt="Tray of golden croissants in the bakery"></div></div>
+      <div class="tl-item"><div class="tl-dot">12:00<br>PM</div><div class="tl-card"><div><h3>The sellout bell</h3><p>When the shelves empty, we ring the bell, sweep the flour, and start tomorrow's starter. No day-old rack. Ever.</p></div><img src="https://images.unsplash.com/photo-1556471013-0001958d2f12?q=80&w=700&auto=format&fit=crop" alt="Wooden shelves stacked with fresh loaves"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM CAKE -->
+<section class="cake-sec" id="cake">
+  <div class="wrap cake-grid">
+    <figure class="cake-photo reveal">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop" alt="Chocolate celebration cake with piped frosting">
+    </figure>
+    <form class="cake-form reveal d1" id="cakeForm" novalidate>
+      <p class="eyebrow">Custom cakes</p>
+      <h2>How many mouths?</h2>
+      <p style="color:var(--crust2)">Slide to your guest count — tiers and an honest estimate follow instantly. Illustrative concept pricing.</p>
+      <div class="servings"><b id="servingsOut">24</b><span style="font-weight:800">servings · <span id="tiersOut">2 tiers</span></span></div>
+      <input type="range" id="servings" min="8" max="80" step="2" value="24" aria-label="Number of servings">
+      <div class="flavours" role="group" aria-label="Cake flavour">
+        <button type="button" data-flavour="Dark chocolate &amp; ember caramel" data-mult="1.15" aria-pressed="true">Dark chocolate</button>
+        <button type="button" data-flavour="Raspberry &amp; vanilla bean" data-mult="1.05" aria-pressed="false">Raspberry vanilla</button>
+        <button type="button" data-flavour="Brown butter &amp; honey" data-mult="1" aria-pressed="false">Brown butter honey</button>
+        <button type="button" data-flavour="Lemon &amp; toasted meringue" data-mult="1.1" aria-pressed="false">Lemon meringue</button>
+      </div>
+      <div class="estimate"><span>Estimated from</span><b id="estimateOut">$0</b></div>
+      <div class="field"><label for="cakeName">Your name</label><input id="cakeName" name="name" autocomplete="name" placeholder="e.g. Jordan Lee"></div>
+      <div class="field"><label for="cakeDate">Pickup date</label><input id="cakeDate" name="date" type="date"></div>
+      <div class="field"><label for="cakeNotes">Anything we should know?</label><textarea id="cakeNotes" rows="3" placeholder="Writing on the cake, allergies, colours…"></textarea></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Send cake enquiry</button>
+      <div class="form-ok" id="formOk" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-head reveal"><div><p class="eyebrow">Before you ask</p><h2>Counter questions</h2></div></div>
+    <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false">How does pre-ordering work?<span class="plus">+</span></button><div class="faq-a"><p>Pick a pickup slot at the top of this page, build your box from today's tray, and reserve. Your box is packed from the morning pull and held at the counter under your slot — no queue, no sellout roulette.</p></div></div>
+    <div class="faq-item reveal d1"><button class="faq-q" type="button" aria-expanded="false">What if my slot sells out?<span class="plus">+</span></button><div class="faq-a"><p>Greyed-out slots have already sold through for that pull. Choose the next slot, or switch to tomorrow — the starter for tomorrow is already fermenting.</p></div></div>
+    <div class="faq-item reveal d2"><button class="faq-q" type="button" aria-expanded="false">How far ahead for a custom cake?<span class="plus">+</span></button><div class="faq-a"><p>Three days is comfortable; a week is better for large tiered cakes. Use the servings slider above for an instant estimate, then send the enquiry and the bakery confirms the details.</p></div></div>
+    <div class="faq-item reveal d3"><button class="faq-q" type="button" aria-expanded="false">Do you sell yesterday's bread?<span class="plus">+</span></button><div class="faq-a"><p>Never. Anything unsold at the sellout bell goes to staff and neighbours the same day. Every loaf on this page was mixed at 4 AM.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Crumb <span style="color:var(--wheat)">&amp;</span> Ember</h3><p>One oven, one bake a day, warm at seven and gone by noon. Pre-order your box and skip the line.</p></div>
+      <div><h3 style="font-size:1.2rem">Counter hours</h3><ul><li>First pull — 6:45 AM</li><li>Counter opens — 7:30 AM</li><li>Second pull — 9:00 AM</li><li>Sellout bell — around noon</li></ul></div>
+      <div><h3 style="font-size:1.2rem">Jump to</h3><ul><li><a href="#bake">Today's bake</a></li><li><a href="#box">Your box</a></li><li><a href="#cake">Custom cakes</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>Crumb &amp; Ember is a fictional brand for demonstration. Menu and prices are illustrative.</span><span><b>Website concept by Lodixo</b></span></div>
+  </div>
+</footer>
+
+<!-- DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your bake box">
+  <div class="drawer-head"><h2>Your box 🧺</h2><button class="drawer-close" id="closeDrawer" aria-label="Close box">✕</button></div>
+  <div class="drawer-body"><div id="drawerLines"></div></div>
+  <div class="drawer-foot">
+    <div class="box-total" style="margin:0 0 .4rem"><span>Total</span><b id="drawerTotal">$0.00</b></div>
+    <p class="note" id="drawerSlot">No pickup slot chosen yet.</p>
+    <button class="btn" id="drawerReserve" type="button" style="width:100%;justify-content:center;margin-top:.8rem">Reserve this box</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toFixed(2);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hv=$('#heroVideo');
+if(hv){const show=()=>hv.classList.add('playing');hv.addEventListener('playing',show);hv.addEventListener('canplay',()=>{hv.play().then(show).catch(()=>{});});if(reduced){hv.removeAttribute('autoplay');hv.pause();}}
+
+/* ---------- menu data (illustrative concept) ---------- */
+const MENU=[
+ {id:'sourdough',name:'Country Sourdough',cat:'bread',tag:'Signature',price:9,desc:'18-hour ferment, blistered crust, open crumb. The loaf the queue forms for.',img:'https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?q=80&w=800&auto=format&fit=crop',alt:'Round scored sourdough loaf on linen'},
+ {id:'croissant',name:'Butter Croissant',cat:'pastry',tag:'First pull',price:4.5,desc:'27 layers, cultured butter, shatters exactly the way it should.',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop',alt:'Croissant dusted with flour on slate'},
+ {id:'seeded',name:'Seeded Multigrain',cat:'bread',tag:'Hearty',price:8.5,desc:'Toasted seeds, cracked wheat, a crust that crackles as it cools.',img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop',alt:'Seeded artisan loaves with wheat stalks'},
+ {id:'baguette',name:'Ember Baguette',cat:'bread',tag:'Second pull',price:5,desc:'Baked dark for flavour. Still warm if your slot is before nine.',img:'https://images.unsplash.com/photo-1595535873420-a599195b3f4a?q=80&w=800&auto=format&fit=crop',alt:'Flour-dusted baguettes on a dark bench'},
+ {id:'cookies',name:'Choc-Chip Cookies',cat:'sweet',tag:'Box of 4',price:11,desc:'Brown butter, flaky salt, molten middles. Sold as a box of four.',img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=800&auto=format&fit=crop',alt:'Chocolate chip cookies, one broken open'},
+ {id:'cheesecake',name:'Berry Cheesecake Slice',cat:'sweet',tag:'Chilled',price:6.5,desc:'Baked cheesecake under a glossy berry top, biscuit base.',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop',alt:'Slice of berry-topped cheesecake on a plate'},
+ {id:'raspberry',name:'Raspberry Layer Slice',cat:'sweet',tag:'Weekend',price:7,desc:'Vanilla sponge, raspberry cream, fresh berries on top.',img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop',alt:'Raspberry layer cake slice with fresh berries'},
+ {id:'cupcake',name:'Hazelnut Cupcake',cat:'pastry',tag:'Small batch',price:4,desc:'Chocolate-hazelnut swirl, toasted nuts, gone by ten most days.',img:'https://images.unsplash.com/photo-1603532648955-039310d9ed75?q=80&w=800&auto=format&fit=crop',alt:'Hazelnut frosted cupcake with chocolate'},
+];
+const box=new Map(); let chosenDay='Today', chosenSlot=null;
+
+/* ---------- ticker ---------- */
+const tickItems=MENU.map(m=>m.name+' · '+money(m.price)).concat(['Warm at seven','Gone by noon','Pre-order to skip the line']);
+$('#ticker').innerHTML=[...tickItems,...tickItems].map(t=>'<span>✦ '+t+'</span>').join('');
+
+/* ---------- oven clock + next pull countdown ---------- */
+function tickClock(){
+  const now=new Date();
+  $('#clock').textContent=now.toLocaleTimeString('en-GB');
+  const pulls=[6*60+45,9*60]; const mins=now.getHours()*60+now.getMinutes();
+  let next=pulls.find(p=>p>mins); let label;
+  if(next===undefined){next=pulls[0]+24*60;}
+  const diff=next-mins; label=Math.floor(diff/60)+'h '+String(diff%60).padStart(2,'0')+'m';
+  $('#nextPull').textContent=label;
+}
+tickClock(); setInterval(tickClock,1000);
+
+/* ---------- slots ---------- */
+const SLOT_DATA=[['7:30 AM',0],['8:00 AM',3],['8:30 AM',5],['9:00 AM',2],['9:30 AM',6],['10:00 AM',4],['10:30 AM',1],['11:00 AM',7],['11:30 AM',0]];
+function renderSlots(){
+  $('#slots').innerHTML=SLOT_DATA.map(([t,left])=>{
+    const sold=left===0 || (chosenDay==='Tomorrow'&&false);
+    const note=sold?'sold out':left<=2?'only '+left+' left':left+' boxes left';
+    return `<button type="button" class="slot" data-slot="${t}" ${sold?'disabled':''} aria-pressed="${chosenSlot===t}">${t}<small>${note}</small></button>`;
+  }).join('');
+  $$('.slot').forEach(b=>b.addEventListener('click',()=>{
+    chosenSlot=b.dataset.slot; renderSlots(); syncSlotText();
+    toast('Pickup held: '+chosenDay+' at '+chosenSlot+' — now fill your box 🧺');
+  }));
+}
+function syncSlotText(){
+  const txt=chosenSlot?`✓ Held for you: <b>${chosenDay} at ${chosenSlot}</b>. Your box waits at the counter.`:'Pick a slot and we\'ll hold your box at the counter.';
+  $('#slotSummary').innerHTML=txt;
+  const echo=chosenSlot?`Pickup: ${chosenDay} at ${chosenSlot} — held at the counter.`:'No pickup slot chosen yet — pick one at the top.';
+  $('#boxSlotEcho').textContent=echo; $('#drawerSlot').textContent=echo;
+}
+$$('.day-pill').forEach(b=>b.addEventListener('click',()=>{
+  chosenDay=b.dataset.day;
+  $$('.day-pill').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  renderSlots(); syncSlotText();
+}));
+renderSlots(); syncSlotText();
+$('#slotCta').addEventListener('click',()=>document.querySelector('#bake').scrollIntoView({behavior:reduced?'auto':'smooth'}));
+
+/* ---------- rail cards ---------- */
+$('#rail').innerHTML=MENU.map(m=>`
+ <article class="card" data-cat="${m.cat}" data-id="${m.id}">
+   <div class="ph"><img src="${m.img}" alt="${m.alt}" loading="lazy"><span class="tag">${m.tag}</span><span class="qty-badge" id="badge-${m.id}">×0 in box</span></div>
+   <div class="body"><h3>${m.name}</h3><p>${m.desc}</p>
+     <div class="row"><span class="price">${money(m.price)}</span>
+     <button type="button" class="add-btn" data-add="${m.id}">Add to box +</button></div>
+   </div>
+ </article>`).join('');
+
+$$('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.filter;
+  $$('.card').forEach((c,i)=>{
+    const show=f==='all'||c.dataset.cat===f;
+    c.classList.toggle('hide',!show);
+    if(show&&!reduced){c.animate([{opacity:0,transform:'translateY(26px) scale(.96)'},{opacity:1,transform:'none'}],{duration:480,delay:i*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});}
+  });
+}));
+$('#railNext').addEventListener('click',()=>$('#rail').scrollBy({left:340,behavior:reduced?'auto':'smooth'}));
+$('#railPrev').addEventListener('click',()=>$('#rail').scrollBy({left:-340,behavior:reduced?'auto':'smooth'}));
+/* drag to scroll */
+(()=>{const rail=$('#rail');let down=false,sx=0,sl=0;
+ rail.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=rail.scrollLeft;});
+ addEventListener('pointermove',e=>{if(down)rail.scrollLeft=sl-(e.clientX-sx);});
+ addEventListener('pointerup',()=>down=false);})();
+
+/* ---------- box state ---------- */
+function boxTotals(){let n=0,t=0;box.forEach((q,id)=>{const m=MENU.find(x=>x.id===id);n+=q;t+=q*m.price;});return{n,t};}
+function lineHTML(m,q){return `<div class="box-line"><img src="${m.img}" alt=""><span class="nm">${m.name}<small>${money(m.price)} each</small></span>
+  <span class="stepper"><button type="button" data-dec="${m.id}" aria-label="Remove one ${m.name}">−</button><b>${q}</b><button type="button" data-inc="${m.id}" aria-label="Add one ${m.name}">+</button></span>
+  <b style="min-width:4.2rem;text-align:right">${money(m.price*q)}</b></div>`;}
+function renderBox(){
+  const {n,t}=boxTotals();
+  const lines=[...box.entries()].filter(([,q])=>q>0).map(([id,q])=>lineHTML(MENU.find(m=>m.id===id),q)).join('');
+  const empty='<p class="box-empty">Your box is empty — the tray above is warm and waiting. 🥐</p>';
+  $('#boxLines').innerHTML=lines||empty; $('#drawerLines').innerHTML=lines||empty;
+  $('#boxTotal').textContent=money(t); $('#drawerTotal').textContent=money(t);
+  const count=$('#boxCount'); count.textContent=n;
+  $('#fillBar').style.width=Math.min(100,n*14)+'%';
+  $('#fillLabel').textContent=n===0?'Empty — add something warm':n<4?n+' item'+(n>1?'s':'')+' — a good start':n<7?n+' items — a proper box':n+' items — feeding the street!';
+  MENU.forEach(m=>{const b=$('#badge-'+m.id),q=box.get(m.id)||0;b.textContent='×'+q+' in box';b.classList.toggle('show',q>0);});
+  $$('[data-inc]').forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));
+  $$('[data-dec]').forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));
+}
+function changeQty(id,d){box.set(id,Math.max(0,(box.get(id)||0)+d));renderBox();}
+renderBox();
+
+let toastTimer;
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200);}
+
+$$('[data-add]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=btn.dataset.add, m=MENU.find(x=>x.id===id);
+  changeQty(id,1);
+  const count=$('#boxCount'); count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump');
+  toast(m.name+' added — '+boxTotals().n+' in your box · '+money(boxTotals().t));
+  if(!reduced){
+    const a=btn.getBoundingClientRect(), b=$('#openDrawer').getBoundingClientRect();
+    const dot=document.createElement('div'); dot.className='fly';
+    dot.style.left=(a.left+a.width/2-11)+'px'; dot.style.top=(a.top-11)+'px'; document.body.appendChild(dot);
+    dot.animate([
+      {transform:'translate(0,0) scale(1)',opacity:1},
+      {transform:`translate(${(b.left+b.width/2)-(a.left+a.width/2)}px,${(b.top+b.height/2)-a.top-90}px) scale(1.25)`,opacity:1,offset:.55},
+      {transform:`translate(${(b.left+b.width/2)-(a.left+a.width/2)}px,${(b.top+b.height/2)-a.top}px) scale(.35)`,opacity:.6}
+    ],{duration:750,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>dot.remove();
+  }
+}));
+
+/* ---------- reserve ---------- */
+function reserve(){
+  const {n,t}=boxTotals();
+  if(n===0){toast('Your box is empty — add something from today\'s tray first 🥐');document.querySelector('#bake').scrollIntoView({behavior:reduced?'auto':'smooth'});return;}
+  if(!chosenSlot){toast('Pick a pickup slot at the top first ⏰');window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});return;}
+  const code='CE-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  const ok=$('#reserveOk');
+  ok.innerHTML=`✓ Box reserved for <b>${chosenDay} at ${chosenSlot}</b> — ${n} item${n>1?'s':''}, ${money(t)} at the counter. Reference <b>${code}</b>. <span style="font-weight:600">(Concept demo — nothing was actually ordered.)</span>`;
+  ok.classList.add('show'); closeDrawerFn();
+  document.querySelector('#box').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  toast('Reserved ✓ '+chosenDay+' '+chosenSlot+' · ref '+code);
+}
+$('#reserveBtn').addEventListener('click',reserve);
+$('#drawerReserve').addEventListener('click',reserve);
+
+/* ---------- drawer ---------- */
+function openDrawerFn(){$('#drawer').classList.add('open');$('#scrim').classList.add('show');$('#closeDrawer').focus();}
+function closeDrawerFn(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('show');}
+$('#openDrawer').addEventListener('click',openDrawerFn);
+$('#closeDrawer').addEventListener('click',closeDrawerFn);
+$('#scrim').addEventListener('click',closeDrawerFn);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawerFn();});
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(el=>{
+    const target=+el.dataset.count; if(reduced){el.textContent=target;return;}
+    const t0=performance.now();
+    (function step(t){const p=Math.min(1,Math.max(0,(t-t0)/1100));el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);})(t0);
+  });
+}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+function checkReveals(){$$('.reveal:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.94)el.classList.add('in');});}
+addEventListener('scroll',checkReveals,{passive:true});addEventListener('load',checkReveals);setTimeout(checkReveals,600);setTimeout(checkReveals,1800);
+
+/* ---------- parallax + timeline progress ---------- */
+const tl=$('#timeline');
+function onScroll(){
+  const y=scrollY;
+  if(!reduced){
+    $('#heroMedia').style.transform='translateY('+(y*.22)+'px)';
+    const bp=$('#boxPhoto'), r=bp.getBoundingClientRect();
+    bp.style.transform='scale(1.12) translateY('+((r.top-innerHeight/2)*-.045)+'px)';
+  }
+  const r=tl.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(innerHeight*.72-r.top)/r.height));
+  $('#tlFill').style.height=(p*100)+'%';
+  $$('.tl-item').forEach(item=>{
+    const ir=item.getBoundingClientRect();
+    item.classList.toggle('lit',ir.top<innerHeight*.72);
+  });
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true}); onScroll();
+
+/* ---------- cake estimator ---------- */
+let flavour='Dark chocolate & ember caramel', mult=1.15, shownEstimate=0;
+function estimate(){
+  const s=+$('#servings').value;
+  const tiers=s<=16?1:s<=40?2:3;
+  $('#servingsOut').textContent=s;
+  $('#tiersOut').textContent=tiers+(tiers===1?' tier':' tiers');
+  const target=Math.round((38+s*2.6)*mult/1)*1;
+  if(reduced){shownEstimate=target;$('#estimateOut').textContent='$'+target;return;}
+  const from=shownEstimate,t0=performance.now();
+  (function step(t){const p=Math.min(1,Math.max(0,(t-t0)/450));shownEstimate=Math.round(from+(target-from)*p);
+    $('#estimateOut').textContent='$'+shownEstimate;if(p<1)requestAnimationFrame(step);})(t0);
+}
+$('#servings').addEventListener('input',estimate);
+$$('.flavours button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.flavours button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  flavour=b.dataset.flavour; mult=+b.dataset.mult; estimate();
+}));
+estimate();
+
+$('#cakeForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#cakeName').value.trim(), date=$('#cakeDate').value;
+  const ok=$('#formOk');
+  if(!name||!date){ok.textContent='Add your name and a pickup date, and we\'ll take it from there.';ok.classList.add('show');return;}
+  ok.innerHTML=`✓ Thanks, <b>${name}</b> — enquiry noted for <b>${date}</b>: ${$('#servings').value} servings of ${flavour.toLowerCase()}, estimated <b>${$('#estimateOut').textContent}</b>. <span style="font-weight:600">(Concept demo — nothing was sent.)</span>`;
+  ok.classList.add('show'); toast('Cake enquiry noted 🎂 '+$('#estimateOut').textContent+' estimate');
+});
+
+/* ---------- FAQ ---------- */
+$$('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q'), a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    $$('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0';x.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';q.setAttribute('aria-expanded','true');}
+  });
+});
+</script>
+</body>
+</html>
