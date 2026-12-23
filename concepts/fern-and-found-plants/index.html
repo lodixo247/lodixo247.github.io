@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fern &amp; Found — Plants matched to your light</title>
+<meta name="description" content="Fern & Found is a website concept by Lodixo: a plant shop that rearranges itself around your light, watering habit and pets.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f2e7;--paper:#fffdf7;--ink:#183626;--green:#17452e;--deep:#0e2f1f;--terra:#b84a22;--terra2:#d96c3d;--sage:#dce8d2;--line:#d8cdb8;--gold:#e9b44c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{width:min(1240px,92%);margin:auto}
+.topbar{background:var(--deep);color:#f3ead6;font-size:.82rem;font-weight:700;overflow:hidden;white-space:nowrap}
+.marquee{display:flex;gap:0;width:max-content;animation:marq 26s linear infinite;padding:.55rem 0}
+.marquee span{padding:0 1.4rem}.marquee b{color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:60;background:rgba(247,242,231,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;padding:.85rem 0}
+.logo{font-family:Fraunces,serif;font-weight:900;font-size:1.65rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo em{color:var(--terra);font-style:normal}
+.nav nav{display:flex;gap:1.1rem;font-weight:700;font-size:.92rem}
+.nav nav a{text-decoration:none;position:relative}.nav nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:0;background:var(--terra);transition:.3s}.nav nav a:hover:after{width:100%}
+.search{margin-left:auto;display:flex;align-items:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:.45rem .8rem;gap:.45rem;min-width:190px}
+.search input{border:0;outline:0;background:transparent;width:100%;font:inherit}
+.cartbtn{position:relative;background:var(--green);color:#fff;border:0;border-radius:999px;padding:.7rem 1.05rem;font-weight:800}
+.cartbtn:hover{background:var(--terra)}
+.count{position:absolute;top:-8px;right:-6px;background:var(--gold);color:var(--deep);border:2px solid var(--cream);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.count.pop{animation:pop .45s cubic-bezier(.2,2.2,.4,1)}@keyframes pop{40%{transform:scale(1.55) rotate(10deg)}}
+/* HERO */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowzoom 18s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.09) translateX(-1.5%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,38,24,.88) 0%,rgba(10,38,24,.62) 52%,rgba(10,38,24,.12) 100%)}
+.rays{position:absolute;inset:-20%;z-index:1;background:repeating-linear-gradient(105deg,transparent 0 90px,rgba(255,214,130,.13) 90px 130px,transparent 130px 230px);mix-blend-mode:screen;animation:rays 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes rays{from{transform:translateX(-4%) rotate(-1deg);opacity:.55}to{transform:translateX(4%) rotate(1deg);opacity:1}}
+.hero-in{position:relative;z-index:2;padding:4.6rem 0 8.5rem;max-width:760px}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(3.2rem,8.5vw,6.8rem);line-height:.92;margin:0 0 1.1rem;letter-spacing:-.03em}
+.hero h1 .hl{color:var(--gold);display:inline-block;animation:sway 4s ease-in-out infinite;transform-origin:bottom left}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.4deg) translateY(-4px)}}
+.hero p{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.55;max-width:560px;color:#f2ecd9}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.95rem 1.5rem;font-weight:800;text-decoration:none;transition:.25s}
+.btn-terra{background:var(--terra);color:#fff}.btn-terra:hover{background:var(--terra2);transform:translateY(-3px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.7)}.btn-ghost:hover{background:#fff;color:var(--deep)}
+.hero-stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats div b{font-family:Fraunces,serif;font-size:1.9rem;display:block;color:var(--gold)}
+.hero-stats div span{font-size:.85rem;color:#e8e0ca}
+/* QUIZ */
+.quiz{position:relative;z-index:5;margin-top:-6.2rem;background:var(--paper);border:2px solid var(--ink);border-radius:26px;box-shadow:10px 12px 0 var(--green);padding:1.6rem}
+.quiz-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.quiz h2{font-family:Fraunces,serif;font-size:clamp(1.8rem,4vw,2.7rem);margin:0;line-height:1}
+.quiz-head p{margin:.4rem 0 0;color:#43584a}
+.meter{width:190px}.meter label{font-size:.8rem;font-weight:800;display:flex;justify-content:space-between}
+.meterbar{height:12px;background:var(--sage);border-radius:99px;overflow:hidden;margin-top:.35rem}
+.meterfill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:99px;transition:width .6s cubic-bezier(.2,1.4,.4,1)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.3rem}
+.q h3{margin:0 0 .6rem;font-size:1rem}.q h3 i{font-style:normal;background:var(--sage);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;margin-right:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:.6rem .95rem;font-weight:700;transition:.2s}
+.chip:hover{transform:translateY(-2px);background:var(--sage)}
+.chip.on{background:var(--green);color:#fff;box-shadow:0 6px 14px rgba(23,69,46,.35)}
+.quiz-foot{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;border-top:1px dashed var(--line);padding-top:1.1rem}
+#quizResult{font-weight:700;flex:1;min-width:220px}
+#quizResult b{color:var(--terra)}
+/* SHOP */
+section{padding:4.2rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.sec-head h2{font-family:Fraunces,serif;font-size:clamp(2.2rem,5vw,3.6rem);line-height:.95;margin:0}
+.sec-head p{max-width:460px;color:#43584a;line-height:1.55;margin:0}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.fchip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:.55rem 1rem;font-weight:800}
+.fchip.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.filters select{margin-left:auto;border:1.5px solid var(--ink);border-radius:999px;padding:.55rem .9rem;font:inherit;font-weight:700;background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s,box-shadow .35s,opacity .4s;position:relative}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 22px 38px rgba(14,47,31,.18)}
+.card.dim{opacity:.55;filter:saturate(.4)}
+.card.match{border-color:var(--terra);box-shadow:0 0 0 3px rgba(184,74,34,.25)}
+.card .ph{aspect-ratio:4/4.4;overflow:hidden;position:relative;background:var(--sage)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.12) rotate(1deg)}
+.matchtag{position:absolute;top:.7rem;left:.7rem;background:var(--terra);color:#fff;font-weight:800;font-size:.75rem;padding:.4rem .65rem;border-radius:999px;transform:translateY(-140%);transition:.45s cubic-bezier(.2,1.6,.4,1)}
+.card.match .matchtag{transform:none}
+.price{position:absolute;bottom:.7rem;right:.7rem;background:var(--paper);border:1.5px solid var(--ink);font-weight:900;padding:.35rem .65rem;border-radius:999px}
+.card-body{padding:1rem}
+.card h3{margin:0 0 .25rem;font-size:1.12rem}
+.card .latin{color:#5a6d5f;font-style:italic;font-size:.88rem;margin:0 0 .7rem}
+.badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem}
+.badge{font-size:.72rem;font-weight:800;background:var(--sage);color:var(--deep);padding:.32rem .55rem;border-radius:999px}
+.badge.pet{background:#f7dfae}
+.add{width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;padding:.8rem;font-weight:800;transition:.2s}
+.add:hover{background:var(--terra)}.add:active{transform:scale(.97)}
+.empty{display:none;text-align:center;padding:3rem 1rem;border:2px dashed var(--line);border-radius:20px;font-weight:700}
+.note{font-size:.85rem;color:#5a6d5f;margin-top:1rem}
+/* SERVICES */
+.services{background:var(--green);color:#f4efdd}
+.services .sec-head p{color:#d9e4cf}
+.svc-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.15rem}
+.svc{border-radius:22px;overflow:hidden;background:var(--deep);border:1px solid rgba(255,255,255,.18);transition:.35s}
+.svc:hover{transform:translateY(-7px)}
+.svc .ph{height:230px;overflow:hidden}.svc:first-child .ph{height:300px}
+.svc img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.svc:hover img{transform:scale(1.1)}
+.svc-body{padding:1.25rem}.svc h3{font-family:Fraunces,serif;font-size:1.55rem;margin:0 0 .5rem}
+.svc p{color:#d9e4cf;line-height:1.55}
+.svc button{background:var(--gold);color:var(--deep);border:0;border-radius:999px;padding:.7rem 1.15rem;font-weight:900}
+.svc button.booked{background:#fff}
+/* JOURNAL */
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+.jcard{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;transition:.35s}
+.jcard:hover{transform:translateY(-7px) rotate(.4deg);box-shadow:0 20px 34px rgba(14,47,31,.16)}
+.jcard .ph{height:210px;overflow:hidden}.jcard img{width:100%;height:100%;object-fit:cover;transition:.7s}.jcard:hover img{transform:scale(1.12)}
+.jcard-body{padding:1.2rem}.jcard h3{font-family:Fraunces,serif;font-size:1.4rem;margin:0 0 .5rem;line-height:1.15}
+.jcard p{color:#43584a;line-height:1.55}.jmeta{font-weight:800;font-size:.82rem;color:var(--terra)}
+/* FINALE */
+.finale{position:relative;border-radius:30px;overflow:hidden;color:#fff;padding:clamp(2rem,6vw,4.5rem);background:var(--deep)}
+.finale img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;animation:slowzoom 16s ease-in-out infinite alternate}
+.finale-in{position:relative;z-index:2;max-width:640px}
+.finale h2{font-family:Fraunces,serif;font-size:clamp(2.4rem,6vw,4.4rem);line-height:.95;margin:0 0 1rem}
+.finale p{line-height:1.6;color:#f0ead6}
+.news{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.news input{flex:1;min-width:230px;border-radius:999px;border:0;padding:1rem 1.2rem;font:inherit}
+#newsMsg{font-weight:800;color:var(--gold);min-height:1.4em}
+footer{background:var(--deep);color:#cfdcc8;padding:2.4rem 0}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer .logo{color:#fff}
+/* DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(10,30,20,.55);opacity:0;pointer-events:none;transition:.35s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,92vw);background:var(--paper);z-index:90;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-family:Fraunces,serif;margin:0;font-size:1.7rem}
+.close{background:var(--sage);border:0;width:40px;height:40px;border-radius:50%;font-size:1.1rem;font-weight:900}
+.cart-items{flex:1;overflow:auto;padding:1rem 1.2rem}
+.cart-empty{text-align:center;color:#5a6d5f;padding:2.5rem 0;font-weight:700}
+.citem{display:flex;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--line);animation:slidein .4s}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}}
+.citem img{width:64px;height:76px;object-fit:cover;border-radius:12px}
+.citem h4{margin:0 0 .2rem}.citem .unit{color:#5a6d5f;font-size:.85rem}
+.qty{display:flex;align-items:center;gap:.5rem;margin-top:.45rem}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-weight:900}
+.remove{background:none;border:0;color:var(--terra);font-weight:800;padding:0;margin-top:.35rem}
+.drawer-foot{padding:1.2rem;border-top:1px solid var(--line);background:var(--cream)}
+.repot{font-size:.85rem;font-weight:700;margin-bottom:.7rem}
+.repotbar{height:10px;background:var(--sage);border-radius:99px;overflow:hidden;margin-top:.35rem}
+.repotfill{height:100%;width:0;background:var(--terra);transition:width .6s}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:900;margin:.8rem 0}
+.checkout{width:100%;background:var(--terra);color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:900}
+.fly{position:fixed;width:20px;height:20px;border-radius:50% 0 50% 50%;background:var(--terra);z-index:120;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--deep);color:#fff;padding:.85rem 1.3rem;border-radius:999px;font-weight:800;z-index:110;transition:.45s cubic-bezier(.2,1.4,.4,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}.svc-grid,.jgrid{grid-template-columns:1fr 1fr}.nav nav{display:none}}
+@media(max-width:640px){
+ .search{min-width:0;flex:1}.logo{font-size:1.3rem}.cartbtn{padding:.65rem .8rem}
+ .hero-in{padding:3.2rem 0 7.5rem}.qgrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:.7rem}
+ .card-body{padding:.75rem}.card h3{font-size:.98rem}.badge{font-size:.65rem}
+ .svc-grid,.jgrid{grid-template-columns:1fr}.filters select{margin-left:0}
+ .quiz{padding:1.1rem;box-shadow:6px 8px 0 var(--green)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><div class="marquee" id="marquee"></div></div>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Fern <em>&amp;</em> Found</a>
+<nav><a href="#quiz">Find your light</a><a href="#shop">Shop plants</a><a href="#care">Care services</a><a href="#journal">Journal</a></nav>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search…" aria-label="Search plants"></label>
+<button class="cartbtn" id="cartOpen" aria-haspopup="dialog">Cart <span class="count" id="cartCount">0</span></button>
+</div></header>
+
+<main id="top">
+<div class="hero">
+<img class="hero-bg" src="https://images.unsplash.com/photo-1470058869958-2a77ade41c02?q=80&w=1800&auto=format&fit=crop" alt="Dense tropical greenhouse foliage in warm light">
+<div class="rays" aria-hidden="true"></div>
+<div class="wrap hero-in">
+<h1>Plants that fit your <span class="hl">light.</span></h1>
+<p>Most houseplants do not die from neglect. They die from the wrong window. Tell us about your light, your watering habit and your pets — the shop rearranges itself around plants that will actually live in your home.</p>
+<div class="hero-cta"><a class="btn btn-terra" href="#quiz">Find your light ↓</a><a class="btn btn-ghost" href="#shop">Browse the catalogue</a></div>
+<div class="hero-stats">
+<div><b data-count="10">10</b><span>plants in this concept catalogue</span></div>
+<div><b data-count="3">3</b><span>taps to a matched shelf</span></div>
+<div><b data-count="0">0</b><span>guessing about your window</span></div>
+</div>
+</div></div>
+
+<div class="wrap"><div class="quiz reveal" id="quiz">
+<div class="quiz-head">
+<div><h2>Find your light</h2><p>Three taps. The catalogue below re-sorts itself around your home.</p></div>
+<div class="meter"><label><span>Match meter</span><span id="meterPct">0%</span></label><div class="meterbar"><div class="meterfill" id="meterFill"></div></div></div>
+</div>
+<div class="qgrid">
+<div class="q" data-q="light"><h3><i>1</i>How bright is the spot?</h3><div class="chips">
+<button class="chip" data-v="low">Low / north-facing</button><button class="chip" data-v="medium">Medium, indirect</button><button class="chip" data-v="bright">Bright, sunny</button></div></div>
+<div class="q" data-q="water"><h3><i>2</i>How do you water?</h3><div class="chips">
+<button class="chip" data-v="rare">I forget for weeks</button><button class="chip" data-v="weekly">A weekly ritual</button><button class="chip" data-v="frequent">Little and often</button></div></div>
+<div class="q" data-q="pet"><h3><i>3</i>Any pets at home?</h3><div class="chips">
+<button class="chip" data-v="yes">Yes — pet-safe only</button><button class="chip" data-v="no">No pets</button></div></div>
+</div>
+<div class="quiz-foot"><p id="quizResult">Answer all three and your matches jump to the front of the shelf.</p>
+<button class="btn btn-terra" id="quizGo">Show my matches</button>
+<button class="chip" id="quizReset">Reset</button></div>
+</div></div>
+
+<section id="shop"><div class="wrap">
+<div class="sec-head reveal"><h2>The shelf,<br>rearranged for you</h2>
+<p>Every plant is labelled with the light and water it truly wants. Prices are illustrative for this website concept. Add a plant and watch it fly to your cart.</p></div>
+<div class="filters" role="group" aria-label="Filter by care level">
+<button class="fchip on" data-care="all">All care levels</button>
+<button class="fchip" data-care="easy">Easy-going</button>
+<button class="fchip" data-care="medium">A little attention</button>
+<button class="fchip" data-care="pet">Pet-safe</button>
+<select id="sort" aria-label="Sort plants"><option value="match">Sort: best match</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<noscript><div style="border:2px dashed #d8cdb8;border-radius:20px;padding:1.4rem;line-height:1.7"><b>Catalogue (illustrative prices):</b> Monstera Deliciosa $42 · Zebra Haworthia $18 · Hanging Golden Pothos $28 · Barrel Cactus $24 · Snake Plant $36 · ZZ Plant $38 · Boston Fern $26 · Young Bird of Paradise $54 · Sculpted Topiary $64 · Succulent Collection $32. Enable JavaScript for the light quiz, filters and cart.</div></noscript>
+<div class="empty" id="empty">No plants match that search yet. Try “fern”, “cactus” or clear the filters.</div>
+<p class="note">Concept catalogue — plant names describe the plant in each photograph; prices are illustrative and nothing here is for real sale.</p>
+</div></section>
+
+<section class="services" id="care"><div class="wrap">
+<div class="sec-head reveal"><h2>Care, after<br>the checkout</h2><p>A plant shop should still be useful in month six. Repotting, rescue checks and honest advice — booked in one tap in this concept.</p></div>
+<div class="svc-grid">
+<article class="svc reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1200&auto=format&fit=crop" alt="Hands scooping fresh potting soil"></div>
+<div class="svc-body"><h3>Repotting bar</h3><p>Bring the plant that has outgrown its pot. Fresh soil, a size up, roots checked while you watch — and the old pot goes home with you.</p><button class="book">Book a repot</button></div></article>
+<article class="svc reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?q=80&w=1000&auto=format&fit=crop" alt="Tall snake plant in a white pot"></div>
+<div class="svc-body"><h3>Plant rescue check</h3><p>Yellow leaves, drooping stems, mystery spots. Send a photo, get a plain-English diagnosis and a two-week recovery plan.</p><button class="book">Start a check</button></div></article>
+<article class="svc reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=1000&auto=format&fit=crop" alt="Small succulent in a mint-green pot"></div>
+<div class="svc-body"><h3>Succulent studio</h3><p>Build a shallow bowl of succulents with drainage done properly, so it is still alive — and still tidy — next year.</p><button class="book">Reserve a seat</button></div></article>
+</div></div></section>
+
+<section id="journal"><div class="wrap">
+<div class="sec-head reveal"><h2>The plant-care journal</h2><p>Short, practical notes from the shop floor. No miracle tonics, no “water on Tuesdays” — just reading the plant in front of you.</p></div>
+<div class="jgrid">
+<article class="jcard reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1545241047-6083a3684587?q=80&w=1000&auto=format&fit=crop" alt="Monstera beside a white chair in a bright room"></div>
+<div class="jcard-body"><p class="jmeta">Light · 4 min read</p><h3>Your monstera is telling you where the window is</h3><p>Split leaves, leggy stems and one-sided growth are a map of your room’s light. Here is how to read it before you move anything.</p></div></article>
+<article class="jcard reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1558693168-c370615b54e0?q=80&w=1000&auto=format&fit=crop" alt="Small cactus in white gravel on a green background"></div>
+<div class="jcard-body"><p class="jmeta">Water · 3 min read</p><h3>The finger test beats every watering schedule</h3><p>Calendars do not know your heating, your pot or your soil. Two centimetres of dry soil does. A simpler rule that actually works.</p></div></article>
+<article class="jcard reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1466781783364-36c955e42a7f?q=80&w=1000&auto=format&fit=crop" alt="Eucalyptus stems in a glass vase"></div>
+<div class="jcard-body"><p class="jmeta">Styling · 5 min read</p><h3>One tall stem changes the whole corner</h3><p>Height is the cheapest design tool in a room. How to place a single architectural plant so everything else looks intentional.</p></div></article>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="finale reveal">
+<img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?q=80&w=1600&auto=format&fit=crop" alt="Dense green fern fronds">
+<div class="finale-in"><h2>Visit the greenhouse, or get the Sunday leaf letter.</h2>
+<p>One short email a week: what is newly potted, one care fix worth doing, and the plant we would put in a difficult corner. No noise, unsubscribe in one tap.</p>
+<form class="news" id="newsForm" novalidate>
+<input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email address">
+<button class="btn btn-terra" type="submit">Join the leaf letter</button></form>
+<p id="newsMsg" role="status"></p></div></div></div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div><a class="logo" href="#top">Fern <em>&amp;</em> Found</a><p>Plants matched to your light, not just your shelf.</p></div>
+<div><p><a href="#quiz">Find your light</a> · <a href="#shop">Shop</a> · <a href="#care">Care</a> · <a href="#journal">Journal</a></p>
+<p>Website concept by Lodixo · Photography via Unsplash · Prices illustrative</p></div>
+</div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+<div class="drawer-head"><h2>Your cart</h2><button class="close" id="cartClose" aria-label="Close cart">✕</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="drawer-foot">
+<div class="repot"><span id="repotText">Add $75 of plants for a free first repot.</span>
+<div class="repotbar"><div class="repotfill" id="repotFill"></div></div></div>
+<div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
+<button class="checkout" id="checkout">Checkout (concept)</button>
+</div></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+document.documentElement.classList.add('js');
+const U=id=>`https://images.unsplash.com/photo-${id}?q=80&w=800&auto=format&fit=crop`;
+const PLANTS=[
+{id:'monstera',name:'Monstera Deliciosa',latin:'Monstera deliciosa · 6" pot',price:42,light:'bright',water:'weekly',pet:false,care:'medium',img:'1614594975525-e45190c55d0b',alt:'Monstera plant held up in a white pot'},
+{id:'haworthia',name:'Zebra Haworthia',latin:'Haworthia attenuata · 4" pot',price:18,light:'bright',water:'rare',pet:true,care:'easy',img:'1509423350716-97f9360b4e09',alt:'Zebra haworthia succulent in a pale pot'},
+{id:'pothos',name:'Hanging Golden Pothos',latin:'Epipremnum aureum · hanging pot',price:28,light:'medium',water:'weekly',pet:false,care:'easy',img:'1598880940080-ff9a29891b85',alt:'Trailing golden pothos in a hanging planter'},
+{id:'cactus',name:'Barrel Cactus',latin:'Echinocactus grusonii · 5" pot',price:24,light:'bright',water:'rare',pet:false,care:'easy',img:'1508022713622-df2d8fb7b4cd',alt:'Round barrel cactus in a white pot'},
+{id:'snake',name:'Snake Plant',latin:'Sansevieria trifasciata · 6" pot',price:36,light:'low',water:'rare',pet:false,care:'easy',img:'1611211232932-da3113c5b960',alt:'Snake plant with upright striped leaves in a white pot'},
+{id:'zz',name:'ZZ Plant',latin:'Zamioculcas zamiifolia · 6" pot',price:38,light:'low',water:'rare',pet:false,care:'easy',img:'1614594895304-fe7116ac3b58',alt:'ZZ plant in a dark green pot'},
+{id:'fern',name:'Boston Fern',latin:'Nephrolepis exaltata · 6" pot',price:26,light:'medium',water:'frequent',pet:true,care:'medium',img:'1497250681960-ef046c08a56e',alt:'Lush green fern fronds filling the frame'},
+{id:'bop',name:'Young Bird of Paradise',latin:'Strelitzia nicolai · 6" pot',price:54,light:'bright',water:'weekly',pet:false,care:'medium',img:'1584589167171-541ce45f1eea',alt:'Young bird of paradise leaves in small vases'},
+{id:'topiary',name:'Sculpted Topiary',latin:'Buxus sempervirens · 8" pot',price:64,light:'bright',water:'weekly',pet:false,care:'medium',img:'1520412099551-62b6bafeb5bb',alt:'Round topiary tree in a green pot'},
+{id:'succulents',name:'Succulent Collection',latin:'Assorted succulents · set of six',price:32,light:'bright',water:'rare',pet:true,care:'easy',img:'1459156212016-c812468e2115',alt:'Six small potted succulents seen from above'}
+];
+const lightLabel={low:'Low light',medium:'Medium light',bright:'Bright light'};
+const waterLabel={rare:'Water rarely',weekly:'Weekly water',frequent:'Keep moist'};
+const grid=document.getElementById('grid');
+grid.innerHTML=PLANTS.map(p=>`<article class="card" data-id="${p.id}">
+<div class="ph"><img loading="lazy" src="${U(p.img)}" alt="${p.alt}"><span class="matchtag">★ Matches your home</span><span class="price">$${p.price}</span></div>
+<div class="card-body"><h3>${p.name}</h3><p class="latin">${p.latin}</p>
+<div class="badges"><span class="badge">☀ ${lightLabel[p.light]}</span><span class="badge">💧 ${waterLabel[p.water]}</span>${p.pet?'<span class="badge pet">Pet-safe</span>':''}<span class="badge">${p.care==='easy'?'Easy-going':'A little attention'}</span></div>
+<button class="add" data-add="${p.id}">Add to cart — $${p.price}</button></div></article>`).join('');
+
+const answers={light:null,water:null,pet:null};
+let careFilter='all',query='';
+function score(p){let s=0;if(answers.light&&p.light===answers.light)s+=2;if(answers.light&&answers.light==='medium'&&p.light!=='bright')s+=1;
+if(answers.water&&p.water===answers.water)s+=2;if(answers.pet==='yes'&&p.pet)s+=3;if(answers.pet==='no')s+=1;return s}
+function answered(){return Object.values(answers).filter(Boolean).length}
+function flip(reorder){
+  const cards=[...grid.children];const first=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));
+  reorder();
+  cards.forEach(c=>{const f=first.get(c),l=c.getBoundingClientRect();const dx=f.left-l.left,dy=f.top-l.top;
+    if(dx||dy){c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.9,.25,1)'})}});
+}
+function applyView(animate){
+  const sort=document.getElementById('sort').value;
+  const doIt=()=>{
+    let items=[...PLANTS];
+    if(sort==='low')items.sort((a,b)=>a.price-b.price);
+    else if(sort==='high')items.sort((a,b)=>b.price-a.price);
+    else if(sort==='name')items.sort((a,b)=>a.name.localeCompare(b.name));
+    else items.sort((a,b)=>score(b)-score(a));
+    items.forEach(p=>grid.appendChild(grid.querySelector(`[data-id="${p.id}"]`)));
+    let visible=0;
+    PLANTS.forEach(p=>{const c=grid.querySelector(`[data-id="${p.id}"]`);
+      const okCare=careFilter==='all'||(careFilter==='pet'?p.pet:p.care===careFilter);
+      const okQ=!query||(p.name+' '+p.latin).toLowerCase().includes(query);
+      c.style.display=(okCare&&okQ)?'':'none';if(okCare&&okQ)visible++;
+      const isMatch=answered()===3&&score(p)>=5&&!(answers.pet==='yes'&&!p.pet);
+      c.classList.toggle('match',isMatch);
+      c.classList.toggle('dim',answered()===3&&!isMatch);
+    });
+    document.getElementById('empty').style.display=visible?'none':'block';
+  };
+  animate?flip(doIt):doIt();
+}
+function updateQuiz(scroll){
+  const n=answered(),pct=Math.round(n/3*100);
+  document.getElementById('meterFill').style.width=pct+'%';
+  document.getElementById('meterPct').textContent=pct+'%';
+  const res=document.getElementById('quizResult');
+  if(n<3){res.innerHTML=`<b>${3-n} tap${3-n>1?'s':''} to go.</b> The shelf is listening…`}
+  else{
+    const matches=PLANTS.filter(p=>score(p)>=5&&!(answers.pet==='yes'&&!p.pet));
+    res.innerHTML=matches.length?`<b>${matches.length} plant${matches.length>1?'s':''}</b> will thrive with ${lightLabel[answers.light].toLowerCase()}, ${waterLabel[answers.water].toLowerCase()}${answers.pet==='yes'?' and curious pets':''}. They just jumped to the front.`:`<b>No perfect match</b> in this concept catalogue — the closest plants are up front, honestly labelled.`;
+    if(scroll)document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  }
+  applyView(true);
+}
+document.querySelectorAll('.q').forEach(q=>{
+  q.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    q.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
+    answers[q.dataset.q]=b.dataset.v;updateQuiz(false);});
+});
+document.getElementById('quizGo').onclick=()=>{if(answered()<3){toast('Answer all three taps first — the shelf needs your light.');document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}else updateQuiz(true)};
+document.getElementById('quizReset').onclick=()=>{Object.keys(answers).forEach(k=>answers[k]=null);
+  document.querySelectorAll('.q .chip').forEach(c=>c.classList.remove('on'));
+  document.getElementById('quizResult').textContent='Answer all three and your matches jump to the front of the shelf.';
+  document.getElementById('meterFill').style.width='0';document.getElementById('meterPct').textContent='0%';applyView(true)};
+document.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');careFilter=b.dataset.care;applyView(true)});
+document.getElementById('sort').onchange=()=>applyView(true);
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();applyView(false)});
+
+/* CART */
+const cart=new Map();
+const drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function cartTotal(){let s=0;cart.forEach((q,id)=>s+=PLANTS.find(p=>p.id===id).price*q);return s}
+function renderCart(){
+  const box=document.getElementById('cartItems');let count=0;cart.forEach(q=>count+=q);
+  const cc=document.getElementById('cartCount');cc.textContent=count;
+  if(!cart.size){box.innerHTML='<div class="cart-empty">Your cart is still a seed.<br>Add a plant from the shelf.</div>'}
+  else box.innerHTML=[...cart].map(([id,q])=>{const p=PLANTS.find(x=>x.id===id);return `<div class="citem">
+    <img src="${U(p.img)}" alt="${p.alt}"><div style="flex:1"><h4>${p.name}</h4><span class="unit">$${p.price} each · ${lightLabel[p.light]}</span>
+    <div class="qty"><button data-dec="${id}" aria-label="One fewer ${p.name}">−</button><b>${q}</b><button data-inc="${id}" aria-label="One more ${p.name}">+</button><span style="margin-left:auto;font-weight:900">$${p.price*q}</span></div>
+    <button class="remove" data-rem="${id}">Remove</button></div></div>`}).join('');
+  const total=cartTotal();document.getElementById('cartTotal').textContent='$'+total;
+  document.getElementById('repotFill').style.width=Math.min(100,total/75*100)+'%';
+  document.getElementById('repotText').textContent=total>=75?'Free first repot unlocked — nice shelf.':`Add $${75-total} more for a free first repot.`;
+}
+function openCart(o){drawer.classList.toggle('open',o);overlay.classList.toggle('open',o);drawer.setAttribute('aria-hidden',String(!o))}
+document.getElementById('cartOpen').onclick=()=>openCart(true);
+document.getElementById('cartClose').onclick=()=>openCart(false);
+overlay.onclick=()=>openCart(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
+document.getElementById('cartItems').addEventListener('click',e=>{
+  const inc=e.target.dataset.inc,dec=e.target.dataset.dec,rem=e.target.dataset.rem;
+  if(inc)cart.set(inc,cart.get(inc)+1);
+  if(dec){const q=cart.get(dec)-1;q<=0?cart.delete(dec):cart.set(dec,q)}
+  if(rem)cart.delete(rem);
+  if(inc||dec||rem)renderCart();
+});
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add,p=PLANTS.find(x=>x.id===id);
+  cart.set(id,(cart.get(id)||0)+1);renderCart();
+  const cc=document.getElementById('cartCount');cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const r=b.getBoundingClientRect(),t=document.getElementById('cartOpen').getBoundingClientRect();
+    const dot=document.createElement('div');dot.className='fly';
+    dot.style.left=(r.left+r.width/2)+'px';dot.style.top=r.top+'px';document.body.appendChild(dot);
+    dot.animate([{transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
+      {transform:`translate(${(t.left+t.width/2)-(r.left+r.width/2)}px,${t.top-r.top-90}px) rotate(160deg) scale(.6)`,opacity:1,offset:.65},
+      {transform:`translate(${(t.left+t.width/2)-(r.left+r.width/2)}px,${t.top-r.top}px) rotate(320deg) scale(.25)`,opacity:.4}],
+      {duration:780,easing:'cubic-bezier(.3,.7,.3,1)'}).onfinish=()=>dot.remove();
+  }
+  toast(`${p.name} added — ${lightLabel[p.light].toLowerCase()}, ${waterLabel[p.water].toLowerCase()}.`);
+});
+document.getElementById('checkout').onclick=()=>toast(cart.size?`Concept checkout: ${[...cart.values()].reduce((a,b)=>a+b,0)} plant(s), $${cartTotal()} illustrative total.`:'Your cart is empty — add a plant first.');
+document.querySelectorAll('.book').forEach(b=>b.onclick=()=>{b.classList.toggle('booked');const on=b.classList.contains('booked');b.textContent=on?'✓ Booked — see you soon':b.dataset.label||b.textContent;if(!b.dataset.label)b.dataset.label=b.textContent.replace('✓ Booked — see you soon','Booked');toast(on?'Booked in this concept — bring the plant, we bring the soil.':'Booking cancelled.')});
+document.getElementById('newsForm').addEventListener('submit',e=>{e.preventDefault();
+  const v=document.getElementById('newsEmail').value.trim();
+  document.getElementById('newsMsg').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Welcome to the Sunday leaf letter — first one is on its way (concept).':'That email looks incomplete — check it and try again.';});
+
+/* marquee + counters + reveal */
+const items=['Matched to your light','Pet-safe shelf','Repotting bar','Honest care labels','No plant left guessing'];
+const seq=items.map(i=>`<span>✦ ${i}</span>`).join('');
+document.getElementById('marquee').innerHTML=seq+seq+seq+seq;
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+renderCart();applyView(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurelle — Design Your Ring | Jewellery Studio Concept</title>
+<meta name="description" content="Aurelle jewellery studio concept: design your ring on the homepage and watch its look and illustrative price change before you visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f7f1e7;--paper:#fffaf1;--ink:#211912;--mut:#5c4f3f;--gold:#8a6420;--gold2:#c39a4a;--line:#e2d5bd;--dark:#17110c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.02;margin:0}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,241,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 0;gap:12px}
+.navlinks{display:flex;gap:26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.navlinks a{text-decoration:none;position:relative;padding:6px 0}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s}
+.navlinks a:hover:after{width:100%}
+.logo{font-family:"Cormorant Garamond",serif;font-size:34px;letter-spacing:.34em;text-align:center;padding-left:.34em}
+.navcta{justify-self:end;background:var(--ink);color:#fff8ea;border:0;border-radius:999px;padding:11px 20px;font-size:13px;letter-spacing:.08em;transition:transform .25s,background .25s}
+.navcta:hover{background:var(--gold);transform:translateY(-2px)}
+/* HERO CONFIGURATOR */
+.hero{padding:56px 0 30px}
+.hero h1{font-size:clamp(52px,8.5vw,118px);text-align:center}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero .sub{text-align:center;color:var(--mut);max-width:620px;margin:18px auto 40px;font-size:17px}
+.config{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:stretch}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:var(--dark);min-height:560px;box-shadow:0 30px 70px rgba(60,40,10,.25)}
+.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;transform:scale(var(--caratScale,1.04))}
+.stage .tint{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.55;transition:background .6s;background:radial-gradient(circle at 50% 42%,rgba(255,196,64,.85),transparent 62%)}
+.stage .sweep{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%);animation:sweep 4.6s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.spark{position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 14px 4px rgba(255,230,160,.9);animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.35)}}
+.stageTag{position:absolute;left:20px;bottom:20px;background:rgba(23,17,12,.78);color:#fff3da;padding:10px 16px;border-radius:999px;font-size:13px;letter-spacing:.06em;backdrop-filter:blur(6px)}
+.stageTag b{color:#f2cd7e}
+.builder{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:24px}
+.builder h2{font-size:38px}
+.step label.lab{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:9px;transition:all .25s;min-height:46px}
+.opt:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff3da;border-color:var(--ink)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
+input[type=range]{width:100%;accent-color:var(--gold);height:36px}
+.rangeRow{display:flex;justify-content:space-between;align-items:baseline}
+.caratVal{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold)}
+.summary{margin-top:auto;background:var(--dark);color:#f7ecd4;border-radius:20px;padding:22px}
+.summary .row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid rgba(255,243,218,.16);font-size:14px}
+.summary .priceRow{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.price{font-family:"Cormorant Garamond",serif;font-size:46px;color:#f2cd7e;line-height:1}
+.fine{font-size:12px;color:var(--mut)}
+.summary .fine{color:#c9b48c}
+.bookBtn{width:100%;margin-top:16px;background:var(--gold2);color:#211912;border:0;border-radius:999px;padding:15px;font-weight:600;letter-spacing:.05em;transition:transform .25s}
+.bookBtn:hover{transform:translateY(-2px)}
+/* MARQUEE */
+.marquee{margin:54px 0 0;border-block:1px solid var(--line);overflow:hidden;padding:14px 0;background:var(--paper)}
+.track{display:flex;gap:56px;width:max-content;animation:mq 26s linear infinite;font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.secHead{text-align:center;max-width:760px;margin:0 auto 48px}
+.secHead h2{font-size:clamp(44px,6vw,76px)}
+.secHead p{color:var(--mut);margin:16px 0 0}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+/* COLLECTION */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;padding:0;transition:transform .35s,box-shadow .35s;width:100%}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(60,40,10,.18)}
+.card .ph{overflow:hidden;aspect-ratio:4/3}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.12) rotate(.6deg)}
+.card .bd{padding:18px 20px 20px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3{font-size:28px}.card .pr{color:var(--gold);font-weight:600;white-space:nowrap}
+.card .qv{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* CRAFT */
+.craft{background:var(--dark);color:#f4e9d2;border-radius:36px;margin:0 2vw;padding:90px 0;position:relative;overflow:hidden}
+.craft .secHead p{color:#c9b48c}
+.beat{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin:70px auto}
+.beat:nth-child(even) .beatImg{order:2}
+.beatImg{border-radius:24px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.beatImg img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.beat h3{font-size:clamp(38px,4.6vw,60px);margin-bottom:14px}
+.beat p{color:#d8c6a4;max-width:480px}
+.num{font-family:"Cormorant Garamond",serif;font-size:88px;color:transparent;-webkit-text-stroke:1.5px var(--gold2);line-height:1}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;margin-top:30px}
+.counters b{font-family:"Cormorant Garamond",serif;font-size:58px;color:#f2cd7e;display:block;line-height:1}
+.counters span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c9b48c}
+/* SIZE */
+.sizeBox{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:40px}
+.ringStage{display:grid;place-items:center;min-height:300px;background:radial-gradient(circle,#fff 0,#f3e8d2 70%);border-radius:20px;position:relative;overflow:hidden}
+.ringCircle{border-radius:50%;border:10px solid var(--gold2);box-shadow:inset 0 0 0 2px #8a6420,0 18px 34px rgba(90,60,10,.3);transition:width .18s,height .18s;position:relative}
+.ringCircle:after{content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(45deg);width:24px;height:24px;background:linear-gradient(135deg,#fff,#bcd8ff);box-shadow:0 0 18px rgba(160,200,255,.9)}
+.sizeRead{font-family:"Cormorant Garamond",serif;font-size:64px;color:var(--gold);line-height:1}
+/* APPOINTMENT */
+.appt{position:relative;border-radius:36px;overflow:hidden;margin:0 2vw 90px;color:#fff6e3}
+.appt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.appt .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,8,.88),rgba(20,14,8,.45))}
+.apptIn{position:relative;padding:84px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:44px}
+.appt h2{font-size:clamp(48px,6.5vw,84px)}
+.appt p{color:#e7d7b4;max-width:480px}
+.formCard{background:rgba(255,250,241,.97);color:var(--ink);border-radius:24px;padding:28px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.formCard input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;margin:7px 0 14px;font:inherit;background:#fff}
+.confirm{display:none;background:#eef6e9;border:1px solid #b9d3a8;color:#2f5b25;border-radius:14px;padding:16px;margin-top:16px}
+footer{padding:44px 0 54px;text-align:center;color:var(--mut);border-top:1px solid var(--line)}
+footer .logo{color:var(--ink);margin-bottom:10px}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal .bg{position:absolute;inset:0;background:rgba(20,14,8,.72);backdrop-filter:blur(5px)}
+.modalCard{position:relative;background:var(--paper);border-radius:26px;max-width:820px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.modalCard img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.modalBd{padding:32px 58px 32px 32px}.modalBd h3{font-size:38px;margin-bottom:10px}
+.closeX{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;z-index:2}
+@media(max-width:900px){
+ .navin{grid-template-columns:1fr;justify-items:center}.navlinks{order:2;flex-wrap:wrap;justify-content:center}.navcta{justify-self:center;order:3}
+ .config,.beat,.sizeBox,.apptIn,.modalCard{grid-template-columns:1fr}
+ .stage{min-height:420px}.grid{grid-template-columns:1fr 1fr}.beat:nth-child(even) .beatImg{order:0}
+ section{padding:64px 0}.counters{grid-template-columns:1fr 1fr 1fr}.counters b{font-size:40px}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.builder,.sizeBox{padding:22px}.stage{min-height:360px}.logo{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap navin">
+ <div class="navlinks"><a href="#design">Design</a><a href="#collection">Collection</a><a href="#craft">Craft</a><a href="#size">Ring size</a></div>
+ <div class="logo">AURELLE</div>
+ <button class="navcta" onclick="document.getElementById('visit').scrollIntoView({behavior:'smooth'})">Book a visit</button>
+</div></nav>
+
+<header class="hero wrap" id="design">
+ <h1>Design it here.<br><em>Watch it change.</em></h1>
+ <p class="sub">Choose the metal, the stone and the carat — and see your ring, and its price, take shape in your hands before you ever visit the studio.</p>
+ <div class="config">
+  <div class="stage" id="stage">
+   <img class="main" id="stageImg" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=1400&q=80&auto=format&fit=crop" alt="Round halo diamond ring photographed on a dark surface">
+   <div class="tint" id="tint"></div><div class="sweep"></div>
+   <span class="spark" style="left:46%;top:34%"></span><span class="spark" style="left:58%;top:26%;animation-delay:.7s"></span>
+   <span class="spark" style="left:38%;top:48%;animation-delay:1.3s"></span><span class="spark" style="left:64%;top:52%;animation-delay:1.8s"></span>
+   <div class="stageTag" id="stageTag">Now viewing · <b>Round Halo</b> in <b>Yellow Gold</b></div>
+  </div>
+  <div class="builder" aria-label="Ring builder">
+   <h2>Build your ring</h2>
+   <div class="step"><label class="lab">1 · Metal</label><div class="opts" id="metals">
+    <button class="opt" data-metal="Yellow Gold" data-price="890" data-tint="radial-gradient(circle at 50% 42%,rgba(255,196,64,.9),transparent 62%)" aria-pressed="true"><span class="dot" style="background:linear-gradient(135deg,#f6d67c,#b8860b)"></span>Yellow gold</button>
+    <button class="opt" data-metal="Rose Gold" data-price="920" data-tint="radial-gradient(circle at 50% 42%,rgba(255,150,130,.9),transparent 62%)" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,#f3b8a0,#b76e5a)"></span>Rose gold</button>
+    <button class="opt" data-metal="White Gold" data-price="990" data-tint="radial-gradient(circle at 50% 42%,rgba(210,225,255,.9),transparent 62%)" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,#ffffff,#aeb8c4)"></span>White gold</button>
+   </div></div>
+   <div class="step"><label class="lab">2 · Stone &amp; setting</label><div class="opts" id="shapes">
+    <button class="opt" data-shape="Round Halo" data-price="1450" data-img="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=1400&q=80&auto=format&fit=crop" data-alt="Round halo diamond ring photographed on a dark surface" aria-pressed="true">Round halo</button>
+    <button class="opt" data-shape="Pavé Twist" data-price="1180" data-img="https://images.unsplash.com/photo-1589674781759-c21c37956a44?w=1400&q=80&auto=format&fit=crop" data-alt="Pavé twist diamond ring photographed on white" aria-pressed="false">Pavé twist</button>
+    <button class="opt" data-shape="Pear Petal" data-price="1690" data-img="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1400&q=80&auto=format&fit=crop" data-alt="Pear-cut petal cluster ring with coloured stones on white" aria-pressed="false">Pear petal</button>
+   </div></div>
+   <div class="step"><div class="rangeRow"><label class="lab" for="carat" style="margin:0">3 · Centre stone</label><span class="caratVal" id="caratVal">1.00 ct</span></div>
+   <input type="range" id="carat" min="0.5" max="3" step="0.05" value="1" aria-label="Centre stone carat"></div>
+   <div class="summary">
+    <div class="row"><span>Metal</span><b id="sumMetal">Yellow Gold</b></div>
+    <div class="row"><span>Stone &amp; setting</span><b id="sumShape">Round Halo</b></div>
+    <div class="row"><span>Centre stone</span><b id="sumCarat">1.00 carat</b></div>
+    <div class="priceRow"><span>Your ring</span><span class="price" id="price">$3,640</span></div>
+    <p class="fine">Illustrative concept pricing. Metal tint on the photograph is a visual guide — your studio visit confirms the real finish.</p>
+    <button class="bookBtn" onclick="document.getElementById('visit').scrollIntoView({behavior:'smooth'})">See it in person →</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="collection"><div class="wrap">
+ <div class="secHead reveal"><h2>Pieces with a pulse</h2><p>Tap any piece for a closer look. Every price here is illustrative for this concept.</p></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<div class="craft" id="craft"><div class="wrap">
+ <div class="secHead reveal"><h2>Made slowly,<br>on purpose</h2><p>Scroll — the bench work moves with you, the way a ring passes from hand to hand.</p></div>
+ <div class="beat reveal"><div class="beatImg"><img class="plx" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1200&q=80&auto=format&fit=crop" alt="Gold rings resting in dramatic window light and shadow"></div>
+  <div><div class="num">01</div><h3>Light first</h3><p>Before metal is cut, the stone is turned in daylight. If it does not wake up in ordinary light, it never reaches your hand.</p></div></div>
+ <div class="beat reveal"><div class="beatImg"><img class="plx" src="https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?w=1200&q=80&auto=format&fit=crop" alt="Finished gold rings resting on a cream presentation box"></div>
+  <div><div class="num">02</div><h3>Set by hand</h3><p>Prongs are raised, seated and polished one at a time, so the stone sits low, secure and open to light from every side.</p></div></div>
+ <div class="beat reveal"><div class="beatImg"><img class="plx" src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?w=1200&q=80&auto=format&fit=crop" alt="Layered gold necklaces worn against a pale top"></div>
+  <div><div class="num">03</div><h3>Worn, then judged</h3><p>A piece is only finished when it moves well on a real hand and neck — catching light while you live, not only under studio lamps.</p></div></div>
+ <div class="counters reveal">
+  <div><b data-count="18">0</b><span>Karat gold</span></div>
+  <div><b data-count="4">0</b><span>Hand-set prongs</span></div>
+  <div><b data-count="21">0</b><span>Days, bench to box*</span></div>
+ </div><p class="fine" style="text-align:center;color:#c9b48c">*Typical concept timeline, confirmed at your visit.</p>
+</div></div>
+
+<section id="size"><div class="wrap">
+ <div class="secHead reveal"><h2>Find her size,<br>quietly</h2><p>Slide to a US ring size and watch the band grow to true proportion. Measure an existing ring's inside diameter to match.</p></div>
+ <div class="sizeBox reveal">
+  <div class="ringStage"><div class="ringCircle" id="ringCircle" style="width:150px;height:150px"></div></div>
+  <div>
+   <div class="sizeRead" id="sizeRead">US 7</div>
+   <p id="sizeMm" style="color:var(--mut)">Inside diameter ≈ 17.3 mm · circumference ≈ 54.4 mm</p>
+   <input type="range" id="sizeRange" min="4" max="13" step="0.5" value="7" aria-label="US ring size">
+   <p class="fine">Between sizes? Choose the larger — a studio can size down more gracefully than up. Free resizing guidance is part of every concept appointment.</p>
+  </div>
+ </div>
+</div></section>
+
+<div class="appt" id="visit">
+ <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=1600&q=80&auto=format&fit=crop" alt="Gold necklaces hanging in soft studio light">
+ <div class="veil"></div>
+ <div class="wrap apptIn">
+  <div class="reveal"><h2>Come and<br>hold it.</h2><p>Bring the ring you designed above. We will put the real metal and stones in your hand, under honest daylight, with no pressure to decide that day.</p></div>
+  <form class="formCard reveal" id="apptForm">
+   <h3 class="serif" style="font-size:34px">Book a studio visit</h3>
+   <label class="lab" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600">Day</label>
+   <div class="chips" id="dayChips"></div>
+   <label class="lab" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600">Time</label>
+   <div class="chips" id="timeChips"></div>
+   <label for="nm">Your name</label><input id="nm" required autocomplete="name" placeholder="Alex Morgan">
+   <label for="em">Email</label><input id="em" type="email" required autocomplete="email" placeholder="alex@example.com">
+   <button class="bookBtn" type="submit">Request this visit</button>
+   <div class="confirm" id="confirm" role="status"></div>
+   <p class="fine">Concept form — nothing is sent or stored.</p>
+  </form>
+ </div>
+</div>
+
+<footer><div class="wrap">
+ <div class="logo">AURELLE</div>
+ <p>Fine jewellery, designed by you first.</p>
+ <p class="fine">Website concept by Lodixo · Photography: Unsplash (licensed stock) · All prices illustrative</p>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div class="bg" id="modalBg"></div>
+ <div class="modalCard"><button class="closeX" id="closeX" aria-label="Close quick view">×</button>
+  <img id="mImg" src="" alt=""><div class="modalBd">
+   <h3 id="mTitle"></h3><p id="mDesc" style="color:var(--mut)"></p>
+   <p class="price" id="mPrice" style="color:var(--gold)"></p>
+   <p class="fine">Illustrative concept price. Try it on at a studio visit.</p>
+   <button class="bookBtn" id="mBook">Book a visit to see it</button>
+  </div></div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* marquee */
+const words=['18K Gold','Hand Set','Conflict-Free Stones','Lifetime Care','Designed By You','Studio Visits'];
+$('#track').innerHTML=(words.concat(words)).map(w=>`<span>${w} ✦</span>`).join('');
+/* configurator */
+let metal={name:'Yellow Gold',price:890}, shape={name:'Round Halo',price:1450}, carat=1, shown=3640;
+function targetPrice(){return Math.round((metal.price+shape.price+carat*carat*1300)/10)*10}
+function renderPrice(){
+ const t=targetPrice();
+ if(reduced){shown=t;$('#price').textContent='$'+t.toLocaleString();return}
+ const from=shown,t0=performance.now();
+ (function tick(now){const p=Math.min(1,(now-t0)/650),e=1-Math.pow(1-p,3);shown=Math.round(from+(t-from)*e);
+  $('#price').textContent='$'+shown.toLocaleString();if(p<1)requestAnimationFrame(tick)})(t0);
+}
+function sync(){
+ $('#sumMetal').textContent=metal.name;$('#sumShape').textContent=shape.name;
+ $('#sumCarat').textContent=carat.toFixed(2)+' carat';$('#caratVal').textContent=carat.toFixed(2)+' ct';
+ $('#stageTag').innerHTML=`Now viewing · <b>${shape.name}</b> in <b>${metal.name}</b> · <b>${carat.toFixed(2)} ct</b>`;
+ $('#stageImg').style.setProperty('--caratScale',(0.98+carat*0.07).toFixed(3));
+ renderPrice();
+}
+$('#metals').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+ $$('#metals .opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
+ metal={name:b.dataset.metal,price:+b.dataset.price};$('#tint').style.background=b.dataset.tint;sync()});
+$('#shapes').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+ $$('#shapes .opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
+ shape={name:b.dataset.shape,price:+b.dataset.price};
+ const img=$('#stageImg');img.style.opacity=0;
+ setTimeout(()=>{img.src=b.dataset.img;img.alt=b.dataset.alt;img.onload=()=>img.style.opacity=1;setTimeout(()=>img.style.opacity=1,700)},reduced?0:280);
+ sync()});
+$('#carat').addEventListener('input',e=>{carat=+e.target.value;sync()});
+sync();
+/* collection */
+const pieces=[
+ ['Nocturne Bracelet',2840,'photo-1573408301185-9146fe634ad0','Diamond bracelet photographed against black','A river of light for the wrist — articulated links that move like water, never stiff.'],
+ ['Sapphire Drop Earrings',1620,'photo-1535632066927-ab7c9ab60908','Sapphire drop earrings resting on a green leaf','Deep blue sapphires framed in pavé, made to swing and catch candlelight.'],
+ ['Pearl Strand, Boxed',980,'photo-1515562141207-7a88fb7ce338','Pearl necklace presented in an open box','Hand-knotted pearls with a gold clasp — the strand you will hand down.'],
+ ['Luna Pendant',740,'photo-1599643478518-a784e5dc4c8f','Crescent moon pendant on layered gold chains','A crescent in brushed gold on a fine chain, layered or worn alone.'],
+ ['Rosé Eternity Band',1930,'photo-1611591437281-460bfbe1220a','Rose gold eternity bracelet on a pink ground','Stones all the way round, so there is no wrong side — only light.'],
+ ['Atelier Cuff',1275,'photo-1602173574767-37ac01994b2a','Gold link bracelet resting on a magazine','Bold links, softened edges. Sculpture you can wear to dinner.']];
+$('#grid').innerHTML=pieces.map((p,i)=>`<button class="card reveal" data-i="${i}" aria-label="Quick view ${p[0]}">
+ <span class="ph" style="display:block"><img loading="lazy" src="https://images.unsplash.com/${p[2]}?w=900&q=80&auto=format&fit=crop" alt="${p[3]}"></span>
+ <span class="bd"><span><h3>${p[0]}</h3><span class="qv">Quick view +</span></span><span class="pr">$${p[1].toLocaleString()}*</span></span></button>`).join('');
+const modal=$('#modal');
+function openModal(i){const p=pieces[i];$('#mImg').src=`https://images.unsplash.com/${p[2]}?w=1000&q=80&auto=format&fit=crop`;$('#mImg').alt=p[3];
+ $('#mTitle').textContent=p[0];$('#mDesc').textContent=p[4];$('#mPrice').textContent='$'+p[1].toLocaleString();
+ modal.classList.add('open');$('#closeX').focus()}
+function closeModal(){modal.classList.remove('open')}
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openModal(+c.dataset.i)});
+$('#closeX').onclick=closeModal;$('#modalBg').onclick=closeModal;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('#mBook').onclick=()=>{closeModal();$('#visit').scrollIntoView({behavior:'smooth'})};
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');
+ en.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;if(reduced){el.textContent=end;return}
+  const t0=performance.now();(function tick(n){const p=Math.min(1,(n-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0)});
+ io.unobserve(en.target)}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+/* parallax */
+if(!reduced){let ticking=false;
+ addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+  $$('.plx').forEach(img=>{const r=img.parentElement.getBoundingClientRect();
+   const p=(innerHeight-r.top)/(innerHeight+r.height);img.style.transform=`translateY(${(-9+Math.max(0,Math.min(1,p))*9).toFixed(2)}%)`});
+  ticking=false})},{passive:true})}
+/* ring size */
+const dia=s=>14.9+(s-4)*0.812;
+function sizeSync(){const s=+$('#sizeRange').value,d=dia(s);
+ $('#sizeRead').textContent='US '+(s%1?s.toFixed(1):s);
+ $('#sizeMm').textContent=`Inside diameter ≈ ${d.toFixed(1)} mm · circumference ≈ ${(Math.PI*d).toFixed(1)} mm`;
+ const px=Math.round(d*8.6);const c=$('#ringCircle');c.style.width=px+'px';c.style.height=px+'px'}
+$('#sizeRange').addEventListener('input',sizeSync);sizeSync();
+/* appointment */
+let day='Saturday',time='11:00 am';
+function chips(id,vals,get,set){const box=$(id);box.innerHTML=vals.map(v=>`<button type="button" class="chip" aria-pressed="${v===get()}">${v}</button>`).join('');
+ box.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;set(b.textContent);
+  box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))}}
+chips('#dayChips',['Thursday','Friday','Saturday','Sunday'],()=>day,v=>day=v);
+chips('#timeChips',['10:00 am','11:00 am','2:00 pm','4:00 pm'],()=>time,v=>time=v);
+$('#apptForm').addEventListener('submit',e=>{e.preventDefault();
+ const name=$('#nm').value.trim()||'there';
+ const c=$('#confirm');c.style.display='block';
+ c.textContent=`Thank you, ${name} — your ${day} ${time} visit request is noted for this concept. Bring your ${shape.name} design in ${metal.name}; we will have the stones ready.`});
+</script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Vine — Vineyard &amp; Tasting Room</title>
+<meta name="description" content="Walk one year in the vineyard, then build your tasting flight. A website concept by Lodixo.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f0e4; --ink:#241a12; --wine:#6e1423; --wine2:#8c1d30;
+  --leaf:#445c2e; --gold:#c98a2d; --cream:#fffaf0; --muted:#5d4f3d;
+  --temp:rgba(255,190,90,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+img{display:block;max-width:100%}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.02;font-weight:560}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---- vine progress + chapter nav ---- */
+#vine{position:fixed;left:26px;top:0;width:3px;height:100vh;background:rgba(36,26,18,.14);z-index:60}
+#vineFill{width:100%;height:100%;background:linear-gradient(var(--leaf),var(--gold),var(--wine));transform-origin:top;transform:scaleY(0)}
+#vineLeaf{position:absolute;left:50%;top:0;width:15px;height:15px;background:var(--leaf);border-radius:0 60% 0 60%;transform:translate(-50%,-50%) rotate(45deg)}
+#chapters{mix-blend-mode:difference;position:fixed;left:44px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:18px}
+#chapters a{text-decoration:none;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.65);opacity:.62;transition:.3s;display:flex;align-items:center;gap:8px}
+#chapters a::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+#chapters a.on{opacity:1;transform:translateX(6px)}
+#chapters a.on::before{background:var(--gold);box-shadow:0 0 0 5px rgba(201,138,45,.35)}
+#topbar{position:fixed;inset:0 0 auto 0;z-index:55;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 22px 16px 120px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6);pointer-events:none}
+#topbar .brand{mix-blend-mode:difference;font-family:Fraunces,Georgia,serif;font-size:24px;letter-spacing:.02em}
+#topbar .brand b{color:var(--gold);font-weight:700}
+#topbar a{pointer-events:auto;background:var(--wine);color:#fff;text-decoration:none;font-weight:600;
+  padding:10px 18px;border-radius:999px;text-shadow:none;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:.25s}
+#topbar a:hover{background:var(--wine2);transform:translateY(-2px)}
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#1c130c}
+.hero .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-2.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.35),transparent 40%,rgba(20,12,6,.72));transition:background 1s}
+.hero .inner{position:relative;z-index:2;color:#fff;padding:0 6vw 9vh 150px;max-width:1100px}
+.hero h1{font-size:clamp(52px,9.5vw,138px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:#f3c96b}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:560px;margin:22px 0 30px;color:#fdf6e9}
+.hero .cta{display:inline-block;background:var(--gold);color:#241a12;font-weight:700;text-decoration:none;
+  padding:15px 28px;border-radius:999px;transition:.25s}
+.hero .cta:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.scrollcue{margin-top:44px;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.scrollcue i{width:1px;height:52px;background:linear-gradient(#fff,transparent);display:block;animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.pollen{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pollen span{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,225,160,.75);animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(20vh) translateX(0);opacity:0}15%{opacity:.9}to{transform:translateY(-95vh) translateX(6vw);opacity:0}}
+
+/* ---- season scroll ---- */
+#year{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#20150d}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.stage img:first-child{opacity:1}
+.stage .temp{position:absolute;inset:0;background:var(--temp);mix-blend-mode:overlay;transition:background .8s;pointer-events:none}
+.stage .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,5,.55),transparent 55%,rgba(18,10,5,.25))}
+.stage .season-word{position:absolute;right:4vw;bottom:4vh;z-index:3;color:rgba(255,250,240,.92);
+  font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(44px,8vw,110px);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.panels{position:relative;z-index:2;margin-top:-100svh}
+.panel{min-height:100svh;display:flex;align-items:center;padding:12vh 6vw 12vh 150px}
+.panel .card{background:rgba(255,250,240,.94);backdrop-filter:blur(6px);border-radius:20px;max-width:520px;
+  padding:clamp(26px,4vw,44px);box-shadow:0 30px 70px rgba(10,5,2,.45)}
+.panel:nth-child(even){justify-content:flex-end}
+.panel .month{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--wine)}
+.panel h2{font-size:clamp(40px,5.6vw,72px);margin:0 0 10px}
+.panel .month{margin-bottom:14px}
+.panel p{color:var(--muted);font-size:17px}
+.panel .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.panel .facts span{border:1.5px solid #d9c9a8;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;background:#fff}
+.panel .facts b{color:var(--wine)}
+
+/* ---- generic section ---- */
+section.block{padding:clamp(70px,10vw,130px) 6vw clamp(70px,10vw,130px) 150px;position:relative}
+section.block h2{font-size:clamp(42px,6.4vw,84px);max-width:12ch}
+section.block h2 em{font-style:italic;color:var(--wine)}
+.lede{max-width:620px;color:var(--muted);font-size:18px;margin:18px 0 44px}
+.note{font-size:13px;color:var(--muted)}
+
+/* ---- flight picker ---- */
+#taste{background:linear-gradient(180deg,var(--paper),#efe3cb);overflow:clip}
+.flight-wrap>*{min-width:0}
+.flight-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
+.wines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:16px}
+.wine{text-align:left;background:var(--cream);border:2px solid #e3d3ae;border-radius:18px;padding:20px;transition:.25s;position:relative}
+.wine:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 16px 34px rgba(60,35,10,.16)}
+.wine .dot{width:34px;height:34px;border-radius:50%;margin-bottom:14px;box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.2)}
+.wine h3{font-size:23px}
+.wine .kind{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:4px 0 10px}
+.wine p{font-size:14.5px;color:var(--muted)}
+.wine .price{margin-top:14px;font-weight:700;color:var(--wine)}
+.wine .tick{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;border:2px solid #d9c9a8;
+  display:grid;place-items:center;font-weight:700;color:transparent;transition:.25s;background:#fff}
+.wine.picked{border-color:var(--wine);background:#fff}
+.wine.picked .tick{background:var(--wine);border-color:var(--wine);color:#fff;transform:scale(1.12)}
+.wine:disabled{opacity:.68;cursor:not-allowed;transform:none}
+.tray{position:sticky;top:96px;background:#2a1a10;color:#fdf6e9;border-radius:22px;padding:28px;overflow:hidden}
+.tray::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;
+  background:radial-gradient(closest-side,rgba(201,138,45,.4),transparent);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.5;transform:scale(1)}to{opacity:1;transform:scale(1.15)}}
+.tray h3{font-size:30px;position:relative}
+.glasses{display:flex;gap:18px;justify-content:center;margin:28px 0 8px;position:relative}
+.glass{width:min(74px,24vw);text-align:center}
+.glass .bowl{height:96px;border:2.5px solid rgba(255,250,240,.75);border-top:none;border-radius:0 0 38px 38px;
+  position:relative;overflow:hidden;background:rgba(255,255,255,.06)}
+.glass .fill{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .9s cubic-bezier(.2,.9,.25,1.2)}
+.glass .stem{width:3px;height:30px;background:rgba(255,250,240,.75);margin:0 auto}
+.glass .base{width:44px;height:3px;background:rgba(255,250,240,.75);margin:0 auto;border-radius:2px}
+.glass small{display:block;margin-top:10px;font-size:12px;color:#e8dcc4;min-height:30px}
+.tray .total{display:flex;justify-content:space-between;font-size:18px;border-top:1px solid rgba(255,250,240,.25);
+  padding-top:16px;margin-top:16px;position:relative}
+.tray .total b{font-family:Fraunces,Georgia,serif;font-size:30px;color:#f3c96b}
+.tray .summary{font-size:14.5px;color:#e8dcc4;min-height:44px;margin-top:8px;position:relative}
+.tray .actions{display:flex;gap:10px;margin-top:18px;position:relative}
+.tray .actions a,.tray .actions button{flex:1;text-align:center;padding:13px;border-radius:999px;font-weight:700;text-decoration:none;border:none;transition:.25s}
+.tray .go{background:var(--gold);color:#241a12}
+.tray .go:hover{transform:translateY(-2px)}
+.tray .clear{background:transparent;color:#fdf6e9;border:1.5px solid rgba(255,250,240,.5)!important}
+
+/* ---- visit ---- */
+.visit-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:stretch}
+.visit-photo{border-radius:22px;overflow:hidden;position:relative;min-height:420px}
+.visit-photo img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.visit-photo figcaption{position:absolute;left:20px;bottom:20px;background:rgba(255,250,240,.94);border-radius:14px;
+  padding:14px 18px;font-weight:600;max-width:82%}
+.hours{background:var(--cream);border:2px solid #e3d3ae;border-radius:22px;padding:30px}
+.hours h3{font-size:30px;margin-bottom:18px}
+.hours table{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:11px 0;border-bottom:1px dashed #d9c9a8}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--wine);font-weight:700}
+.exp{margin-top:26px;display:grid;gap:12px}
+.exp div{display:flex;justify-content:space-between;gap:14px;background:#fff;border:1.5px solid #e3d3ae;border-radius:14px;padding:15px 18px}
+.exp b{font-family:Fraunces,Georgia,serif;font-size:19px}
+.exp span{color:var(--muted);font-size:14px;text-align:right}
+
+/* ---- shop ---- */
+#shop{background:#2a1a10;color:#fdf6e9;overflow:clip}
+#shop .lede{color:#d9c9a8}
+#shop h2 em{color:#f3c96b}
+.shop-row{max-width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,78vw);gap:18px;overflow-x:auto;
+  padding:6px 4px 22px;scroll-snap-type:x mandatory}
+.bottle{scroll-snap-align:start;background:#3a2415;border:1px solid rgba(243,201,107,.28);border-radius:20px;overflow:hidden;transition:.3s}
+.bottle:hover{transform:translateY(-6px)}
+.bottle img{height:210px;width:100%;object-fit:cover}
+.bottle .body{padding:20px}
+.bottle h3{font-size:24px}
+.bottle p{color:#d9c9a8;font-size:14.5px;margin:8px 0 16px}
+.bottle .row{display:flex;justify-content:space-between;align-items:center}
+.bottle .price{font-family:Fraunces,Georgia,serif;font-size:24px;color:#f3c96b}
+.bottle button{background:var(--gold);border:none;color:#241a12;font-weight:700;padding:10px 16px;border-radius:999px;transition:.25s}
+.bottle button:hover{transform:scale(1.06)}
+.casebar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(243,201,107,.3);padding-top:22px;font-size:17px}
+.casebar b{color:#f3c96b;font-family:Fraunces,Georgia,serif;font-size:26px}
+
+/* ---- reserve ---- */
+.reserve-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.reserve-photo{border-radius:22px;overflow:hidden;position:relative;min-height:520px}
+.reserve-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+form.reserve{background:var(--cream);border:2px solid #e3d3ae;border-radius:22px;padding:clamp(24px,3.5vw,40px)}
+form.reserve label{display:block;font-weight:600;font-size:14px;margin:18px 0 7px}
+form.reserve input,form.reserve select{width:100%;padding:13px 15px;border:1.5px solid #cdbb92;border-radius:12px;
+  font:inherit;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:2px solid var(--wine);background:#fff;
+  color:var(--wine);font-size:22px;font-weight:700;line-height:1;transition:.2s}
+.stepper button:hover{background:var(--wine);color:#fff}
+.stepper output{font-family:Fraunces,Georgia,serif;font-size:30px;min-width:38px;text-align:center}
+.flight-echo{background:#f3e8cf;border-radius:14px;padding:15px 18px;margin-top:20px;font-size:15px}
+.flight-echo b{color:var(--wine)}
+form.reserve .submit{width:100%;margin-top:24px;background:var(--wine);color:#fff;border:none;font-weight:700;
+  font-size:17px;padding:16px;border-radius:999px;transition:.25s}
+form.reserve .submit:hover{background:var(--wine2);transform:translateY(-2px)}
+.confirm{display:none;background:#eef3e2;border:2px solid var(--leaf);border-radius:18px;padding:26px;margin-top:22px}
+.confirm.show{display:block;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.confirm h3{font-size:28px;color:var(--leaf);margin-bottom:8px}
+
+footer{background:#1c130c;color:#d9c9a8;padding:56px 6vw 56px 150px;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between}
+footer .brand{font-family:Fraunces,Georgia,serif;font-size:30px;color:#fff}
+footer p{max-width:460px;font-size:14.5px}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  #vine{left:12px}#chapters{left:auto;right:10px;gap:14px}
+  #chapters a span{display:none}
+  #topbar{padding-left:34px}
+  .hero .inner,.panel,section.block,footer{padding-left:34px;padding-right:52px}
+  .flight-wrap,.visit-grid,.reserve-grid{grid-template-columns:1fr}
+  .tray{position:static}
+  .panel:nth-child(even){justify-content:flex-start}
+  .stage .season-word{right:auto;left:34px;bottom:auto;top:86px;font-size:44px}
+  .visit-photo,.reserve-photo{min-height:320px}
+  .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="vine" aria-hidden="true"><div id="vineFill"></div><div id="vineLeaf"></div></div>
+<nav id="chapters" aria-label="Chapters">
+  <a href="#spring" data-ch="spring"><span>Spring</span></a>
+  <a href="#summer" data-ch="summer"><span>Summer</span></a>
+  <a href="#harvest" data-ch="harvest"><span>Harvest</span></a>
+  <a href="#cellar" data-ch="cellar"><span>Cellar</span></a>
+  <a href="#taste" data-ch="taste"><span>Taste</span></a>
+</nav>
+<header id="topbar">
+  <div class="brand">Hollow <b>Vine</b></div>
+  <a href="#reserve">Reserve a table</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="bg" id="heroBg" src="https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?q=80&w=1800&auto=format&fit=crop" alt="Vineyard rows at sunrise, light spilling over the hill">
+  <div class="pollen" id="pollen" aria-hidden="true"></div>
+  <div class="inner">
+    <h1>One year.<br><em>One glass.</em></h1>
+    <p>Scroll, and you walk a full year through our vines — budbreak to barrel — then build the tasting flight you will drink at the end of the walk.</p>
+    <a class="cta" href="#spring">Start in spring ↓</a>
+    <div class="scrollcue"><i></i> Four seasons below</div>
+  </div>
+</section>
+
+<!-- SEASON SCROLL -->
+<div id="year">
+  <div class="stage" aria-hidden="true">
+    <img data-season="0" src="https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1800&auto=format&fit=crop" alt="">
+    <img data-season="1" src="https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?q=80&w=1800&auto=format&fit=crop" alt="">
+    <img data-season="2" src="https://images.unsplash.com/photo-1423483641154-5411ec9c0ddf?q=80&w=1800&auto=format&fit=crop" alt="">
+    <img data-season="3" src="https://images.unsplash.com/photo-1474722883778-792e7990302f?q=80&w=1800&auto=format&fit=crop" alt="">
+    <div class="temp" id="temp"></div>
+    <div class="shade"></div>
+    <div class="season-word" id="seasonWord">Spring</div>
+  </div>
+  <div class="panels">
+    <article class="panel" id="spring" data-word="Spring" data-temp="rgba(150,220,150,.14)">
+      <div class="card">
+        <h2>The vines<br>wake up.</h2>
+        <div class="month">March — May</div>
+        <p>Budbreak turns bare wood green almost overnight. We walk every row, tie the new shoots to the wire, and hold our breath on frost nights — one cold dawn can take the whole vintage.</p>
+        <div class="facts"><span>Work <b>tying &amp; thinning</b></span><span>Watch <b>frost alarms</b></span><span>Smell <b>wet earth</b></span></div>
+      </div>
+    </article>
+    <article class="panel" id="summer" data-word="Summer" data-temp="rgba(255,190,80,.20)">
+      <div class="card">
+        <h2>Long light,<br>slow sugar.</h2>
+        <div class="month">June — August</div>
+        <p>The canopy closes over the rows and the fruit hides in its own shade. We pull leaves by hand so morning sun can reach the clusters, then let the long days do the quiet work of ripening.</p>
+        <div class="facts"><span>Work <b>leaf pulling</b></span><span>Watch <b>water, not wine</b></span><span>Smell <b>warm leaves</b></span></div>
+      </div>
+    </article>
+    <article class="panel" id="harvest" data-word="Harvest" data-temp="rgba(255,120,50,.22)">
+      <div class="card">
+        <h2>Picked at<br>dawn, by hand.</h2>
+        <div class="month">September — October</div>
+        <p>We taste berries off the vine every morning until the seeds turn brown and the acid sings. Then the whole crew picks before the heat wakes up, and the fruit reaches the press still cold.</p>
+        <div class="facts"><span>Work <b>hand picking</b></span><span>Watch <b>sugar &amp; acid</b></span><span>Smell <b>crushed grapes</b></span></div>
+      </div>
+    </article>
+    <article class="panel" id="cellar" data-word="Cellar" data-temp="rgba(110,20,35,.30)">
+      <div class="card">
+        <h2>Quiet barrels,<br>loud patience.</h2>
+        <div class="month">November — February</div>
+        <p>Underground, the wine rests in oak while the vineyard sleeps. We taste from every barrel through winter, blending slowly, bottling only when the year in the glass tastes like the year on the hill.</p>
+        <div class="facts"><span>Work <b>blending</b></span><span>Watch <b>barrel by barrel</b></span><span>Smell <b>oak &amp; stone</b></span></div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<!-- TASTING FLIGHT -->
+<section class="block" id="taste">
+  <h2 class="reveal">Now build<br>your <em>flight.</em></h2>
+  <p class="lede reveal">Choose any three pours. Your tray fills as you pick, and we will have it ready when you sit down. Tastings are for guests 21 and over; prices shown are illustrative.</p>
+  <div class="flight-wrap">
+    <div class="wines" id="wines"></div>
+    <aside class="tray" aria-live="polite">
+      <h3>Your tray</h3>
+      <div class="glasses" id="glasses"></div>
+      <p class="summary" id="flightSummary">Pick three wines and the tray is yours.</p>
+      <div class="total"><span>Flight total</span><b id="flightTotal">$0</b></div>
+      <div class="actions">
+        <button class="clear" id="flightClear" type="button">Clear</button>
+        <a class="go" href="#reserve">Reserve this flight</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="block" id="visit">
+  <h2 class="reveal">Come sit<br>in the <em>rows.</em></h2>
+  <p class="lede reveal">The tasting room opens onto the vineyard itself — same hill you just scrolled through, with better chairs.</p>
+  <div class="visit-grid">
+    <figure class="visit-photo reveal">
+      <img id="visitImg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="A long table set for dinner with wine glasses">
+      <figcaption>Golden hour is the best seat in the house. Book the last tasting of the day.</figcaption>
+    </figure>
+    <div>
+      <div class="hours reveal">
+        <h3>Tasting room hours</h3>
+        <table id="hoursTable">
+          <tr data-day="1"><td>Monday</td><td>Closed — cellar day</td></tr>
+          <tr data-day="2"><td>Tuesday</td><td>Closed — cellar day</td></tr>
+          <tr data-day="3"><td>Wednesday</td><td>12:00 – 6:00 pm</td></tr>
+          <tr data-day="4"><td>Thursday</td><td>12:00 – 6:00 pm</td></tr>
+          <tr data-day="5"><td>Friday</td><td>12:00 – 8:00 pm</td></tr>
+          <tr data-day="6"><td>Saturday</td><td>11:00 am – 8:00 pm</td></tr>
+          <tr data-day="0"><td>Sunday</td><td>11:00 am – 5:00 pm</td></tr>
+        </table>
+      </div>
+      <div class="exp reveal">
+        <div><b>Season walk</b><span>45 min · the year you scrolled, on foot</span></div>
+        <div><b>Barrel tasting</b><span>60 min · taste before it is bottled</span></div>
+        <div><b>Harvest mornings</b><span>Sep–Oct · pick with the crew at dawn</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="block" id="shop">
+  <h2 class="reveal">Take the year<br><em>home.</em></h2>
+  <p class="lede reveal">Bottles from the seasons above. Add a few to a case — illustrative prices, real patience. 21+ only.</p>
+  <div class="shop-row" id="shopRow"></div>
+  <div class="casebar">
+    <span id="caseText">Your case is empty.</span>
+    <span>Case total <b id="caseTotal">$0</b></span>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="block" id="reserve">
+  <h2 class="reveal">Reserve<br>your <em>table.</em></h2>
+  <p class="lede reveal">Tell us when, and your flight will be poured when you arrive. Guests must be 21+ to taste.</p>
+  <div class="reserve-grid">
+    <figure class="reserve-photo reveal">
+      <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=1400&auto=format&fit=crop" alt="A glass of red wine overlooking vineyard rows and water">
+    </figure>
+    <form class="reserve reveal" id="reserveForm" novalidate>
+      <label for="rName">Your name</label>
+      <input id="rName" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" required>
+      <div class="two">
+        <div>
+          <label for="rDate">Date</label>
+          <input id="rDate" name="date" type="date" required>
+        </div>
+        <div>
+          <label for="rTime">Tasting time</label>
+          <select id="rTime" name="time">
+            <option>12:00 pm</option><option>2:00 pm</option>
+            <option selected>4:00 pm</option><option>6:00 pm — golden hour</option>
+          </select>
+        </div>
+      </div>
+      <label>Guests</label>
+      <div class="stepper">
+        <button type="button" id="gMinus" aria-label="One fewer guest">−</button>
+        <output id="gOut">2</output>
+        <button type="button" id="gPlus" aria-label="One more guest">+</button>
+        <span class="note">up to 8 per table</span>
+      </div>
+      <div class="flight-echo" id="flightEcho">No flight picked yet — <a href="#taste">build one above</a> and it will appear here.</div>
+      <button class="submit" type="submit">Request this table</button>
+      <p class="note" style="margin-top:12px">Concept demo — this form does not send a real booking.</p>
+      <div class="confirm" id="confirm" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="brand">Hollow Vine</div>
+    <p>A vineyard and tasting room concept. Walk the year, build your flight, sit in the rows.</p>
+  </div>
+  <p>Website concept by <b>Lodixo</b>. Photography via Unsplash. Prices are illustrative; Hollow Vine is a design concept, not a real winery. Please enjoy wine responsibly — tastings 21+.</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* pollen */
+if(!reduced){
+  const p = $('#pollen');
+  for(let i=0;i<26;i++){
+    const s=document.createElement('span');
+    s.style.left=(Math.random()*100)+'%';
+    s.style.bottom='-4vh';
+    s.style.animationDuration=(9+Math.random()*14)+'s';
+    s.style.animationDelay=(-Math.random()*16)+'s';
+    const sz=3+Math.random()*5; s.style.width=s.style.height=sz+'px';
+    p.appendChild(s);
+  }
+}
+
+/* wine data + flight picker */
+const WINES=[
+ {name:'Budbreak White',kind:'Crisp white',notes:'Green apple, cut grass, spring rain.',price:14,color:'#e8d98a'},
+ {name:'Long Light Rosé',kind:'Dry rosé',notes:'Strawberry, warm stone, late sun.',price:15,color:'#e58a97'},
+ {name:'Canopy Chardonnay',kind:'Rich white',notes:'Pear, hazelnut, shaded fruit.',price:17,color:'#dfb84f'},
+ {name:'Dawn Pick Pinot',kind:'Light red',notes:'Cherry, forest floor, cold mornings.',price:19,color:'#a42338'},
+ {name:'Barrel Reserve',kind:'Bold red',notes:'Black plum, oak, winter patience.',price:22,color:'#5c0f1e'},
+ {name:'Last Row Blend',kind:'House blend',notes:'Dark berries, spice, the whole year.',price:18,color:'#7c1a2b'},
+];
+const picked=[];
+const winesEl=$('#wines'), glassesEl=$('#glasses');
+WINES.forEach((w,i)=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='wine reveal'; b.dataset.i=i;
+  b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span class="tick">✓</span><div class="dot" style="background:${w.color}"></div>
+    <h3>${w.name}</h3><div class="kind">${w.kind}</div><p>${w.notes}</p>
+    <div class="price">$${w.price} a pour</div>`;
+  b.addEventListener('click',()=>toggleWine(i));
+  winesEl.appendChild(b);
+});
+for(let i=0;i<3;i++){
+  const g=document.createElement('div'); g.className='glass';
+  g.innerHTML=`<div class="bowl"><div class="fill"></div></div><div class="stem"></div><div class="base"></div><small>empty</small>`;
+  glassesEl.appendChild(g);
+}
+function toggleWine(i){
+  const at=picked.indexOf(i);
+  if(at>=0) picked.splice(at,1);
+  else if(picked.length<3) picked.push(i);
+  renderFlight();
+}
+function renderFlight(){
+  $$('.wine').forEach((el,i)=>{
+    const on=picked.includes(i);
+    el.classList.toggle('picked',on);
+    el.setAttribute('aria-pressed',on);
+    el.disabled=!on && picked.length>=3;
+  });
+  $$('#glasses .glass').forEach((g,i)=>{
+    const fill=g.querySelector('.fill'), label=g.querySelector('small');
+    if(picked[i]!==undefined){
+      const w=WINES[picked[i]];
+      fill.style.background=`linear-gradient(180deg,${w.color},${w.color}dd)`;
+      fill.style.height='72%';
+      label.textContent=w.name;
+    }else{ fill.style.height='0'; label.textContent='empty'; }
+  });
+  const total=picked.reduce((s,i)=>s+WINES[i].price,0);
+  $('#flightTotal').textContent='$'+total;
+  $('#flightSummary').textContent = picked.length===3
+    ? 'A full tray: '+picked.map(i=>WINES[i].kind.toLowerCase()).join(' → ')+'. Light to bold, like the year itself.'
+    : picked.length? `${picked.length} of 3 poured. ${3-picked.length} to go.`
+    : 'Pick three wines and the tray is yours.';
+  $('#flightEcho').innerHTML = picked.length
+    ? `Your flight: <b>${picked.map(i=>WINES[i].name).join(' · ')}</b> — $${total} per guest.`
+    : 'No flight picked yet — <a href="#taste">build one above</a> and it will appear here.';
+}
+$('#flightClear').addEventListener('click',()=>{picked.length=0;renderFlight();});
+renderFlight();
+
+/* shop */
+const BOTTLES=[
+ {name:'Budbreak White',desc:'The spring bottling. Bright, green, alive.',price:24,img:'photo-1547595628-c61a29f496f0'},
+ {name:'Dawn Pick Pinot',desc:'Picked cold, poured warm. Cherry and earth.',price:38,img:'photo-1553361371-9b22f78e8b1d'},
+ {name:'Barrel Reserve',desc:'Two winters in oak. The cellar chapter, bottled.',price:54,img:'photo-1510812431401-41d2bd2722f3'},
+ {name:'Tasting Board Set',desc:'Flight glasses and board, for your own rows.',price:46,img:'photo-1598306442928-4d90f32c6866'},
+ {name:'Harvest Grapes, Framed',desc:'A print from the September pick. Sun included.',price:32,img:'photo-1537640538966-79f369143f8f'},
+];
+let caseCount=0, caseTotal=0;
+BOTTLES.forEach(b=>{
+  const el=document.createElement('article'); el.className='bottle';
+  el.innerHTML=`<img loading="lazy" src="https://images.unsplash.com/${b.img}?q=80&w=900&auto=format&fit=crop" alt="${b.name}">
+    <div class="body"><h3>${b.name}</h3><p>${b.desc}</p>
+    <div class="row"><span class="price">$${b.price}</span><button type="button">Add to case</button></div></div>`;
+  el.querySelector('button').addEventListener('click',ev=>{
+    caseCount++; caseTotal+=b.price;
+    $('#caseText').textContent=`${caseCount} item${caseCount>1?'s':''} in your case.`;
+    $('#caseTotal').textContent='$'+caseTotal;
+    ev.target.textContent='Added ✓';
+    setTimeout(()=>ev.target.textContent='Add to case',1200);
+  });
+  $('#shopRow').appendChild(el);
+});
+
+/* hours: mark today */
+const today=new Date().getDay();
+$$('#hoursTable tr').forEach(tr=>{ if(+tr.dataset.day===today) tr.classList.add('today'); });
+
+/* reserve */
+let guests=2;
+const gOut=$('#gOut');
+$('#gMinus').addEventListener('click',()=>{guests=Math.max(1,guests-1);gOut.textContent=guests;});
+$('#gPlus').addEventListener('click',()=>{guests=Math.min(8,guests+1);gOut.textContent=guests;});
+const dateEl=$('#rDate');
+dateEl.min=new Date().toISOString().slice(0,10);
+$('#reserveForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#rName').value.trim(), date=dateEl.value, time=$('#rTime').value;
+  const box=$('#confirm'); box.classList.add('show');
+  if(!name||!date){
+    box.innerHTML='<h3>Almost there</h3><p>Add your name and a date, and the table is yours to request.</p>';
+    return;
+  }
+  const nice=new Date(date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const flight=picked.length?picked.map(i=>WINES[i].name).join(', '):'house flight, chosen at the table';
+  box.innerHTML=`<h3>See you in the rows, ${name.split(' ')[0]}.</h3>
+    <p>Table for ${guests} · ${nice} · ${time}.<br>Flight: ${flight}.<br>
+    <span class="note">Concept demo only — no real booking was sent.</span></p>`;
+  box.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* scroll engine: vine, season cross-fade, parallax, chapter highlight */
+const stageImgs=$$('.stage img'), panels=$$('.panel');
+const year=$('#year'), vineFill=$('#vineFill'), vineLeaf=$('#vineLeaf');
+const seasonWord=$('#seasonWord'), temp=$('#temp');
+const chapters={}; $$('#chapters a').forEach(a=>chapters[a.dataset.ch]=a);
+let ticking=false;
+function onScroll(){
+  const y=scrollY, vh=innerHeight;
+  const doc=document.documentElement.scrollHeight-vh;
+  const p=doc>0?y/doc:0;
+  vineFill.style.transform=`scaleY(${p})`;
+  vineLeaf.style.top=(p*100)+'%';
+
+  /* season cross-fade: progress through #year */
+  const r=year.getBoundingClientRect();
+  const total=year.offsetHeight-vh;
+  const sp=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+  const pos=sp*(stageImgs.length-1);
+  stageImgs.forEach((img,i)=>{
+    const d=Math.abs(pos-i);
+    img.style.opacity=Math.max(0,1-d);
+    if(!reduced) img.style.transform=`scale(${1.06+0.05*Math.max(0,1-d)}) translateY(${(pos-i)*-14}px)`;
+  });
+  const cur=Math.round(pos);
+  if(panels[cur]){
+    if(seasonWord.textContent!==panels[cur].dataset.word) seasonWord.textContent=panels[cur].dataset.word;
+    temp.style.background=panels[cur].dataset.temp;
+  }
+
+  /* parallax */
+  if(!reduced){
+    $('#heroBg').style.transform=`translateY(${Math.min(y, vh)*0.22}px)`;
+    const vi=$('#visitImg'), vr=vi.parentElement.getBoundingClientRect();
+    if(vr.bottom>0&&vr.top<vh) vi.style.transform=`translateY(${(vr.top-vh/2)*-0.06}px)`;
+  }
+
+  /* chapter highlight */
+  let active=null;
+  ['spring','summer','harvest','cellar','taste'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && el.getBoundingClientRect().top<vh*0.55) active=id;
+  });
+  Object.entries(chapters).forEach(([id,a])=>a.classList.toggle('on',id===active));
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(onScroll);} },{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+</script>
+</body>
+</html>
