@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menya Lane — Pick. Print. Slurp. | Ramen Restaurant Concept by Lodixo</title>
+<meta name="description" content="Menya Lane is a ramen restaurant website concept by Lodixo: tap a bowl, tune the broth, print your ticket.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b02a14'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f6efe2'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6efe2; --paper2:#efe4cf; --ink:#1d1610; --ink2:#2a2018;
+  --red:#b02a14; --red-bright:#d63c1e; --gold:#e8a33d; --green:#3f6b4f;
+  --line:rgba(29,22,16,.16); --shadow:0 24px 50px -18px rgba(29,22,16,.45);
+  --disp:'Anton',Impact,sans-serif; --body:'Archivo',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--red);color:#fff}
+
+/* ---------- ticket-bar nav ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:60;background:var(--ink);color:var(--paper)}
+.bar-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 18px}
+.logo{font-family:var(--disp);font-size:22px;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--red-bright);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(214,60,30,.55)}50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(214,60,30,0)}}
+.bar nav{display:flex;gap:20px;margin-left:auto}
+.bar nav a{text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em;opacity:.92;position:relative;padding:4px 0}
+.bar nav a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);transition:width .3s cubic-bezier(.6,0,.2,1)}
+.bar nav a:hover::after{width:100%}
+.serving{font-family:var(--mono);font-size:12px;background:rgba(246,239,226,.12);border:1px dashed rgba(246,239,226,.45);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.serving b{color:var(--gold)}
+.bar::after{content:"";display:block;height:9px;background:radial-gradient(circle at 8px -2px,transparent 7px,var(--ink) 7.5px);background-size:22px 9px;transform:rotate(180deg)}
+@media(max-width:640px){.bar nav{display:none}.serving{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero-photo{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,8,.42) 0%,rgba(20,13,8,.05) 34%,rgba(20,13,8,.55) 68%,rgba(20,13,8,.94) 100%)}
+.steam{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wisp{position:absolute;bottom:16%;width:46px;height:280px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,252,244,.85),rgba(255,252,244,0) 68%);filter:blur(13px);opacity:0;animation:rise 5.2s ease-in-out infinite}
+.wisp:nth-child(1){left:56%;animation-delay:0s}.wisp:nth-child(2){left:66%;animation-delay:1.3s;height:340px}
+.wisp:nth-child(3){left:76%;animation-delay:2.5s}.wisp:nth-child(4){left:62%;animation-delay:3.6s;height:230px}
+.wisp:nth-child(5){left:83%;animation-delay:.7s;height:300px}
+@keyframes rise{0%{transform:translateY(70px) translateX(0) scaleX(1);opacity:0}25%{opacity:.75}60%{transform:translateY(-130px) translateX(26px) scaleX(1.7);opacity:.5}100%{transform:translateY(-280px) translateX(-18px) scaleX(2.4);opacity:0}}
+.hero-in{position:relative;z-index:3;max-width:1280px;margin:auto;width:100%;padding:130px 18px 108px;color:var(--paper)}
+.hero h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(64px,13.5vw,176px);letter-spacing:.01em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block}
+.js .hero h1 .ln span{transform:translateY(112%);animation:lineUp 1s cubic-bezier(.16,1,.3,1) forwards}
+.js .hero h1 .ln:nth-child(2) span{animation-delay:.14s}
+.js .hero h1 .ln:nth-child(3) span{animation-delay:.28s}
+@keyframes lineUp{to{transform:translateY(0)}}
+.hero h1 .red{color:var(--red-bright);-webkit-text-stroke:2px rgba(246,239,226,.0)}
+.hero-sub{max-width:520px;font-size:clamp(16px,2.2vw,20px);font-weight:500;margin:22px 0 28px;color:#fdf6e8}
+.js .hero-sub,.js .hero-cta{opacity:0;animation:fadeUp .9s ease .55s forwards}
+.js .hero-cta{animation-delay:.72s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:16px 26px;border-radius:999px;border:2px solid var(--red);transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s;box-shadow:0 14px 30px -10px rgba(176,42,20,.65)}
+.btn:hover{transform:translateY(-3px) rotate(-.6deg);background:var(--red-bright)}
+.btn .arr{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.btn-ghost{background:transparent;border-color:rgba(246,239,226,.75);color:var(--paper);box-shadow:none}
+.btn-ghost:hover{background:rgba(246,239,226,.14)}
+.hero-meta{font-family:var(--mono);font-size:12.5px;margin-top:26px;color:rgba(246,239,226,.88)}
+.ticker{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--red);color:#fff;overflow:hidden;padding:9px 0;transform:rotate(-.7deg) scale(1.02)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-family:var(--disp);letter-spacing:.08em;font-size:16px;text-transform:uppercase;white-space:nowrap}
+.ticker-track span{padding:0 18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections shared ---------- */
+section{position:relative}
+.wrap{max-width:1280px;margin:auto;padding:96px 18px}
+h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(42px,7vw,84px);letter-spacing:.01em}
+h2 .red{color:var(--red)}
+.lede{max-width:620px;font-size:18px;margin-top:16px;color:#453729}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- menu / ticket machine ---------- */
+.menu-sec{background:var(--paper)}
+.menu-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;margin-top:52px;align-items:start}
+.bowls{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bowl{position:relative;text-align:left;background:#fffdf7;border:2px solid var(--ink);border-radius:20px;overflow:hidden;padding:0;box-shadow:6px 6px 0 var(--ink);transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s}
+.bowl:hover{transform:translate(-2px,-5px) rotate(-.4deg);box-shadow:10px 12px 0 var(--ink)}
+.bowl .ph{height:168px;overflow:hidden;position:relative}
+.bowl .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.bowl:hover .ph img{transform:scale(1.09) rotate(.6deg)}
+.bowl .bd{padding:16px 18px 18px}
+.bowl h3{font-size:20px;font-weight:800;line-height:1.15}
+.bowl p{font-size:14px;color:#5a4a38;margin:6px 0 12px;min-height:42px}
+.bowl .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:var(--mono);font-weight:700;font-size:18px}
+.spice{font-size:12px;letter-spacing:2px;color:var(--red)}
+.spice .off{color:#d8cbb2}
+.stamp{position:absolute;top:14px;right:-34px;z-index:2;background:var(--red);color:#fff;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;padding:6px 40px;transform:rotate(38deg) scale(2.2);opacity:0;pointer-events:none}
+.bowl.sel{outline:3px solid var(--red);outline-offset:2px}
+.bowl.sel .stamp{opacity:1;transform:rotate(38deg) scale(1);transition:transform .38s cubic-bezier(.2,2.2,.4,1),opacity .2s}
+.illus{font-family:var(--mono);font-size:12px;color:#6b5843;margin-top:16px}
+
+.machine{position:sticky;top:86px;background:var(--ink);color:var(--paper);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.machine h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:26px;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+.machine h3 .lamp{width:11px;height:11px;border-radius:50%;background:var(--gold);animation:pulse 2.2s infinite}
+.slot{height:12px;border-radius:6px;background:#000;box-shadow:inset 0 3px 6px rgba(0,0,0,.9),0 1px 0 rgba(246,239,226,.25);margin:16px 4px 0}
+.ticket{background:var(--paper);color:var(--ink);border-radius:4px 4px 14px 14px;padding:18px 18px 20px;margin-top:-4px;position:relative;overflow:hidden}
+.ticket::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:radial-gradient(circle at 8px -2px,transparent 6px,var(--paper) 6.5px);background-size:20px 10px;transform:rotate(180deg)}
+.tk-head{display:flex;gap:14px;align-items:center;margin-top:6px}
+.tk-photo{position:relative;width:92px;height:92px;border-radius:14px;overflow:hidden;flex:none;border:2px solid var(--ink)}
+.tk-photo img{width:100%;height:100%;object-fit:cover;transition:filter .35s}
+.tk-steam{position:absolute;inset:0;pointer-events:none}
+.tk-steam i{position:absolute;bottom:8px;width:14px;height:52px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),transparent 70%);filter:blur(5px);opacity:0;animation:rise 3.4s ease-in-out infinite}
+.tk-steam i:nth-child(1){left:24%}.tk-steam i:nth-child(2){left:48%;animation-delay:1.1s}.tk-steam i:nth-child(3){left:70%;animation-delay:2.2s}
+.tk-name{font-weight:800;font-size:20px;line-height:1.15}
+.tk-desc{font-size:13.5px;color:#5a4a38;margin-top:4px}
+.ctl{margin-top:18px}
+.ctl label,.ctl .lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+.ctl label output{color:var(--red)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;background:linear-gradient(90deg,#e9d9b8,var(--gold),var(--red));outline:none;border:2px solid var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:grab;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);cursor:grab}
+.range-ends{display:flex;justify-content:space-between;font-size:12px;color:#6b5843;margin-top:5px;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{background:#fffdf7;border:0;border-right:2px solid var(--ink);padding:11px 2px;font-weight:700;font-size:13.5px;transition:background .2s,color .2s}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fffdf7;border:2px solid var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;transition:all .22s cubic-bezier(.34,1.56,.64,1)}
+.chip small{font-family:var(--mono);font-weight:400;margin-left:5px;color:#6b5843}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(-1.2deg) scale(1.04)}
+.chip.on small{color:#ffd9cf}
+.tk-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);margin-top:20px;padding-top:14px}
+.tk-total .lab{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.tk-total .amt{font-family:var(--disp);font-size:42px;line-height:1}
+.print-btn{width:100%;margin-top:14px;background:var(--red);color:#fff;border:0;border-radius:14px;padding:17px;font-weight:800;font-size:17px;letter-spacing:.02em;transition:transform .2s,background .2s;box-shadow:0 12px 24px -10px rgba(176,42,20,.8)}
+.print-btn:hover{background:var(--red-bright);transform:translateY(-2px)}
+.print-btn:active{transform:translateY(1px) scale(.99)}
+.printed{max-height:0;overflow:hidden;transition:max-height .9s cubic-bezier(.16,1,.3,1)}
+.printed.show{max-height:420px}
+.stub{background:#fffdf7;color:var(--ink);margin:16px 6px 2px;border-radius:6px;padding:16px 18px;transform:translateY(-46px) rotate(-1.4deg);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1) .08s,opacity .5s;position:relative}
+.printed.show .stub{transform:translateY(0) rotate(-1.4deg);opacity:1}
+.stub .no{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--red)}
+.stub h4{font-size:19px;font-weight:800;margin:3px 0 8px}
+.stub ul{list-style:none;font-size:14px;color:#453729}
+.stub ul li{display:flex;justify-content:space-between;padding:2.5px 0}
+.stub .tot{display:flex;justify-content:space-between;border-top:2px dashed var(--line);margin-top:9px;padding-top:9px;font-weight:800}
+.barcode{height:38px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 8px,transparent 8px 11px,var(--ink) 11px 12px,transparent 12px 16px)}
+.stub .hand{font-family:var(--mono);font-size:12px;text-align:center;margin-top:8px;color:#6b5843}
+.new-ticket{display:none;margin:12px auto 0;background:none;border:0;color:var(--gold);font-weight:700;text-decoration:underline;font-size:14px}
+.new-ticket.show{display:block}
+.float-pill{display:none}
+
+/* ---------- broth story ---------- */
+.broth{background:var(--ink);color:var(--paper);overflow:hidden}
+.broth .lede{color:#e6d9c2}
+.broth-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;margin-top:54px;align-items:start}
+.broth-photos{position:relative;height:640px}
+.broth-photos figure{position:absolute;border-radius:20px;overflow:hidden;border:3px solid rgba(246,239,226,.85);box-shadow:var(--shadow);will-change:transform}
+.broth-photos img{width:100%;height:100%;object-fit:cover}
+.bp1{width:72%;height:380px;left:0;top:0;z-index:2}
+.bp2{width:52%;height:300px;right:0;top:250px;z-index:3}
+.bp3{width:46%;height:250px;left:6%;bottom:0;z-index:1}
+.hour-badge{position:absolute;z-index:4;right:4%;top:36px;background:var(--red);color:#fff;border-radius:50%;width:138px;height:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:var(--shadow);text-align:center}
+.hour-badge .n{font-family:var(--disp);font-size:52px;line-height:.95}
+.hour-badge .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.rows{position:relative;padding-left:30px}
+.rows::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:4px;border-radius:4px;background:rgba(246,239,226,.18)}
+.rows .fill{position:absolute;left:8px;top:8px;width:4px;border-radius:4px;background:var(--gold);height:0;max-height:calc(100% - 16px)}
+.row-item{position:relative;padding:26px 0 26px 14px;opacity:.42;transform:translateX(0);transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.row-item::before{content:"";position:absolute;left:-30px;top:38px;width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid rgba(246,239,226,.35);transition:all .4s}
+.row-item.on{opacity:1;transform:translateX(8px)}
+.row-item.on::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 7px rgba(232,163,61,.25)}
+.row-item h3{font-size:26px;font-weight:800}
+.row-item h3 .tm{font-family:var(--mono);font-size:13px;color:var(--gold);margin-left:10px;letter-spacing:.08em}
+.row-item p{color:#e6d9c2;max-width:480px;margin-top:6px}
+
+/* ---------- sides ---------- */
+.sides{background:var(--paper2)}
+.side-track{display:flex;gap:18px;margin-top:44px;overflow-x:auto;padding:6px 2px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.side{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:#fffdf7;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.side .ph{height:190px;overflow:hidden}
+.side .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.side:hover .ph img{transform:scale(1.08)}
+.side .bd{padding:16px 18px 18px}
+.side h3{font-size:20px;font-weight:800}
+.side p{font-size:14px;color:#5a4a38;margin:5px 0 14px}
+.add-btn{width:100%;padding:13px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);font-weight:800;font-size:15px;transition:all .22s}
+.add-btn:hover{transform:translateY(-2px)}
+.add-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ---------- visit ---------- */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:52px;align-items:start}
+.visit-photo{border-radius:24px;overflow:hidden;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);height:320px}
+.visit-photo img{width:100%;height:100%;object-fit:cover}
+.hours{margin-top:26px;border-top:2px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;padding:11px 8px;border-bottom:1px dashed var(--line);font-weight:600}
+.hours div.today{background:var(--ink);color:var(--gold);border-radius:10px;padding-left:14px;padding-right:14px}
+.hours .mono{font-family:var(--mono);font-size:14px}
+.addr{margin-top:20px;font-size:17px}
+.addr b{font-size:20px}
+form.card{background:#fffdf7;border:2px solid var(--ink);border-radius:24px;padding:28px;box-shadow:8px 8px 0 var(--ink)}
+form.card h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:30px;margin-bottom:6px}
+form.card>p{color:#5a4a38;font-size:15px;margin-bottom:20px}
+.f{margin-bottom:16px}
+.f label{display:block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+.f input,.f select,.f textarea{width:100%;padding:14px;border:2px solid var(--ink);border-radius:12px;font-family:inherit;font-size:16px;background:var(--paper)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-size:24px;font-weight:800;line-height:1;transition:all .18s}
+.stepper button:hover{background:var(--gold);transform:scale(1.08)}
+.stepper output{font-family:var(--disp);font-size:34px;min-width:44px;text-align:center}
+.form-ok{display:none;text-align:center;padding:14px 4px}
+.form-ok.show{display:block;animation:pop .55s cubic-bezier(.2,2,.4,1)}
+@keyframes pop{from{transform:scale(.86) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.form-ok .big{font-family:var(--disp);font-size:40px;text-transform:uppercase;line-height:1.02}
+.form-ok p{color:#5a4a38;margin:12px auto 18px;max-width:360px}
+footer{background:var(--ink);color:var(--paper);padding:52px 18px 40px;text-align:center}
+footer .fl{font-family:var(--disp);font-size:34px;letter-spacing:.05em;text-transform:uppercase}
+footer p{color:rgba(246,239,226,.78);font-size:14px;max-width:560px;margin:12px auto 0}
+footer .mono{font-family:var(--mono);font-size:12px;margin-top:20px;color:var(--gold)}
+
+@media(max-width:980px){
+  .menu-grid{grid-template-columns:1fr}
+  .machine{position:static}
+  .broth-grid,.visit-grid{grid-template-columns:1fr}
+  .broth-photos{height:520px}
+  .float-pill{display:flex;position:fixed;left:50%;bottom:16px;z-index:55;transform:translate(-50%,90px);transition:transform .45s cubic-bezier(.16,1,.3,1);background:var(--ink);color:var(--paper);text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:var(--shadow);gap:10px;align-items:center;white-space:nowrap}
+  .float-pill.show{transform:translate(-50%,0)}
+  .float-pill b{color:var(--gold);font-family:var(--mono)}
+}
+@media(max-width:560px){
+  .wrap{padding:70px 16px}
+  .bowls{grid-template-columns:1fr 1fr;gap:12px}
+  .bowl .ph{height:118px}
+  .bowl .bd{padding:12px 13px 14px}
+  .bowl h3{font-size:16.5px}
+  .bowl p{font-size:12.5px;min-height:56px}
+  .price{font-size:15px}
+  .hero-in{padding:118px 16px 104px}
+  .broth-photos{height:440px}
+  .hour-badge{width:112px;height:112px}
+  .hour-badge .n{font-size:42px}
+  form.card{padding:22px 18px}
+  .range-ends{font-size:11px;gap:8px}
+  .range-ends span{flex:1}
+  .range-ends span:nth-child(2){text-align:center;flex:1.6}
+  .range-ends span:last-child{text-align:right}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .js .rv,.js .hero-sub,.js .hero-cta{opacity:1;transform:none}
+  .js .hero h1 .ln span{transform:none}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#top"><span class="dot"></span>MENYA&nbsp;LANE</a>
+    <nav>
+      <a href="#menu">Menu</a><a href="#broth">The Broth</a><a href="#sides">Sides</a><a href="#visit">Visit</a>
+    </nav>
+    <span class="serving">NOW SERVING <b id="servingNo">A-041</b></span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="hero-photo" id="heroPhoto" src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=1800&q=80&auto=format&fit=crop" alt="A steaming bowl of tonkotsu ramen with chashu pork, ajitama egg and nori">
+  <div class="hero-shade"></div>
+  <div class="steam" aria-hidden="true"><span class="wisp"></span><span class="wisp"></span><span class="wisp"></span><span class="wisp"></span><span class="wisp"></span></div>
+  <div class="hero-in">
+    <h1>
+      <span class="ln"><span>Pick.</span></span>
+      <span class="ln"><span class="red">Print.</span></span>
+      <span class="ln"><span>Slurp.</span></span>
+    </h1>
+    <p class="hero-sub">No waiter, no waiting to order. Tap your bowl, tune the broth to your mood, print your ticket — the kitchen fires it the second it lands.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#menu">Build my bowl <span class="arr">↓</span></a>
+      <a class="btn btn-ghost" href="#broth">18 hours of broth</a>
+    </div>
+    <p class="hero-meta">COUNTER SEATS · WALK-INS FIRST · BROTH FROM 5 AM DAILY</p>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <h2 class="rv">Tap a bowl.<br><span class="red">Print a ticket.</span></h2>
+    <p class="lede rv">This is the whole ordering ritual, right on the page. Choose a bowl, set the richness, pick your noodle firmness, load the extras — then print.</p>
+    <div class="menu-grid">
+      <div>
+        <div class="bowls" id="bowlGrid"></div>
+        <p class="illus">Prices shown are illustrative for this website concept. Your restaurant's real menu drops straight in.</p>
+      </div>
+
+      <aside class="machine" id="machine" aria-label="Ticket machine">
+        <h3>Ticket machine <span class="lamp"></span></h3>
+        <div class="slot"></div>
+        <div class="ticket">
+          <div class="tk-head">
+            <div class="tk-photo">
+              <img id="tkImg" src="https://images.unsplash.com/photo-1623341214825-9f4f963727da?w=400&q=75&auto=format&fit=crop" alt="Your selected bowl">
+              <div class="tk-steam" id="tkSteam" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <div>
+              <div class="tk-name" id="tkName">Tonkotsu Classic</div>
+              <p class="tk-desc" id="tkDesc">Silky pork broth, chashu, ajitama egg, spring onion.</p>
+            </div>
+          </div>
+
+          <div class="ctl">
+            <label for="rich">Broth richness <output id="richOut">Rich</output></label>
+            <input type="range" id="rich" min="0" max="100" value="65" aria-describedby="richNote">
+            <div class="range-ends"><span>Light &amp; clean</span><span id="richNote">Full-bodied, coats the noodles</span><span>Extra rich</span></div>
+          </div>
+
+          <div class="ctl">
+            <span class="lab">Noodle firmness</span>
+            <div class="seg" id="firmSeg" role="group" aria-label="Noodle firmness">
+              <button type="button" data-firm="Soft">Soft</button>
+              <button type="button" data-firm="Regular" class="on">Regular</button>
+              <button type="button" data-firm="Firm">Firm</button>
+              <button type="button" data-firm="Extra firm">X-Firm</button>
+            </div>
+          </div>
+
+          <div class="ctl">
+            <span class="lab">Load it up</span>
+            <div class="chips" id="extraChips"></div>
+          </div>
+
+          <div class="tk-total"><span class="lab">Ticket total</span><span class="amt" id="tkTotal">$16.00</span></div>
+          <button class="print-btn" id="printBtn" type="button">Print my ticket →</button>
+        </div>
+
+        <div class="printed" id="printed" aria-live="polite">
+          <div class="stub" id="stub"></div>
+        </div>
+        <button class="new-ticket" id="newTicket" type="button">Start a new ticket</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="broth" id="broth">
+  <div class="wrap">
+    <h2 class="rv">18 hours before<br>your first <span class="red">slurp.</span></h2>
+    <p class="lede rv">The ticket prints in seconds because the broth started yesterday. Scroll the shift — every row is a job somebody did before you sat down.</p>
+    <div class="broth-grid">
+      <div class="broth-photos" id="brothPhotos">
+        <figure class="bp1" data-parallax="-26"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=900&q=78&auto=format&fit=crop" alt="Ramen bowl with shrimp, egg and greens seen from above"></figure>
+        <figure class="bp2" data-parallax="34"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=700&q=78&auto=format&fit=crop" alt="Hands holding a bowl of fresh eggs"></figure>
+        <figure class="bp3" data-parallax="-14"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=700&q=78&auto=format&fit=crop" alt="Chillies, garlic, ginger and spices laid out for chilli oil"></figure>
+        <div class="hour-badge"><span class="n" id="hourCount">0</span><span class="t">hours of broth</span></div>
+      </div>
+      <div class="rows" id="brothRows">
+        <div class="fill" id="rowFill"></div>
+        <article class="row-item"><h3>Bones &amp; aromatics<span class="tm">HOUR 0</span></h3><p>Pork bones, onion, ginger and garlic hit a rolling boil, then settle into the long, lazy simmer that turns water into silk.</p></article>
+        <article class="row-item"><h3>Noodles cut to order<span class="tm">HOUR 9</span></h3><p>Dough rests while the broth deepens. We cut thin and straight for tonkotsu, wavy and thick for miso — firmness is yours to call.</p></article>
+        <article class="row-item"><h3>Eggs, six and a half<span class="tm">HOUR 14</span></h3><p>Ajitama eggs marinate in soy and mirin until the yolk turns jammy and the white takes on that deep amber edge.</p></article>
+        <article class="row-item"><h3>Chilli oil, in-house<span class="tm">HOUR 17</span></h3><p>Dried chillies, Sichuan pepper and sesame, bloomed in hot oil at the last minute so the heat arrives bright, not burnt.</p></article>
+        <article class="row-item"><h3>Your ticket lands<span class="tm">HOUR 18</span></h3><p>Print, hand it over, sit down. Ninety seconds of noodle time later, the bowl is in front of you, still steaming.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sides" id="sides">
+  <div class="wrap">
+    <h2 class="rv">While the<br>noodles <span class="red">cook.</span></h2>
+    <p class="lede rv">Sides ride on the same ticket. Add one and watch the total on your ticket update — no second order, no flagging anyone down.</p>
+    <div class="side-track" id="sideTrack"></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2 class="rv">Walk in.<br><span class="red">Sit at the counter.</span></h2>
+    <div class="visit-grid">
+      <div class="rv">
+        <div class="visit-photo"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1100&q=78&auto=format&fit=crop" alt="Warm restaurant dining room with counter and tables"></div>
+        <p class="addr"><b>Your street here</b><br>This is a website concept — your real address, map and phone number sit exactly here.</p>
+        <div class="hours" id="hours">
+          <div data-day="1"><span>Monday</span><span class="mono">11:30 – 22:00</span></div>
+          <div data-day="2"><span>Tuesday</span><span class="mono">11:30 – 22:00</span></div>
+          <div data-day="3"><span>Wednesday</span><span class="mono">11:30 – 22:00</span></div>
+          <div data-day="4"><span>Thursday</span><span class="mono">11:30 – 22:00</span></div>
+          <div data-day="5"><span>Friday</span><span class="mono">11:30 – 23:00</span></div>
+          <div data-day="6"><span>Saturday</span><span class="mono">12:00 – 23:00</span></div>
+          <div data-day="0"><span>Sunday</span><span class="mono">12:00 – 21:00</span></div>
+        </div>
+      </div>
+      <form class="card rv" id="bookForm" novalidate>
+        <div id="formFields">
+          <h3>Save a counter seat</h3>
+          <p>Walk-ins always welcome. Groups of five or more, tell us you're coming and we'll hold the corner.</p>
+          <div class="f"><label for="bkName">Your name</label><input id="bkName" name="name" type="text" placeholder="e.g. Jordan" autocomplete="name" required></div>
+          <div class="f"><span class="lab" style="display:block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px">Party size</span>
+            <div class="stepper"><button type="button" id="minus" aria-label="One fewer guest">−</button><output id="partyOut">2</output><button type="button" id="plus" aria-label="One more guest">+</button><span style="color:#6b5843;font-weight:600">guests</span></div>
+          </div>
+          <div class="f"><label for="bkTime">Time</label>
+            <select id="bkTime" name="time"><option>12:00</option><option>13:00</option><option>18:00</option><option selected>19:00</option><option>20:00</option><option>21:00</option></select>
+          </div>
+          <div class="f"><label for="bkNote">Anything we should know?</label><textarea id="bkNote" name="note" rows="2" placeholder="Allergies, a birthday, extra chilli oil…"></textarea></div>
+          <button class="print-btn" type="submit">Hold my seats →</button>
+          <p id="formErr" style="color:var(--red);font-weight:700;margin-top:10px;display:none">Add your name so we know who to hold the seats for.</p>
+        </div>
+        <div class="form-ok" id="formOk" aria-live="polite">
+          <div class="big">Seats held.</div>
+          <p id="okText"></p>
+          <div class="barcode" aria-hidden="true"></div>
+          <p class="mono" style="font-family:var(--mono);font-size:12px;color:#6b5843;margin-top:10px">SHOW THIS SCREEN AT THE COUNTER</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Menya Lane</div>
+  <p>Pick. Print. Slurp. A ramen restaurant website concept — menu, prices, hours and address are illustrative placeholders for a real restaurant to make its own.</p>
+  <p class="mono">WEBSITE CONCEPT BY LODIXO</p>
+</footer>
+
+<a class="float-pill" id="floatPill" href="#machine">Your ticket <b id="pillTotal">$16.00</b> ↓</a>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var money=function(n){return "$"+n.toFixed(2)};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ticker */
+var tickItems=["Tonkotsu","18-hour broth","Noodles cut daily","Ajitama eggs","Chilli oil in-house","Counter seats","Walk-ins first"];
+var tickHTML=tickItems.map(function(t){return "<span>"+t+" ✦</span>"}).join("");
+$("#tickerTrack").innerHTML=tickHTML+tickHTML;
+
+/* now serving */
+var serving=41;
+setInterval(function(){serving++;$("#servingNo").textContent="A-"+String(serving).padStart(3,"0")},9000);
+
+/* data */
+var U=function(id,w){return "https://images.unsplash.com/photo-"+id+"?w="+(w||700)+"&q=78&auto=format&fit=crop"};
+var bowls=[
+ {id:"tonkotsu",name:"Tonkotsu Classic",price:16,spice:1,img:"1623341214825-9f4f963727da",desc:"Silky pork broth, chashu, ajitama egg, spring onion.",alt:"Creamy tonkotsu ramen with egg and chashu in a pan-style bowl"},
+ {id:"shrimp",name:"Shrimp Shio",price:17,spice:1,img:"1569718212165-3a8278d5f624",desc:"Clear salt broth, garlic shrimp, egg, snap peas.",alt:"Ramen bowl with shrimp, halved eggs and greens"},
+ {id:"miso",name:"Creamy Miso",price:16,spice:2,img:"1617093727343-374698b1b08d",desc:"Whipped miso broth, chicken, lime, red onion, herbs.",alt:"Creamy miso ramen topped with chicken, lime and herbs"},
+ {id:"tantan",name:"Spicy Tantan",price:16.5,spice:3,img:"1591814468924-caf88d1232e1",desc:"Sesame-chilli broth, spiced mince, bok choy, egg.",alt:"Tantan ramen with spiced mince, bok choy and egg"},
+ {id:"mazemen",name:"Chilli Mazemen",price:15,spice:3,img:"1612929633738-8fe44f7ec841",desc:"Brothless and bold — chilli oil noodles, toss it all.",alt:"Brothless chilli noodles with chopsticks and dried chillies"},
+ {id:"shoyu",name:"Garden Shoyu",price:15,spice:0,img:"1555126634-323283e090fa",desc:"Soy-clear broth, tofu, mushrooms, greens, herbs.",alt:"Shoyu ramen with tofu and vegetables seen from above"}
+];
+var extras=[
+ {id:"egg",name:"Ajitama egg",price:2},{id:"chashu",name:"Extra chashu",price:4},
+ {id:"nori",name:"Nori",price:1},{id:"chilli",name:"Chilli oil",price:1},
+ {id:"noodles",name:"Extra noodles",price:3},{id:"corn",name:"Sweet corn",price:1.5}
+];
+var sides=[
+ {id:"gyoza",name:"Pan-seared Gyoza",price:8,img:"1496116218417-1a781b1c416c",desc:"Five pork gyoza, crisp-bottomed, black vinegar dip.",alt:"Gyoza dumplings on a wooden plate with chopsticks"},
+ {id:"karaage",name:"Chicken Karaage",price:9,img:"1626082927389-6cd097cdc6ec",desc:"Ginger-soy fried chicken, lemon, kewpie mayo.",alt:"Golden fried chicken karaage pieces"},
+ {id:"dumpling",name:"Steamed Dumplings",price:8.5,img:"1563245372-f21724e3856d",desc:"Bamboo-steamed, chilli crisp and spring onion.",alt:"Steamed dumplings in a bamboo steamer"}
+];
+
+var state={bowl:bowls[0],rich:65,firm:"Regular",extras:{},sides:{},printed:false};
+var shownTotal=bowls[0].price;
+
+function spiceDots(n){var s="";for(var i=0;i<3;i++)s+='<span class="'+(i<n?"":"off")+'">●</span>';return s}
+
+/* render bowls */
+$("#bowlGrid").innerHTML=bowls.map(function(b,i){
+ return '<button type="button" class="bowl'+(i===0?" sel":"")+'" data-bowl="'+b.id+'" aria-pressed="'+(i===0)+'">'
+ +'<span class="stamp">ON TICKET</span>'
+ +'<span class="ph" style="display:block"><img loading="lazy" src="'+U(b.img,640)+'" alt="'+b.alt+'"></span>'
+ +'<span class="bd" style="display:block"><h3>'+b.name+'</h3><p>'+b.desc+'</p>'
+ +'<span class="row"><span class="price">'+money(b.price)+'</span><span class="spice" title="Heat level '+b.spice+' of 3">'+spiceDots(b.spice)+'</span></span></span></button>';
+}).join("");
+
+$("#extraChips").innerHTML=extras.map(function(e){
+ return '<button type="button" class="chip" data-extra="'+e.id+'" aria-pressed="false">'+e.name+'<small>+'+money(e.price)+'</small></button>';
+}).join("");
+
+$("#sideTrack").innerHTML=sides.map(function(s){
+ return '<article class="side"><div class="ph"><img loading="lazy" src="'+U(s.img,640)+'" alt="'+s.alt+'"></div>'
+ +'<div class="bd"><h3>'+s.name+'</h3><p>'+s.desc+'</p>'
+ +'<button type="button" class="add-btn" data-side="'+s.id+'" aria-pressed="false">Add to ticket · '+money(s.price)+'</button></div></article>';
+}).join("");
+
+function total(){
+ var t=state.bowl.price;
+ extras.forEach(function(e){if(state.extras[e.id])t+=e.price});
+ sides.forEach(function(s){if(state.sides[s.id])t+=s.price});
+ return t;
+}
+var tweenId=null;
+function renderTotal(){
+ var target=total(),from=shownTotal,start=null;
+ if(reduced){shownTotal=target;paint();return}
+ cancelAnimationFrame(tweenId);
+ function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/450);var e=1-Math.pow(1-p,3);
+   shownTotal=from+(target-from)*e;paint();if(p<1)tweenId=requestAnimationFrame(step)}
+ tweenId=requestAnimationFrame(step);
+ function paint(){$("#tkTotal").textContent=money(shownTotal);$("#pillTotal").textContent=money(shownTotal)}
+}
+function richLabel(v){return v<25?"Light":v<50?"Balanced":v<80?"Rich":"Extra rich"}
+function richNote(v){return v<25?"Clean, lets the toppings sing":v<50?"Round but easy-drinking":v<80?"Full-bodied, coats the noodles":"Thick enough to stand a spoon in"}
+function applyRich(){
+ var v=state.rich;
+ $("#richOut").textContent=richLabel(v);
+ $("#richNote").textContent=richNote(v);
+ var sat=(0.72+v/100*0.85).toFixed(2),con=(0.94+v/100*0.22).toFixed(2),bri=(1.05-v/100*0.1).toFixed(2);
+ $("#tkImg").style.filter="saturate("+sat+") contrast("+con+") brightness("+bri+")";
+ $$("#tkSteam i").forEach(function(w,i){w.style.opacity="";w.style.animationDuration=(4.6-v/100*2.4+i*0.5)+"s";w.style.display=(v<22&&i===2)?"none":""});
+}
+function selectBowl(b,btn){
+ state.bowl=b;state.printed=false;$("#printed").classList.remove("show");$("#newTicket").classList.remove("show");
+ $$(".bowl").forEach(function(el){var on=el===btn;el.classList.toggle("sel",on);el.setAttribute("aria-pressed",on)});
+ var img=$("#tkImg");img.src=U(b.img,400);img.alt=b.alt;
+ $("#tkName").textContent=b.name;$("#tkDesc").textContent=b.desc;
+ applyRich();renderTotal();showPill();
+}
+$$(".bowl").forEach(function(btn){btn.addEventListener("click",function(){
+ selectBowl(bowls.filter(function(b){return b.id===btn.dataset.bowl})[0],btn);
+})});
+$("#rich").addEventListener("input",function(e){state.rich=+e.target.value;applyRich()});
+$$("#firmSeg button").forEach(function(btn){btn.addEventListener("click",function(){
+ state.firm=btn.dataset.firm;
+ $$("#firmSeg button").forEach(function(b){b.classList.toggle("on",b===btn)});
+})});
+$$(".chip").forEach(function(chip){chip.addEventListener("click",function(){
+ var id=chip.dataset.extra;state.extras[id]=!state.extras[id];
+ chip.classList.toggle("on",!!state.extras[id]);chip.setAttribute("aria-pressed",!!state.extras[id]);
+ renderTotal();
+})});
+$$(".add-btn").forEach(function(btn){btn.addEventListener("click",function(){
+ var s=sides.filter(function(x){return x.id===btn.dataset.side})[0];
+ state.sides[s.id]=!state.sides[s.id];
+ btn.classList.toggle("on",!!state.sides[s.id]);btn.setAttribute("aria-pressed",!!state.sides[s.id]);
+ btn.textContent=state.sides[s.id]?("✓ On your ticket · "+money(s.price)):("Add to ticket · "+money(s.price));
+ renderTotal();showPill();
+})});
+
+/* print */
+var orderSeq=104;
+$("#printBtn").addEventListener("click",function(){
+ orderSeq++;
+ var lines=[["Broth",richLabel(state.rich)],["Noodles",state.firm]];
+ extras.forEach(function(e){if(state.extras[e.id])lines.push(["+ "+e.name,money(e.price)])});
+ sides.forEach(function(s){if(state.sides[s.id])lines.push(["+ "+s.name,money(s.price)])});
+ $("#stub").innerHTML='<div class="no">ORDER ML-'+orderSeq+' · MENYA LANE</div><h4>'+state.bowl.name+'</h4><ul>'
+   +lines.map(function(l){return "<li><span>"+l[0]+"</span><span>"+l[1]+"</span></li>"}).join("")
+   +'</ul><div class="tot"><span>Total</span><span>'+money(total())+'</span></div>'
+   +'<div class="barcode" aria-hidden="true"></div><p class="hand">HAND THIS TO THE COUNTER — WE FIRE IT NOW</p>';
+ var p=$("#printed");p.classList.remove("show");
+ void p.offsetWidth;
+ p.classList.add("show");$("#newTicket").classList.add("show");state.printed=true;
+ setTimeout(function(){$("#stub").scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"})},650);
+});
+$("#newTicket").addEventListener("click",function(){
+ state.extras={};state.sides={};
+ $$(".chip").forEach(function(c){c.classList.remove("on");c.setAttribute("aria-pressed","false")});
+ $$(".add-btn").forEach(function(btn){var s=sides.filter(function(x){return x.id===btn.dataset.side})[0];
+   btn.classList.remove("on");btn.setAttribute("aria-pressed","false");btn.textContent="Add to ticket · "+money(s.price)});
+ $("#printed").classList.remove("show");$("#newTicket").classList.remove("show");renderTotal();
+});
+
+/* floating pill (mobile) */
+var pill=$("#floatPill"),pillTimer=null;
+function showPill(){var m=$("#machine").getBoundingClientRect();if(m.top<window.innerHeight&&m.bottom>0)return;pill.classList.add("show");clearTimeout(pillTimer);pillTimer=setTimeout(function(){pill.classList.remove("show")},5200)}
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)pill.classList.remove("show")})},{threshold:.12}).observe($("#machine"));
+pill.addEventListener("click",function(){pill.classList.remove("show")});
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.14});
+$$(".rv").forEach(function(el){io.observe(el)});
+
+/* broth rows highlight */
+var rowIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("on",e.isIntersecting)})},{rootMargin:"-38% 0px -38% 0px"});
+$$(".row-item").forEach(function(el){rowIO.observe(el)});
+
+/* scroll-linked: hero parallax, broth parallax, progress fill, hour counter */
+var ticking=false;
+function onScroll(){
+ if(ticking)return;ticking=true;
+ requestAnimationFrame(function(){
+  ticking=false;
+  var vh=window.innerHeight;
+  if(!reduced){
+    var hp=$("#heroPhoto"),hr=hp.parentElement.getBoundingClientRect();
+    if(hr.bottom>0)hp.style.transform="translateY("+(Math.max(0,-hr.top)*0.22)+"px) scale(1.02)";
+    $$("[data-parallax]").forEach(function(el){
+      var r=el.getBoundingClientRect(),mid=(r.top+r.height/2-vh/2)/vh;
+      el.style.transform="translateY("+(mid*parseFloat(el.dataset.parallax))+"px)";
+    });
+  }
+  var rows=$("#brothRows"),rr=rows.getBoundingClientRect();
+  var p=Math.min(1,Math.max(0,(vh*0.62-rr.top)/rr.height));
+  $("#rowFill").style.height=(p*100)+"%";
+  $("#hourCount").textContent=Math.round(p*18);
+ });
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",onScroll);
+onScroll();
+
+/* today highlight */
+var today=new Date().getDay();
+$$("#hours div").forEach(function(d){if(+d.dataset.day===today)d.classList.add("today")});
+
+/* booking form */
+var party=2;
+function setParty(n){party=Math.min(12,Math.max(1,n));$("#partyOut").textContent=party}
+$("#plus").addEventListener("click",function(){setParty(party+1)});
+$("#minus").addEventListener("click",function(){setParty(party-1)});
+$("#bookForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("#bkName").value.trim();
+ if(!name){$("#formErr").style.display="block";$("#bkName").focus();return}
+ $("#formErr").style.display="none";
+ $("#okText").textContent=name+", we've held counter seats for "+party+" at "+$("#bkTime").value+". Walk in, show this screen, and your first ticket prints on arrival.";
+ $("#formFields").style.display="none";
+ $("#formOk").classList.add("show");
+});
+
+applyRich();renderTotal();
+})();
+</script>
+</body>
+</html>

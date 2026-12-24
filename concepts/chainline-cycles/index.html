@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chainline Cycles — Pick a route. We'll match the bike.</title>
+<meta name="description" content="Chainline Cycles concept: plan a route, get matched to the right bike, and book the workshop. Website concept by Lodixo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23FF5A1F' stroke-width='14' stroke-dasharray='16 10'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EFE6; --paper2:#EAE3D3; --ink:#10161D; --ink2:#1B242E;
+  --accent:#FF5A1F; --accent-deep:#B93A0B; --green:#1E9E5A;
+  --muted:#4A5560; --line:#D8D0BE; --card:#FFFDF7;
+  --disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--disp);background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- scroll progress chain ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:repeating-linear-gradient(90deg,var(--accent) 0 14px,transparent 14px 20px);z-index:120}
+#progressDot{position:fixed;top:-3px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink);border:3px solid var(--accent);z-index:121;transform:translateX(-50%)}
+
+/* ---------- nav ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:110;background:rgba(16,22,29,.94);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.04em;font-size:1.05rem;line-height:1}
+.logo small{display:block;white-space:nowrap;font-family:var(--mono);font-weight:600;font-size:.58rem;letter-spacing:.32em;color:#B9C4CE;margin-top:3px}
+.ring{width:38px;height:38px;border-radius:50%;border:4px dashed var(--accent);position:relative;flex:none;animation:spin 14s linear infinite}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;border:3px solid #fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{color:#DCE4EA;text-decoration:none;font-weight:700;font-size:.92rem;position:relative;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav nav a:hover::after{transform:scaleX(1)}
+.status{margin-left:8px;display:flex;align-items:center;gap:8px;background:#16202A;border:1px solid #2C3A47;border-radius:999px;padding:7px 14px 7px 11px;font-family:var(--mono);font-size:.72rem;font-weight:600;white-space:nowrap;overflow:hidden}
+.status .dot{width:9px;height:9px;border-radius:50%;background:#2EE07F;flex:none;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,224,127,.55)}50%{box-shadow:0 0 0 7px rgba(46,224,127,0)}}
+#statusText{display:inline-block;transition:transform .4s var(--ease),opacity .4s}
+#statusText.flip{transform:translateY(120%);opacity:0}
+.bookBtn{background:var(--accent-deep);color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;font-size:.9rem;transition:transform .25s var(--spring),background .25s;white-space:nowrap}
+.bookBtn:hover{transform:translateY(-2px) scale(1.03);background:#9C2F07}
+
+/* ---------- hero + planner ---------- */
+.hero{position:relative;padding:118px 20px 0;overflow:hidden;background:var(--ink)}
+.heroBg{position:absolute;inset:0}
+.heroBg img{width:100%;height:112%;object-fit:cover;object-position:center 62%;transform:scale(1.06);will-change:transform}
+.heroBg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,15,20,.82) 0%,rgba(10,15,20,.55) 46%,rgba(10,15,20,.12) 78%),linear-gradient(to top,rgba(10,15,20,.75),transparent 45%)}
+.heroInner{position:relative;z-index:2;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;padding-bottom:64px}
+.heroCopy{color:#fff;padding-top:34px}
+.heroCopy h1{font-size:clamp(2.7rem,6.2vw,5.1rem);line-height:.98;font-weight:900;letter-spacing:-.015em;text-transform:uppercase}
+.heroCopy h1 .line{display:block;overflow:hidden}
+.heroCopy h1 .line span{display:inline-block}
+.js .heroCopy h1 .line span{transform:translateY(110%)}
+.js.loaded .heroCopy h1 .line span{transform:translateY(0);transition:transform .9s var(--ease)}
+.js.loaded .heroCopy h1 .line:nth-child(2) span{transition-delay:.12s}
+.js.loaded .heroCopy h1 .line:nth-child(3) span{transition-delay:.24s}
+.heroCopy h1 em{font-style:normal;color:var(--accent)}
+.heroCopy p{margin-top:20px;font-size:1.12rem;color:#E7EDF2;max-width:34rem;font-weight:500}
+.heroFacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.fact{border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;font-weight:600;background:rgba(16,22,29,.45);backdrop-filter:blur(4px)}
+.fact b{color:var(--accent);font-size:1rem}
+
+/* planner panel */
+.planner{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 34px 70px rgba(0,0,0,.45);position:relative}
+.js .planner{opacity:0;transform:translateY(46px) rotate(1.2deg)}
+.js.loaded .planner{opacity:1;transform:none;transition:opacity .8s ease .25s,transform .9s var(--ease) .25s}
+.planner h2{font-size:1.35rem;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.planner .sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px;background:var(--paper2);padding:6px;border-radius:16px;position:relative}
+.seg button{border:0;background:transparent;padding:12px 4px;border-radius:11px;font-weight:800;font-size:.98rem;color:var(--muted);position:relative;z-index:1;transition:color .3s}
+.seg button[aria-pressed="true"]{color:#fff}
+.segThumb{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);background:var(--ink);border-radius:11px;transition:transform .45s var(--spring)}
+.sliderRow{margin-top:16px}
+.sliderRow label{display:flex;justify-content:space-between;font-weight:800;font-size:.92rem}
+.sliderRow label output{font-family:var(--mono);color:var(--accent-deep);font-size:1.05rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--fill,35%),var(--paper2) var(--fill,35%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:7px solid var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .2s var(--spring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:var(--paper2)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--ink)}
+.toggleRow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.toggleRow b{font-size:.95rem}.toggleRow span{display:block;color:var(--muted);font-size:.8rem;font-weight:500}
+.switch{width:62px;height:34px;border-radius:99px;border:0;background:#C9C0A8;position:relative;flex:none;transition:background .3s}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .4s var(--spring)}
+.switch[aria-checked="true"]{background:var(--accent-deep)}
+.switch[aria-checked="true"]::after{transform:translateX(28px)}
+.routeBox{margin-top:16px;background:var(--ink);border-radius:18px;padding:14px 16px 8px;color:#fff;position:relative;overflow:hidden}
+.routeBox svg{width:100%;height:auto;display:block}
+#routePath{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#routeGhost{fill:none;stroke:rgba(255,255,255,.22);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9}
+#routeDot{fill:#fff;stroke:var(--accent);stroke-width:4}
+.routeEnds{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.14em;color:#AFC0CD;padding-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+.stat b{display:block;font-family:var(--mono);font-size:1.32rem;font-weight:700;line-height:1.1}
+.stat span{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rec{margin-top:14px;display:flex;gap:14px;align-items:center;background:var(--ink2);color:#fff;border-radius:18px;padding:12px;overflow:hidden}
+.recImg{width:118px;height:86px;border-radius:12px;overflow:hidden;flex:none}
+.recImg img{width:100%;height:100%;object-fit:cover}
+.rec.swap .recImg img{animation:recIn .65s var(--ease)}
+.rec.swap .recTxt{animation:recTxt .65s var(--ease)}
+@keyframes recIn{from{transform:translateX(70%) scale(1.25);opacity:.2}to{transform:none;opacity:1}}
+@keyframes recTxt{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.recTxt small{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;color:var(--accent);font-weight:700}
+.recTxt h3{font-size:1.18rem;font-weight:900;line-height:1.15}
+.recTxt p{color:#C3D0DA;font-size:.84rem}
+.recTxt .price{font-family:var(--mono);font-weight:700;color:#fff}
+.plannerCta{display:block;width:100%;margin-top:14px;border:0;background:var(--accent-deep);color:#fff;font-weight:900;font-size:1.02rem;padding:16px;border-radius:16px;transition:transform .25s var(--spring),background .25s}
+.plannerCta:hover{transform:translateY(-2px);background:#9C2F07}
+.illus{font-size:.74rem;color:var(--muted);margin-top:10px;text-align:center}
+
+/* chain divider */
+.chainDiv{height:26px;background:var(--ink);display:flex;align-items:center;overflow:hidden}
+.chainDiv .track{display:flex;gap:0;white-space:nowrap;animation:chainMove 16s linear infinite}
+.chainDiv span{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.3em;color:#8FA3B3;padding:0 26px}
+.chainDiv b{color:var(--accent)}
+@keyframes chainMove{to{transform:translateX(-50%)}}
+
+/* ---------- sections shared ---------- */
+section{padding:84px 20px}
+.wrap{max-width:1320px;margin:0 auto}
+h2.big{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+h2.big em{font-style:normal;color:var(--accent-deep)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:40rem;margin-top:14px;font-weight:500}
+.js .wipe{clip-path:inset(0 99% 0 0)}
+.js .wipe.in{clip-path:inset(0 0 0 0);transition:clip-path 1s var(--ease)}
+.js .rise{opacity:0;transform:translateY(38px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .7s ease,transform .85s var(--ease)}
+
+/* ---------- lineup ---------- */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 22px}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:10px 22px;font-weight:800;font-size:.95rem;transition:all .3s var(--spring)}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;transform:translateY(-2px);box-shadow:0 10px 20px rgba(16,22,29,.25)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.bike{flex:0 0 min(340px,84vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s,opacity .4s}
+.bike:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 26px 44px rgba(16,22,29,.18)}
+.bike.hide{display:none}
+.bike .ph{height:216px;overflow:hidden;position:relative}
+.bike .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.bike:hover .ph img{transform:scale(1.09)}
+.bike .tag{position:absolute;top:14px;left:14px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.18em;padding:6px 12px;border-radius:999px}
+.bike .body{padding:20px}
+.bike h3{font-size:1.4rem;font-weight:900}
+.bike .for{color:var(--muted);font-size:.92rem;margin-top:2px}
+.spec{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.spec span{font-family:var(--mono);font-size:.72rem;font-weight:600;background:var(--paper2);border-radius:8px;padding:5px 9px}
+.bike .row{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:14px}
+.bike .price{font-family:var(--mono);font-weight:700;font-size:1.25rem}
+.bike .price small{display:block;font-size:.62rem;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.planBtn{border:0;background:var(--accent-deep);color:#fff;font-weight:800;padding:11px 16px;border-radius:12px;font-size:.88rem;transition:transform .25s var(--spring)}
+.planBtn:hover{transform:scale(1.06)}
+.railBar{height:8px;background:var(--paper2);border-radius:99px;overflow:hidden;margin-top:4px}
+#railFill{height:100%;width:12%;background:var(--accent);border-radius:99px;transition:width .15s linear}
+.railHint{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:10px;letter-spacing:.14em}
+
+/* ---------- gears / workshop ---------- */
+.gears{background:var(--ink);color:#fff;position:relative}
+.gears .lede{color:#B9C7D2}
+.gears h2.big em{color:var(--accent)}
+.gearGrid{display:grid;grid-template-columns:340px 1fr;gap:54px;margin-top:48px;align-items:start}
+.dialBox{position:sticky;top:110px;text-align:center}
+.dial{width:270px;height:270px;margin:0 auto;position:relative}
+.dialRing{position:absolute;inset:0;border-radius:50%;border:14px dashed #33424F;transition:transform .8s var(--spring)}
+.dialRing2{position:absolute;inset:44px;border-radius:50%;border:4px solid #2A3742;transition:transform .8s var(--spring)}
+.dialHub{position:absolute;inset:0;display:grid;place-items:center}
+.dialHub b{font-size:5.4rem;font-weight:900;line-height:1;color:#fff}
+.dialHub span{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.3em;color:var(--accent);font-weight:700;text-align:center}
+.gearNums{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.gearNums button{width:52px;height:52px;border-radius:50%;border:2px solid #3A4A58;background:transparent;color:#C9D6E0;font-weight:900;font-size:1.1rem;transition:all .35s var(--spring)}
+.gearNums button:hover{transform:translateY(-3px);border-color:var(--accent)}
+.gearNums button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#16100C;transform:scale(1.14)}
+.dialBox p{color:#93A7B6;font-size:.9rem;margin-top:18px}
+.svc{background:#151E27;border:1px solid #26333F;border-radius:22px;padding:30px;margin-bottom:20px;transition:border-color .4s,transform .5s var(--ease),background .4s;opacity:.55}
+.svc.active{opacity:1;border-color:var(--accent);background:#1A2530;transform:translateX(10px)}
+.svc .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.svc h3{font-size:1.65rem;font-weight:900}
+.svc .g{font-family:var(--mono);color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.22em}
+.svc p{color:#B9C7D2;margin-top:8px;max-width:36rem}
+.svc .rows{margin-top:18px;border-top:1px dashed #33424F}
+.svc .rows div{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px dashed #26333F;font-weight:600}
+.svc .rows b{font-family:var(--mono)}
+.svc .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.svc .meta span{font-family:var(--mono);font-size:.72rem;font-weight:600;background:#0E151C;border:1px solid #2C3A47;border-radius:8px;padding:6px 10px;color:#C9D6E0}
+
+/* symptom checker */
+.checker{margin-top:64px;background:var(--card);color:var(--ink);border-radius:26px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.checker h3{font-size:1.8rem;font-weight:900;text-transform:uppercase;line-height:1.1}
+.checker p{color:var(--muted);margin-top:8px}
+.syms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.sym{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:700;cursor:pointer;transition:all .3s var(--spring);background:#fff}
+.sym:hover{transform:translateY(-2px)}
+.sym input{appearance:none;width:26px;height:26px;border-radius:8px;border:3px solid var(--ink);flex:none;position:relative;cursor:pointer;transition:background .25s}
+.sym input:checked{background:var(--accent-deep);border-color:var(--accent-deep)}
+.sym input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1rem}
+.sym:has(input:checked){border-color:var(--accent-deep);background:#FFF1E8;transform:translateY(-2px)}
+.estimate{background:var(--ink);color:#fff;border-radius:20px;padding:26px;text-align:center}
+.estimate small{font-family:var(--mono);letter-spacing:.24em;font-size:.68rem;color:var(--accent);font-weight:700}
+.estimate .amt{font-family:var(--mono);font-size:3rem;font-weight:700;line-height:1.15}
+.estimate p{color:#B9C7D2;font-size:.92rem;min-height:2.6em}
+.estimate button{margin-top:14px;width:100%;border:0;background:var(--accent-deep);color:#fff;font-weight:900;padding:15px;border-radius:14px;font-size:1rem;transition:transform .25s var(--spring)}
+.estimate button:hover{transform:translateY(-2px)}
+
+/* photo band */
+.band{padding:0;position:relative;height:62vh;min-height:420px;overflow:hidden}
+.band img{width:100%;height:124%;object-fit:cover;object-position:center 38%;will-change:transform}
+.band::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(10,15,20,.78),transparent)}
+.band .cap{position:absolute;z-index:2;left:20px;bottom:34px;right:20px;max-width:1320px;margin:0 auto;color:#fff}
+.band .cap h2{font-size:clamp(2rem,5vw,3.8rem);font-weight:900;text-transform:uppercase;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.band .cap p{font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.7);margin-top:10px;max-width:34rem}
+
+/* ---------- booking ---------- */
+.booking{background:var(--paper2)}
+.bookGrid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;margin-top:44px;align-items:stretch}
+.bookPhoto{border-radius:26px;overflow:hidden;position:relative;min-height:480px}
+.bookPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bookPhoto .quote{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(16,22,29,.82);backdrop-filter:blur(6px);color:#fff;border-radius:18px;padding:20px}
+.bookPhoto .quote b{font-size:1.25rem;line-height:1.3;display:block}
+.bookPhoto .quote span{color:#B9C7D2;font-size:.88rem}
+form.book{background:var(--card);border-radius:26px;padding:32px;box-shadow:0 24px 50px rgba(16,22,29,.14)}
+.field{margin-bottom:22px}
+.field>label,.field>span.lbl{display:block;font-weight:900;text-transform:uppercase;font-size:.82rem;letter-spacing:.08em;margin-bottom:10px}
+select,input[type=text],input[type=tel]{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:1rem;font-weight:600;background:#fff;color:var(--ink);transition:border-color .25s}
+select:focus,input:focus{outline:none;border-color:var(--accent-deep)}
+.dayChips,.timeChips{display:flex;gap:9px;flex-wrap:wrap}
+.dayChips button,.timeChips button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 16px;font-weight:800;transition:all .3s var(--spring)}
+.dayChips button:hover,.timeChips button:hover{transform:translateY(-2px);border-color:var(--ink)}
+.dayChips button[aria-pressed="true"],.timeChips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px) scale(1.04)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.submit{width:100%;border:0;background:var(--accent-deep);color:#fff;font-weight:900;font-size:1.08rem;padding:18px;border-radius:16px;transition:transform .25s var(--spring),background .25s}
+.submit:hover{transform:translateY(-2px);background:#9C2F07}
+.formErr{color:#B3261E;font-weight:700;margin-top:12px;min-height:1.4em}
+.success{display:none;background:var(--ink);color:#fff;border-radius:26px;padding:40px 32px;text-align:center}
+.success.show{display:block;animation:pop .6s var(--spring)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.success .tick{width:86px;height:86px;margin:0 auto 18px;border-radius:50%;border:6px dashed var(--accent);display:grid;place-items:center;font-size:2.4rem;font-weight:900;color:#2EE07F;animation:spinSlow 9s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.success h3{font-size:1.9rem;font-weight:900;text-transform:uppercase}
+.success p{color:#C3D0DA;margin-top:10px}
+.success .ref{font-family:var(--mono);font-weight:700;background:#0E151C;border:1px dashed #3A4A58;border-radius:12px;padding:12px;margin-top:20px}
+.success button{margin-top:20px;background:transparent;border:2px solid #3A4A58;color:#fff;font-weight:800;padding:12px 22px;border-radius:999px}
+
+footer{background:var(--ink);color:#B9C7D2;padding:54px 20px 40px}
+.foot{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer p{max-width:30rem;font-size:.92rem;margin-top:14px}
+footer .mono{font-family:var(--mono);font-size:.78rem;line-height:2}
+footer b{color:#fff}
+
+@media(max-width:1020px){
+  .heroInner{grid-template-columns:1fr;gap:36px}
+  .gearGrid{grid-template-columns:1fr;gap:34px}
+  .dialBox{position:static}
+  .checker{grid-template-columns:1fr}
+  .bookGrid{grid-template-columns:1fr}
+  .bookPhoto{min-height:340px}
+  .nav nav{display:none}
+}
+@media(max-width:560px){
+  .logo{font-size:.95rem}.logo small{font-size:.48rem;letter-spacing:.18em}
+  .routeEnds{font-size:.58rem;letter-spacing:.06em}
+  section{padding:60px 16px}
+  .hero{padding:104px 14px 0}
+  .heroInner{padding-bottom:44px}
+  .planner{padding:18px}
+  .status{display:none}
+  .nav{padding:10px 14px;gap:12px}
+  .bookBtn{margin-left:auto}
+  .rec{flex-direction:column;align-items:stretch}
+  .recImg{width:100%;height:150px}
+  .syms{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .svc.active{transform:none}
+  .dial{width:220px;height:220px}
+  .stat b{font-size:1.08rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .js .heroCopy h1 .line span,.js .planner,.js .rise{opacity:1;transform:none}
+  .js .wipe{clip-path:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div><div id="progressDot" aria-hidden="true"></div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Chainline Cycles home"><span class="ring" aria-hidden="true"></span><span>CHAINLINE<small>CYCLES · SHOP + WORKSHOP</small></span></a>
+    <nav aria-label="Main">
+      <a href="#planner">Route planner</a><a href="#bikes">Bikes</a><a href="#workshop">Workshop</a>
+    </nav>
+    <div class="status" role="status" aria-label="Workshop status"><span class="dot"></span><span id="statusText">Workshop open · 2 stands free</span></div>
+    <a class="bookBtn" href="#book">Book a service</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO / ROUTE PLANNER ============ -->
+<div class="hero">
+  <div class="heroBg"><img id="heroImg" src="https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?q=80&w=1800&auto=format&fit=crop" alt="A lone cyclist riding a quiet road through rolling green hills at golden hour"></div>
+  <div class="heroInner">
+    <div class="heroCopy">
+      <h1>
+        <span class="line"><span>Pick a route.</span></span>
+        <span class="line"><span>We match</span></span>
+        <span class="line"><span>the <em>bike.</em></span></span>
+      </h1>
+      <p>Most bike shops start with a wall of frames. We start with where you're actually going — plan the ride on the right, and we'll put you on the machine built for it, then keep it shifting like new.</p>
+      <div class="heroFacts">
+        <div class="fact"><b>3</b> terrains planned</div>
+        <div class="fact"><b>5</b> workshop gears</div>
+        <div class="fact"><b>Same-week</b> service slots</div>
+      </div>
+    </div>
+
+    <div class="planner" id="planner">
+      <h2>Route planner</h2>
+      <p class="sub">Tell us the ride. Watch the route draw itself.</p>
+      <div class="seg" role="group" aria-label="Choose terrain">
+        <span class="segThumb" id="segThumb" aria-hidden="true"></span>
+        <button type="button" data-terrain="road" aria-pressed="true">Road</button>
+        <button type="button" data-terrain="gravel" aria-pressed="false">Gravel</button>
+        <button type="button" data-terrain="trail" aria-pressed="false">Trail</button>
+      </div>
+      <div class="sliderRow">
+        <label for="dist">Distance <output id="distOut" for="dist">32 mi</output></label>
+        <input type="range" id="dist" min="5" max="80" step="1" value="32" aria-label="Distance in miles">
+      </div>
+      <div class="toggleRow">
+        <div><b>Add climbing</b><span>Hills, rollers and one honest summit</span></div>
+        <button type="button" class="switch" id="climb" role="switch" aria-checked="false" aria-label="Add climbing"></button>
+      </div>
+      <div class="routeBox" aria-hidden="true">
+        <svg viewBox="0 0 320 132" role="img" aria-label="Animated route line">
+          <path id="routeGhost" d="M14 104 C 80 96, 110 44, 168 52 S 268 30, 306 22"/>
+          <path id="routePath" d="M14 104 C 80 96, 110 44, 168 52 S 268 30, 306 22"/>
+          <circle cx="14" cy="104" r="6" fill="#2EE07F"/>
+          <circle id="routeDot" cx="14" cy="104" r="7"/>
+        </svg>
+        <div class="routeEnds"><span>START · THE SHOP</span><span id="routeName">RIVER ROAD LOOP</span><span>FINISH</span></div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="stDist">32 mi</b><span>Distance</span></div>
+        <div class="stat"><b id="stElev">1,440 ft</b><span>Climbing</span></div>
+        <div class="stat"><b id="stTime">2h 22m</b><span>Ride time</span></div>
+      </div>
+      <div class="rec" id="rec">
+        <div class="recImg"><img id="recImg" src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?q=80&w=700&auto=format&fit=crop" alt="Black carbon road bike photographed against a dark studio background"></div>
+        <div class="recTxt">
+          <small id="recKick">MATCHED FOR ROAD</small>
+          <h3 id="recName">Veloce R9</h3>
+          <p id="recDesc">Carbon frame, electronic shifting, room for 32&nbsp;mm tyres.</p>
+          <p class="price" id="recPrice">$2,899 <span style="color:#8FA3B3;font-weight:500">illustrative</span></p>
+        </div>
+      </div>
+      <button type="button" class="plannerCta" id="plannerCta">Book a test ride on this setup →</button>
+      <p class="illus">Concept demo — routes, times and prices are illustrative.</p>
+    </div>
+  </div>
+</div>
+
+<div class="chainDiv" aria-hidden="true"><div class="track" id="chainTrack"></div></div>
+
+<!-- ============ LINEUP ============ -->
+<section id="bikes">
+  <div class="wrap">
+    <h2 class="big wipe">The lineup,<br>by <em>where it goes</em></h2>
+    <p class="lede rise">Eight machines, four kinds of ground. Filter by terrain, drag the rail, and send any bike straight back into the route planner.</p>
+    <div class="chips" role="group" aria-label="Filter bikes by terrain">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All bikes</button>
+      <button type="button" class="chip" data-filter="road" aria-pressed="false">Road</button>
+      <button type="button" class="chip" data-filter="gravel" aria-pressed="false">Gravel</button>
+      <button type="button" class="chip" data-filter="trail" aria-pressed="false">Trail</button>
+      <button type="button" class="chip" data-filter="city" aria-pressed="false">City</button>
+    </div>
+    <div class="rail" id="rail" aria-label="Bike lineup, horizontally scrollable"><noscript><p style="padding:20px;font-weight:700">Road, gravel, trail and city bikes from $549 illustrative — enable JavaScript for the full lineup, or book a test ride below.</p></noscript></div>
+    <div class="railBar"><div id="railFill"></div></div>
+    <p class="railHint">DRAG OR SWIPE — <span id="railCount">8 BIKES</span></p>
+  </div>
+</section>
+
+<!-- ============ WORKSHOP GEARS ============ -->
+<section class="gears" id="workshop">
+  <div class="wrap">
+    <h2 class="big wipe">Shift into<br>the <em>workshop</em></h2>
+    <p class="lede rise">Repairs work like gears: start easy, shift up only when the ride demands it. Scroll — the dial shifts with you. Tap a gear to jump straight there.</p>
+    <div class="gearGrid">
+      <div class="dialBox">
+        <div class="dial" aria-hidden="true">
+          <div class="dialRing" id="dialRing"></div>
+          <div class="dialRing2" id="dialRing2"></div>
+          <div class="dialHub"><div><span>GEAR</span><b id="dialNum">1</b></div></div>
+        </div>
+        <div class="gearNums" role="group" aria-label="Jump to a service gear">
+          <button type="button" data-gear="1" aria-pressed="true">1</button>
+          <button type="button" data-gear="2" aria-pressed="false">2</button>
+          <button type="button" data-gear="3" aria-pressed="false">3</button>
+          <button type="button" data-gear="4" aria-pressed="false">4</button>
+          <button type="button" data-gear="5" aria-pressed="false">5</button>
+        </div>
+        <p id="dialLabel">Gear 1 — Safety check. The once-over every bike deserves.</p>
+      </div>
+      <div id="svcList"><noscript><p style="padding:20px;font-weight:700;color:#fff">Workshop gears 1–5: safety check $35 · tune-up $85 · drivetrain $120 · brake &amp; wheel $95 · full overhaul $240 (illustrative).</p></noscript></div>
+    </div>
+
+    <div class="checker rise">
+      <div>
+        <h3>What's it doing?</h3>
+        <p>Tick the symptoms. We'll estimate the fix before you even wheel it in — no surprises at the counter.</p>
+        <div class="syms">
+          <label class="sym"><input type="checkbox" data-cost="18" data-name="flat repair"> Flat or slow leak</label>
+          <label class="sym"><input type="checkbox" data-cost="45" data-name="gear indexing"> Gears skip under load</label>
+          <label class="sym"><input type="checkbox" data-cost="38" data-name="brake service"> Brakes squeal / feel soft</label>
+          <label class="sym"><input type="checkbox" data-cost="42" data-name="wheel true"> Wheel wobbles side to side</label>
+          <label class="sym"><input type="checkbox" data-cost="65" data-name="chain + cassette"> Chain sounds like gravel</label>
+          <label class="sym"><input type="checkbox" data-cost="30" data-name="bearing check"> Creaking when I pedal</label>
+        </div>
+      </div>
+      <div class="estimate">
+        <small>ILLUSTRATIVE ESTIMATE</small>
+        <div class="amt" id="estAmt">$0</div>
+        <p id="estTxt">Tick a symptom and the estimate builds itself.</p>
+        <button type="button" id="estBook">Book this repair →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTO BAND ============ -->
+<section class="band" aria-label="Trail riding">
+  <img id="bandImg" src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?q=80&w=1800&auto=format&fit=crop" alt="Mountain biker splashing through a muddy forest trail stream">
+  <div class="cap">
+    <h2 class="wipe">Mud washes off.<br>Bad shifting doesn't.</h2>
+    <p class="rise">Ride it hard on Saturday. Bring it to the stand on Monday. That's the whole deal.</p>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="booking" id="book">
+  <div class="wrap">
+    <h2 class="big wipe">Book the stand,<br><em>skip the queue</em></h2>
+    <p class="lede rise">Pick a service, a day and a time. Thirty seconds, and your bike has a slot with its name on it.</p>
+    <div class="bookGrid">
+      <div class="bookPhoto rise">
+        <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?q=80&w=1200&auto=format&fit=crop" alt="Two cyclists holding hands in silhouette against an orange sunset sky">
+        <div class="quote"><b>“The best ride is the one you don't have to think about.”</b><span>— the Chainline workshop wall (concept copy)</span></div>
+      </div>
+      <div>
+        <form class="book rise" id="bookForm" novalidate>
+          <div class="field">
+            <label for="svcSelect">Service</label>
+            <select id="svcSelect">
+              <option>Test ride — matched bike</option>
+              <option>Gear 1 · Safety check — $35</option>
+              <option>Gear 2 · Tune-up — $85</option>
+              <option>Gear 3 · Drivetrain service — $120</option>
+              <option>Gear 4 · Brake &amp; wheel service — $95</option>
+              <option>Gear 5 · Full overhaul — $240</option>
+              <option>Symptom repair (from checker)</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="lbl" id="dayLbl">Day</span>
+            <div class="dayChips" role="group" aria-labelledby="dayLbl" id="dayChips">
+              <button type="button" aria-pressed="false">Mon</button><button type="button" aria-pressed="false">Tue</button>
+              <button type="button" aria-pressed="false">Wed</button><button type="button" aria-pressed="false">Thu</button>
+              <button type="button" aria-pressed="false">Fri</button><button type="button" aria-pressed="false">Sat</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="timeLbl">Time</span>
+            <div class="timeChips" role="group" aria-labelledby="timeLbl" id="timeChips">
+              <button type="button" aria-pressed="false">9:00</button><button type="button" aria-pressed="false">11:00</button>
+              <button type="button" aria-pressed="false">1:00</button><button type="button" aria-pressed="false">3:00</button>
+              <button type="button" aria-pressed="false">5:00</button>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" placeholder="e.g. Jordan Lee"></div>
+            <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel" placeholder="(555) 010-2030"></div>
+          </div>
+          <button class="submit" type="submit">Reserve my slot →</button>
+          <p class="formErr" id="formErr" role="alert"></p>
+          <p class="illus">Concept form — nothing is sent or stored. Prices illustrative.</p>
+        </form>
+        <div class="success" id="success" role="status">
+          <div class="tick" aria-hidden="true">✓</div>
+          <h3>You're on the stand</h3>
+          <p id="successTxt"></p>
+          <div class="ref" id="successRef"></div>
+          <button type="button" id="againBtn">Book another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="logo" href="#top"><span class="ring" aria-hidden="true"></span><span>CHAINLINE<small>CYCLES · SHOP + WORKSHOP</small></span></a>
+      <p>Chainline Cycles is a design concept. Bikes, routes, workshop status and prices are illustrative — no real shop, reviews or results are claimed.</p>
+    </div>
+    <div class="mono">
+      <b>EXPLORE</b><br><a href="#planner">Route planner</a><br><a href="#bikes">The lineup</a><br><a href="#workshop">Workshop gears</a><br><a href="#book">Book a service</a>
+    </div>
+    <div class="mono">
+      <b>CONCEPT</b><br>Website concept by Lodixo<br>Photography via Unsplash<br>Built as a single-file demo
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('loaded')));
+
+/* ---------- data ---------- */
+const U=id=>`https://images.unsplash.com/photo-${id}?q=80&w=900&auto=format&fit=crop`;
+const TERRAIN={
+  road:{label:'Road',route:'RIVER ROAD LOOP',speed:17,elevFlat:45,elevClimb:88,
+    path:'M14 104 C 80 96, 110 44, 168 52 S 268 30, 306 22',
+    bike:{name:'Veloce R9',desc:'Carbon frame, electronic shifting, room for 32 mm tyres.',price:'$2,899',
+      img:'1532298229144-0ec0c57515c7',alt:'Black carbon road bike against a dark studio background'}},
+  gravel:{label:'Gravel',route:'FIRE-ROAD FIGURE EIGHT',speed:13,elevFlat:62,elevClimb:112,
+    path:'M14 104 L70 58 L118 92 L168 38 L216 80 L262 34 L306 22',
+    bike:{name:'Driftline G2',desc:'Steel frame, 45 mm tubeless tyres, mounts for every bag you own.',price:'$1,899',
+      img:'1511994298241-608e28f14fde',alt:'Loaded gravel bike with bikepacking bags at sunset in open country'}},
+  trail:{label:'Trail',route:'SWITCHBACK RIDGE',speed:9,elevFlat:84,elevClimb:152,
+    path:'M14 108 L64 108 L40 84 L110 84 L84 58 L164 58 L136 32 L226 32 L206 14 L306 14',
+    bike:{name:'Ridgeline T7',desc:'Full suspension, dropper post, brakes that mean it.',price:'$3,499',
+      img:'1544191696-102dbdaeeaa0',alt:'Mountain biker splashing through a muddy forest trail'}}
+};
+const BIKES=[
+ {name:'Veloce R9',cat:'road',for:'Race days and fast group rides',price:'$2,899',spec:['Carbon','8.1 kg','2×12 electronic'],img:'1532298229144-0ec0c57515c7',alt:'Black carbon road bike in a dark studio'},
+ {name:'Driftline G2',cat:'gravel',for:'Fire roads, farm tracks, detours',price:'$1,899',spec:['Steel','45 mm tubeless','1×12'],img:'1576435728678-68d0fbf94e91',alt:'Drop-bar gravel bike leaning on a wooden wall'},
+ {name:'Ridgeline T7',cat:'trail',for:'Switchbacks and wet roots',price:'$3,499',spec:['140 mm travel','Dropper','4-piston brakes'],img:'1544191696-102dbdaeeaa0',alt:'Mountain biker splashing through mud on a forest trail'},
+ {name:'Metro Fix',cat:'city',for:'Flat streets, zero fuss',price:'$649',spec:['Single speed','Steel','Fenders ready'],img:'1485965120184-e220f721d03e',alt:'White single-speed city bike against a dark wall'},
+ {name:'Harbor Commuter',cat:'city',for:'The daily ride, done properly',price:'$899',spec:['8-speed hub','Rack + lights','Step-through'],img:'1501147830916-ce44a6359892',alt:'Rider on a white city bike over cobblestones'},
+ {name:'Coastline R6',cat:'road',for:'Long Sundays by the water',price:'$1,749',spec:['Aluminium','Endurance fit','32 mm tyres'],img:'1541625602330-2277a4c46182',alt:'Two road cyclists riding a coastal road'},
+ {name:'Longhaul Tourer',cat:'gravel',for:'Loaded weekends, far from home',price:'$2,199',spec:['Chromoly','Full mounts','Dynamo ready'],img:'1511994298241-608e28f14fde',alt:'Fully loaded touring bike at sunset in open country'},
+ {name:'Pop City Single',cat:'city',for:'Short hops with a grin',price:'$549',spec:['Single speed','Upright bar','Kickstand'],img:'1507035895480-2b3156c31fc8',alt:'Blue city bike with bright orange wheels against a white wall'}
+];
+const SERVICES=[
+ {g:1,name:'Safety check',price:'$35',time:'30 min',desc:'The once-over every bike deserves: bolts torqued, brakes biting, tyres honest, nothing about to ruin your Saturday.',rows:[['Bolt + torque check','$15'],['Brake + gear safety pass','$12'],['Tyre + pressure check','$8']]},
+ {g:2,name:'Tune-up',price:'$85',time:'Same day',desc:'The full reset for a bike that works but whispers complaints. Shifting indexed, brakes centred, chain measured and lubed.',rows:[['Gear indexing, front + rear','$35'],['Brake adjust + pad check','$25'],['Chain wear check + lube','$25']]},
+ {g:3,name:'Drivetrain service',price:'$120',time:'1–2 days',desc:'When the chain sounds like gravel, this is the cure. Deep clean, wear parts measured, shifting restored to a click, not a clunk.',rows:[['Deep clean, chain + cassette','$40'],['New chain fitted (part extra)','$35'],['Derailleur hanger alignment','$45']]},
+ {g:4,name:'Brake & wheel service',price:'$95',time:'1 day',desc:'Stopping and rolling true — the two things you never want to improvise. Rotors, pads, spokes and bearings all brought back in line.',rows:[['Hydraulic bleed, both brakes','$50'],['Wheel true, front + rear','$30'],['Hub bearing check','$15']]},
+ {g:5,name:'Full overhaul',price:'$240',time:'3–4 days',desc:'Frame-up rebuild. Every bearing, cable and bolt touched, cleaned or replaced. The bike comes back feeling like the day you bought it.',rows:[['Full strip + deep clean','$90'],['All bearings serviced','$80'],['New cables + housing','$70']]}
+];
+
+/* ---------- chain divider ---------- */
+(()=>{const items=['ROUTE PLANNER','TEST RIDES','SAME-WEEK SERVICE','GEAR 1–5 WORKSHOP','ROAD · GRAVEL · TRAIL · CITY'];
+const half=items.map(t=>`<span>${t} <b>◆</b></span>`).join('');
+$('#chainTrack').innerHTML=half+half+half+half;})();
+
+/* ---------- workshop status cycler ---------- */
+(()=>{const msgs=['Workshop open · 2 stands free','Tune-ups: same-day slots','Test rides until close','Gear 5 overhaul: 1 slot left'];
+let i=0;const el=$('#statusText');
+if(reduced)return;
+setInterval(()=>{el.classList.add('flip');setTimeout(()=>{i=(i+1)%msgs.length;el.textContent=msgs[i];el.classList.remove('flip')},420)},4200);})();
+
+/* ---------- route planner ---------- */
+const state={terrain:'road',dist:32,climb:false};
+const pathEl=$('#routePath'),ghostEl=$('#routeGhost'),dotEl=$('#routeDot');
+let shown={dist:32,elev:1440,time:142};
+function tweenStats(target){
+  const from={...shown},t0=performance.now(),dur=reduced?1:650;
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+    shown={dist:from.dist+(target.dist-from.dist)*e,elev:from.elev+(target.elev-from.elev)*e,time:from.time+(target.time-from.time)*e};
+    $('#stDist').textContent=Math.round(shown.dist)+' mi';
+    $('#stElev').textContent=Math.round(shown.elev).toLocaleString('en-US')+' ft';
+    const m=Math.round(shown.time);$('#stTime').textContent=Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
+    if(k<1)requestAnimationFrame(step);})(t0);
+}
+function drawRoute(animate=true){
+  const d=TERRAIN[state.terrain].path;
+  pathEl.setAttribute('d',d);ghostEl.setAttribute('d',d);
+  const len=pathEl.getTotalLength();
+  pathEl.style.strokeDasharray=len;
+  if(animate&&!reduced){
+    pathEl.style.strokeDashoffset=len;
+    pathEl.getBoundingClientRect();
+    pathEl.style.transition='stroke-dashoffset 1.15s cubic-bezier(.4,0,.2,1)';
+    pathEl.style.strokeDashoffset='0';
+  }else{pathEl.style.transition='none';pathEl.style.strokeDashoffset='0';}
+  return len;
+}
+let routeLen=drawRoute(false);
+function updatePlanner(swapBike=false){
+  const t=TERRAIN[state.terrain];
+  const elev=Math.round(state.dist*(state.climb?t.elevClimb:t.elevFlat));
+  const time=Math.round(state.dist/t.speed*60+elev/900*18);
+  tweenStats({dist:state.dist,elev,time});
+  $('#routeName').textContent=t.route;
+  if(swapBike){
+    routeLen=drawRoute(true);
+    const rec=$('#rec');rec.classList.remove('swap');void rec.offsetWidth;rec.classList.add('swap');
+    $('#recKick').textContent='MATCHED FOR '+t.label.toUpperCase();
+    $('#recName').textContent=t.bike.name;
+    $('#recDesc').textContent=t.bike.desc;
+    $('#recPrice').innerHTML=t.bike.price+' <span style="color:#8FA3B3;font-weight:500">illustrative</span>';
+    const img=$('#recImg');img.src=U(t.bike.img);img.alt=t.bike.alt;
+  }
+}
+/* travelling dot along route */
+(()=>{let start=performance.now();
+(function loop(now){const len=pathEl.getTotalLength();
+  const k=reduced?1:((now-start)%3400)/3400;
+  const p=pathEl.getPointAtLength(len*(k<.85?k/.85:1));
+  dotEl.setAttribute('cx',p.x);dotEl.setAttribute('cy',p.y);
+  dotEl.setAttribute('r',k<.85?7:7+Math.sin((k-.85)/.15*Math.PI)*3);
+  requestAnimationFrame(loop);})(start);})();
+
+$$('.seg button').forEach((b,i)=>b.addEventListener('click',()=>{
+  $$('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  $('#segThumb').style.transform=`translateX(${i*100}%)`;
+  state.terrain=b.dataset.terrain;updatePlanner(true);
+}));
+const distEl=$('#dist');
+function syncSlider(){distEl.style.setProperty('--fill',((distEl.value-5)/75*100)+'%');$('#distOut').textContent=distEl.value+' mi';}
+distEl.addEventListener('input',()=>{state.dist=+distEl.value;syncSlider();updatePlanner(false);});
+syncSlider();
+$('#climb').addEventListener('click',e=>{
+  state.climb=!state.climb;e.currentTarget.setAttribute('aria-checked',String(state.climb));
+  drawRoute(true);updatePlanner(false);
+});
+$('#plannerCta').addEventListener('click',()=>{
+  $('#svcSelect').selectedIndex=0;
+  document.getElementById('book').scrollIntoView({behavior:reduced?'auto':'smooth'});
+});
+setTimeout(()=>{routeLen=drawRoute(true);updatePlanner(false);},350);
+
+/* ---------- lineup ---------- */
+const rail=$('#rail');
+rail.innerHTML=BIKES.map(b=>`
+<article class="bike" data-cat="${b.cat}">
+  <div class="ph"><img loading="lazy" src="${U(b.img)}" alt="${b.alt}"><span class="tag">${b.cat.toUpperCase()}</span></div>
+  <div class="body"><h3>${b.name}</h3><p class="for">${b.for}</p>
+    <div class="spec">${b.spec.map(s=>`<span>${s}</span>`).join('')}</div>
+    <div class="row"><div class="price">${b.price}<small>ILLUSTRATIVE</small></div>
+    <button type="button" class="planBtn" data-plan="${b.cat}">Plan a route →</button></div>
+  </div>
+</article>`).join('');
+function railProgress(){
+  const max=rail.scrollWidth-rail.clientWidth;
+  const k=max>0?rail.scrollLeft/max:0;
+  $('#railFill').style.width=(12+k*88)+'%';
+}
+rail.addEventListener('scroll',railProgress,{passive:true});railProgress();
+/* drag to scroll */
+(()=>{let down=false,sx=0,sl=0,moved=false;
+rail.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('dragging')});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;rail.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{down=false;rail.classList.remove('dragging')});
+rail.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);})();
+$$('.chip').forEach(c=>c.addEventListener('click',()=>{
+  $$('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed','true');
+  const f=c.dataset.filter;let n=0;
+  $$('.bike').forEach((card,i)=>{const show=f==='all'||card.dataset.cat===f;
+    card.classList.toggle('hide',!show);
+    if(show){n++;if(!reduced){card.style.animation='none';void card.offsetWidth;
+      card.style.animation=`recTxt .55s var(--ease) ${i*60}ms both`;}}});
+  $('#railCount').textContent=n+(n===1?' BIKE':' BIKES');
+  rail.scrollTo({left:0,behavior:reduced?'auto':'smooth'});setTimeout(railProgress,60);
+}));
+rail.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-plan]');if(!btn)return;
+  const cat=btn.dataset.plan==='city'?'road':btn.dataset.plan;
+  document.querySelector(`.seg button[data-terrain="${cat}"]`).click();
+  document.getElementById('planner').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+});
+
+/* ---------- workshop gears ---------- */
+$('#svcList').innerHTML=SERVICES.map(s=>`
+<article class="svc" id="svc-${s.g}" data-gear="${s.g}">
+  <div class="top"><div><div class="g">GEAR ${s.g} OF 5</div><h3>${s.name}</h3></div>
+  <div class="price" style="font-family:var(--mono);font-weight:700;font-size:1.6rem">${s.price}</div></div>
+  <p>${s.desc}</p>
+  <div class="rows">${s.rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+  <div class="meta"><span>⏱ ${s.time}</span><span>Prices illustrative</span><span>Parts extra where noted</span></div>
+</article>`).join('');
+let activeGear=1;
+function setGear(g){
+  if(g===activeGear&&document.querySelector('.svc.active'))return;
+  activeGear=g;
+  $$('.svc').forEach(s=>s.classList.toggle('active',+s.dataset.gear===g));
+  $$('.gearNums button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gear===g)));
+  $('#dialNum').textContent=g;
+  $('#dialRing').style.transform=`rotate(${(g-1)*72}deg)`;
+  $('#dialRing2').style.transform=`rotate(${-(g-1)*48}deg)`;
+  const s=SERVICES[g-1];
+  $('#dialLabel').textContent=`Gear ${g} — ${s.name}. ${s.price} illustrative · ${s.time}.`;
+}
+setGear(1);
+$$('.gearNums button').forEach(b=>b.addEventListener('click',()=>{
+  setGear(+b.dataset.gear);
+  document.getElementById('svc-'+b.dataset.gear).scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+}));
+const gearIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setGear(+e.target.dataset.gear)})},
+  {rootMargin:'-42% 0px -42% 0px'});
+$$('.svc').forEach(s=>gearIO.observe(s));
+
+/* ---------- symptom checker ---------- */
+let estShown=0;
+function updateEstimate(){
+  const picked=$$('.sym input:checked');
+  const total=picked.reduce((a,c)=>a+ +c.dataset.cost,0);
+  const from=estShown,t0=performance.now(),dur=reduced?1:550;
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+    estShown=from+(total-from)*e;
+    $('#estAmt').textContent='$'+Math.round(estShown);
+    if(k<1)requestAnimationFrame(step);})(t0);
+  $('#estTxt').textContent=picked.length
+    ? 'Covers: '+picked.map(c=>c.dataset.name).join(' · ')+'. Final quote confirmed at the stand.'
+    : 'Tick a symptom and the estimate builds itself.';
+}
+$$('.sym input').forEach(c=>c.addEventListener('change',updateEstimate));
+$('#estBook').addEventListener('click',()=>{
+  $('#svcSelect').selectedIndex=6;
+  document.getElementById('book').scrollIntoView({behavior:reduced?'auto':'smooth'});
+});
+
+/* ---------- booking ---------- */
+function chipGroup(id){const box=$(id);let val='';
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');val=b.textContent.trim();});
+  return ()=>val;}
+const getDay=chipGroup('#dayChips'),getTime=chipGroup('#timeChips');
+$('#bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#name').value.trim(),phone=$('#phone').value.trim();
+  const day=getDay(),time=getTime(),err=$('#formErr');
+  if(!day)return err.textContent='Pick a day first — the stand needs a date.';
+  if(!time)return err.textContent='Pick a time slot.';
+  if(name.length<2)return err.textContent='Tell us your name so the tag on your bike is right.';
+  if(phone.replace(/\D/g,'').length<7)return err.textContent='Add a phone number we can text when it is ready.';
+  err.textContent='';
+  const svc=$('#svcSelect').value;
+  $('#successTxt').textContent=`${name.split(' ')[0]}, your ${svc.split('—')[0].trim()} is booked for ${day} at ${time}. We'll text ${phone} when it's ready to roll. (Concept demo — nothing was sent.)`;
+  $('#successRef').textContent='STAND TAG · CL-'+Math.random().toString(36).slice(2,7).toUpperCase()+' · '+day.toUpperCase()+' '+time;
+  $('#bookForm').style.display='none';
+  const s=$('#success');s.classList.add('show');s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+});
+$('#againBtn').addEventListener('click',()=>{
+  $('#success').classList.remove('show');
+  const f=$('#bookForm');f.reset();f.style.display='';
+  $$('#dayChips button,#timeChips button').forEach(b=>b.setAttribute('aria-pressed','false'));
+});
+
+/* ---------- scroll: progress, parallax, reveals ---------- */
+const revealIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target)}
+}),{threshold:.18});
+$$('.wipe,.rise').forEach(el=>revealIO.observe(el));
+let ticking=false;
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const k=max>0?scrollY/max:0;
+  $('#progress').style.width=(k*100)+'%';
+  $('#progressDot').style.left=(k*100)+'%';
+  if(!reduced){
+    $('#heroImg').style.transform=`scale(1.06) translateY(${Math.min(scrollY*.22,180)}px)`;
+    const band=$('#bandImg'),r=band.parentElement.getBoundingClientRect();
+    if(r.top<innerHeight&&r.bottom>0){
+      const p=(innerHeight-r.top)/(innerHeight+r.height);
+      band.style.transform=`translateY(${(-12+p*24).toFixed(2)}%)`;
+    }
+  }
+  $$('.wipe:not(.in),.rise:not(.in)').forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight*.92)el.classList.add('in');});
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+</script>
+</body>
+</html>

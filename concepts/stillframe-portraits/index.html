@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stillframe Portraits — Portrait Photography Studio</title>
+<meta name="description" content="Editorial portrait photography: headshots, family portraits and magazine-style editorial sessions. A Lodixo website concept.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23171310%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2762%27 text-anchor=%27middle%27 fill=%27%23f3ede1%27 font-family=%27Georgia%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ede1;--paper2:#e9dfcd;--ink:#171310;--ink2:#4a4036;--accent:#b33a12;--accent2:#7c2708;--line:#171310;--rail:228px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:Fraunces,Georgia,serif}
+::selection{background:var(--accent);color:#fff}
+/* ---------- side rail ---------- */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--ink);color:var(--paper);z-index:50;display:flex;flex-direction:column;padding:28px 24px;gap:26px}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:30px;line-height:.95;letter-spacing:-.02em;text-decoration:none}
+.logo em{color:#ff8a5c;font-style:italic;font-weight:400}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.34em;font-weight:700;margin-top:8px;color:#cfc3ab}
+.rail nav{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.rail nav a{text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;transition:background .25s,transform .25s,color .25s}
+.rail nav a span{font-size:10px;color:#a99b82;letter-spacing:.15em}
+.rail nav a:hover,.rail nav a.active{background:var(--paper);color:var(--ink);transform:translateX(5px)}
+.rail nav a:hover span,.rail nav a.active span{color:var(--accent)}
+.rail .book{margin-top:auto;background:var(--accent);color:#fff;text-align:center;text-decoration:none;font-weight:800;padding:15px;border-radius:999px;transition:transform .25s,background .25s}
+.rail .book:hover{background:#d14a1c;transform:translateY(-2px)}
+.rail .note{font-size:11px;line-height:1.55;color:#bdb09a}
+.progress{position:absolute;right:0;top:0;width:4px;height:100%;background:#33291f}
+.progress i{display:block;width:100%;height:0;background:#ff8a5c}
+main{margin-left:var(--rail)}
+section{padding:84px clamp(20px,5vw,72px);position:relative}
+h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(42px,6.2vw,84px);line-height:.96;letter-spacing:-.025em}
+h2 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-size:17px;line-height:1.65;color:var(--ink2);max-width:560px;margin-top:18px}
+/* reveal (only when JS on, content visible without JS) */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+/* ---------- hero ---------- */
+.hero{padding-top:44px;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(58px,9.5vw,138px);line-height:.88;letter-spacing:-.03em}
+h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom}
+h1 .word i{display:inline-block;font-style:normal;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .word:nth-child(2) i{animation-delay:.14s}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+@keyframes rise{to{transform:none}}
+.hero-copy{max-width:340px;font-size:16px;line-height:1.65;color:var(--ink2);padding-bottom:14px}
+.hero-copy b{color:var(--ink)}
+.hero-stage{margin-top:34px;display:grid;grid-template-columns:1.55fr .85fr;gap:22px;align-items:stretch}
+.hero-frame{position:relative;border:3px solid var(--ink);border-radius:22px;overflow:hidden;min-height:520px;background:var(--ink);box-shadow:14px 14px 0 var(--ink)}
+.hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.hero-frame .front{animation:kenburns 14s ease-in-out infinite alternate}
+.hero-frame .back{opacity:0}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-1.6%,2.2%)}}
+.hero-caption{position:absolute;left:18px;bottom:18px;z-index:3;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;max-width:82%}
+.hero-caption b{font-family:Fraunces,Georgia,serif;font-size:21px;display:block;line-height:1.1}
+.hero-caption span{font-size:12.5px;color:var(--ink2)}
+.hero-frame .frame-no{position:absolute;top:16px;right:16px;z-index:3;background:var(--ink);color:var(--paper);font-weight:800;font-size:12px;letter-spacing:.18em;padding:8px 12px;border-radius:999px}
+.hero-side{display:flex;flex-direction:column;gap:22px}
+.stat-card{background:var(--ink);color:var(--paper);border-radius:22px;padding:26px;flex:1}
+.stat-card .big{font-family:Fraunces,Georgia,serif;font-size:clamp(46px,4.6vw,68px);font-weight:900;line-height:1}
+.stat-card .big em{color:#ff8a5c;font-style:normal}
+.stat-card p{color:#cfc3ab;line-height:1.6;font-size:14.5px;margin-top:10px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mini{background:var(--paper2);border:2px solid var(--ink);border-radius:22px;padding:20px}
+.mini b{font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1;display:block}
+.mini>span{font-size:12.5px;color:var(--ink2);line-height:1.45;display:block;margin-top:6px}
+/* film strip */
+.film{margin-top:40px;background:var(--ink);border-radius:20px;padding:16px 0 18px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.film:active{cursor:grabbing}
+.sprockets{height:14px;margin:0 10px;background-image:radial-gradient(circle,#f3ede1 4.5px,transparent 5px);background-size:34px 14px;background-repeat:repeat-x;opacity:.9}
+.film-track{display:flex;gap:14px;padding:14px 18px;will-change:transform;width:max-content}
+.film-frame{flex:0 0 148px;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--paper)}
+.film-frame img{width:148px;height:104px;object-fit:cover;object-position:center 20%;border-radius:10px;border:3px solid transparent;transition:border-color .25s,transform .25s;pointer-events:none}
+.film-frame:hover img{transform:translateY(-5px) rotate(-1deg)}
+.film-frame.sel img{border-color:#ff8a5c}
+.film-frame span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;margin-top:8px;color:#cfc3ab}
+.film-frame.sel span{color:#ff8a5c}
+.film-hint{color:#a99b82;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-align:center;padding:0 16px}
+/* ticker */
+.ticker-wrap{overflow:hidden;padding:14px 0}.ticker{background:var(--accent);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.02);margin:26px 0 -6px}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:21px;white-space:nowrap}
+.ticker-track span{padding:0 18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* ---------- chapters ---------- */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 8px}
+.tab{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:12px 22px;font:800 14px Inter,sans-serif;cursor:pointer;transition:all .25s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] i{color:#ff8a5c}
+.tab i{font-style:normal;color:var(--accent);margin-left:6px}
+.strip-wrap{overflow:hidden;margin:18px calc(clamp(20px,5vw,72px)*-1) 0;padding:10px 0 26px;cursor:grab;touch-action:pan-y}
+.strip-wrap:active{cursor:grabbing}
+.strip{display:flex;gap:22px;padding:0 clamp(20px,5vw,72px);width:max-content;will-change:transform}
+.card{flex:0 0 300px;background:#fffdf7;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);transition:box-shadow .3s}
+.card:hover{box-shadow:13px 13px 0 var(--accent)}
+.card .ph{height:360px;overflow:hidden}
+.card .ph img{width:100%;height:112%;object-fit:cover;object-position:center 18%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.07) rotate(.6deg)}
+.card .meta{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.08}
+.card .cat{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--accent2);white-space:nowrap}
+.card p{padding:0 18px 18px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.card.hide{display:none}
+.strip-hint{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--ink2)}
+/* ---------- before / after ---------- */
+.retouch{background:var(--ink);color:var(--paper)}
+.retouch .lede{color:#cfc3ab}
+.retouch h2 em{color:#ff8a5c}
+.ba{position:relative;margin:40px auto 0;max-width:800px;border:3px solid var(--paper);border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-height:900px;cursor:ew-resize;touch-action:none;user-select:none;background:#222}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;pointer-events:none}
+.ba .before-img{filter:grayscale(.92) contrast(.82) brightness(1.08)}
+.ba .after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 52%)}
+.ba .after-img{filter:saturate(1.18) contrast(1.06)}
+.ba .tag{position:absolute;top:18px;z-index:4;font-weight:800;letter-spacing:.22em;font-size:12px;padding:9px 14px;border-radius:999px;pointer-events:none}
+.ba .tag-b{left:18px;background:var(--paper);color:var(--ink)}
+.ba .tag-a{right:18px;background:var(--accent);color:#fff}
+.ba .handle{position:absolute;top:0;bottom:0;left:52%;width:4px;background:#fff;z-index:5;transform:translateX(-2px);box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px;border:3px solid #fff;animation:knobpulse 2.2s ease-in-out infinite}
+@keyframes knobpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,92,.55)}50%{box-shadow:0 0 0 16px rgba(255,138,92,0)}}
+.ba-range{width:100%;max-width:800px;display:block;margin-left:auto;margin-right:auto;margin-top:18px;accent-color:var(--accent);height:32px;cursor:pointer}
+.ba-note{max-width:800px;margin-left:auto;margin-right:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#cfc3ab;margin-top:4px}
+/* ---------- packages ---------- */
+.price-note{font-size:13px;font-weight:700;color:var(--accent2);margin-top:14px}
+.rows{margin-top:36px;border-top:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:70px 1fr auto auto;gap:22px;align-items:center;padding:30px 14px;border-bottom:3px solid var(--ink);cursor:pointer;position:relative;overflow:hidden;transition:padding .35s;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit}
+.row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:0}
+.row>*{position:relative;z-index:1;transition:color .3s}
+.row:hover,.row.sel{padding-left:28px}
+.row:hover::before,.row.sel::before{transform:scaleY(1)}
+.row:hover,.row.sel{color:var(--paper)}
+.row .no{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;color:var(--accent)}
+.row:hover .no,.row.sel .no{color:#ff8a5c}
+.row h3{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.6vw,44px);line-height:1}
+.row p{font-size:14px;line-height:1.6;color:var(--ink2);max-width:520px;margin-top:8px}
+.row:hover p,.row.sel p{color:#cfc3ab}
+.row .price{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(34px,4vw,54px);white-space:nowrap}
+.row .price small{font-size:13px;font-family:Inter,sans-serif;font-weight:700;display:block;text-align:right;color:var(--ink2)}
+.row:hover .price small,.row.sel .price small{color:#cfc3ab}
+.row .pick{width:52px;height:52px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:21px;transition:transform .35s,background .35s}
+.row:hover .pick,.row.sel .pick{transform:rotate(-38deg);background:var(--accent);border-color:var(--accent);color:#fff}
+/* ---------- process ---------- */
+.process{background:var(--paper2)}
+.steps{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:2%;right:2%;height:3px;background:#c9b995}
+.steps .fill{position:absolute;top:34px;left:2%;height:3px;background:var(--accent);width:0;max-width:96%}
+.step{position:relative;padding-top:0}
+.step .dot{width:68px;height:68px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px;position:relative;z-index:1;transition:background .4s,color .4s,transform .4s}
+.step.lit .dot{background:var(--accent);color:#fff;transform:scale(1.12) rotate(-6deg)}
+.step h3{font-family:Fraunces,Georgia,serif;font-size:26px;margin:20px 0 10px;line-height:1.1}
+.step p{font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.process-photos{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:48px}
+.process-photos figure{border:3px solid var(--ink);border-radius:22px;overflow:hidden;position:relative;min-height:320px}
+.process-photos img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.process-photos figcaption{position:absolute;left:16px;bottom:16px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;z-index:2}
+/* ---------- booking ---------- */
+.booking{background:var(--ink);color:var(--paper);overflow:hidden}
+.booking h2 em{color:#ff8a5c}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:14px;align-items:start}
+.booking .lede{color:#cfc3ab}
+.booking ul{list-style:none;margin-top:28px;display:grid;gap:14px}
+.booking li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;line-height:1.55;color:#e6dcc6}
+.booking li b{color:#fff}
+.tick{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+form{background:var(--paper);color:var(--ink);border-radius:24px;padding:30px;box-shadow:14px 14px 0 var(--accent)}
+form h3{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.05;margin-bottom:6px}
+form .sub{font-size:13.5px;color:var(--ink2);margin-bottom:20px;line-height:1.55}
+label{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;margin:16px 0 7px}
+input,select{width:100%;padding:14px 15px;border:2px solid var(--ink);border-radius:12px;font:500 15px Inter,sans-serif;background:#fffdf7;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #ff8a5c;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.submit{width:100%;margin-top:24px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:17px;font:800 16px Inter,sans-serif;cursor:pointer;transition:transform .25s,background .25s}
+.submit:hover{background:var(--accent2);transform:translateY(-2px)}
+.success{display:none;text-align:center;padding:26px 6px}
+.success.show{display:block;animation:pop .6s cubic-bezier(.2,1.4,.3,1)}
+@keyframes pop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+.success .ring{width:86px;height:86px;margin:0 auto 18px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:40px;font-weight:900}
+.success h3{margin-bottom:10px}
+.success p{color:var(--ink2);line-height:1.65;font-size:15px}
+.again{margin-top:20px;background:none;border:2px solid var(--ink);border-radius:999px;padding:12px 24px;font:800 14px Inter,sans-serif;cursor:pointer}
+footer{margin-left:var(--rail);background:var(--paper);padding:34px clamp(20px,5vw,72px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink2);border-top:3px solid var(--ink)}
+footer b{color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:17px}
+/* ---------- mobile ---------- */
+@media(max-width:900px){
+ :root{--rail:0px}
+ .rail{inset:0 0 auto 0;width:100%;height:auto;flex-direction:row;align-items:center;padding:13px 14px;gap:8px}
+ .logo{font-size:19px;white-space:nowrap}.logo small{display:none}
+ .rail nav{flex-direction:row;margin:0 0 0 auto;gap:2px}
+ .rail nav a{padding:8px 6px;font-size:12px;white-space:nowrap}.rail nav a span{display:none}
+ .rail .book,.rail .note{display:none}
+ .progress{top:auto;bottom:0;left:0;right:auto;width:100%;height:3px}
+ .progress i{height:100%;width:0}
+ main,footer{margin-left:0}
+ section{padding:58px 20px}
+ .hero{padding-top:96px}
+ .hero-stage{grid-template-columns:1fr}
+ .hero-frame{min-height:440px;box-shadow:8px 8px 0 var(--ink)}
+ .steps{grid-template-columns:1fr 1fr}
+ .steps::before,.steps .fill{display:none}
+ .booking-grid{grid-template-columns:1fr;gap:36px}
+ .process-photos{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr auto;gap:12px}
+ .row .no{display:none}.row .pick{display:none}
+ .ba{aspect-ratio:4/5;max-height:none}
+ .card{flex-basis:262px}.card .ph{height:320px}
+ .film-frame{flex-basis:122px}.film-frame img{width:122px;height:88px}
+}
+@media(max-width:520px){
+ .rail nav a{padding:8px 7px;font-size:12px}
+ .steps{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+ .stat-row{grid-template-columns:1fr 1fr;gap:14px}
+ h1{font-size:56px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ h1 .word i{transform:none}
+ .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="rail">
+  <a class="logo" href="#top">Still<em>frame</em><small>PORTRAITS</small></a>
+  <nav aria-label="Sections">
+    <a href="#gallery">Gallery <span>01</span></a>
+    <a href="#retouch">Retouch <span>02</span></a>
+    <a href="#sessions">Sessions <span>03</span></a>
+    <a href="#process">Process <span>04</span></a>
+    <a href="#book">Book <span>05</span></a>
+  </nav>
+  <a class="book" href="#book">Book a session</a>
+  <p class="note">Headshots, family portraits &amp; editorial sessions — shot slowly, finished by hand.</p>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <h1><span class="word"><i>Faces,</i></span><br><span class="word"><i><em>held still.</em></i></span></h1>
+      <p class="hero-copy">A portrait studio for people who hate being photographed. <b>Direction, patience and honest light</b> — so the frame you keep looks like you on your best day, not a stranger.</p>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-frame" id="heroFrame">
+        <img class="back" id="heroBack" alt="">
+        <img class="front" id="heroFront" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1400&auto=format&fit=crop" alt="Studio portrait of a man in directional light against a dark background">
+        <span class="frame-no" id="frameNo">FRAME 01 / 06</span>
+        <div class="hero-caption"><b id="heroCapTitle">Directional studio light</b><span id="heroCapSub">One light, deep shadow, nothing to hide behind.</span></div>
+      </div>
+      <div class="hero-side">
+        <div class="stat-card rv">
+          <div class="big"><span data-count="90">90</span><em> min</em></div>
+          <p>Every full session runs a relaxed ninety minutes — time to settle in, change looks, and stop performing for the camera.</p>
+        </div>
+        <div class="stat-row">
+          <div class="mini rv"><b><span data-count="25">25</span>+</b><span>proof frames in your private gallery</span></div>
+          <div class="mini rv"><b><span data-count="7">7</span> days</b><span>from session to finished, retouched files</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="film" id="filmStrip" aria-label="Film strip of portrait frames. Drag, or tap a frame to view it large.">
+      <div class="sprockets"></div>
+      <div class="film-track" id="filmTrack"></div>
+      <div class="sprockets"></div>
+      <p class="film-hint" style="margin-top:12px">DRAG THE FILM · TAP A FRAME TO LOAD IT</p>
+    </div>
+  </section>
+
+  <div class="ticker-wrap"><div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div></div>
+
+  <!-- GALLERY CHAPTERS -->
+  <section id="gallery">
+    <h2 class="rv">Three chapters,<br><em>one sitting.</em></h2>
+    <p class="lede rv">Headshots that get you taken seriously, family frames worth printing, and editorial portraits with a point of view. Pick a chapter — the strip re-deals itself.</p>
+    <div class="tabs" role="tablist" aria-label="Gallery chapters">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">All frames<i>·</i></button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="headshots">Headshots<i>·</i></button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="family">Family<i>·</i></button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="editorial">Editorial<i>·</i></button>
+    </div>
+    <div class="strip-wrap" id="stripWrap"><div class="strip" id="strip"></div></div>
+    <p class="strip-hint">DRAG SIDEWAYS TO KEEP LOOKING →</p>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="retouch" id="retouch">
+    <h2 class="rv">Retouched,<br><em>not replaced.</em></h2>
+    <p class="lede rv">Skin stays skin. We clean up light, colour and distractions — never the person. Drag the handle and judge for yourself.</p>
+    <div class="ba" id="ba" role="slider" aria-label="Before and after retouch comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" tabindex="0">
+      <img class="before-img" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1600&auto=format&fit=crop" alt="Portrait before retouching, flat and desaturated">
+      <div class="after-wrap" id="baAfter">
+        <img class="after-img" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1600&auto=format&fit=crop" alt="The same portrait after retouching, with restored colour and contrast">
+      </div>
+      <span class="tag tag-b">BEFORE</span>
+      <span class="tag tag-a">AFTER</span>
+      <div class="handle" id="baHandle"><span class="knob">↔</span></div>
+    </div>
+    <input class="ba-range" id="baRange" type="range" min="0" max="100" value="52" aria-label="Reveal amount of the retouched portrait">
+    <div class="ba-note"><span>← Straight from camera</span><span>Colour, contrast &amp; cleanup — same face →</span></div>
+  </section>
+
+  <!-- SESSIONS -->
+  <section id="sessions">
+    <h2 class="rv">Sessions,<br><em>priced plainly.</em></h2>
+    <p class="price-note rv">Illustrative concept pricing — tap a session to load it into the booking form.</p>
+    <div class="rows" id="rows">
+      <button class="row" data-session="Essential headshot — $190">
+        <span class="no">No. 1</span>
+        <span><h3>Essential Headshot</h3><p>45 minutes, two looks, plain or environmental backdrop. Five finished files sized for LinkedIn, press and print.</p></span>
+        <span class="price">$190<small>illustrative</small></span><span class="pick">→</span>
+      </button>
+      <button class="row sel" data-session="Signature portrait — $390">
+        <span class="no">No. 2</span>
+        <span><h3>Signature Portrait</h3><p>The full ninety minutes. Three looks, studio and window light, a private proof gallery and ten hand-finished frames.</p></span>
+        <span class="price">$390<small>illustrative</small></span><span class="pick">→</span>
+      </button>
+      <button class="row" data-session="Family &amp; editorial — $690">
+        <span class="no">No. 3</span>
+        <span><h3>Family &amp; Editorial</h3><p>Half a day for families, founders and magazine stories. Location or studio, wardrobe direction, twenty finished frames plus print files.</p></span>
+        <span class="price">$690<small>illustrative</small></span><span class="pick">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <h2 class="rv">Slow on purpose,<br><em>start to finish.</em></h2>
+    <div class="steps" id="steps">
+      <div class="fill" id="stepsFill"></div>
+      <div class="step rv"><div class="dot">1</div><h3>We talk first</h3><p>A short call about where these portraits will live — a boardroom wall, a book jacket, a family hallway. That decides the light.</p></div>
+      <div class="step rv"><div class="dot">2</div><h3>You settle in</h3><p>Music on, coffee poured, no posing drills. We shoot through the awkward first ten minutes until your real expression shows up.</p></div>
+      <div class="step rv"><div class="dot">3</div><h3>You choose</h3><p>A private proof gallery within 48 hours. You mark favourites; we argue gently if you skip the strongest frame.</p></div>
+      <div class="step rv"><div class="dot">4</div><h3>Finished by hand</h3><p>Colour, contrast and cleanup frame by frame. Print-ready and web-ready files delivered within seven days.</p></div>
+    </div>
+    <div class="process-photos">
+      <figure class="rv"><img data-parallax="0.06" src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=1400&auto=format&fit=crop" alt="Photographer working with a camera on a city street"><figcaption>On location, chasing honest light</figcaption></figure>
+      <figure class="rv"><img data-parallax="-0.06" src="https://images.unsplash.com/photo-1554080353-a576cf803bda?q=80&w=1400&auto=format&fit=crop" alt="Photographer holding a camera at dusk in the city"><figcaption>Blue hour is portrait hour</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="book">
+    <div class="booking-grid">
+      <div>
+        <h2 class="rv">Sit for<br><em>your frame.</em></h2>
+        <p class="lede rv">Tell us the session and a date that suits you. This concept form confirms instantly on screen — a real studio would reply by email within one business day.</p>
+        <ul>
+          <li class="rv"><span class="tick">✓</span><span><b>No stiff posing.</b> Direction is conversation, not choreography.</span></li>
+          <li class="rv"><span class="tick">✓</span><span><b>Proofs in 48 hours,</b> finished files within seven days.</span></li>
+          <li class="rv"><span class="tick">✓</span><span><b>Print &amp; web files</b> included with every session.</span></li>
+        </ul>
+      </div>
+      <form id="bookForm" class="rv" novalidate>
+        <div id="formFields">
+          <h3>Book a session</h3>
+          <p class="sub">Illustrative concept form — nothing is sent anywhere.</p>
+          <label for="fName">YOUR NAME</label>
+          <input id="fName" name="name" type="text" placeholder="Jordan Ellis" autocomplete="name" required>
+          <label for="fEmail">EMAIL</label>
+          <input id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <div class="two">
+            <div><label for="fSession">SESSION</label>
+              <select id="fSession" name="session">
+                <option>Essential headshot — $190</option>
+                <option selected>Signature portrait — $390</option>
+                <option>Family &amp; editorial — $690</option>
+              </select></div>
+            <div><label for="fDate">PREFERRED DATE</label>
+              <input id="fDate" name="date" type="date" required></div>
+          </div>
+          <label for="fTime">TIME OF DAY</label>
+          <select id="fTime" name="time">
+            <option>Morning light</option><option selected>Afternoon</option><option>Golden hour</option>
+          </select>
+          <button class="submit" type="submit">Request this session →</button>
+          <p class="sub" id="formError" role="alert" style="color:#b33a12;font-weight:700;margin-top:12px"></p>
+        </div>
+        <div class="success" id="successBox" aria-live="polite">
+          <div class="ring">✓</div>
+          <h3>You're on the contact sheet.</h3>
+          <p id="successText">Session request received.</p>
+          <button class="again" type="button" id="againBtn">Book another session</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span><b>Stillframe Portraits</b> · Website concept by Lodixo</span>
+  <span>Concept studio — illustrative pricing, no real bookings. Photography via Unsplash.</span>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const U = (id,w)=>`https://images.unsplash.com/photo-${id}?q=80&w=${w||900}&auto=format&fit=crop`;
+
+/* ---------- hero frames + film strip ---------- */
+const FRAMES=[
+ {id:'1506794778202-cad84cf45f1d',t:'Directional studio light',s:'One light, deep shadow, nothing to hide behind.',alt:'Studio portrait of a man in directional light'},
+ {id:'1531746020798-e6953c6e8e04',t:'Colour as backdrop',s:'A flat pink wall and a direct gaze do all the work.',alt:'Portrait of a woman against a pink background'},
+ {id:'1534528741775-53994a69daeb',t:'Gel light, editorial mood',s:'Blue and violet gels for covers that need nerve.',alt:'Editorial portrait lit with blue and violet gel light'},
+ {id:'1524504388940-b1c1722653e1',t:'The quiet turn',s:'Shot between poses — usually the frame people keep.',alt:'Woman turning toward camera in soft studio light'},
+ {id:'1544005313-94ddf0286df2',t:'Golden-hour portrait',s:'Last light, striped shirt, no retouch heroics needed.',alt:'Woman portrait in warm evening light'},
+ {id:'1595152772835-219674b2a8a6',t:'Joy, unposed',s:'The laugh after the pose is the portrait.',alt:'Man laughing in a dark studio portrait'}
+];
+const filmTrack=document.getElementById('filmTrack');
+const trackHTML=FRAMES.map((f,i)=>`<button class="film-frame${i===0?' sel':''}" data-i="${i}" aria-label="Load frame ${i+1}: ${f.t}"><img src="${U(f.id,400)}" alt="${f.alt}"><span>FRAME 0${i+1}</span></button>`).join('');
+filmTrack.innerHTML=trackHTML+trackHTML; /* duplicate for seamless loop */
+const heroFront=document.getElementById('heroFront'),heroBack=document.getElementById('heroBack');
+let curFrame=0,swapping=false;
+function loadFrame(i){
+  if(i===curFrame||swapping)return; swapping=true; curFrame=i;
+  const f=FRAMES[i];
+  heroBack.src=U(f.id,1400); heroBack.alt=f.alt;
+  heroBack.style.transition='none'; heroBack.style.opacity='0';
+  const done=()=>{
+    heroBack.style.transition='opacity .85s ease'; heroBack.style.opacity='1';
+    document.getElementById('heroCapTitle').textContent=f.t;
+    document.getElementById('heroCapSub').textContent=f.s;
+    document.getElementById('frameNo').textContent=`FRAME 0${i+1} / 0${FRAMES.length}`;
+    document.querySelectorAll('.film-frame').forEach(el=>el.classList.toggle('sel',+el.dataset.i===i));
+    setTimeout(()=>{heroFront.src=heroBack.src;heroFront.alt=f.alt;heroBack.style.opacity='0';swapping=false;},900);
+  };
+  let fired=false;const go=()=>{if(!fired){fired=true;done();}};
+  if(heroBack.complete&&heroBack.naturalWidth)go(); else{heroBack.onload=go;heroBack.onerror=go;setTimeout(go,700);}
+}
+/* draggable auto-scrolling strip with momentum */
+function makeDragStrip(wrap,track,opts={}){
+  let x=0,v=opts.auto?-0.55:0,dragging=false,startX=0,startPos=0,moved=0,lastT=0;
+  const half=()=>opts.loop?track.scrollWidth/2:Math.max(0,track.scrollWidth-wrap.clientWidth);
+  function frame(){
+    if(!dragging){
+      x+=v;
+      if(opts.auto&&!reduced){v+=((-0.55)-v)*0.02;}
+      else{v*=0.94;if(Math.abs(v)<0.02)v=0;}
+      if(opts.loop){const h=half();if(h>0){if(x<=-h)x+=h;if(x>0)x-=h;}}
+      else{x=Math.max(-half(),Math.min(0,x));}
+    }
+    track.style.transform=`translateX(${x}px)`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  wrap.addEventListener('pointerdown',e=>{dragging=true;moved=0;startX=e.clientX;startPos=x;lastT=performance.now();v=0;try{wrap.setPointerCapture(e.pointerId)}catch(_){}});
+  wrap.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));
+    let nx=startPos+dx;
+    if(opts.loop){const h=half();if(h>0){while(nx<=-h)nx+=h;while(nx>0)nx-=h;}}
+    else nx=Math.max(-half()-40,Math.min(40,nx));
+    const now=performance.now(),dt=Math.max(1,now-lastT);
+    v=(nx-x)/dt*16; x=nx; lastT=now;
+  });
+  const end=()=>{dragging=false;if(!opts.loop)x=Math.max(-half(),Math.min(0,x));};
+  wrap.addEventListener('pointerup',end);wrap.addEventListener('pointercancel',end);
+  return {get moved(){return moved},reset(){x=0;v=0;}};
+}
+const filmDrag=makeDragStrip(document.getElementById('filmStrip'),filmTrack,{auto:true,loop:true});
+filmTrack.addEventListener('click',e=>{
+  const b=e.target.closest('.film-frame'); if(!b)return;
+  if(filmDrag.moved>8)return; /* it was a drag, not a tap */
+  loadFrame(+b.dataset.i);
+});
+
+/* ---------- ticker ---------- */
+const tick='HEADSHOTS ✦ FAMILY PORTRAITS ✦ EDITORIAL ✦ GOLDEN HOUR ✦ PRINT-READY FILES ✦ ';
+document.getElementById('tickerTrack').innerHTML=`<span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span>`;
+
+/* ---------- gallery chapters ---------- */
+const CARDS=[
+ {id:'1560250097-0b93528c311a',cat:'headshots',t:'The boardroom frame',p:'Suit, glasses, window light — authority without stiffness.',alt:'Business headshot of a man in a suit'},
+ {id:'1573496359142-b8d87734a5a2',cat:'headshots',t:'Founder, at ease',p:'Shot where she works, so the portrait carries context.',alt:'Professional portrait of a woman by a window'},
+ {id:'1580489944761-15a19d654956',cat:'headshots',t:'Clean and direct',p:'White backdrop, real smile, ready for any masthead.',alt:'Headshot of a smiling woman on a white background'},
+ {id:'1633332755192-727a05c4013d',cat:'headshots',t:'Approachable expert',p:'The frame that makes strangers trust the bio under it.',alt:'Headshot of a smiling man with glasses'},
+ {id:'1494790108377-be9c29b29330',cat:'headshots',t:'Colour with confidence',p:'A red top and a real laugh beat a grey backdrop.',alt:'Portrait of a laughing woman in a red top'},
+ {id:'1500648767791-00dcc994a43e',cat:'headshots',t:'Quiet authority',p:'Soft grey, steady gaze — the classic done properly.',alt:'Studio headshot of a man in a grey sweater'},
+ {id:'1542037104857-ffbb0b9155fb',cat:'family',t:'The field walk',p:'Families photograph best mid-motion, holding hands.',alt:'Family walking together through a grassy field'},
+ {id:'1511895426328-dc8714191300',cat:'family',t:'Everyone, at sunset',p:'Three generations, one horizon, zero matching outfits.',alt:'Large family silhouetted against a beach sunset'},
+ {id:'1511632765486-a01980e01a18',cat:'family',t:'Arms around, sun down',p:'The backlit hug — printed large, it runs the hallway.',alt:'Group of friends with arms around each other at sunset'},
+ {id:'1469334031218-e382a71b716b',t:'Yellow wall energy',cat:'editorial',p:'Sunglasses, attitude, one loud colour doing the talking.',alt:'Editorial portrait against a yellow wall'},
+ {id:'1509631179647-0177331693ae',cat:'editorial',t:'Neon studio story',p:'Teal light and a full-length pose with somewhere to go.',alt:'Fashion portrait under teal neon light'},
+ {id:'1529139574466-a303027c1d8b',cat:'editorial',t:'Red against teal',p:'Complementary colour, shot like a magazine cover.',alt:'Editorial fashion portrait in red against teal'},
+ {id:'1517841905240-472988babdf9',cat:'editorial',t:'Blue wall, denim',p:'Street texture as the second subject in frame.',alt:'Portrait in denim jacket against a blue wall'},
+ {id:'1521119989659-a83eee488004',cat:'editorial',t:'Rooftop character',p:'Orange beanie, city behind — a profile with a pulse.',alt:'Man in an orange beanie on a rooftop'},
+ {id:'1488161628813-04466f872be2',cat:'editorial',t:'The circle frame',p:'Architecture composing the portrait for us.',alt:'Man sitting inside a circular architectural opening'}
+];
+const strip=document.getElementById('strip');
+strip.innerHTML=CARDS.map(c=>`<article class="card" data-cat="${c.cat}"><div class="ph"><img loading="lazy" src="${U(c.id,700)}" alt="${c.alt}"></div><div class="meta"><h3>${c.t}</h3><span class="cat">${c.cat.toUpperCase()}</span></div><p>${c.p}</p></article>`).join('');
+const stripDrag=makeDragStrip(document.getElementById('stripWrap'),strip,{});
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false'));
+    tab.setAttribute('aria-selected','true');
+    const f=tab.dataset.filter;
+    const cards=[...strip.children];
+    const first=new Map(cards.map(c=>[c,c.getBoundingClientRect().left]));
+    cards.forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));
+    stripDrag.reset();
+    cards.filter(c=>!c.classList.contains('hide')).forEach((c,i)=>{
+      const dx=(first.get(c)||0)-c.getBoundingClientRect().left;
+      c.animate([
+        {transform:`translateX(${Math.max(-260,Math.min(260,dx))}px) scale(.94)`,opacity:.25},
+        {transform:'translateX(0) scale(1)',opacity:1}
+      ],{duration:reduced?1:620,delay:reduced?0:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    });
+  });
+});
+
+/* ---------- before / after ---------- */
+const ba=document.getElementById('ba'),baAfter=document.getElementById('baAfter'),
+      baHandle=document.getElementById('baHandle'),baRange=document.getElementById('baRange');
+function setBA(p){
+  p=Math.max(2,Math.min(98,p));
+  baAfter.style.clipPath=`inset(0 0 0 ${p}%)`;
+  baHandle.style.left=p+'%';
+  ba.setAttribute('aria-valuenow',Math.round(p));
+  baRange.value=Math.round(p);
+}
+let baDrag=false;
+const baFromEvent=e=>{const r=ba.getBoundingClientRect();setBA((e.clientX-r.left)/r.width*100);};
+ba.addEventListener('pointerdown',e=>{baDrag=true;try{ba.setPointerCapture(e.pointerId)}catch(_){}baFromEvent(e);});
+ba.addEventListener('pointermove',e=>{if(baDrag)baFromEvent(e);});
+['pointerup','pointercancel'].forEach(ev=>ba.addEventListener(ev,()=>baDrag=false));
+ba.addEventListener('keydown',e=>{
+  const now=+ba.getAttribute('aria-valuenow');
+  if(e.key==='ArrowLeft'){setBA(now-4);e.preventDefault();}
+  if(e.key==='ArrowRight'){setBA(now+4);e.preventDefault();}
+});
+baRange.addEventListener('input',()=>setBA(+baRange.value));
+setBA(52);
+
+/* ---------- session rows -> booking ---------- */
+document.querySelectorAll('.row').forEach(row=>{
+  row.addEventListener('click',()=>{
+    document.querySelectorAll('.row').forEach(r=>r.classList.remove('sel'));
+    row.classList.add('sel');
+    const sel=document.getElementById('fSession');
+    [...sel.options].forEach(o=>{if(o.text.replace(/\s+/g,' ').trim()===row.dataset.session.replace(/&amp;/g,'&'))sel.value=o.value||o.text;});
+    sel.value=[...sel.options].find(o=>o.text.includes(row.querySelector('h3').textContent.split(' ')[0]))?.text||sel.value;
+    document.getElementById('book').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  });
+});
+
+/* ---------- booking form ---------- */
+const form=document.getElementById('bookForm');
+document.getElementById('fDate').min=new Date().toISOString().split('T')[0];
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value.trim();
+  const email=document.getElementById('fEmail').value.trim();
+  const date=document.getElementById('fDate').value;
+  const session=document.getElementById('fSession').value;
+  const time=document.getElementById('fTime').value;
+  const err=document.getElementById('formError');
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!date){
+    err.textContent='Please add your name, a valid email and a preferred date.';
+    return;
+  }
+  err.textContent='';
+  const nice=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('successText').textContent=
+    `${name.split(' ')[0]}, your ${session.split('—')[0].trim().toLowerCase()} session is pencilled in for ${nice} (${time.toLowerCase()}). A confirmation would land at ${email} — this is a concept form, so nothing was actually sent.`;
+  document.getElementById('formFields').style.display='none';
+  document.getElementById('successBox').classList.add('show');
+});
+document.getElementById('againBtn').addEventListener('click',()=>{
+  document.getElementById('successBox').classList.remove('show');
+  document.getElementById('formFields').style.display='block';
+  form.reset();
+});
+
+/* ---------- reveals, counters, parallax, progress, nav ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+}),{threshold:.14});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const cio=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return; cio.unobserve(en.target);
+  const target=+en.target.dataset.count,t0=performance.now();
+  const tickFn=t=>{const p=reduced?1:Math.min(1,(t-t0)/1300);
+    en.target.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(tickFn);};
+  requestAnimationFrame(tickFn);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+const sections=['gallery','retouch','sessions','process','book'];
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?scrollY/max:0;
+  const bar=document.getElementById('progressBar');
+  if(innerWidth<=900){bar.style.width=(p*100)+'%';bar.style.height='100%';}
+  else{bar.style.height=(p*100)+'%';bar.style.width='100%';}
+  if(!reduced)document.querySelectorAll('[data-parallax]').forEach(img=>{
+    const r=img.parentElement.getBoundingClientRect();
+    const off=(r.top+r.height/2-innerHeight/2)*parseFloat(img.dataset.parallax);
+    img.style.transform=`translateY(${off}px)`;
+  });
+  const steps=document.getElementById('steps'),sr=steps.getBoundingClientRect();
+  const sp=Math.max(0,Math.min(1,(innerHeight*.75-sr.top)/sr.height));
+  document.getElementById('stepsFill').style.width=(sp*96)+'%';
+  document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('lit',sp>i/4+.08));
+  let current='';
+  sections.forEach(id=>{const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<innerHeight*.45)current=id;});
+  document.querySelectorAll('.rail nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+</script>
+</body>
+</html>

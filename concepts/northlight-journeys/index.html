@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlight Journeys — Small-Group Adventure Tours</title>
+<meta name="description" content="Northlight Journeys concept: small-group adventure tours, day-by-day itineraries, packing checklist and departure dates. Website concept by Lodixo.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0d2b23;--pine2:#123a2f;--cream:#f4efe3;--paper:#fbf8ef;--amber:#e8a33d;--rust:#c65a2e;--ink:#182420;--mut:#4c5a53;--line:#ddd3ba;--r:22px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.02;letter-spacing:-.01em}
+a{color:inherit}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--amber);z-index:90}
+nav{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,4vw,48px);color:#fff;transition:background .35s,color .35s,padding .35s}
+nav.solid{background:rgba(251,248,239,.94);color:var(--pine);backdrop-filter:blur(10px);padding-top:10px;padding-bottom:10px;box-shadow:0 8px 30px rgba(13,43,35,.12)}
+.logo{white-space:nowrap;font-family:Fraunces,serif;font-weight:900;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font-style:normal;color:var(--pine);font-size:1rem;animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.navlinks{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+.navlinks a{text-decoration:none;opacity:.92}.navlinks a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.navcta{background:var(--amber);color:var(--pine);font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none}
+@media(max-width:760px){.navlinks{display:none}}
+/* HERO */
+.hero{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--pine)}
+.heroImgs{position:absolute;inset:-6% 0;will-change:transform}
+.heroImgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;transform:scale(1.08)}
+.heroImgs img.on{opacity:1;animation:ken 9s ease-out forwards}
+@keyframes ken{from{transform:scale(1.14) translateX(1.5%)}to{transform:scale(1.03) translateX(-1%)}}
+.heroShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,22,.45),transparent 34%,transparent 46%,rgba(9,28,22,.82))}
+.heroIn{position:relative;z-index:2;width:min(1240px,100%);margin:0 auto;padding:130px clamp(18px,4vw,48px) 42px}
+.hero h1{font-size:clamp(3rem,9vw,7.2rem);font-weight:900;max-width:11ch;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.hero h1 em{color:var(--amber);font-style:normal}
+.heroSub{max-width:560px;font-size:clamp(1.02rem,2vw,1.22rem);margin:18px 0 26px;color:#fdfaf0}
+.swap{transition:opacity .35s,transform .35s}.swap.out{opacity:0;transform:translateY(14px)}
+.selector{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.selector button{cursor:pointer;border:2px solid rgba(255,255,255,.75);background:rgba(9,28,22,.45);color:#fff;font:700 .95rem Inter,sans-serif;padding:11px 18px;border-radius:999px;backdrop-filter:blur(6px);transition:.25s}
+.selector button:hover{transform:translateY(-2px);border-color:#fff}
+.selector button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--pine)}
+.heroStats{display:flex;flex-wrap:wrap;gap:14px}
+.stat{background:rgba(251,248,239,.94);color:var(--pine);border-radius:16px;padding:14px 20px;min-width:138px}
+.stat b{font-family:Fraunces,serif;font-size:1.7rem;display:block;line-height:1}
+.stat>span{font-size:.82rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.scrollCue{position:absolute;right:clamp(18px,4vw,48px);bottom:42px;z-index:2;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.18em;writing-mode:vertical-rl}
+.scrollCue::after{content:"";display:block;width:2px;height:52px;background:var(--amber);margin:10px auto 0;animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@media(max-width:760px){.scrollCue{display:none}.stat{min-width:calc(50% - 7px);flex:1}}
+/* ticker */
+.ticker{background:var(--pine);color:var(--cream);overflow:hidden;padding:14px 0;white-space:nowrap}
+.tickerTrack{display:inline-block;animation:tick 30s linear infinite;font-family:Fraunces,serif;font-size:1.15rem}
+.tickerTrack b{color:var(--amber);font-weight:900;margin:0 18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding:clamp(64px,9vw,120px) clamp(18px,4vw,48px)}
+.wrap{width:min(1240px,100%);margin:0 auto}
+h2{font-size:clamp(2.3rem,5.6vw,4.3rem);font-weight:900;color:var(--pine);max-width:16ch}
+.lead{max-width:620px;color:var(--mut);font-size:1.08rem;margin:16px 0 40px}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+/* ITINERARY stacking */
+.days{display:flex;flex-direction:column;gap:26px}
+.day{position:sticky;top:calc(84px + var(--i)*14px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;box-shadow:0 24px 50px rgba(13,43,35,.16);will-change:transform;transform-origin:center top}
+.dayPhoto{position:relative;min-height:340px;overflow:hidden}
+.dayPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.day:hover .dayPhoto img{transform:scale(1.07)}
+.dayNo{position:absolute;top:18px;left:18px;background:var(--amber);color:var(--pine);font-weight:800;padding:8px 14px;border-radius:999px;z-index:2}
+.dayBody{padding:clamp(24px,4vw,44px)}
+.dayBody h3{font-size:clamp(1.7rem,3.4vw,2.5rem);color:var(--pine);margin-bottom:12px}
+.route{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.route span{background:#e9e2cb;color:var(--pine);font-weight:700;font-size:.86rem;padding:7px 12px;border-radius:999px}
+.dayBody p{color:var(--mut)}
+.dayToggle{margin-top:20px;cursor:pointer;border:0;background:var(--pine);color:#fff;font:800 .95rem Inter,sans-serif;padding:12px 20px;border-radius:999px;transition:.25s}
+.dayToggle:hover{background:var(--rust);transform:translateY(-2px)}
+.dayDetail{overflow:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.js .dayDetail{max-height:0;opacity:0}
+.js .day.open .dayDetail{max-height:340px;opacity:1}
+.dayDetail ul{margin:18px 0 4px 20px;color:var(--mut)}
+.dayDetail li{margin:6px 0}
+@media(max-width:820px){.day{grid-template-columns:1fr;top:calc(70px + var(--i)*10px)}.dayPhoto{min-height:220px}}
+/* ledger */
+.ledgerSec{background:var(--pine);color:var(--cream)}
+.ledgerSec h2{color:#fff}.ledgerSec .lead{color:#cfe0d6}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ledgerCard{background:var(--pine2);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:clamp(24px,4vw,40px)}
+.ledgerCard h3{font-size:1.8rem;margin-bottom:18px}
+.ledgerCard li{list-style:none;padding:13px 6px;border-bottom:1px dashed rgba(255,255,255,.2);display:flex;gap:12px;align-items:flex-start;transition:transform .3s,background .3s;border-radius:8px}
+.ledgerCard li:hover{transform:translateX(8px);background:rgba(255,255,255,.05)}
+.ledgerCard li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+.inc b{background:var(--amber);color:var(--pine)}.exc b{background:transparent;border:2px solid #e08a6d;color:#f0b49c}
+@media(max-width:820px){.ledger{grid-template-columns:1fr}}
+/* packing */
+.packGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+.packCard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,40px)}
+.packHead{display:flex;align-items:center;gap:22px;margin-bottom:10px}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:#e9e2cb}.ring .fg{stroke:var(--rust);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.45rem;color:var(--pine)}
+.packBar{height:12px;background:#e9e2cb;border-radius:999px;overflow:hidden;margin:14px 0 24px}
+.packBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--rust));border-radius:999px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.packList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.packItem{display:flex;gap:12px;align-items:center;background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-weight:600;transition:.25s;position:relative}
+.packItem:hover{transform:translateY(-3px);border-color:var(--amber)}
+.packItem input{position:absolute;opacity:0}
+.packItem .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--pine);display:grid;place-items:center;color:#fff;font-weight:900;transition:.25s}
+.packItem.done{border-color:var(--pine);background:#e6efe7}
+.packItem.done .box{background:var(--pine);transform:rotate(-6deg) scale(1.08)}
+.packItem.done .lbl{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:2px}
+.ready{display:none;margin-top:22px;background:var(--pine);color:#fff;border-radius:16px;padding:20px 22px;font-weight:700;position:relative;overflow:hidden}
+.ready.show{display:block;animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+.ready b{color:var(--amber);font-family:Fraunces,serif;font-size:1.4rem;display:block}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.packPhoto{border-radius:var(--r);overflow:hidden;position:relative;min-height:420px}
+.packPhoto img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.packPhoto figcaption{position:absolute;left:18px;bottom:18px;background:rgba(251,248,239,.94);color:var(--pine);font-weight:700;padding:10px 16px;border-radius:999px;z-index:2}
+@media(max-width:900px){.packGrid{grid-template-columns:1fr}.packList{grid-template-columns:1fr}.packPhoto{min-height:300px}}
+/* departures */
+.depSec{background:#ece4cd}
+.depTable{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.depRow{display:grid;grid-template-columns:1.2fr 1fr 1.4fr .8fr;gap:18px;align-items:center;padding:22px clamp(18px,3vw,34px);border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s;text-align:left;width:100%;border-top:0;border-left:0;border-right:0;background:transparent;font:inherit;color:inherit}
+.depRow:last-child{border-bottom:0}
+.depRow:hover{background:#f3ecd7}
+.depRow.sel{background:#e6efe7;box-shadow:inset 6px 0 0 var(--rust)}
+.depRow h3{font-size:1.3rem;color:var(--pine)}
+.depRow small{color:var(--mut);font-weight:600}
+.seats{font-weight:700;font-size:.9rem;color:var(--pine)}
+.seatBar{height:10px;background:#e9e2cb;border-radius:999px;overflow:hidden;margin-top:7px}
+.seatBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rust),var(--amber));border-radius:999px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.price{font-family:Fraunces,serif;font-size:1.5rem;color:var(--pine);text-align:right}
+.price small{display:block;font-family:Inter,sans-serif;font-size:.72rem}
+@media(max-width:760px){.depRow{grid-template-columns:1fr auto}.depRow .seatsWrap{grid-column:1/-1}}
+/* finale */
+.finale{position:relative;color:#fff;overflow:hidden;background:var(--pine)}
+.finale>img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;opacity:.55;will-change:transform}
+.finaleShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,28,22,.88),rgba(9,28,22,.45))}
+.finale .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.finale h2{color:#fff}.finale h2 em{color:var(--amber);font-style:normal}
+.finale .lead{color:#e7efe8}
+form{background:rgba(251,248,239,.97);color:var(--ink);border-radius:var(--r);padding:clamp(24px,4vw,38px);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+form label{display:block;font-weight:700;font-size:.9rem;margin:16px 0 7px;color:var(--pine)}
+form label:first-child{margin-top:0}
+form input,form select,form textarea{width:100%;font:inherit;padding:13px 15px;border:2px solid var(--line);border-radius:12px;background:#fff;transition:border-color .25s}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--amber)}
+.submit{width:100%;margin-top:22px;cursor:pointer;border:0;background:var(--rust);color:#fff;font:800 1.05rem Inter,sans-serif;padding:16px;border-radius:999px;transition:.25s}
+.submit:hover{background:var(--pine);transform:translateY(-2px)}
+.err{color:#a63d1c;font-weight:700;font-size:.9rem;min-height:1.4em;margin-top:10px}
+.success{display:none;background:rgba(251,248,239,.97);color:var(--ink);border-radius:var(--r);padding:clamp(28px,4vw,44px);text-align:center}
+.success.show{display:block;animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+.success .tick{width:78px;height:78px;margin:0 auto 18px;border-radius:50%;background:var(--pine);color:var(--amber);display:grid;place-items:center;font-size:2.2rem;font-weight:900}
+.success h3{font-size:2rem;color:var(--pine);margin-bottom:10px}
+@media(max-width:900px){.finale .wrap{grid-template-columns:1fr}}
+footer{background:var(--pine);color:#cfe0d6;padding:44px clamp(18px,4vw,48px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.92rem}
+footer b{color:#fff;font-family:Fraunces,serif;font-size:1.15rem}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="logo" href="#top"><i>✦</i>Northlight Journeys</a>
+  <div class="navlinks"><a href="#itinerary">Itinerary</a><a href="#included">Included</a><a href="#packing">Packing</a><a href="#departures">Departures</a></div>
+  <a class="navcta" href="#enquire">Enquire</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="heroImgs" id="heroImgs">
+    <img class="on" src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=1800&q=80&auto=format&fit=crop" alt="Waterfall pouring over green highland cliffs at sunset">
+    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800&q=80&auto=format&fit=crop" alt="Wooden boat bow crossing a turquoise alpine lake">
+    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1800&q=80&auto=format&fit=crop" alt="Hikers with backpacks on a high mountain trail">
+  </div>
+  <div class="heroShade"></div>
+  <div class="heroIn">
+    <div class="selector" role="group" aria-label="Choose a journey">
+      <button aria-pressed="true" data-j="0">Iceland Highlands</button>
+      <button aria-pressed="false" data-j="1">Alpine Lake Traverse</button>
+      <button aria-pressed="false" data-j="2">High Andes Trek</button>
+    </div>
+    <div class="swap" id="heroSwap">
+      <h1 id="heroTitle">Walk behind the <em>waterfall.</em></h1>
+      <p class="heroSub" id="heroSub">Five days across Iceland's highlands with ten travellers, two guides and one very patient super-jeep. Illustrative concept itinerary.</p>
+    </div>
+    <div class="heroStats">
+      <div class="stat"><b><span class="count" data-count id="stDays">5</span></b><span>Days on route</span></div>
+      <div class="stat"><b><span class="count" data-count id="stKm">62</span> km</b><span>Trail distance</span></div>
+      <div class="stat"><b><span class="count" data-count id="stGroup">10</span> max</b><span>Small group</span></div>
+      <div class="stat"><b id="stPrice">$2,450</b><span>Illustrative price</span></div>
+    </div>
+  </div>
+  <div class="scrollCue">SCROLL THE ROUTE</div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="tickerTrack" id="ticker"></div></div>
+
+<section id="itinerary">
+  <div class="wrap">
+    <h2 class="reveal">The route, day by day.</h2>
+    <p class="lead reveal">Scroll and the days stack like pages in a field notebook. Tap any day to open its full plan — distances, climbs and where you sleep.</p>
+    <div class="days" id="days"></div>
+  </div>
+</section>
+
+<section class="ledgerSec" id="included">
+  <div class="wrap">
+    <h2 class="reveal">What's in. What's not.</h2>
+    <p class="lead reveal">No fine-print games. The ledger below is the whole deal, in plain English, before you ever enquire.</p>
+    <div class="ledger">
+      <div class="ledgerCard inc reveal"><h3>Included</h3><ul>
+        <li><b>✓</b>Two certified mountain guides for every departure</li>
+        <li><b>✓</b>All ground transport, including highland river crossings</li>
+        <li><b>✓</b>Four nights in lodges and mountain huts</li>
+        <li><b>✓</b>Breakfasts, trail lunches and three group dinners</li>
+        <li><b>✓</b>Crampons, poles and dry bags, fitted on day one</li>
+        <li><b>✓</b>Satellite communicator and group first-aid cover</li>
+      </ul></div>
+      <div class="ledgerCard exc reveal"><h3>Not included</h3><ul>
+        <li><b>✕</b>Flights to and from the start city</li>
+        <li><b>✕</b>Travel insurance — required, we check it at booking</li>
+        <li><b>✕</b>Two free-choice dinners in town</li>
+        <li><b>✕</b>Personal gear: boots, layers and a daypack</li>
+        <li><b>✕</b>Guide gratuities, entirely at your discretion</li>
+        <li><b>✕</b>Single-room supplement, quoted on request</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="packing">
+  <div class="wrap">
+    <h2 class="reveal">Pack like a guide.</h2>
+    <p class="lead reveal">Tick each item as it goes in the bag. Fill the ring and you're trail-ready — this is the exact list our guides check at the trailhead.</p>
+    <div class="packGrid">
+      <div class="packCard reveal">
+        <div class="packHead">
+          <div class="ring"><svg width="104" height="104"><circle class="bg" cx="52" cy="52" r="45"></circle><circle class="fg" id="ringFg" cx="52" cy="52" r="45" stroke-dasharray="282.7" stroke-dashoffset="282.7"></circle></svg><b id="packPct">0%</b></div>
+          <div><h3 style="font-size:1.7rem;color:var(--pine)">Your pack</h3><p style="color:var(--mut)" id="packMsg">Nothing packed yet. Start with the boots.</p></div>
+        </div>
+        <div class="packBar"><i id="packBarFill"></i></div>
+        <div class="packList" id="packList"></div>
+        <div class="ready" id="readyBox"><b>Trail-ready. ✦</b>That's the full kit. Pick a departure below and we'll see you at the trailhead.</div>
+      </div>
+      <figure class="packPhoto reveal">
+        <img id="packImg" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80&auto=format&fit=crop" alt="Map, camera and field notebook laid out for route planning">
+        <figcaption>Route planning, the night before</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="depSec" id="departures">
+  <div class="wrap">
+    <h2 class="reveal">Pick your departure.</h2>
+    <p class="lead reveal">Ten seats per departure, never eleven. Tap a row to carry it into your enquiry. Dates and prices are illustrative for this concept.</p>
+    <div class="depTable reveal" id="depTable"></div>
+  </div>
+</section>
+
+<section class="finale" id="enquire">
+  <img id="finaleImg" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1800&q=80&auto=format&fit=crop" alt="Milky Way over snow-capped mountains at night">
+  <div class="finaleShade"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <h2>The north is <em>calling.</em></h2>
+      <p class="lead">Tell us which journey caught your eye and we'll reply with the full route pack, gear notes and honest advice on fitness. No pressure, no countdown timers.</p>
+    </div>
+    <div>
+      <form id="enquiryForm" novalidate>
+        <label for="fName">Your name</label>
+        <input id="fName" name="name" autocomplete="name" placeholder="Alex Rivera">
+        <label for="fEmail">Email</label>
+        <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com">
+        <label for="fJourney">Journey</label>
+        <select id="fJourney"><option>Iceland Highlands</option><option>Alpine Lake Traverse</option><option>High Andes Trek</option></select>
+        <label for="fDate">Departure</label>
+        <select id="fDate"></select>
+        <label for="fMsg">Anything we should know? <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
+        <textarea id="fMsg" rows="3" placeholder="Fitness, dietary needs, questions…"></textarea>
+        <p class="err" id="formErr" role="alert"></p>
+        <button class="submit" type="submit">Send enquiry →</button>
+      </form>
+      <div class="success" id="successBox">
+        <div class="tick">✓</div>
+        <h3>Enquiry sent.</h3>
+        <p id="successMsg" style="color:var(--mut)"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><b>Northlight Journeys</b><br>Small-group adventure tours — concept brand.</div>
+  <div>Illustrative itineraries, dates and prices.<br>Photography: Unsplash.</div>
+  <div>Website concept by Lodixo</div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- data ---------- */
+const JOURNEYS = [
+ {name:'Iceland Highlands', title:'Walk behind the <em>waterfall.</em>', sub:"Five days across Iceland's highlands with ten travellers, two guides and one very patient super-jeep. Illustrative concept itinerary.", days:5, km:62, group:10, price:'$2,450'},
+ {name:'Alpine Lake Traverse', title:'Row the <em>glacier lakes.</em>', sub:'Six days linking turquoise alpine lakes by trail and wooden rowboat, sleeping in family-run rifugios. Illustrative concept itinerary.', days:6, km:74, group:10, price:'$2,890'},
+ {name:'High Andes Trek', title:'Breathe at <em>4,600 metres.</em>', sub:'Seven days on high Andean trails with local guides, pack support and nights under impossible stars. Illustrative concept itinerary.', days:7, km:88, group:8, price:'$3,150'}
+];
+const DAYS = [
+ {t:'Waterfalls & the black coast', img:'photo-1504829857797-ddff29c27927', alt:'Black sand coast beneath jagged peaks', km:'14 km', climb:'320 m climb', sleep:'Coastal lodge', body:'We start where the land runs out: a black-sand shore, basalt columns and the first of many waterfalls you can walk behind.', pts:['Trailhead briefing and gear fit','Waterfall walk — waterproofs earn their keep','Sunset on the black beach, weather permitting']},
+ {t:'Into the highland interior', img:'photo-1504893524553-b855bce32c67', alt:'River cutting through a green canyon', km:'16 km', climb:'540 m climb', sleep:'Mountain hut', body:'The super-jeep earns its name on river crossings, then we walk a rhyolite canyon painted in impossible colours.', pts:['Three river crossings by super-jeep','Canyon trail with geothermal steam vents','Hut dinner cooked by your guides']},
+ {t:'The tall waterfall day', img:'photo-1433086966358-54859d0ed716', alt:'Tall waterfall dropping through green cliffs', km:'12 km', climb:'410 m climb', sleep:'Mountain hut', body:'A full day around one enormous waterfall — top, base and the spray-soaked path between them.', pts:['Summit viewpoint above the falls','Optional cold plunge for the brave','Route-planning session for day four']},
+ {t:'Green valleys, slow miles', img:'photo-1470071459604-3b5ec3a7fe05', alt:'Sunrise over misty green valleys', km:'11 km', climb:'260 m climb', sleep:'Valley guesthouse', body:'The gentle day. Misty valleys, farm tracks and time to actually look at where you are.', pts:['Sunrise start for the valley light','Farm visit and homemade lunch','Early finish — sauna if the guesthouse gods smile']},
+ {t:'Northern lights finale', img:'photo-1531366936337-7c912a4589a7', alt:'Northern lights over a snowy landscape', km:'9 km', climb:'180 m climb', sleep:'Town hotel', body:'A short final trail, a long farewell dinner, and — if the sky cooperates — the aurora as your send-off.', pts:['Final ridge walk and group photo','Farewell dinner in town','Aurora watch from the hotel terrace']}
+];
+const PACK = ['Broken-in hiking boots','Waterproof shell jacket','Insulated mid-layer','Merino base layers ×2','25L daypack','Headlamp + spare batteries','Reusable 1L bottle','Sun hat & sunscreen'];
+const DEPS = [
+ {date:'Sat 13 Jun 2026', route:'Iceland Highlands', left:3, of:10, price:'$2,450'},
+ {date:'Sat 27 Jun 2026', route:'Alpine Lake Traverse', left:6, of:10, price:'$2,890'},
+ {date:'Sat 11 Jul 2026', route:'High Andes Trek', left:2, of:8, price:'$3,150'},
+ {date:'Sat 25 Jul 2026', route:'Iceland Highlands', left:8, of:10, price:'$2,450'},
+ {date:'Sat 08 Aug 2026', route:'Alpine Lake Traverse', left:5, of:10, price:'$2,890'}
+];
+
+/* ---------- ticker ---------- */
+const tickItems = ['Iceland Highlands','Alpine Lake Traverse','High Andes Trek','10 travellers max','2 guides always','Illustrative concept'];
+$('#ticker').innerHTML = (tickItems.map(t=>t+'<b>✦</b>').join('')).repeat(4);
+
+/* ---------- counters ---------- */
+function countTo(el, target){
+  if(reduced){ el.textContent = target; return; }
+  const t0 = performance.now(), dur = 1100;
+  (function step(t){ const p = Math.min(1,(t-t0)/dur); el.textContent = Math.round(target*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); })(t0);
+  setTimeout(()=>{ el.textContent = target; }, dur+150);
+}
+function runStats(j){ countTo($('#stDays'),j.days); countTo($('#stKm'),j.km); countTo($('#stGroup'),j.group); $('#stPrice').textContent=j.price; }
+
+/* ---------- hero selector ---------- */
+let curJ = 0;
+const heroImgs = $$('#heroImgs img');
+function setJourney(i){
+  curJ = i; const j = JOURNEYS[i];
+  $$('.selector button').forEach((b,k)=>b.setAttribute('aria-pressed', k===i));
+  heroImgs.forEach((im,k)=>{ im.classList.toggle('on', k===i); if(k===i && !reduced){ im.style.animation='none'; void im.offsetWidth; im.style.animation=''; } });
+  const swap = $('#heroSwap'); swap.classList.add('out');
+  setTimeout(()=>{ $('#heroTitle').innerHTML=j.title; $('#heroSub').textContent=j.sub; swap.classList.remove('out'); runStats(j); }, reduced?0:340);
+  $('#fJourney').value = j.name;
+}
+$$('.selector button').forEach(b=>b.addEventListener('click',()=>setJourney(+b.dataset.j)));
+runStats(JOURNEYS[0]);
+
+/* ---------- itinerary cards ---------- */
+$('#days').innerHTML = DAYS.map((d,i)=>`
+ <article class="day${i===0?' open':''}" style="--i:${i}">
+   <div class="dayPhoto"><span class="dayNo">Day ${i+1} of 5</span><img loading="lazy" src="https://images.unsplash.com/${d.img}?w=1200&q=80&auto=format&fit=crop" alt="${d.alt}"></div>
+   <div class="dayBody">
+     <h3>${d.t}</h3><p>${d.body}</p>
+     <div class="route"><span>🥾 ${d.km}</span><span>⛰ ${d.climb}</span><span>🛏 ${d.sleep}</span></div>
+     <div class="dayDetail"><ul>${d.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+     <button class="dayToggle" aria-expanded="${i===0}">${i===0?'Close day plan':'Open day plan'} ${i===0?'↑':'↓'}</button>
+   </div>
+ </article>`).join('');
+$$('.day').forEach(card=>{
+  const btn = card.querySelector('.dayToggle');
+  btn.addEventListener('click',()=>{
+    const open = card.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Close day plan ↑' : 'Open day plan ↓';
+  });
+});
+
+/* ---------- packing ---------- */
+$('#packList').innerHTML = PACK.map((p,i)=>`
+ <label class="packItem"><input type="checkbox" data-i="${i}"><span class="box"></span><span class="lbl">${p}</span></label>`).join('');
+const msgs = ['Nothing packed yet. Start with the boots.','Good start — layers next.','Halfway there. Guides approve.','Nearly trail-ready…','That\'s everything.'];
+function updatePack(){
+  const boxes = $$('#packList input'), done = boxes.filter(b=>b.checked).length, pct = Math.round(done/boxes.length*100);
+  boxes.forEach(b=>{ b.closest('.packItem').classList.toggle('done', b.checked); b.closest('.packItem').querySelector('.box').textContent = b.checked?'✓':''; });
+  $('#packPct').textContent = pct+'%';
+  $('#packBarFill').style.width = pct+'%';
+  $('#ringFg').style.strokeDashoffset = (282.7*(1-pct/100)).toFixed(1);
+  $('#packMsg').textContent = done===0?msgs[0]:done===boxes.length?msgs[4]:done>=6?msgs[3]:done>=4?msgs[2]:msgs[1];
+  $('#readyBox').classList.toggle('show', done===boxes.length);
+}
+$$('#packList input').forEach(b=>b.addEventListener('change',updatePack));
+
+/* ---------- departures ---------- */
+$('#depTable').innerHTML = DEPS.map((d,i)=>`
+ <button class="depRow${i===0?' sel':''}" data-i="${i}" aria-pressed="${i===0}">
+   <span><h3>${d.date}</h3><small>${d.route}</small></span>
+   <span><small>${d.of} seats total</small></span>
+   <span class="seatsWrap"><span class="seats">${d.left} of ${d.of} seats left${d.left<=3?' — nearly full':''}</span>
+   <span class="seatBar" style="display:block"><i data-w="${Math.round((d.of-d.left)/d.of*100)}"></i></span></span>
+   <span class="price">${d.price}<small>illustrative</small></span>
+ </button>`).join('');
+$('#fDate').innerHTML = DEPS.map(d=>`<option>${d.date} — ${d.route}</option>`).join('');
+function selectDep(i){
+  $$('.depRow').forEach((r,k)=>{ r.classList.toggle('sel',k===i); r.setAttribute('aria-pressed',k===i); });
+  $('#fDate').selectedIndex = i;
+  const j = JOURNEYS.findIndex(x=>x.name===DEPS[i].route);
+  if(j>=0 && j!==curJ) setJourney(j);
+}
+$$('.depRow').forEach(r=>r.addEventListener('click',()=>selectDep(+r.dataset.i)));
+
+/* ---------- form ---------- */
+$('#enquiryForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name = $('#fName').value.trim(), email = $('#fEmail').value.trim();
+  if(name.length<2){ $('#formErr').textContent='Please tell us your name.'; $('#fName').focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('#formErr').textContent='That email looks incomplete — mind checking it?'; $('#fEmail').focus(); return; }
+  $('#formErr').textContent='';
+  $('#enquiryForm').style.display='none';
+  $('#successMsg').textContent = `Thanks, ${name.split(' ')[0]} — your enquiry for ${$('#fJourney').value} (${$('#fDate').value}) is in. In a live version, the route pack would land at ${email} within one working day.`;
+  $('#successBox').classList.add('show');
+});
+
+/* ---------- reveal + seat bars ---------- */
+const io = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  en.target.classList.add('in');
+  en.target.querySelectorAll('.seatBar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  io.unobserve(en.target);
+}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- scroll: nav, progress, parallax, card stacking ---------- */
+const nav=$('#nav'), prog=$('#progress'), heroImgsWrap=$('#heroImgs'), packImg=$('#packImg'), finaleImg=$('#finaleImg'), cards=$$('.day');
+let ticking=false;
+function onScroll(){
+  const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('solid', y>innerHeight*.72);
+  prog.style.width=(h>0?y/h*100:0)+'%';
+  if(!reduced){
+    if(y<innerHeight) heroImgsWrap.style.transform=`translateY(${y*.22}px)`;
+    [packImg,finaleImg].forEach(im=>{ const r=im.parentElement.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) im.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.06}px)`; });
+    cards.forEach((c,i)=>{
+      const next=cards[i+1]; if(!next){c.style.transform='';return;}
+      const nr=next.getBoundingClientRect(), cr=c.getBoundingClientRect();
+      const p=Math.min(1,Math.max(0,(cr.bottom-nr.top)/cr.height));
+      c.style.transform=`scale(${1-p*.055}) rotate(${-p*1.1}deg)`;
+      c.style.filter=`brightness(${1-p*.16})`;
+    });
+  }
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} },{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+</script>
+</body>
+</html>
