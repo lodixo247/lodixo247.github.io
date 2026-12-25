@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wagging Hours — Dog Daycare, Seen Before You Book</title>
+<meta name="description" content="Profile your dog, get matched to a playgroup, scrub through their whole daycare day, and see the report card before you book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2a4a; --navy2:#123a63; --sky:#bfe7ff; --sky2:#7ed0ff; --sky3:#e8f6ff;
+  --yellow:#ffc93c; --yellow2:#ffe08a; --white:#fff; --ink:#0b2a4a;
+  --radius:26px; --shadow:0 18px 40px rgba(11,42,74,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--sky3);overflow-x:hidden;line-height:1.55}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque",sans-serif;line-height:.98;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+section{padding:clamp(64px,9vw,110px) 0;position:relative}
+h2{font-size:clamp(2.4rem,6.5vw,4.6rem);font-weight:800;max-width:12ch}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);font-weight:600;max-width:52ch;margin-top:16px}
+.hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 .08em}
+
+/* ---------- status bar ---------- */
+.statusbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
+.statusbar .wrap{display:flex;align-items:center;gap:18px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.3rem;color:#fff;text-decoration:none}
+.logo .badge{width:40px;height:40px;background:var(--yellow);border-radius:13px;display:grid;place-items:center;position:relative;overflow:visible}
+.logo .badge svg{width:24px;height:24px;fill:var(--navy)}
+.tail{position:absolute;right:-9px;top:2px;width:16px;height:7px;background:var(--yellow);border-radius:99px;transform-origin:left center;animation:wag .45s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-32deg)}to{transform:rotate(28deg)}}
+.status-pills{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:99px;font-weight:800;font-size:.86rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#4ade80;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+#clock{font-variant-numeric:tabular-nums;color:var(--yellow2)}
+.statusbar nav{display:flex;gap:20px}
+.statusbar nav a{color:#dbeeff;text-decoration:none;font-weight:800;font-size:.92rem}
+.statusbar nav a:hover{color:var(--yellow)}
+@media(max-width:860px){.statusbar nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky3) 100%);padding:clamp(40px,6vw,72px) 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(3rem,8.5vw,6.2rem);font-weight:800}
+.hero .lede{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.cta-row{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:99px;padding:16px 30px;font-weight:800;font-size:1.02rem;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.97)}
+.btn-yellow{background:var(--yellow);color:var(--navy);box-shadow:0 10px 0 #d9a51f}
+.btn-yellow:hover{box-shadow:0 13px 0 #d9a51f}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 10px 0 #051a30}
+.hero-photo{position:relative}
+.hero-photo>img{width:100%;height:clamp(340px,46vw,540px);object-fit:cover;border-radius:34px;box-shadow:var(--shadow)}
+.today-board{position:absolute;left:-26px;bottom:26px;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;width:min(300px,82%)}
+.today-board h3{font-size:1rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.today-board h3 span{color:#0a7a42;font-size:.78rem;font-family:"Nunito Sans";font-weight:800}
+.board-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:2px dashed #dceefb;font-weight:700;font-size:.9rem}
+.board-row b{color:var(--navy2)}
+.board-row .st{color:#0a7a42;font-weight:800;white-space:nowrap}
+.board-row.live{background:var(--yellow2);border-radius:10px;padding-left:8px;padding-right:8px;transition:background .4s}
+.paw-trail{position:absolute;inset:0;pointer-events:none;z-index:1}
+.paw-trail svg{position:absolute;width:34px;height:34px;fill:rgba(11,42,74,.16);opacity:0;animation:pawstep 7s linear infinite}
+@keyframes pawstep{0%{opacity:0;transform:translateY(14px) rotate(var(--r))}12%{opacity:1}55%{opacity:1}75%,100%{opacity:0;transform:translateY(0) rotate(var(--r))}}
+.ticker{background:var(--navy);color:#fff;overflow:hidden;margin-top:clamp(40px,6vw,64px);padding:13px 0;transform:rotate(-.6deg) scale(1.02)}
+.ticker-track{display:flex;gap:44px;width:max-content;animation:tick 26s linear infinite;font-family:"Bricolage Grotesque";font-weight:600;font-size:1.05rem;white-space:nowrap}
+.ticker-track span b{color:var(--yellow)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- profile / matcher ---------- */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);margin-top:44px;align-items:start}
+.picker{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,3.5vw,36px)}
+.picker h3{font-size:1.25rem;margin:22px 0 12px}
+.picker h3:first-child{margin-top:0}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{border:3px solid var(--sky);background:var(--sky3);color:var(--navy);font-weight:800;border-radius:99px;padding:11px 20px;transition:all .18s}
+.seg button:hover{border-color:var(--sky2);transform:translateY(-2px)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);transform:scale(1.05)}
+.match-card{background:var(--navy);color:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.match-card .photo{position:relative;height:300px;overflow:hidden}
+.match-card .photo img{width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .8s}
+.match-card .photo img.swap{opacity:0;transform:scale(1.08)}
+.match-tag{position:absolute;top:16px;left:16px;background:var(--yellow);color:var(--navy);font-weight:800;padding:7px 16px;border-radius:99px;font-size:.85rem}
+.match-body{padding:clamp(22px,3.5vw,34px)}
+.match-body h3{font-size:clamp(1.8rem,4vw,2.5rem)}
+.match-body p{color:#cfe8ff;font-weight:600;margin-top:8px}
+.meter{margin-top:22px}
+.meter-top{display:flex;justify-content:space-between;font-weight:800}
+.meter-top b{color:var(--yellow);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.meter-bar{height:16px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden;margin-top:8px}
+.meter-fill{height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#ffd35c 14px 28px);border-radius:99px;transition:width .9s cubic-bezier(.22,1.4,.36,1)}
+.traits{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.traits span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:99px;font-weight:700;font-size:.86rem}
+
+/* ---------- timeline ---------- */
+.day{background:linear-gradient(180deg,var(--sky3),var(--sky));overflow:hidden}
+.sun-track{position:relative;height:74px;margin-top:34px}
+.sun-arc{position:absolute;inset:18px 0 auto;border-top:3px dashed rgba(11,42,74,.35);border-radius:50%;height:120px}
+#sun{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a3,var(--yellow));box-shadow:0 0 34px rgba(255,201,60,.85);transform:translate(-50%,-50%);transition:left .15s linear,top .15s linear;z-index:2}
+.day-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:center}
+.day-photo{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);height:clamp(300px,40vw,460px)}
+.day-photo img{width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform 1.2s}
+.day-photo img.swap{opacity:0;transform:scale(1.07)}
+.day-clock{position:absolute;top:18px;left:18px;background:var(--navy);color:#fff;border-radius:16px;padding:10px 18px;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.day-clock small{display:block;font-family:"Nunito Sans";font-size:.72rem;color:var(--yellow2);letter-spacing:.12em}
+.day-info h3{font-size:clamp(2rem,4.5vw,3.2rem)}
+.day-info p{font-weight:600;font-size:1.08rem;margin-top:12px;max-width:44ch}
+.energy{margin-top:24px;max-width:420px}
+.energy .meter-top{color:var(--navy)}
+.energy .meter-top b{color:var(--navy)}
+.energy .meter-bar{background:rgba(11,42,74,.14)}
+.scrub{margin-top:38px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,32px)}
+.scrub-row{display:flex;align-items:center;gap:18px}
+#playDay{flex:none;width:58px;height:58px;border-radius:50%;border:none;background:var(--yellow);color:var(--navy);font-size:1.25rem;box-shadow:0 6px 0 #d9a51f;transition:transform .15s}
+#playDay:hover{transform:scale(1.08)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--yellow) var(--fill,30%),#dceefb var(--fill,30%));outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:var(--navy);border:5px solid #fff;box-shadow:0 6px 16px rgba(11,42,74,.4);cursor:grab}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--navy);border:5px solid #fff;box-shadow:0 6px 16px rgba(11,42,74,.4);cursor:grab}
+.hour-marks{display:flex;justify-content:space-between;font-weight:800;font-size:.82rem;color:var(--navy2);margin-top:12px;padding:0 2px}
+
+/* ---------- add-ons ---------- */
+.addon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.addon{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:4px solid transparent;transition:border-color .2s,transform .2s;position:relative}
+.addon:hover{transform:translateY(-5px)}
+.addon.on{border-color:var(--yellow)}
+.addon .ph{height:210px;overflow:hidden;position:relative}
+.addon .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.addon:hover .ph img{transform:scale(1.07)}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(191,231,255,.35));border:1.5px solid rgba(255,255,255,.8);animation:rise 3.4s ease-in infinite;pointer-events:none}
+@keyframes rise{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+.addon .bd{padding:22px}
+.addon h3{font-size:1.5rem;display:flex;justify-content:space-between;align-items:baseline}
+.addon h3 b{color:#0a7a42;font-size:1.15rem}
+.addon p{font-weight:600;margin:8px 0 18px}
+.toggle{width:100%;border:none;border-radius:99px;padding:13px;font-weight:800;background:var(--sky3);color:var(--navy);border:3px solid var(--sky);transition:all .18s}
+.addon.on .toggle{background:var(--yellow);border-color:var(--yellow)}
+.price-bar{margin-top:26px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:clamp(22px,3vw,32px);display:flex;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.price-bar .lines{font-weight:700;color:#cfe8ff}
+.price-bar .lines div{display:flex;gap:14px;justify-content:space-between;min-width:min(340px,78vw);padding:3px 0}
+.price-total{margin-left:auto;text-align:right}
+.price-total small{display:block;color:var(--yellow2);font-weight:800;letter-spacing:.1em}
+.price-total b{font-family:"Bricolage Grotesque";font-size:clamp(2.4rem,5vw,3.4rem);color:var(--yellow);font-variant-numeric:tabular-nums;display:inline-block}
+.price-total b.pop{animation:pop .4s cubic-bezier(.22,1.6,.36,1)}
+@keyframes pop{40%{transform:scale(1.22) rotate(-2deg)}}
+
+/* ---------- report card ---------- */
+.report{background:var(--navy);color:#fff;overflow:hidden}
+.report h2{color:#fff}
+.report .lede{color:#cfe8ff}
+.report-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,52px);margin-top:44px;align-items:start}
+.report-form label{font-weight:800;display:block;margin-bottom:10px}
+.report-form input[type=text]{width:100%;padding:16px 20px;border-radius:16px;border:3px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700;font-size:1.1rem}
+.report-form input::placeholder{color:#9fc6e8}
+.report-form .btn{margin-top:20px;width:100%;justify-content:center}
+.report-form p{color:#cfe8ff;font-weight:600;margin-top:16px}
+.card{background:#fffdf4;color:var(--navy);border-radius:8px;padding:clamp(24px,3.5vw,38px);box-shadow:var(--shadow);position:relative;transform:rotate(-1.2deg);padding-bottom:96px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(126,208,255,.35) 33px 34px)}
+.card-head{display:flex;gap:18px;align-items:center;border-bottom:3px solid var(--navy);padding-bottom:16px}
+.card-head img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--yellow)}
+.card-head h3{font-size:1.9rem}
+.card-head p{font-weight:800;color:var(--navy2)}
+.stars{font-size:2.1rem;letter-spacing:.12em;margin:18px 0 6px;color:#d7e6f2}
+.stars .lit{color:var(--yellow);text-shadow:0 2px 0 #d9a51f;display:inline-block}
+.stars .lit.burst{animation:starburst .55s cubic-bezier(.22,1.8,.36,1) both}
+@keyframes starburst{0%{transform:scale(0) rotate(-50deg)}100%{transform:scale(1) rotate(0)}}
+.card ul{list-style:none;margin-top:10px}
+.card li{font-weight:700;padding:7px 0;border-bottom:2px dashed #dceefb;display:flex;gap:10px}
+.card li::before{content:"✓";color:#0a7a42;font-weight:800}
+.stamp{position:absolute;right:22px;bottom:26px;border:5px solid #0a7a42;color:#0a7a42;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.5rem;padding:8px 18px;border-radius:12px;transform:rotate(-11deg) scale(2.6);opacity:0;letter-spacing:.04em;background:rgba(255,255,255,.55)}
+.stamp.slam{animation:slam .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam{60%{opacity:1;transform:rotate(-11deg) scale(.92)}100%{opacity:1;transform:rotate(-11deg) scale(1)}}
+
+/* ---------- booking ---------- */
+.book-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,52px);margin-top:44px;align-items:start}
+.book-panel{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(24px,3.5vw,38px)}
+.book-panel h3{font-size:1.3rem;margin:26px 0 14px}
+.book-panel h3:first-child{margin-top:0}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.days button,.slots button{border:3px solid var(--sky);background:var(--sky3);color:var(--navy);border-radius:18px;padding:13px 6px;font-weight:800;transition:all .18s}
+.days button small{display:block;font-size:.78rem;color:var(--navy2)}
+.days button:hover,.slots button:hover{transform:translateY(-3px);border-color:var(--sky2)}
+.days button[aria-pressed="true"],.slots button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.days button[aria-pressed="true"] small{color:var(--yellow2)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slots button{padding:12px 22px;border-radius:99px}
+.book-panel .btn{width:100%;justify-content:center;margin-top:30px}
+.book-photo{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.book-photo img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.book-photo figcaption{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(11,42,74,.88);color:#fff;border-radius:18px;padding:16px 20px;font-weight:700}
+.confirm{display:none;margin-top:26px;background:#e9fbeF;border:3px solid #4ade80;border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.confirm.show{display:block;animation:pop .5s cubic-bezier(.22,1.5,.36,1)}
+.confirm h3{margin:0 0 8px;color:#0a7a42;font-size:1.5rem}
+.confirm p{font-weight:700}
+.burst-paw{position:absolute;width:26px;height:26px;fill:var(--yellow);pointer-events:none;animation:burst 1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--tx),var(--ty)) rotate(var(--rr));opacity:0}}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy);color:#cfe8ff;padding:56px 0 40px}
+footer .wrap{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+footer h3{color:#fff;font-size:1.8rem}
+footer p{font-weight:600;max-width:40ch;margin-top:8px}
+footer a{color:var(--yellow);font-weight:800;text-decoration:none}
+.foot-note{width:100%;border-top:1px solid rgba(255,255,255,.18);padding-top:20px;margin-top:10px;font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.reveal{transition:opacity .7s,transform .7s}
+.js .reveal{opacity:0;transform:translateY(34px)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-grid,.profile-grid,.day-grid,.report-grid,.book-grid{grid-template-columns:1fr}
+  .addon-grid{grid-template-columns:1fr}
+  .today-board{left:14px}
+  .days{grid-template-columns:repeat(5,1fr);gap:7px}
+  .days button{font-size:.85rem;padding:10px 2px}
+  .price-total{margin-left:0;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="66" rx="24" ry="19"/>
+    <ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/>
+    <ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/>
+    <ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/>
+    <ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/>
+  </symbol>
+</svg>
+
+<header class="statusbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Wagging Hours home">
+      <span class="badge"><svg><use href="#paw"/></svg><span class="tail" aria-hidden="true"></span></span>
+      Wagging Hours
+    </a>
+    <nav aria-label="Sections">
+      <a href="#match">Playgroup match</a><a href="#day">Their day</a><a href="#addons">Add-ons</a><a href="#book">Book</a>
+    </nav>
+    <div class="status-pills">
+      <span class="pill"><span class="dot"></span> Playgroups open</span>
+      <span class="pill" id="clock" aria-label="Current time">--:--</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="paw-trail" id="pawTrail" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Their whole day. <span class="hl">Before</span> you book it.</h1>
+      <p class="lede">Most daycares ask you to trust a tour. We show you the actual day first — profile your dog, meet their playgroup, scrub hour by hour, read the report card. Then decide.</p>
+      <div class="cta-row">
+        <a class="btn btn-yellow" href="#match">Match my dog →</a>
+        <a class="btn btn-navy" href="#day">Scrub the day</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1400&q=80&auto=format&fit=crop" alt="Two happy dogs running side by side at full speed" fetchpriority="high">
+      <div class="today-board" aria-label="Today at Wagging Hours">
+        <h3>Today's board <span>● LIVE</span></h3>
+        <div class="board-row"><span>Zoomies yard</span><span class="st" data-board>playing now</span></div>
+        <div class="board-row"><span>Splash pool</span><span class="st" data-board>open</span></div>
+        <div class="board-row"><span>Nap loft</span><span class="st" data-board>quiet time</span></div>
+        <div class="board-row"><span>Bath studio</span><span class="st" data-board>2 spots left</span></div>
+      </div>
+    </figure>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+</div>
+
+<!-- PROFILE / MATCH -->
+<section id="match">
+  <div class="wrap">
+    <h2 class="reveal">Who's coming to play?</h2>
+    <p class="lede reveal">Three answers. We match size, energy and social style to the playgroup where your dog actually fits — not just the one with space.</p>
+    <div class="profile-grid">
+      <div class="picker reveal">
+        <h3>How big?</h3>
+        <div class="seg" data-group="size">
+          <button aria-pressed="false" data-val="small">Small · under 25 lb</button>
+          <button aria-pressed="true" data-val="medium">Medium · 25–55 lb</button>
+          <button aria-pressed="false" data-val="large">Large · 55 lb+</button>
+        </div>
+        <h3>Energy level?</h3>
+        <div class="seg" data-group="energy">
+          <button aria-pressed="false" data-val="calm">Couch philosopher</button>
+          <button aria-pressed="true" data-val="steady">Steady player</button>
+          <button aria-pressed="false" data-val="zoom">Certified zoomies</button>
+        </div>
+        <h3>With other dogs?</h3>
+        <div class="seg" data-group="social">
+          <button aria-pressed="false" data-val="shy">Shy at first</button>
+          <button aria-pressed="true" data-val="friendly">Friendly</button>
+          <button aria-pressed="false" data-val="party">Life of the party</button>
+        </div>
+      </div>
+      <article class="match-card reveal" aria-live="polite">
+        <div class="photo">
+          <img id="matchImg" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1200&q=80&auto=format&fit=crop" alt="A smiling border collie in the play yard">
+          <span class="match-tag">YOUR MATCH</span>
+        </div>
+        <div class="match-body">
+          <h3 id="matchName">The Steady Pack</h3>
+          <p id="matchDesc">Balanced play, real breaks, friends their own size. The group most dogs write home about.</p>
+          <div class="meter">
+            <div class="meter-top"><span>Match strength</span><b id="matchPct">0%</b></div>
+            <div class="meter-bar"><div class="meter-fill" id="matchFill"></div></div>
+          </div>
+          <div class="traits" id="matchTraits"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DAY TIMELINE -->
+<section class="day" id="day">
+  <div class="wrap">
+    <h2 class="reveal">Scrub through their day.</h2>
+    <p class="lede reveal">Drag from drop-off to pick-up. This is the real rhythm — play, learn, nap, splash, home tired and happy.</p>
+    <div class="sun-track" aria-hidden="true"><div class="sun-arc"></div><div id="sun"></div></div>
+    <div class="day-grid">
+      <figure class="day-photo reveal">
+        <img id="dayImg" src="https://images.unsplash.com/photo-1534361960057-19889db9621e?w=1400&q=80&auto=format&fit=crop" alt="A small white dog running joyfully across the grass">
+        <div class="day-clock"><small id="dayPhase">MORNING PLAY</small><span id="dayTime">9:00 AM</span></div>
+      </figure>
+      <div class="day-info reveal">
+        <h3 id="dayTitle">First zoomies</h3>
+        <p id="dayDesc">The yard opens and the pack burns off the morning. Handlers read the group and split play before anyone gets overwhelmed.</p>
+        <div class="energy">
+          <div class="meter-top"><span>Energy in the yard</span><b id="energyPct">92%</b></div>
+          <div class="meter-bar"><div class="meter-fill" id="energyFill" style="width:92%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scrub reveal">
+      <div class="scrub-row">
+        <button id="playDay" aria-label="Play the whole day automatically">▶</button>
+        <input type="range" id="dayRange" min="7" max="18" step="0.25" value="9" aria-label="Time of day, 7 AM to 6 PM">
+      </div>
+      <div class="hour-marks"><span>7 AM drop-off</span><span>10 AM</span><span>1 PM nap</span><span>4 PM</span><span>6 PM pick-up</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section id="addons">
+  <div class="wrap">
+    <h2 class="reveal">Make the day <span class="hl">theirs</span>.</h2>
+    <p class="lede reveal">Tap to add. The price updates as you build — no surprise line items at pick-up.</p>
+    <div class="addon-grid">
+      <article class="addon reveal" data-addon="Bath &amp; blow-dry" data-price="18">
+        <div class="ph" id="bathPh"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=1000&q=80&auto=format&fit=crop" alt="A golden retriever enjoying a bath"></div>
+        <div class="bd"><h3>Bath &amp; blow-dry <b>+$18</b></h3>
+        <p>Home smelling like a spa day, not a dog park. Gentle shampoo, warm dry, bandana included.</p>
+        <button class="toggle" aria-pressed="false">Add bath</button></div>
+      </article>
+      <article class="addon reveal" data-addon="Training tune-up" data-price="24">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=1000&q=80&auto=format&fit=crop" alt="A golden puppy carrying a stick, focused and proud"></div>
+        <div class="bd"><h3>Training tune-up <b>+$24</b></h3>
+        <p>Twenty focused minutes on recall, leash manners or settling — with notes on what to practice at home.</p>
+        <button class="toggle" aria-pressed="false">Add training</button></div>
+      </article>
+      <article class="addon reveal" data-addon="Photo updates" data-price="9">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=1000&q=80&auto=format&fit=crop" alt="A french bulldog puppy in a yellow shirt posing for the camera"></div>
+        <div class="bd"><h3>Photo updates <b>+$9</b></h3>
+        <p>Three real photos of your dog's actual day, texted to you before pick-up. Frame-worthy, occasionally.</p>
+        <button class="toggle" aria-pressed="false">Add photos</button></div>
+      </article>
+    </div>
+    <div class="price-bar reveal" aria-live="polite">
+      <div class="lines" id="priceLines"></div>
+      <div class="price-total"><small>ONE FULL DAY</small><b id="priceTotal">$38</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT CARD -->
+<section class="report" id="report">
+  <div class="wrap">
+    <h2 class="reveal">The report card you'd actually get.</h2>
+    <p class="lede reveal">Every visit ends with one of these — built from your dog's profile and the day you just designed. Try it.</p>
+    <div class="report-grid">
+      <div class="report-form reveal">
+        <label for="dogName">Your dog's name</label>
+        <input type="text" id="dogName" placeholder="e.g. Biscuit" maxlength="24" autocomplete="off">
+        <button class="btn btn-yellow" id="genReport">Generate report card</button>
+        <p>Stars, notes and the stamp are earned from the playgroup match and add-ons you picked above. Change them and regenerate.</p>
+      </div>
+      <article class="card reveal" id="reportCard" aria-live="polite">
+        <div class="card-head">
+          <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=500&q=80&auto=format&fit=crop" alt="A beagle smiling at the camera">
+          <div><h3 id="cardName">Your dog</h3><p id="cardGroup">The Steady Pack · full day</p></div>
+        </div>
+        <div class="stars" id="cardStars" aria-label="Star rating">☆☆☆☆☆</div>
+        <ul id="cardNotes">
+          <li>Generate the card to see today's notes.</li>
+        </ul>
+        <div class="stamp" id="cardStamp">GOOD DOG</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="wrap">
+    <h2 class="reveal">Book the day you just saw.</h2>
+    <p class="lede reveal">Pick a day and a drop-off time. Your playgroup and add-ons come with you.</p>
+    <div class="book-grid">
+      <div class="book-panel reveal">
+        <h3>Which day?</h3>
+        <div class="days" id="dayPicker"></div>
+        <h3>Drop-off time</h3>
+        <div class="slots" id="slotPicker">
+          <button aria-pressed="true" data-slot="7:00 AM">7:00 AM</button>
+          <button aria-pressed="false" data-slot="8:00 AM">8:00 AM</button>
+          <button aria-pressed="false" data-slot="9:00 AM">9:00 AM</button>
+        </div>
+        <button class="btn btn-yellow" id="confirmBtn">Confirm this day</button>
+        <div class="confirm" id="confirmBox" aria-live="polite">
+          <h3>You're on the board! 🐾</h3>
+          <p id="confirmText"></p>
+        </div>
+      </div>
+      <figure class="book-photo reveal">
+        <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?w=1200&q=80&auto=format&fit=crop" alt="A golden retriever smiling, ready for the day">
+        <figcaption>First visit includes a free temperament meet — so day one already feels familiar.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Wagging Hours</h3>
+      <p>Dog daycare that shows you the day before you book it. Open weekdays, 7 AM – 6 PM.</p>
+    </div>
+    <div>
+      <p><a href="#match">Playgroup match</a><br><a href="#day">Scrub the day</a><br><a href="#book">Book a day</a></p>
+    </div>
+    <div class="foot-note">
+      <span>Concept website by Lodixo — a design concept, not a live business.</span>
+      <span>Photos: Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* live clock */
+function tickClock(){const d=new Date();let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),s=String(d.getSeconds()).padStart(2,'0');
+  const ap=h>=12?'PM':'AM';h=h%12||12;$('#clock').textContent=`${h}:${m}:${s} ${ap}`;}
+tickClock();setInterval(tickClock,1000);
+
+/* paw trail across hero */
+(()=>{const t=$('#pawTrail');for(let i=0;i<9;i++){const u=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  u.innerHTML='<use href="#paw"/>';u.style.left=(4+i*10.5)+'%';u.style.top=(62+Math.sin(i*1.4)*16)+'%';
+  u.style.setProperty('--r',(i%2?24:-24)+'deg');u.style.animationDelay=(i*.55)+'s';t.appendChild(u);}})();
+
+/* ticker */
+(()=>{const items=['<b>7 AM</b> doors open','<b>Zoomies</b> yard live','<b>Splash pool</b> open','<b>Nap loft</b> quiet time','<b>Bath studio</b> booking','<b>6 PM</b> happy pick-ups'];
+  const html=items.map(i=>`<span>${i}</span>`).join('<span>🐾</span>');
+  $('#ticker').innerHTML=html+'<span>🐾</span>'+html+'<span>🐾</span>';})();
+
+/* today board highlight cycling */
+(()=>{const rows=$$('.board-row');let i=0;const cycle=()=>{rows.forEach((r,j)=>r.classList.toggle('live',j===i));i=(i+1)%rows.length;};
+  cycle();if(!reduced)setInterval(cycle,2200);})();
+
+/* reveal on scroll */
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  $$('.reveal').forEach(el=>io.observe(el));})();
+
+/* ---------- playgroup matcher ---------- */
+const profile={size:'medium',energy:'steady',social:'friendly'};
+const GROUPS={
+  gentle:{name:'The Gentle Bunch',img:'photo-1517849845537-4d257902454a',alt:'A pug in a cosy sweater, calm and content',
+    desc:'Small group, soft play, sunny nap spots. Built for dogs who like friends at a slower speed.',
+    traits:['Max 8 dogs','Soft-play yard','Extra nap spots']},
+  steady:{name:'The Steady Pack',img:'photo-1587300003388-59208cc962cb',alt:'A smiling border collie in the play yard',
+    desc:'Balanced play, real breaks, friends their own size. The group most dogs write home about.',
+    traits:['Size-matched','Play + rest rhythm','Handler-led games']},
+  zoom:{name:'The Zoomies Crew',img:'photo-1534361960057-19889db9621e',alt:'A small white dog sprinting across the grass',
+    desc:'Big yard, chase games, splash breaks. For dogs whose off switch is purely decorative.',
+    traits:['Largest yard','Chase games','Splash breaks']},
+  splash:{name:'The Splash Squad',img:'photo-1530281700549-e82e7bf110d6',alt:'A dog bounding through shallow water, ears flying',
+    desc:'Water-first play for big, bold swimmers — pool time, dock jumps and very proud shaking.',
+    traits:['Pool access','Dock jumps','Towel service']}
+};
+let currentGroup='steady', matchScore=94;
+function computeMatch(){
+  const {size,energy,social}=profile;let g='steady',score=88;
+  if(energy==='zoom'&&size==='large'){g='splash';score=96;}
+  else if(energy==='zoom'){g='zoom';score=95;}
+  else if(energy==='calm'||social==='shy'||size==='small'&&energy!=='zoom'){g='gentle';score=social==='shy'?93:91;}
+  else{g='steady';score=social==='party'?90:94;}
+  if(social==='party'&&energy!=='calm')score+=2;
+  currentGroup=g;matchScore=Math.min(score,98);
+  const G=GROUPS[g],img=$('#matchImg');
+  const next=`https://images.unsplash.com/${G.img}?w=1200&q=80&auto=format&fit=crop`;
+  if(!img.src.includes(G.img)){img.classList.add('swap');
+    const pre=new Image();pre.onload=()=>{img.src=next;img.alt=G.alt;img.classList.remove('swap');};
+    pre.onerror=()=>img.classList.remove('swap');pre.src=next;}
+  $('#matchName').textContent=G.name;$('#matchDesc').textContent=G.desc;
+  $('#matchTraits').innerHTML=G.traits.map(t=>`<span>${t}</span>`).join('');
+  const fill=$('#matchFill'),pct=$('#matchPct');fill.style.width='0%';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.width=matchScore+'%';}));
+  const t0=performance.now();
+  (function count(t){const p=Math.min((t-t0)/900,1);pct.textContent=Math.round(matchScore*(1-Math.pow(1-p,3)))+'%';
+    if(p<1)requestAnimationFrame(count);})(t0);
+  $('#cardGroup').textContent=`${G.name} · full day`;
+}
+$$('.seg').forEach(seg=>seg.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');profile[seg.dataset.group]=b.dataset.val;computeMatch();
+}));
+computeMatch();
+
+/* ---------- day timeline ---------- */
+const DAY=[
+ {from:7, phase:'DROP-OFF',title:'Hello, hello, hello',energy:64,img:'photo-1601758124510-52d02ddb7cbd',alt:'A dog greeting its people at the door',
+  desc:'Sniff-checks, tail wags and a quick health once-over. New dogs meet one calm friend first, never the whole pack at once.'},
+ {from:8.5,phase:'MORNING PLAY',title:'First zoomies',energy:92,img:'photo-1534361960057-19889db9621e',alt:'A small white dog running joyfully across the grass',
+  desc:'The yard opens and the pack burns off the morning. Handlers read the group and split play before anyone gets overwhelmed.'},
+ {from:10.5,phase:'LEARN & PLAY',title:'Brain games',energy:70,img:'photo-1552053831-71594a27632d',alt:'A golden puppy carrying a stick, focused and proud',
+  desc:'Puzzle feeders, recall games and gentle training woven into play — tired brains make for calmer afternoons.'},
+ {from:12.5,phase:'NAP TIME',title:'The great recharge',energy:18,img:'photo-1544568100-847a948585b9',alt:'A brown dog resting calmly in soft light',
+  desc:'Lights low, beds out, classical music on. Every dog rests — it is how the afternoon stays friendly.'},
+ {from:14,phase:'SPLASH & PLAY',title:'Pool o’clock',energy:85,img:'photo-1530281700549-e82e7bf110d6',alt:'A dog bounding through shallow water',
+  desc:'Second wind, second yard. Splash pool, chase games and shade breaks on rotation.'},
+ {from:16,phase:'WIND-DOWN',title:'Baths & best behavior',energy:42,img:'photo-1516734212186-a967f81ad0d7',alt:'A golden retriever enjoying a bath',
+  desc:'Baths for the muddy, brushing for everyone, and calm one-on-one time before pick-up.'},
+ {from:17.5,phase:'PICK-UP',title:'Home, happy, asleep by dinner',energy:30,img:'photo-1477884213360-7e9d7dcc1e48',alt:'A happy black-and-white dog grinning at the camera',
+  desc:'Report card in hand, a tired dog in the car, and a quiet evening for you. That is the whole point.'}
+];
+const range=$('#dayRange');let dayIdx=-1;
+function fmtTime(v){let h=Math.floor(v),m=Math.round((v-h)*60);if(m===60){h++;m=0;}
+  const ap=h>=12?'PM':'AM';const hh=h%12||12;return `${hh}:${String(m).padStart(2,'0')} ${ap}`;}
+function setDay(v){
+  range.style.setProperty('--fill',((v-7)/11*100)+'%');
+  $('#dayTime').textContent=fmtTime(v);
+  const p=(v-7)/11,sun=$('#sun');
+  sun.style.left=(4+p*92)+'%';sun.style.top=(58-Math.sin(p*Math.PI)*44)+'px';
+  let idx=0;DAY.forEach((d,i)=>{if(v>=d.from)idx=i;});
+  if(idx===dayIdx)return;dayIdx=idx;const d=DAY[idx];
+  $('#dayPhase').textContent=d.phase;$('#dayTitle').textContent=d.title;$('#dayDesc').textContent=d.desc;
+  $('#energyPct').textContent=d.energy+'%';$('#energyFill').style.width=d.energy+'%';
+  const img=$('#dayImg'),next=`https://images.unsplash.com/${d.img}?w=1400&q=80&auto=format&fit=crop`;
+  if(!img.src.includes(d.img)){img.classList.add('swap');
+    const pre=new Image();pre.onload=()=>{img.src=next;img.alt=d.alt;img.classList.remove('swap');};
+    pre.onerror=()=>img.classList.remove('swap');pre.src=next;}
+}
+range.addEventListener('input',()=>setDay(parseFloat(range.value)));
+setDay(9);
+let playing=false,playTimer=null;
+$('#playDay').addEventListener('click',function(){
+  if(playing){clearInterval(playTimer);playing=false;this.textContent='▶';this.setAttribute('aria-label','Play the whole day automatically');return;}
+  playing=true;this.textContent='❚❚';this.setAttribute('aria-label','Pause the day playback');
+  if(parseFloat(range.value)>=17.9)range.value=7;
+  playTimer=setInterval(()=>{let v=parseFloat(range.value)+0.12;
+    if(v>=18){v=18;clearInterval(playTimer);playing=false;$('#playDay').textContent='▶';}
+    range.value=v;setDay(v);},90);
+});
+
+/* ---------- add-ons + price ---------- */
+const BASE=38;let total=BASE;
+function renderPrice(pop){
+  const lines=[`<div><span>Full day · ${GROUPS[currentGroup].name}</span><b>$${BASE}</b></div>`];
+  total=BASE;
+  $$('.addon.on').forEach(a=>{const p=+a.dataset.price;total+=p;
+    lines.push(`<div><span>+ ${a.dataset.addon}</span><b>$${p}</b></div>`);});
+  $('#priceLines').innerHTML=lines.join('');
+  const t=$('#priceTotal');t.textContent='$'+total;
+  if(pop){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');}
+}
+$$('.addon .toggle').forEach(btn=>btn.addEventListener('click',()=>{
+  const card=btn.closest('.addon'),on=card.classList.toggle('on');
+  btn.setAttribute('aria-pressed',on);
+  btn.textContent=(on?'✓ Added — ':'Add ')+card.dataset.addon.split(' ')[0].toLowerCase();
+  renderPrice(true);
+}));
+renderPrice(false);
+/* bath bubbles */
+(()=>{const ph=$('#bathPh');for(let i=0;i<14;i++){const b=document.createElement('span');b.className='bubble';
+  const s=10+Math.random()*26;b.style.width=b.style.height=s+'px';
+  b.style.left=(6+Math.random()*86)+'%';b.style.bottom=(4+Math.random()*22)+'%';
+  b.style.animationDelay=(Math.random()*3.4)+'s';ph.appendChild(b);}})();
+
+/* ---------- report card ---------- */
+$('#genReport').addEventListener('click',()=>{
+  const name=$('#dogName').value.trim()||'Your dog';
+  $('#cardName').textContent=name;
+  $('#cardGroup').textContent=`${GROUPS[currentGroup].name} · full day`;
+  const addons=$$('.addon.on').map(a=>a.dataset.addon);
+  let stars=matchScore>=94?5:4;if(addons.length>=2)stars=5;
+  const starBox=$('#cardStars');starBox.innerHTML='';
+  for(let i=0;i<5;i++){const s=document.createElement('span');
+    s.textContent=i<stars?'★':'☆';if(i<stars){s.className='lit burst';s.style.animationDelay=(i*.14)+'s';}
+    starBox.appendChild(s);}
+  starBox.setAttribute('aria-label',stars+' out of 5 stars');
+  const notes=[
+    `Matched to ${GROUPS[currentGroup].name} at ${matchScore}% — settled in within minutes.`,
+    profile.energy==='zoom'?'Won the morning zoomies. Twice. Apologised to no one.':
+    profile.energy==='calm'?'Supervised the yard from the sunny spot. Excellent management.':
+    'Played hard, rested properly, made at least one new best friend.',
+    profile.social==='shy'?'Started shy, ended up in the middle of the group photo.':
+    profile.social==='party'?'Hosted the afternoon. Attendance was excellent.':
+    'Shared toys, waited turns, charmed the handlers.',
+    addons.length?`Extras enjoyed: ${addons.join(', ').toLowerCase()}.`:'Ate lunch, drank water, napped like a professional.'
+  ];
+  $('#cardNotes').innerHTML=notes.map(n=>`<li>${n}</li>`).join('');
+  const stamp=$('#cardStamp');stamp.classList.remove('slam');void stamp.offsetWidth;
+  setTimeout(()=>stamp.classList.add('slam'),350+stars*140);
+});
+
+/* ---------- booking ---------- */
+let chosenDay='',chosenSlot='7:00 AM';
+(()=>{const picker=$('#dayPicker'),names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let added=0,d=new Date();d.setDate(d.getDate()+1);
+  while(added<5){if(d.getDay()!==0&&d.getDay()!==6){
+      const label=`${names[d.getDay()]} ${months[d.getMonth()]} ${d.getDate()}`;
+      const b=document.createElement('button');b.setAttribute('aria-pressed',added===0?'true':'false');
+      b.innerHTML=`${names[d.getDay()]}<small>${months[d.getMonth()]} ${d.getDate()}</small>`;b.dataset.day=label;
+      if(added===0)chosenDay=label;picker.appendChild(b);added++;}
+    d.setDate(d.getDate()+1);}
+  picker.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    picker.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');chosenDay=b.dataset.day;});
+})();
+$('#slotPicker').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#slotPicker button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');chosenSlot=b.dataset.slot;});
+$('#confirmBtn').addEventListener('click',()=>{
+  renderPrice(false);
+  const name=$('#dogName').value.trim();
+  const addons=$$('.addon.on').map(a=>a.dataset.addon.toLowerCase());
+  $('#confirmText').textContent=
+    `${name?name+' is':'Your dog is'} booked for ${chosenDay}, drop-off ${chosenSlot}, with ${GROUPS[currentGroup].name}`+
+    (addons.length?`, plus ${addons.join(' and ')}`:'')+`. Total for the day: $${total}. See you at the gate!`;
+  const box=$('#confirmBox');box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+  box.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  if(!reduced)for(let i=0;i<12;i++){const u=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    u.setAttribute('class','burst-paw');u.innerHTML='<use href="#paw"/>';
+    u.style.left='50%';u.style.top='55%';
+    u.style.setProperty('--tx',(Math.random()*340-170)+'px');
+    u.style.setProperty('--ty',(Math.random()*-150-20)+'px');
+    u.style.setProperty('--rr',(Math.random()*260-130)+'deg');
+    box.appendChild(u);setTimeout(()=>u.remove(),1100);}
+});
+</script>
+</body>
+</html>

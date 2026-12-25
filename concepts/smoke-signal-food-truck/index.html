@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smoke Signal Kitchen — Follow the Smoke</title>
+<meta name="description" content="A route-first food truck concept: find today's stop, build your order ticket, and book the truck for your event.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --cream:#FFF6E3; --cream2:#F7E8C8; --char:#1D1A15; --char2:#2A251D;
+  --mustard:#E8A812; --mustard-d:#7A5200; --heat:#C93A12; --heat-soft:#F2C14E;
+  --ink:#241E14; --muted:#5C5142; --line:rgba(29,26,21,.16);
+  --shadow:0 24px 60px rgba(29,26,21,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.anton{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--mustard);color:var(--char);font-weight:800;
+  padding:.95rem 1.6rem;border-radius:999px;border:2px solid var(--char);text-decoration:none;cursor:pointer;
+  box-shadow:4px 4px 0 var(--char);transition:transform .18s,box-shadow .18s;font-size:1rem}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--char)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--char)}
+.btn.dark{background:var(--char);color:var(--cream);box-shadow:4px 4px 0 var(--mustard)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:none}
+.js .reveal{opacity:0;transform:translateY(34px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- top bar ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(29,26,21,.94);backdrop-filter:blur(8px);color:var(--cream)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--mustard);color:var(--char);display:grid;place-items:center;
+  font-family:'Anton';font-size:1rem;border:2px solid var(--cream);animation:sizzle 2.6s ease-in-out infinite}
+@keyframes sizzle{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.07)}}
+.logo b{font-family:'Anton';font-weight:400;letter-spacing:.04em;font-size:1.15rem;line-height:1}
+.logo small{display:block;font-family:'Work Sans';font-size:.62rem;letter-spacing:.32em;color:var(--mustard);font-weight:700}
+nav{display:flex;gap:1.6rem;font-weight:700;font-size:.92rem}
+nav a{text-decoration:none;opacity:.88} nav a:hover{opacity:1;color:var(--mustard)}
+.heat-badge{display:flex;align-items:center;gap:.45rem;background:var(--char2);border:1px solid rgba(255,246,227,.35);
+  padding:.42rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.heat-dot{width:10px;height:10px;border-radius:50%;background:var(--heat-soft);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(242,193,78,.55)}50%{transform:scale(1.25);box-shadow:0 0 0 7px rgba(242,193,78,0)}}
+@media(max-width:760px){nav{display:none}.logo small{display:none}.logo b{font-size:1rem;white-space:nowrap}
+  .logo-mark{width:36px;height:36px;flex:none}.heat-badge{font-size:.56rem;padding:.35rem .5rem;gap:.3rem}
+  .bar{gap:.5rem}.logo{gap:.45rem}
+  .stamp{font-size:.95rem;right:.5rem;top:.8rem}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--char);color:var(--cream);overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.72;animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.14) translateX(-1.5%)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(92deg,rgba(29,26,21,.94) 8%,rgba(29,26,21,.62) 46%,rgba(29,26,21,.12) 78%),
+  linear-gradient(0deg,rgba(29,26,21,.9),transparent 42%)}
+.smoke{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,227,.5),rgba(255,246,227,0) 68%);
+  filter:blur(14px);pointer-events:none;animation:rise linear infinite;z-index:2}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}18%{opacity:.75}100%{transform:translate(90px,-560px) scale(2.4);opacity:0}}
+.hero-in{position:relative;z-index:3;padding:clamp(3.2rem,8vw,6.5rem) 0 clamp(2.4rem,5vw,4rem);display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:end}
+.hero h1{font-size:clamp(3.4rem,10.5vw,8.2rem)}
+.hero h1 .y{color:var(--mustard);display:block}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:2.5px var(--cream)}
+.hero p.lede{max-width:34rem;font-size:clamp(1.05rem,2vw,1.3rem);margin:1.3rem 0 1.8rem;color:#F3E7CE}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.today-card{background:var(--cream);color:var(--ink);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow);
+  border:2px solid var(--char);transform:rotate(1.6deg);animation:cardBob 5s ease-in-out infinite}
+@keyframes cardBob{0%,100%{transform:rotate(1.6deg) translateY(0)}50%{transform:rotate(.6deg) translateY(-9px)}}
+.today-card .tag{display:inline-block;background:var(--heat);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.18em;
+  padding:.32rem .7rem;border-radius:999px;text-transform:uppercase}
+.today-card h2{font-size:2.1rem;margin:.7rem 0 .25rem}
+.today-card .hrs{font-weight:800;color:var(--mustard-d)}
+.today-card p{color:var(--muted);margin:.45rem 0 1.1rem}
+.countdown{display:flex;gap:.5rem;margin-bottom:1.1rem}
+.countdown div{background:var(--char);color:var(--cream);border-radius:12px;padding:.5rem .7rem;text-align:center;min-width:62px}
+.countdown b{font-family:'Anton';font-size:1.35rem;display:block;line-height:1;color:var(--mustard)}
+.countdown span{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}}
+
+/* marquee */
+.marquee{background:var(--mustard);color:var(--char);overflow:hidden;border-block:2px solid var(--char);padding:.65rem 0}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:scrollX 26s linear infinite;font-family:'Anton';font-size:1.15rem;letter-spacing:.05em;white-space:nowrap}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(3.6rem,8vw,6.5rem) 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,4.8rem)}
+.sec-head h2 .y{color:var(--mustard-d)}
+.sec-head p{max-width:26rem;color:var(--muted);font-size:1.05rem}
+
+/* route */
+.route-sec{background:var(--cream)}
+.day-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.day-tab{font-family:'Anton';font-size:1.05rem;letter-spacing:.04em;padding:.7rem 1.25rem;border-radius:999px;cursor:pointer;
+  background:#fff;border:2px solid var(--char);color:var(--char);transition:all .2s;position:relative}
+.day-tab:hover{transform:translateY(-3px)}
+.day-tab.active{background:var(--char);color:var(--mustard);transform:translateY(-3px);box-shadow:4px 4px 0 var(--mustard)}
+.day-tab .today-dot{position:absolute;top:-7px;right:-4px;background:var(--heat);color:#fff;font-family:'Work Sans';
+  font-size:.58rem;font-weight:800;letter-spacing:.1em;padding:.16rem .45rem;border-radius:999px}
+.route-line-wrap{position:relative;height:74px;margin:.4rem .4rem 1.8rem}
+.route-svg{width:100%;height:100%;overflow:visible}
+.route-dash{stroke-dasharray:10 9;animation:dashMove 1.1s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-19}}
+.route-dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--char);transform:translate(-50%,-50%);z-index:1}
+.pin{position:absolute;top:2px;left:0;transform:translateX(-50%);transition:left .85s cubic-bezier(.3,1.35,.4,1);z-index:3;text-align:center}
+.pin-body{width:52px;height:52px;margin:0 auto;background:var(--heat);color:#fff;border:3px solid var(--char);border-radius:50% 50% 50% 6px;
+  transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 12px 24px rgba(29,26,21,.35)}
+.pin-body span{transform:rotate(45deg);font-family:'Anton';font-size:.95rem}
+.pin::after{content:"";display:block;width:34px;height:9px;margin:4px auto 0;border-radius:50%;background:rgba(29,26,21,.28);animation:shadowPulse 1.6s ease-in-out infinite}
+@keyframes shadowPulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+.stop-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:stretch}
+.stop-photo{position:relative;border-radius:24px;overflow:hidden;border:2px solid var(--char);min-height:340px;box-shadow:var(--shadow)}
+.stop-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .8s}
+.stop-photo img.swap{opacity:0;transform:scale(1.06)}
+.stop-photo .chip{position:absolute;left:1rem;bottom:1rem;z-index:2;background:var(--char);color:var(--mustard);
+  font-weight:800;padding:.5rem 1rem;border-radius:999px;font-size:.9rem}
+.stop-card{background:var(--char);color:var(--cream);border-radius:24px;padding:2rem;display:flex;flex-direction:column;gap:.6rem}
+.stop-card h3{font-size:2.5rem;color:var(--mustard)}
+.stop-card .meta{display:flex;gap:1.4rem;flex-wrap:wrap;font-weight:700}
+.stop-card .meta span b{color:var(--mustard);display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.stop-card p{color:#E9DCC0}
+.stop-card .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.stop-grid{grid-template-columns:1fr}.stop-photo{min-height:250px}}
+
+/* ---------- menu + ticket ---------- */
+.menu-sec{background:var(--char);color:var(--cream);position:relative;overflow:hidden}
+.menu-sec .sec-head p{color:#D9C9A6}
+.spice-panel{background:var(--char2);border:1.5px solid rgba(255,246,227,.22);border-radius:20px;padding:1.4rem 1.6rem;
+  display:grid;grid-template-columns:auto 1fr auto;gap:1.4rem;align-items:center;margin-bottom:2.4rem}
+.spice-panel h3{font-size:1.5rem}
+.spice-panel h3 span{color:var(--heat-soft)}
+.heat-meter{display:flex;gap:5px;margin-top:.45rem}
+.heat-meter i{width:26px;height:12px;border-radius:4px;background:rgba(255,246,227,.16);transition:all .3s}
+.heat-meter i.on{background:linear-gradient(90deg,var(--mustard),var(--heat));transform:scaleY(1.25)}
+.spice-copy{font-weight:700;color:var(--heat-soft);min-width:9.5rem;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--mustard),#E06A1B,var(--heat))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--cream);
+  border:4px solid var(--char);box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:grab}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--cream);border:4px solid var(--char);cursor:grab}
+@media(max-width:820px){.spice-panel{grid-template-columns:1fr}.spice-copy{text-align:left}}
+.menu-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:2.2rem;align-items:start}
+.menu-items{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.dish{background:var(--cream);color:var(--ink);border-radius:20px;overflow:hidden;border:2px solid var(--char);
+  transition:transform .25s,box-shadow .25s}
+.dish:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:8px 10px 0 var(--mustard)}
+.dish .ph{height:168px;overflow:hidden;position:relative}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish:hover .ph img{transform:scale(1.1)}
+.dish .price{position:absolute;top:.8rem;right:.8rem;background:var(--mustard);color:var(--char);font-family:'Anton';
+  padding:.32rem .75rem;border-radius:999px;border:2px solid var(--char);transform:rotate(4deg)}
+.dish .body{padding:1.1rem 1.2rem 1.3rem}
+.dish h3{font-size:1.45rem}
+.dish p{color:var(--muted);font-size:.93rem;margin:.35rem 0 1rem;min-height:2.7em}
+.add-btn{width:100%;background:var(--char);color:var(--cream);border:none;font-weight:800;font-size:.98rem;
+  padding:.8rem;border-radius:12px;cursor:pointer;transition:all .18s;font-family:inherit}
+.add-btn:hover{background:var(--heat)}
+.add-btn.added{background:var(--mustard);color:var(--char)}
+@media(max-width:640px){.menu-items{grid-template-columns:1fr}.dish p{min-height:0}}
+@media(max-width:980px){.menu-grid{grid-template-columns:1fr}}
+
+/* ticket */
+.ticket-wrap{position:sticky;top:96px}
+.ticket{background:#FFFDF6;color:var(--ink);border-radius:6px;padding:1.7rem 1.6rem 1.9rem;position:relative;
+  font-family:'Space Mono',monospace;box-shadow:var(--shadow);transform:rotate(.8deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:14px;
+  background:radial-gradient(circle at 10px -3px,transparent 9px,#FFFDF6 10px);background-size:22px 14px}
+.ticket::before{top:-13px;transform:rotate(180deg)}
+.ticket::after{bottom:-13px}
+.ticket h3{font-family:'Anton';text-align:center;font-size:1.7rem}
+.ticket .sub{text-align:center;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:.3rem 0 1rem}
+.ticket .dash{border-top:2px dashed rgba(29,26,21,.35);margin:.9rem 0}
+.ticket .rowline{display:flex;justify-content:space-between;gap:.8rem;font-size:.88rem;padding:.28rem 0;align-items:center}
+.ticket .empty{text-align:center;color:var(--muted);padding:1.2rem 0;font-size:.88rem}
+.qty{display:inline-flex;align-items:center;gap:.45rem}
+.qty button{width:26px;height:26px;border-radius:50%;border:2px solid var(--char);background:var(--mustard);
+  font-weight:800;cursor:pointer;line-height:1;font-size:1rem}
+.ticket .total{font-size:1.15rem;font-weight:700}
+.ticket .stop-line{font-size:.82rem;background:var(--cream2);border-radius:8px;padding:.55rem .7rem}
+.time-chips{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}
+.time-chip{font-family:'Space Mono';font-weight:700;font-size:.82rem;padding:.45rem .7rem;border-radius:999px;
+  border:2px solid var(--char);background:#fff;cursor:pointer;transition:all .15s}
+.time-chip.active{background:var(--char);color:var(--mustard)}
+.confirm-btn{width:100%;margin-top:.8rem;background:var(--heat);color:#fff;border:2px solid var(--char);
+  font-family:'Anton';font-size:1.2rem;letter-spacing:.05em;padding:.95rem;border-radius:12px;cursor:pointer;
+  box-shadow:4px 4px 0 var(--char);transition:all .18s}
+.confirm-btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--char)}
+.confirm-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.stamp{position:absolute;right:1rem;top:.9rem;border:4px double var(--heat);color:var(--heat);font-family:'Anton';
+  font-size:1.25rem;padding:.35rem .8rem;border-radius:8px;transform:rotate(-14deg) scale(3);opacity:0;pointer-events:none;
+  text-transform:uppercase;letter-spacing:.06em;background:rgba(255,253,246,.75)}
+.stamp.on{animation:stampIn .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stampIn{to{transform:rotate(-14deg) scale(1);opacity:1}}
+.ticket.printing{animation:printOut .7s cubic-bezier(.3,1.2,.4,1)}
+@keyframes printOut{0%{transform:rotate(.8deg) translateY(-26px)}55%{transform:rotate(-1.2deg) translateY(10px)}100%{transform:rotate(.8deg) translateY(0)}}
+.fly-dot{position:fixed;width:18px;height:18px;border-radius:50%;background:var(--mustard);border:2.5px solid var(--char);
+  z-index:99;pointer-events:none;transition:all .65s cubic-bezier(.4,-.1,.3,1)}
+
+/* ---------- catering ---------- */
+.catering-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:stretch}
+.catering-photo{border-radius:24px;overflow:hidden;border:2px solid var(--char);position:relative;min-height:420px;box-shadow:var(--shadow)}
+.catering-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:heroZoom 16s ease-in-out infinite alternate}
+.catering-photo .cap{position:absolute;left:1.2rem;bottom:1.2rem;z-index:2;background:var(--mustard);color:var(--char);
+  font-family:'Anton';font-size:1.3rem;padding:.6rem 1.1rem;border-radius:12px;border:2px solid var(--char);transform:rotate(-2deg)}
+.estimator{background:#fff;border:2px solid var(--char);border-radius:24px;padding:2rem;box-shadow:10px 10px 0 var(--mustard)}
+.estimator label{font-weight:800;display:flex;justify-content:space-between;margin-bottom:.6rem}
+.estimator label output{font-family:'Anton';color:var(--mustard-d);font-size:1.3rem}
+.pkg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.5rem 0}
+.pkg{border:2px solid var(--line);border-radius:16px;padding:1rem .8rem;cursor:pointer;text-align:center;background:var(--cream);transition:all .18s;font-family:inherit}
+.pkg:hover{transform:translateY(-4px)}
+.pkg.active{border-color:var(--char);background:var(--char);color:var(--cream);box-shadow:5px 5px 0 var(--mustard)}
+.pkg b{font-family:'Anton';font-weight:400;display:block;font-size:1.05rem}
+.pkg span{font-size:.8rem;opacity:.8}
+.pkg .pp{font-family:'Anton';font-size:1.5rem;color:var(--mustard-d);display:block;margin:.3rem 0}
+.pkg.active .pp{color:var(--mustard)}
+.estimate-out{background:var(--cream);border:2px dashed var(--mustard-d);border-radius:16px;padding:1.2rem 1.4rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.estimate-out .big{font-family:'Anton';font-size:2.6rem;line-height:1}
+.estimate-out small{color:var(--muted);font-weight:600}
+@media(max-width:900px){.catering-grid{grid-template-columns:1fr}.catering-photo{min-height:280px}}
+@media(max-width:520px){.pkg-row{grid-template-columns:1fr}}
+
+/* ---------- finale ---------- */
+.finale{position:relative;background:var(--char);color:var(--cream);overflow:hidden;padding:0}
+.finale-bg{position:absolute;inset:0}
+.finale-bg img{width:100%;height:100%;object-fit:cover;opacity:.5;animation:heroZoom 20s ease-in-out infinite alternate}
+.finale-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,26,21,.96),rgba(29,26,21,.35) 60%)}
+.finale-in{position:relative;z-index:2;padding:clamp(4rem,9vw,7rem) 0 3rem;text-align:center}
+.finale h2{font-size:clamp(3rem,9vw,6.8rem)}
+.finale h2 .y{color:var(--mustard)}
+.finale p{max-width:36rem;margin:1.2rem auto 2rem;color:#F3E7CE;font-size:1.12rem}
+.finale .where{display:inline-block;background:var(--cream);color:var(--ink);border:2px solid var(--char);border-radius:16px;
+  padding:1rem 1.6rem;font-weight:800;box-shadow:6px 6px 0 var(--mustard);margin-bottom:2.2rem;transform:rotate(-1deg)}
+footer{background:var(--char);color:#CBBd9d;border-top:1px solid rgba(255,246,227,.15);padding:1.8rem 0 2.2rem;font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;align-items:center}
+.foot b{color:var(--cream);font-family:'Anton';font-weight:400;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Smoke Signal Kitchen home">
+      <span class="logo-mark">SS</span>
+      <span><b>SMOKE SIGNAL</b><small>KITCHEN · EST. ON WHEELS</small></span>
+    </a>
+    <nav>
+      <a href="#route">This Week's Route</a>
+      <a href="#menu">Menu &amp; Ticket</a>
+      <a href="#catering">Book the Truck</a>
+      <a href="#find">Find Us</a>
+    </nav>
+    <div class="heat-badge"><span class="heat-dot"></span><span id="heatBadge">Smoker at 250°F · mild &amp; friendly</span></div>
+  </div>
+</header>
+
+<!-- HERO : route-first -->
+<div class="hero" id="top">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=1800&q=80&auto=format&fit=crop" alt="Smoked ribs resting on a board at the truck"></div>
+  <div class="smoke" style="left:58%;width:150px;height:150px;animation-duration:7s"></div>
+  <div class="smoke" style="left:70%;width:110px;height:110px;animation-duration:9s;animation-delay:1.6s"></div>
+  <div class="smoke" style="left:82%;width:180px;height:180px;animation-duration:11s;animation-delay:3s"></div>
+  <div class="smoke" style="left:46%;width:90px;height:90px;animation-duration:8s;animation-delay:4.4s"></div>
+  <div class="wrap hero-in">
+    <div>
+      <h1><span class="stroke">Follow</span> the <span class="y">smoke.</span></h1>
+      <p class="lede">One truck, six stops a week, brisket that takes fourteen hours and sells out in two. Check where we are parked today — then build your ticket before the line does.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#route">See this week's route</a>
+        <a class="btn ghost" href="#menu">Build my ticket</a>
+      </div>
+    </div>
+    <aside class="today-card" aria-label="Today's stop">
+      <span class="tag">Today · Friday</span>
+      <h2 id="todayName">Festival Grounds</h2>
+      <div class="hrs" id="todayHrs">4:00 PM – 10:00 PM</div>
+      <p id="todayNote">Gate B, by the string lights. Full menu plus the festival-only burnt ends.</p>
+      <div class="countdown" aria-label="Time until the window opens">
+        <div><b id="cdH">--</b><span>Hours</span></div>
+        <div><b id="cdM">--</b><span>Mins</span></div>
+        <div><b id="cdS">--</b><span>Secs</span></div>
+      </div>
+      <a class="btn dark" href="#menu" style="width:100%;justify-content:center">Order ahead for today</a>
+    </aside>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ROUTE -->
+<section class="route-sec" id="route">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The week,<br><span class="y">on wheels.</span></h2>
+      <p>Tap a day and ride the route with us. Every stop gets the full smoker — only the view changes.</p>
+    </div>
+    <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Days of the week"></div>
+    <div class="route-line-wrap" aria-hidden="true">
+      <svg class="route-svg" viewBox="0 0 1000 74" preserveAspectRatio="none">
+        <path d="M20,52 C180,10 320,66 500,34 C680,4 830,60 980,30" fill="none" stroke="#E8A812" stroke-width="5" stroke-linecap="round" class="route-dash"/>
+        
+      </svg>
+      <div id="routeDots"></div><div class="pin" id="routePin"><div class="pin-body"><span>SS</span></div></div>
+    </div>
+    <div class="stop-grid">
+      <div class="stop-photo reveal">
+        <img id="stopImg" src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1400&q=80&auto=format&fit=crop" alt="Today's stop">
+        <span class="chip" id="stopChip">Friday · Festival Grounds</span>
+      </div>
+      <div class="stop-card reveal">
+        <h3 id="stopName">Festival Grounds</h3>
+        <div class="meta">
+          <span><b>Window</b><i id="stopHrs" style="font-style:normal">4:00 PM – 10:00 PM</i></span>
+          <span><b>Parked at</b><i id="stopWhere" style="font-style:normal">Gate B, string lights</i></span>
+          <span><b>Special</b><i id="stopSpecial" style="font-style:normal">Burnt ends, festival only</i></span>
+        </div>
+        <p id="stopNote">Our biggest night of the week. The smoker runs double, the line moves fast, and burnt ends never see 8 PM.</p>
+        <button class="btn" id="orderForStop" type="button">Order ahead for this stop</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU + TICKET -->
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Build your<br><span style="color:var(--mustard)">ticket.</span></h2>
+      <p>Tap dishes onto the kitchen ticket, pick a pickup time, and we will have it wrapped when you reach the window.</p>
+    </div>
+
+    <div class="spice-panel reveal">
+      <div>
+        <h3>Set the <span>heat</span></h3>
+        <div class="heat-meter" id="heatMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <input type="range" id="spiceRange" min="0" max="7" step="1" value="2" aria-label="Spice level">
+      <div class="spice-copy" id="spiceCopy">Warm hug<br><small style="color:#D9C9A6;font-weight:600">House rub, gentle kick</small></div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-items" id="menuItems"></div>
+
+      <div class="ticket-wrap">
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="stamp" id="ticketStamp">Order ahead ✓</div>
+          <h3>Smoke Signal</h3>
+          <div class="sub">Kitchen ticket · No. <span id="ticketNo">1042</span></div>
+          <div class="stop-line" id="ticketStop">Pickup: <b>Friday · Festival Grounds</b></div>
+          <div class="dash"></div>
+          <div id="ticketLines"><div class="empty">Your ticket is blank.<br>Tap a dish and watch it print.</div></div>
+          <div class="dash"></div>
+          <div class="rowline"><span>Subtotal</span><span id="tSub">$0.00</span></div>
+          <div class="rowline"><span>Tax (8%)</span><span id="tTax">$0.00</span></div>
+          <div class="rowline total"><span>TOTAL</span><span id="tTotal">$0.00</span></div>
+          <div class="dash"></div>
+          <div style="font-size:.8rem;font-weight:700">PICKUP TIME</div>
+          <div class="time-chips" id="timeChips"></div>
+          <div class="rowline"><span>Heat</span><span id="tHeat">Warm hug</span></div>
+          <button class="confirm-btn" id="confirmBtn" type="button" disabled>Add a dish first</button>
+          <div class="sub" style="margin:1rem 0 0">Pay at the window · Card &amp; cash</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section id="catering">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Bring the truck<br><span class="y">to your people.</span></h2>
+      <p>Weddings, work yards, backyard birthdays. Slide the guest count, pick a package, get a straight number.</p>
+    </div>
+    <div class="catering-grid">
+      <div class="catering-photo reveal">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1400&q=80&auto=format&fit=crop" alt="A catering spread of grilled skewers, sauces and sides">
+        <span class="cap">We park. You party.</span>
+      </div>
+      <div class="estimator reveal">
+        <label for="guestRange">How many hungry people? <output id="guestOut">80 guests</output></label>
+        <input type="range" id="guestRange" min="20" max="300" step="10" value="80">
+        <div class="pkg-row" id="pkgRow"></div>
+        <div class="estimate-out">
+          <div><div class="big" id="estTotal">$2,080</div><small id="estDetail">80 guests · Full Smoke · about 3 hrs of service</small></div>
+          <a class="btn dark" href="#find">Check our calendar</a>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;margin-top:1rem">Estimate includes the truck, crew of three, plates and napkins. Travel within 25 miles is on us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<div class="finale" id="find">
+  <div class="finale-bg"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1800&q=80&auto=format&fit=crop" alt="A board of smoked ribs with tomatoes and pickles"></div>
+  <div class="wrap finale-in">
+    <h2 class="reveal">Smell that?<br><span class="y">That's us.</span></h2>
+    <p class="reveal">The route changes with the seasons, but the smoke never lies. Find today's pin, build your ticket, and come hungry.</p>
+    <div class="where reveal" id="finaleWhere">Today: Festival Grounds · 4:00 PM – 10:00 PM</div>
+    <div class="reveal"><a class="btn" href="#route" style="font-size:1.1rem;padding:1.1rem 2.2rem">Ride the route again</a></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <b>SMOKE SIGNAL KITCHEN</b>
+    <span>Mon–Sat on the route · Catering seven days a week</span>
+    <span>Concept website by Lodixo</span>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toFixed(2);
+
+/* ---------- data ---------- */
+const STOPS=[
+ {day:'Mon',name:'Downtown Lunch Row',hrs:'11:00 AM – 2:30 PM',where:'5th & Main, food-truck bay',special:'Brisket melt Monday',open:11,
+  img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1400&q=80&auto=format&fit=crop',
+  note:'The lunch rush stop. Order ahead by 10:30 and skip a line that wraps the block by noon.'},
+ {day:'Tue',name:'Riverside Market',hrs:'10:00 AM – 3:00 PM',where:'Market hall, north entrance',special:'Smoked corn & slaw bowls',open:10,
+  img:'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1400&q=80&auto=format&fit=crop',
+  note:'Market day means the sides shine — whatever the stalls had fresh that morning ends up next to the brisket.'},
+ {day:'Wed',name:'Elm Park',hrs:'4:00 PM – 8:30 PM',where:'Great lawn, oak grove side',special:'Family tray night',open:16,
+  img:'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=1400&q=80&auto=format&fit=crop',
+  note:'Blankets on the grass, trays in the middle. Wednesday is built for families and second helpings.'},
+ {day:'Thu',name:'North Yard Taproom',hrs:'5:00 PM – 10:00 PM',where:'Taproom lot, string-light row',special:'Rib tips & pickles',open:17,
+  img:'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1400&q=80&auto=format&fit=crop',
+  note:'Our taproom night. Rib tips, sharp pickles, and a menu written to sit next to a cold glass.'},
+ {day:'Fri',name:'Festival Grounds',hrs:'4:00 PM – 10:00 PM',where:'Gate B, string lights',special:'Burnt ends, festival only',open:16,
+  img:'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1400&q=80&auto=format&fit=crop',
+  note:'Our biggest night of the week. The smoker runs double, the line moves fast, and burnt ends never see 8 PM.'},
+ {day:'Sat',name:'Riverside Market',hrs:'9:00 AM – 4:00 PM',where:'Market hall, north entrance',special:'Breakfast brisket hash',open:9,
+  img:'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1400&q=80&auto=format&fit=crop',
+  note:'Saturday starts early with brisket hash and eggs, then rolls straight into the full lunch menu.'}
+];
+const TODAY=4; /* Friday */
+const DISHES=[
+ {id:'brisket',name:'14-Hour Brisket Plate',price:18,desc:'Sliced thick, bark intact, pickles and white bread the proper way.',img:'https://images.unsplash.com/photo-1558030006-450675393462?w=900&q=80&auto=format&fit=crop'},
+ {id:'ribs',name:'Smoke Signal Ribs',price:21,desc:'Half rack, mustard glaze, rested until the bone lets go clean.',img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80&auto=format&fit=crop'},
+ {id:'tacos',name:'Brisket Street Tacos',price:13,desc:'Three corn tortillas, charred salsa, lime squeezed at the window.',img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900&q=80&auto=format&fit=crop'},
+ {id:'burger',name:'Smash & Smoke Burger',price:15,desc:'Smashed patty, smoked cheddar, house pickles, potato bun.',img:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=900&q=80&auto=format&fit=crop'},
+ {id:'bowl',name:'Market Smoke Bowl',price:14,desc:'Smoked chicken over grains with whatever the market gave us.',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=80&auto=format&fit=crop'},
+ {id:'fries',name:'Pit Fries',price:8,desc:'Hand-cut, dusted in rub, burnt-end crumble on top if you ask nicely.',img:'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=900&q=80&auto=format&fit=crop'}
+];
+const HEAT=[
+ ['No heat, all smoke','Rub only, sauce on the side','Smoker at 250°F · zero burn'],
+ ['Gentle glow','A whisper of paprika','Smoker at 250°F · gentle glow'],
+ ['Warm hug','House rub, gentle kick','Smoker at 250°F · mild & friendly'],
+ ['Proper warmth','Chipotle joins the rub','Smoker at 250°F · warming up'],
+ ['Sweat equity','Jalapeño slaw on everything','Smoker at 250°F · sweat equity'],
+ ['Window warning','We will ask twice','Smoker at 250°F · window warning'],
+ ['Signal fire','Ghost-pepper glaze','Smoker at 250°F · signal fire'],
+ ['Full alarm','Sign the napkin first','Smoker at 250°F · full alarm']
+];
+const PKGS=[
+ {name:'Backyard',pp:18,desc:'2 meats · 2 sides'},
+ {name:'Full Smoke',pp:26,desc:'3 meats · 3 sides · cobbler'},
+ {name:'Festival',pp:34,desc:'Whole menu · late-night window'}
+];
+
+/* ---------- marquee ---------- */
+const marqueeItems=STOPS.map(s=>s.day.toUpperCase()+' · '+s.name.toUpperCase()).concat(['FOLLOW THE SMOKE','ORDER AHEAD, SKIP THE LINE']);
+$('#marqueeTrack').innerHTML=[...marqueeItems,...marqueeItems].map(t=>`<span>${t} ✦</span>`).join('');
+
+/* ---------- route ---------- */
+let currentStop=TODAY;
+const tabsEl=$('#dayTabs'), dotsEl=$('#routeDots');
+STOPS.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='day-tab'+(i===TODAY?' active':''); b.type='button'; b.setAttribute('role','tab');
+  b.innerHTML=s.day+(i===TODAY?'<span class="today-dot">TODAY</span>':'');
+  b.addEventListener('click',()=>setStop(i));
+  tabsEl.appendChild(b);
+  const pct=4+i*(92/(STOPS.length-1));
+  const dot=document.createElement('span');dot.className='route-dot';
+  dot.style.left=pct+'%';dot.style.top=(i%2?30:58)+'%';dotsEl.appendChild(dot);
+});
+function pinLeft(i){return (4+i*(92/(STOPS.length-1)))+'%';}
+function setStop(i){
+  currentStop=i; const s=STOPS[i];
+  $$('.day-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  $('#routePin').style.left=pinLeft(i);
+  const img=$('#stopImg');
+  img.classList.add('swap');
+  setTimeout(()=>{img.src=s.img; img.alt=s.name; img.onload=()=>img.classList.remove('swap');
+    setTimeout(()=>img.classList.remove('swap'),450);},260);
+  $('#stopChip').textContent=s.day+' · '+s.name;
+  $('#stopName').textContent=s.name;
+  $('#stopHrs').textContent=s.hrs;
+  $('#stopWhere').textContent=s.where;
+  $('#stopSpecial').textContent=s.special;
+  $('#stopNote').textContent=s.note;
+  $('#ticketStop').innerHTML='Pickup: <b>'+s.day+' · '+s.name+'</b>';
+  $('#ticketStamp').classList.remove('on');
+  updateConfirm();
+}
+$('#routePin').style.left=pinLeft(TODAY);
+$('#orderForStop').addEventListener('click',()=>{
+  document.querySelector('#menu').scrollIntoView({behavior:'smooth'});
+  const t=$('#ticket'); t.classList.remove('printing'); void t.offsetWidth; t.classList.add('printing');
+});
+
+/* ---------- countdown to today's window ---------- */
+function tickCountdown(){
+  const now=new Date(), open=new Date(now);
+  open.setHours(STOPS[TODAY].open,0,0,0);
+  let diff=open-now;
+  if(diff<0){$('#cdH').textContent='OPEN';$('#cdM').textContent='NOW';$('#cdS').textContent='GO';
+    $$('.countdown span').forEach((el,i)=>el.textContent=['Window','Is','Open'][i]);return;}
+  const h=Math.floor(diff/3.6e6),m=Math.floor(diff%3.6e6/6e4),s=Math.floor(diff%6e4/1e3);
+  $('#cdH').textContent=String(h).padStart(2,'0');
+  $('#cdM').textContent=String(m).padStart(2,'0');
+  $('#cdS').textContent=String(s).padStart(2,'0');
+}
+tickCountdown(); setInterval(tickCountdown,1000);
+
+/* ---------- menu + ticket ---------- */
+const cart={}; let pickupTime='5:30 PM';
+const menuEl=$('#menuItems');
+DISHES.forEach(d=>{
+  const card=document.createElement('article'); card.className='dish reveal';
+  card.innerHTML=`<div class="ph"><img src="${d.img}" alt="${d.name}" loading="lazy"><span class="price">$${d.price}</span></div>
+    <div class="body"><h3>${d.name}</h3><p>${d.desc}</p>
+    <button class="add-btn" type="button" data-add="${d.id}">Add to ticket +</button></div>`;
+  menuEl.appendChild(card);
+});
+menuEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-add]'); if(!btn)return;
+  const id=btn.dataset.add; cart[id]=(cart[id]||0)+1;
+  btn.classList.add('added'); const old=btn.textContent; btn.textContent='On the ticket ✓';
+  setTimeout(()=>{btn.classList.remove('added');btn.textContent=old;},1100);
+  flyToTicket(btn); renderTicket(true);
+});
+function flyToTicket(fromEl){
+  const a=fromEl.getBoundingClientRect(), b=$('#ticket').getBoundingClientRect();
+  const dot=document.createElement('div'); dot.className='fly-dot';
+  dot.style.left=(a.left+a.width/2-9)+'px'; dot.style.top=(a.top-9)+'px';
+  document.body.appendChild(dot);
+  requestAnimationFrame(()=>{dot.style.left=(b.left+b.width/2-9)+'px';dot.style.top=(b.top+40)+'px';dot.style.transform='scale(.4)';dot.style.opacity='.4';});
+  setTimeout(()=>dot.remove(),700);
+}
+function renderTicket(animate){
+  const lines=Object.entries(cart).filter(([,q])=>q>0);
+  const box=$('#ticketLines');
+  if(!lines.length){
+    box.innerHTML='<div class="empty">Your ticket is blank.<br>Tap a dish and watch it print.</div>';
+  }else{
+    box.innerHTML=lines.map(([id,q])=>{
+      const d=DISHES.find(x=>x.id===id);
+      return `<div class="rowline"><span>${d.name}</span>
+        <span class="qty"><button type="button" data-dec="${id}" aria-label="Remove one ${d.name}">−</button>${q}
+        <button type="button" data-inc="${id}" aria-label="Add one ${d.name}">+</button></span>
+        <span>${money(d.price*q)}</span></div>`;
+    }).join('');
+  }
+  const sub=lines.reduce((t,[id,q])=>t+DISHES.find(x=>x.id===id).price*q,0);
+  $('#tSub').textContent=money(sub);
+  $('#tTax').textContent=money(sub*.08);
+  $('#tTotal').textContent=money(sub*1.08);
+  $('#ticketStamp').classList.remove('on');
+  if(animate){const t=$('#ticket');t.classList.remove('printing');void t.offsetWidth;t.classList.add('printing');}
+  updateConfirm();
+}
+$('#ticketLines').addEventListener('click',e=>{
+  const inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]');
+  if(inc)cart[inc.dataset.inc]++;
+  if(dec)cart[dec.dataset.dec]=Math.max(0,cart[dec.dataset.dec]-1);
+  if(inc||dec)renderTicket(false);
+});
+const TIMES=['4:30 PM','5:00 PM','5:30 PM','6:00 PM','6:30 PM','7:00 PM'];
+$('#timeChips').innerHTML=TIMES.map(t=>`<button type="button" class="time-chip${t===pickupTime?' active':''}" data-time="${t}">${t}</button>`).join('');
+$('#timeChips').addEventListener('click',e=>{
+  const c=e.target.closest('[data-time]'); if(!c)return;
+  pickupTime=c.dataset.time;
+  $$('.time-chip').forEach(x=>x.classList.toggle('active',x===c));
+  $('#ticketStamp').classList.remove('on'); updateConfirm();
+});
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0);}
+function updateConfirm(){
+  const btn=$('#confirmBtn'), n=cartCount();
+  btn.disabled=n===0;
+  btn.textContent=n===0?'Add a dish first':`Confirm pickup · ${pickupTime}`;
+}
+$('#confirmBtn').addEventListener('click',()=>{
+  if(!cartCount())return;
+  $('#ticketNo').textContent=1042+Math.floor(Math.random()*40);
+  const stamp=$('#ticketStamp');
+  stamp.textContent='Order ahead ✓ '+pickupTime;
+  stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
+  const t=$('#ticket'); t.classList.remove('printing'); void t.offsetWidth; t.classList.add('printing');
+  $('#confirmBtn').textContent='Ticket sent to the window ✓';
+});
+
+/* ---------- spice ---------- */
+const spice=$('#spiceRange');
+function setSpice(){
+  const v=+spice.value, [name,desc,badge]=HEAT[v];
+  $$('#heatMeter i').forEach((bar,i)=>bar.classList.toggle('on',i<=v));
+  $('#spiceCopy').innerHTML=name+`<br><small style="color:#D9C9A6;font-weight:600">${desc}</small>`;
+  $('#heatBadge').textContent=badge;
+  $('#tHeat').textContent=name;
+  document.documentElement.style.setProperty('--heat-soft', v>=5?'#FF7A3C':v>=3?'#F2C14E':'#FFE29A');
+}
+spice.addEventListener('input',setSpice); setSpice();
+
+/* ---------- catering ---------- */
+let pkgIndex=1;
+const pkgRow=$('#pkgRow');
+PKGS.forEach((p,i)=>{
+  const b=document.createElement('button'); b.type='button';
+  b.className='pkg'+(i===pkgIndex?' active':'');
+  b.innerHTML=`<b>${p.name}</b><span class="pp">$${p.pp}</span><span>${p.desc}<br>per guest</span>`;
+  b.addEventListener('click',()=>{pkgIndex=i;$$('.pkg').forEach((x,j)=>x.classList.toggle('active',j===i));estimate();});
+  pkgRow.appendChild(b);
+});
+function estimate(){
+  const guests=+$('#guestRange').value, p=PKGS[pkgIndex];
+  $('#guestOut').textContent=guests+' guests';
+  $('#estTotal').textContent='$'+(guests*p.pp).toLocaleString('en-US');
+  const hrs=guests<=60?'about 2 hrs':guests<=150?'about 3 hrs':'about 4 hrs';
+  $('#estDetail').textContent=`${guests} guests · ${p.name} · ${hrs} of service`;
+}
+$('#guestRange').addEventListener('input',estimate); estimate();
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>$$('.reveal').forEach(el=>el.classList.add('in')),3500);
+renderTicket(false);
+</script>
+</body>
+</html>

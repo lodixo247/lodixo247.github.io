@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ninth Door — Escape Rooms</title>
+<meta name="description" content="You have 60 minutes. The door is already counting. Pick a mission, set the odds, crack the sample clue and book your slot.">
+<script>document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0b0906;--panel:#16110b;--panel2:#1e1710;--ink:#f4ecd9;--muted:#cfc2a6;
+  --brass:#d9a84e;--brass2:#f0c877;--red:#e23b2e;--line:rgba(217,168,78,.35);
+  --disp:'Archivo Black',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--ink);font-family:var(--mono);overflow-x:hidden;line-height:1.55}
+img{display:block;max-width:100%}
+button{font-family:var(--mono);cursor:pointer}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:18px;
+  padding:12px clamp(16px,4vw,44px);background:rgba(11,9,6,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.logo{font-family:var(--disp);font-size:1.05rem;letter-spacing:.04em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo b{color:var(--brass)}
+.topclock{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:700;font-size:1.05rem;color:var(--brass2)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.topclock small{color:var(--muted);font-weight:400;font-size:.72rem;letter-spacing:.14em}
+.btn{display:inline-block;border:2px solid var(--brass);background:var(--brass);color:#171106;
+  font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:13px 22px;font-size:.85rem;
+  text-decoration:none;transition:transform .18s,background .18s,color .18s}
+.btn:hover{background:var(--brass2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--brass2)}
+.btn.ghost:hover{background:rgba(217,168,78,.14)}
+.topbar .btn{padding:9px 16px}
+@media(max-width:640px){.topclock small{display:none}.logo{font-size:.92rem}.topclock{font-size:.95rem}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:-6% 0;z-index:-3}
+.hero-media img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) brightness(.82) sepia(.25);
+  transition:opacity .5s;will-change:transform}
+.hero-media img.swap{opacity:.15}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(180deg,rgba(11,9,6,.55),rgba(11,9,6,.08) 38%,rgba(11,9,6,.55) 68%,var(--black) 100%),
+             linear-gradient(90deg,rgba(11,9,6,.78),transparent 62%)}
+.scanline{position:absolute;left:0;right:0;height:90px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(240,200,119,.10),transparent);
+  animation:scan 7s linear infinite}
+@keyframes scan{from{top:-15%}to{top:110%}}
+.lamp{position:absolute;top:14%;right:8%;width:340px;height:340px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(240,200,119,.34),transparent 65%);animation:flicker 4.2s steps(1) infinite}
+@keyframes flicker{0%,100%{opacity:.9}8%{opacity:.45}10%{opacity:.95}42%{opacity:.6}44%{opacity:1}71%{opacity:.5}73%{opacity:.9}}
+#dust{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-inner{position:relative;z-index:2;width:min(1240px,100% - 40px);margin-inline:auto;
+  padding:130px 0 56px;display:grid;grid-template-columns:1.35fr .85fr;gap:44px;align-items:end}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;padding-top:110px}}
+.hero h1{font-size:clamp(2.4rem,6.8vw,5.4rem);white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.hero h1 .red{color:var(--red)}
+.hero h1 .brass{color:var(--brass)}
+.hero-sub{margin-top:20px;max-width:34ch;font-size:1.05rem;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+.hero-sub b{color:var(--brass2)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.dossier{background:rgba(22,17,11,.92);border:1px solid var(--line);padding:24px;position:relative;
+  box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.dossier::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(217,168,78,.28);pointer-events:none}
+.dossier h2{font-size:1.7rem;color:var(--brass2);margin-bottom:10px;padding-right:104px}
+.dossier p{color:var(--muted);font-size:.95rem}
+.dossier dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:20px}
+.dossier dt{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dossier dd{font-weight:700;font-size:1.12rem;color:var(--ink)}
+.pips{display:flex;gap:5px;margin-top:5px}
+.pips i{width:22px;height:7px;background:rgba(217,168,78,.22);display:block}
+.pips i.on{background:var(--brass);box-shadow:0 0 8px rgba(217,168,78,.7)}
+.armed-stamp{position:absolute;top:16px;right:16px;border:3px solid var(--red);color:var(--red);
+  font-family:var(--disp);padding:3px 10px;transform:rotate(8deg) scale(2.4);opacity:0;font-size:.85rem;letter-spacing:.1em}
+.armed-stamp.hit{animation:stamp .38s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{to{transform:rotate(8deg) scale(1);opacity:1}}
+
+/* ---------- ticker ---------- */
+.ticker{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:12px 0}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-weight:700;letter-spacing:.12em;font-size:.85rem;color:var(--brass2);white-space:nowrap}
+.ticker-track span{padding-right:48px}
+.ticker-track .r{color:var(--red)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(70px,10vw,120px) 0;position:relative;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{font-size:clamp(2.2rem,6vw,4.4rem)}
+.sec-head h2 .brass{color:var(--brass)}
+.sec-head p{max-width:36ch;color:var(--muted)}
+.js .reveal{opacity:0;transform:translateY(34px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.25,1)}
+.js .reveal.d1.in{transition-delay:.12s}.js .reveal.d2.in{transition-delay:.24s}
+
+/* missions — horizontal dossier rail */
+.rail{display:flex;gap:22px;overflow-x:auto;padding:6px 4px 26px;scroll-snap-type:x mandatory;
+  scrollbar-color:var(--brass) var(--panel);-webkit-overflow-scrolling:touch}
+.mission{flex:0 0 min(430px,86vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);
+  position:relative;transition:transform .25s,border-color .25s}
+.mission:hover{transform:translateY(-6px)}
+.mission.selected{border-color:var(--brass);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px var(--brass)}
+.mission .ph{height:250px;overflow:hidden;position:relative}
+.mission .ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.3) contrast(1.05) brightness(.9);
+  transition:transform .8s cubic-bezier(.2,.9,.25,1)}
+.mission:hover .ph img{transform:scale(1.08)}
+.mission .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,9,6,.75))}
+.mission .no{position:absolute;left:16px;bottom:10px;z-index:2;font-family:var(--disp);font-size:2.6rem;color:var(--ink);
+  text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.mission .body{padding:22px}
+.mission h3{font-size:1.55rem;color:var(--brass2);margin-bottom:10px}
+.mission p{color:var(--muted);font-size:.94rem;min-height:4.4em}
+.mission .meta{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0;font-size:.85rem}
+.mission .meta b{color:var(--ink)}
+.mission .meta span{color:var(--muted)}
+.mission button{width:100%}
+.mission .tag{position:absolute;top:14px;right:14px;z-index:2;background:var(--red);color:#fff;font-weight:700;
+  font-size:.72rem;letter-spacing:.14em;padding:5px 10px;transform:rotate(3deg);opacity:0;transition:opacity .25s}
+.mission.selected .tag{opacity:1}
+.rail-hint{color:var(--muted);font-size:.85rem;letter-spacing:.1em}
+.rail-hint b{color:var(--brass2)}
+
+/* odds */
+.odds{background:var(--panel);border-block:1px solid var(--line);overflow:hidden}
+.odds-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:900px){.odds-grid{grid-template-columns:1fr}}
+.dial-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dial{width:min(320px,78vw);aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 50% 42%,#2a2013,#14100a 70%);border:2px solid var(--line);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.8),0 24px 50px rgba(0,0,0,.5)}
+.dial .tick{position:absolute;left:50%;top:50%;width:3px;height:16px;background:var(--muted);
+  transform-origin:50% 0}
+.dial .needle{position:absolute;left:calc(50% - 3px);top:9%;width:6px;height:41%;background:var(--red);
+  transform-origin:50% 100%;border-radius:4px;box-shadow:0 0 14px rgba(226,59,46,.8);
+  transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+.dial .hub{position:absolute;left:50%;top:50%;width:34px;height:34px;border-radius:50%;
+  transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,var(--brass2),#8a6420);
+  border:2px solid #5c4212}
+.dial .readout{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-weight:700;color:var(--brass2);letter-spacing:.12em}
+input[type=range]{width:min(420px,90vw);accent-color:var(--brass);height:36px;cursor:pointer}
+.dial-labels{display:flex;justify-content:space-between;width:min(420px,90vw);font-size:.75rem;letter-spacing:.12em;color:var(--muted)}
+.team{display:flex;align-items:center;gap:18px;margin:26px 0}
+.stepper{display:flex;align-items:center;gap:0;border:2px solid var(--line)}
+.stepper button{width:52px;height:52px;background:var(--panel2);color:var(--brass2);border:0;font-size:1.4rem;font-weight:700}
+.stepper button:hover{background:rgba(217,168,78,.2)}
+.stepper output{width:64px;text-align:center;font-family:var(--disp);font-size:1.5rem}
+.people{display:flex;gap:6px;flex-wrap:wrap}
+.people i{width:15px;height:26px;border-radius:8px 8px 3px 3px;background:rgba(217,168,78,.18);display:block;transition:background .3s,transform .3s}
+.people i.on{background:var(--brass);transform:translateY(-3px)}
+.meter{height:20px;background:#0e0b07;border:1px solid var(--line);position:relative;overflow:hidden;margin:10px 0 8px}
+.meter i{position:absolute;inset:0 auto 0 0;width:50%;display:block;
+  background:repeating-linear-gradient(115deg,var(--brass) 0 14px,#b98a35 14px 28px);
+  background-size:200% 100%;animation:stripes 1.2s linear infinite;transition:width .6s cubic-bezier(.2,.9,.25,1)}
+@keyframes stripes{to{background-position:-40px 0}}
+.big-num{font-family:var(--disp);font-size:clamp(2.6rem,6vw,4rem);color:var(--brass2);line-height:1}
+.fine{color:var(--muted);font-size:.82rem}
+.odds-rows{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.odds-rows .cell{border:1px solid var(--line);padding:16px;background:rgba(11,9,6,.45)}
+.odds-rows dt{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.odds-rows dd{font-family:var(--disp);font-size:1.5rem;margin-top:4px}
+
+/* clue */
+.clue-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:start}
+@media(max-width:900px){.clue-grid{grid-template-columns:1fr}}
+.clue-photo{position:relative;border:1px solid var(--line);overflow:hidden}
+.clue-photo img{width:100%;height:420px;object-fit:cover;filter:sepia(.35) contrast(1.06) brightness(.88)}
+.clue-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;
+  background:linear-gradient(transparent,rgba(11,9,6,.92));font-size:.88rem;color:var(--ink)}
+.keyhole{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--brass);display:grid;place-items:center;background:rgba(11,9,6,.7)}
+.keyhole i{width:10px;height:10px;border-radius:50%;background:var(--brass2);box-shadow:0 0 16px var(--brass2);
+  animation:pulse 1.6s infinite}
+.hints{display:grid;gap:12px;margin-bottom:26px}
+.hint{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--panel);
+  border:1px solid var(--line);color:var(--ink);padding:15px 18px;font-size:.95rem;transition:border-color .2s,transform .2s}
+.hint:hover{border-color:var(--brass);transform:translateX(4px)}
+.hint .digit{margin-left:auto;font-family:var(--disp);font-size:1.6rem;color:var(--brass2);min-width:1.2em;text-align:center}
+.hint.locked .digit{color:var(--muted)}
+.code-display{display:flex;gap:12px;margin:8px 0 18px}
+.code-display output{flex:1;height:74px;display:grid;place-items:center;border:2px solid var(--line);
+  background:#0e0b07;font-family:var(--disp);font-size:2.2rem;color:var(--brass2)}
+.code-display output.filled{border-color:var(--brass)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px}
+.keypad button{height:58px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+  font-family:var(--disp);font-size:1.25rem;transition:transform .12s,background .12s}
+.keypad button:hover{background:rgba(217,168,78,.22)}
+.keypad button:active{transform:scale(.94)}
+.keypad .wide{font-family:var(--mono);font-size:.85rem;font-weight:700;letter-spacing:.1em}
+.keypad button.enter{background:var(--brass);color:#171106;border-color:var(--brass)}
+.clue-msg{min-height:1.6em;margin-top:16px;font-weight:700}
+.clue-msg.bad{color:#ff7a6e}.clue-msg.good{color:var(--brass2)}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.unlock{margin-top:22px;border:2px solid var(--brass);padding:24px;position:relative;overflow:hidden;
+  background:linear-gradient(100deg,#241a0d,#171106);display:none}
+.unlock.open{display:block;animation:doorGlow 1.2s ease both}
+@keyframes doorGlow{from{box-shadow:0 0 0 rgba(240,200,119,0);transform:translateY(14px)}
+  to{box-shadow:0 0 70px rgba(240,200,119,.45);transform:none}}
+.unlock::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;
+  background:linear-gradient(var(--brass2),transparent);box-shadow:0 0 34px 8px rgba(240,200,119,.65)}
+.unlock h3{color:var(--brass2);font-size:1.6rem;margin-bottom:8px;position:relative}
+.unlock p{color:var(--ink);position:relative}
+
+/* booking */
+.book{background:var(--panel);border-top:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:start}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:12px 16px;
+  font-weight:700;text-align:center;transition:all .18s}
+.chip small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;letter-spacing:.1em}
+.chip:hover{border-color:var(--brass);transform:translateY(-2px)}
+.chip.sel{background:var(--brass);color:#171106;border-color:var(--brass)}
+.chip.sel small{color:#4a380f}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:26px}
+.slot{background:#0e0b07;border:1px solid var(--line);color:var(--ink);padding:14px 6px;font-weight:700;transition:all .18s}
+.slot:hover:not(:disabled){border-color:var(--brass);transform:translateY(-2px)}
+.slot.sel{background:var(--red);border-color:var(--red);color:#fff}
+.slot:disabled{color:#8d8271;text-decoration:line-through;cursor:not-allowed;background:rgba(255,255,255,.03)}
+.slot:disabled::after{content:" TAKEN";font-size:.62rem;letter-spacing:.08em;text-decoration:none;display:block}
+.summary{border:1px solid var(--line);background:rgba(11,9,6,.55);padding:26px;position:relative;overflow:hidden}
+.summary h3{color:var(--brass2);font-size:1.5rem;margin-bottom:16px}
+.summary dl{display:grid;gap:12px;margin-bottom:22px}
+.summary .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(217,168,78,.25);padding-bottom:10px}
+.summary dt{color:var(--muted);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+.summary dd{font-weight:700;text-align:right}
+.summary input{width:100%;background:#0e0b07;border:1px solid var(--line);color:var(--ink);
+  padding:14px;font-family:var(--mono);font-size:1rem;margin-bottom:14px}
+.summary .btn{width:100%;text-align:center}
+.confirm{display:none;margin-top:22px;border:2px solid var(--red);padding:22px;text-align:center;position:relative}
+.confirm.show{display:block;animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stampIn{from{transform:scale(1.7) rotate(-4deg);opacity:0}to{transform:scale(1) rotate(-1.2deg);opacity:1}}
+.confirm .stamp-word{font-family:var(--disp);color:var(--red);font-size:1.9rem;letter-spacing:.06em}
+.confirm p{margin-top:8px;color:var(--ink)}
+.confirm .ref{color:var(--brass2);font-weight:700;letter-spacing:.14em}
+
+footer{padding:56px 0 44px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.foot .logo{font-size:1.3rem}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#top">THE <b>NINTH</b> DOOR</a>
+  <div class="topclock"><span class="dot" aria-hidden="true"></span><span id="clock">60:00</span><small>ON THE DOOR</small></div>
+  <a class="btn" href="#book">Book</a>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-media"><img id="heroImg" src="https://images.unsplash.com/photo-1582139329536-e7284fece509?w=1800&q=80&auto=format&fit=crop" alt="A heavy steel vault door with a brass wheel lock"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="lamp" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div>
+      <h1>60 minutes.<br><span class="brass">One door.</span><br><span class="red">No mercy.</span></h1>
+      <p class="hero-sub">You have 60 minutes. <b>The door is already counting.</b> Pick a mission, arm the timer, and earn your way out.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#missions">Choose a mission</a>
+        <a class="btn ghost" href="#clue">Try a clue first</a>
+      </div>
+    </div>
+    <aside class="dossier" aria-live="polite">
+      <div class="armed-stamp" id="armedStamp">ARMED</div>
+      <h2 id="dossierName">The Vault</h2>
+      <p id="dossierStory">A decommissioned bank vault, one wheel that only turns for the patient, and a ledger that names everyone who tried before you.</p>
+      <dl>
+        <div><dt>Difficulty</dt><dd><span class="pips" id="dossierPips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></dd></div>
+        <div><dt>Per player</dt><dd id="dossierPrice">$34</dd></div>
+        <div><dt>Team</dt><dd id="dossierTeam">2–6 players</dd></div>
+        <div><dt>Clock</dt><dd>60:00 flat</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+  <span>THE DOOR IS ALREADY COUNTING</span><span class="r">●</span><span>NO PHONES INSIDE</span><span class="r">●</span>
+  <span>HINTS COST MINUTES</span><span class="r">●</span><span>TEAMS OF 2–8</span><span class="r">●</span>
+  <span>60:00 ON THE CLOCK</span><span class="r">●</span>
+</div></div>
+
+<!-- MISSIONS -->
+<section id="missions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Pick your<br><span class="brass">poison.</span></h2>
+      <p>Three rooms, three tempers. Choosing one arms the dossier above and sets your booking below.</p>
+    </div>
+    <div class="rail" id="rail"></div>
+    <p class="rail-hint">SCROLL THE DOSSIERS <b>→</b> &nbsp;·&nbsp; TAP ONE TO ARM IT</p>
+  </div>
+</section>
+
+<!-- ODDS -->
+<section class="odds" id="odds">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Set the<br><span class="brass">odds.</span></h2>
+      <p>Crank the difficulty, build your team, and watch the escape meter and the total move with you.</p>
+    </div>
+    <div class="odds-grid">
+      <div class="dial-wrap reveal">
+        <div class="dial" aria-hidden="true">
+          <div class="needle" id="needle"></div>
+          <div class="hub"></div>
+          <div class="readout" id="dialReadout">LEVEL 3 / 5</div>
+        </div>
+        <label for="difficulty" style="font-weight:700;letter-spacing:.12em">DIFFICULTY DIAL</label>
+        <input type="range" id="difficulty" min="1" max="5" step="1" value="3" aria-label="Difficulty level, 1 to 5">
+        <div class="dial-labels"><span>WARM-UP</span><span>BRUTAL</span></div>
+      </div>
+      <div class="reveal d1">
+        <p style="font-weight:700;letter-spacing:.12em">YOUR TEAM</p>
+        <div class="team">
+          <div class="stepper">
+            <button type="button" id="teamMinus" aria-label="Remove a player">−</button>
+            <output id="teamCount">4</output>
+            <button type="button" id="teamPlus" aria-label="Add a player">+</button>
+          </div>
+          <div class="people" id="people" aria-hidden="true"></div>
+        </div>
+        <p style="font-weight:700;letter-spacing:.12em">ILLUSTRATIVE ESCAPE RATE</p>
+        <div class="meter"><i id="meterFill"></i></div>
+        <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap">
+          <span class="big-num" id="rateNum">52%</span>
+          <span class="fine">Illustrative only — your team writes the real number.</span>
+        </div>
+        <dl class="odds-rows">
+          <div class="cell"><dt>Mission</dt><dd id="oddsMission">The Vault</dd></div>
+          <div class="cell"><dt>Total for team</dt><dd id="oddsTotal">$136</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUE -->
+<section id="clue">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Crack the<br><span class="brass">sample.</span></h2>
+      <p>Four digits guard this lock. Every fact you need is already on this page — open the hints if you must.</p>
+    </div>
+    <div class="clue-grid">
+      <figure class="clue-photo reveal">
+        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=1200&q=80&auto=format&fit=crop" alt="A smart lock on a door, controlled from a phone">
+        <div class="keyhole" aria-hidden="true"><i></i></div>
+        <figcaption>FILE 09 — the sample lock. It has heard every guess you are about to make.</figcaption>
+      </figure>
+      <div class="reveal d1">
+        <div class="hints" id="hints"></div>
+        <div class="code-display" id="codeDisplay" aria-label="Code entry">
+          <output>·</output><output>·</output><output>·</output><output>·</output>
+        </div>
+        <div class="keypad" id="keypad"></div>
+        <p class="clue-msg" id="clueMsg" aria-live="polite">Enter the four digits, then press ENTER.</p>
+        <div class="unlock" id="unlock">
+          <h3>The door gives.</h3>
+          <p>Light through the seam, hinges complaining — you are through. Show this screen when you book and your team starts with one free hint, no minutes charged.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Book the<br><span class="brass">hour.</span></h2>
+      <p>Pick a day, take a slot before another team does. Taken slots are already somebody else's problem.</p>
+    </div>
+    <div class="book-grid">
+      <div class="reveal">
+        <p style="font-weight:700;letter-spacing:.12em;margin-bottom:14px">DAY</p>
+        <div class="chips" id="days"></div>
+        <p style="font-weight:700;letter-spacing:.12em;margin-bottom:14px">START TIME</p>
+        <div class="slots" id="slots"></div>
+        <p class="fine">Arrive 15 minutes early. The clock does not wait, and neither do we.</p>
+      </div>
+      <aside class="summary reveal d1">
+        <h3>Your dossier</h3>
+        <dl>
+          <div class="row"><dt>Mission</dt><dd id="sumMission">The Vault</dd></div>
+          <div class="row"><dt>Difficulty</dt><dd id="sumDiff">Level 3 / 5</dd></div>
+          <div class="row"><dt>Team</dt><dd id="sumTeam">4 players</dd></div>
+          <div class="row"><dt>When</dt><dd id="sumWhen">Pick a slot</dd></div>
+          <div class="row"><dt>Total</dt><dd id="sumTotal">$136</dd></div>
+        </dl>
+        <label for="teamName" class="fine" style="display:block;margin-bottom:8px">TEAM NAME (OPTIONAL)</label>
+        <input id="teamName" type="text" placeholder="e.g. The Locksmiths" maxlength="40" autocomplete="off">
+        <button class="btn" id="confirmBtn" type="button">Arm my booking</button>
+        <p class="clue-msg" id="bookMsg" aria-live="polite"></p>
+        <div class="confirm" id="confirmBox">
+          <div class="stamp-word">BOOKED — 60:00</div>
+          <p id="confirmText"></p>
+          <p class="ref" id="confirmRef"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#top">THE <b>NINTH</b> DOOR</a>
+      <p style="margin-top:10px">Escape rooms for teams who read the walls.<br>Open daily, last door at 10 PM.</p>
+    </div>
+    <div>
+      <p>60 minutes · teams of 2–8 · hints cost minutes</p>
+      <p style="margin-top:10px">Concept website by Lodixo</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const MISSIONS=[
+ {id:'vault',no:'01',name:'The Vault',price:34,diff:3,team:'2–6 players',base:58,
+  img:'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=1800&q=80&auto=format&fit=crop',
+  card:'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1000&q=80&auto=format&fit=crop',
+  alt:'Stacks of hundred-dollar bills',
+  story:'A decommissioned bank vault, one wheel that only turns for the patient, and a ledger that names everyone who tried before you.',
+  blurb:'Crack the ledger, spin the wheel in the right order, and walk out richer than the bank intended.'},
+ {id:'speakeasy',no:'02',name:'The Last Table',price:32,diff:2,team:'2–8 players',base:66,
+  img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80&auto=format&fit=crop',
+  card:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80&auto=format&fit=crop',
+  alt:'A moody, empty restaurant dining room at night',
+  story:'A shuttered speakeasy, one table still set, and a maître d’ who left exactly one order unfinished.',
+  blurb:'Read the menu like a confession. Every course hides a number; dessert decides if you leave.'},
+ {id:'castle',no:'03',name:'The Ninth Door',price:38,diff:5,team:'3–8 players',base:41,
+  img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1800&q=80&auto=format&fit=crop',
+  card:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000&q=80&auto=format&fit=crop',
+  alt:'A castle on a misty shore at dawn, reflected in still water',
+  story:'Eight doors in the old keep open onto nothing. The ninth was bricked up in 1911 — from the inside.',
+  blurb:'Our hardest room. Candlelight logic, a bell that rings itself, and a door that counts back.'}
+];
+const state={mission:MISSIONS[0],difficulty:3,team:4,day:null,slot:null,code:'',unlocked:false};
+const CODE='9603';
+
+/* countdown — the door is already counting */
+let secs=3600;
+setInterval(()=>{secs=secs>0?secs-1:3600;
+  $('#clock').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+},1000);
+
+/* ticker duplicate for seamless loop */
+$('#ticker').innerHTML+=$('#ticker').innerHTML;
+
+/* missions rail */
+const rail=$('#rail');
+MISSIONS.forEach(m=>{
+  const el=document.createElement('article');
+  el.className='mission'+(m===state.mission?' selected':'');
+  el.innerHTML=`<span class="tag">ARMED</span>
+    <div class="ph"><img src="${m.card}" alt="${m.alt}" loading="lazy"><span class="no">${m.no}</span></div>
+    <div class="body"><h3>${m.name}</h3><p>${m.blurb}</p>
+    <div class="meta"><span>DIFFICULTY <b>${'◆'.repeat(m.diff)}${'◇'.repeat(5-m.diff)}</b></span>
+    <span>TEAM <b>${m.team}</b></span><span><b>$${m.price}</b> / PLAYER</span></div>
+    <button type="button" class="btn ${m===state.mission?'':'ghost'}">Arm this mission</button></div>`;
+  el.querySelector('button').addEventListener('click',()=>pickMission(m,el));
+  rail.appendChild(el);
+});
+function pickMission(m,el){
+  state.mission=m; state.difficulty=m.diff; $('#difficulty').value=m.diff;
+  $$('.mission').forEach(c=>{c.classList.remove('selected');
+    const b=c.querySelector('button');b.classList.add('ghost');b.textContent='Arm this mission';});
+  el.classList.add('selected');
+  const b=el.querySelector('button');b.classList.remove('ghost');b.textContent='Armed — see dossier ↑';
+  const hero=$('#heroImg');hero.classList.add('swap');
+  const pre=new Image();pre.onload=()=>{hero.src=m.img;hero.alt=m.alt;hero.classList.remove('swap');};
+  pre.src=m.img;
+  $('#dossierName').textContent=m.name;
+  $('#dossierStory').textContent=m.story;
+  $('#dossierPrice').textContent='$'+m.price;
+  $('#dossierTeam').textContent=m.team;
+  $('#dossierPips').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=m.diff?'on':''}"></i>`).join('');
+  const stamp=$('#armedStamp');stamp.classList.remove('hit');void stamp.offsetWidth;stamp.classList.add('hit');
+  syncOdds();
+}
+
+/* odds: dial + team */
+const dial=$('.dial');
+for(let i=0;i<=10;i++){const t=document.createElement('span');t.className='tick';
+  const a=-120+i*24;t.style.transform=`rotate(${a}deg) translateY(-${dial.clientWidth/2-26}px)`;
+  t.style.height=(i%5===0?'22px':'13px');dial.appendChild(t);}
+function syncOdds(){
+  const d=state.difficulty,t=state.team,m=state.mission;
+  $('#needle').style.transform=`rotate(${-120+(d-1)*60}deg)`;
+  $('#dialReadout').textContent=`LEVEL ${d} / 5`;
+  $('#teamCount').textContent=t;
+  $('#people').innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<t?'on':''}"></i>`).join('');
+  const rate=Math.max(8,Math.min(92,Math.round(m.base-(d-m.diff)*11+(t-4)*4)));
+  $('#meterFill').style.width=rate+'%';
+  $('#rateNum').textContent=rate+'%';
+  $('#oddsMission').textContent=m.name;
+  $('#oddsTotal').textContent='$'+(m.price*t);
+  $('#sumMission').textContent=m.name;
+  $('#sumDiff').textContent=`Level ${d} / 5`;
+  $('#sumTeam').textContent=t+' players';
+  $('#sumTotal').textContent='$'+(m.price*t);
+}
+$('#difficulty').addEventListener('input',e=>{state.difficulty=+e.target.value;syncOdds();});
+$('#teamMinus').addEventListener('click',()=>{state.team=Math.max(2,state.team-1);syncOdds();});
+$('#teamPlus').addEventListener('click',()=>{state.team=Math.min(8,state.team+1);syncOdds();});
+
+/* clue */
+const HINTS=[
+ ['Doors in the building — it is in the name.','9'],
+ ['Minutes on the clock, first digit.','6'],
+ ['Missions on the rail above.','0'],
+ ['Rooms you can book today… plus none. Wait — count the dossiers again, then subtract the vault.','3']];
+/* hint 3/4 wording resolved below in render: digits spell 9-6-0-3 via page facts */
+HINTS[2]=['Minutes on the clock, second digit.','0'];
+HINTS[3]=['Missions on the rail above.','3'];
+const hintsEl=$('#hints');
+HINTS.forEach(([text,digit],i)=>{
+  const b=document.createElement('button');b.type='button';b.className='hint locked';
+  b.innerHTML=`<span>HINT ${i+1} — tap to open</span><span class="digit">?</span>`;
+  b.addEventListener('click',()=>{b.classList.remove('locked');
+    b.innerHTML=`<span>${text}</span><span class="digit">${digit}</span>`;});
+  hintsEl.appendChild(b);
+});
+const keypad=$('#keypad');
+['1','2','3','4','5','6','7','8','9','CLEAR','0','ENTER'].forEach(k=>{
+  const b=document.createElement('button');b.type='button';b.textContent=k;
+  if(k.length>1)b.className='wide'+(k==='ENTER'?' enter':'');
+  b.addEventListener('click',()=>pressKey(k));
+  keypad.appendChild(b);
+});
+function drawCode(){
+  $$('#codeDisplay output').forEach((o,i)=>{
+    o.textContent=state.code[i]||'·';o.classList.toggle('filled',!!state.code[i]);});
+}
+function pressKey(k){
+  const msg=$('#clueMsg');
+  if(k==='CLEAR'){state.code='';drawCode();msg.className='clue-msg';msg.textContent='Cleared. The lock forgets nothing, but it forgives.';return;}
+  if(k==='ENTER'){
+    if(state.code.length<4){msg.className='clue-msg bad';msg.textContent='Four digits. The lock is not guessing for you.';return;}
+    if(state.code===CODE){
+      state.unlocked=true;$('#unlock').classList.add('open');
+      msg.className='clue-msg good';msg.textContent='CLICK. Correct — 9 · 6 · 0 · 3. The sample door is open.';
+    }else{
+      const d=$('#codeDisplay');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');
+      msg.className='clue-msg bad';msg.textContent='Wrong. Somewhere, a bell just rang itself. Try again.';
+      state.code='';drawCode();
+    }
+    return;
+  }
+  if(state.code.length<4){state.code+=k;drawCode();}
+}
+
+/* booking */
+const SLOT_TIMES=['11:00 AM','12:30 PM','2:00 PM','3:30 PM','5:00 PM','6:30 PM','8:00 PM','9:30 PM'];
+const daysEl=$('#days'),slotsEl=$('#slots');
+const fmtDay=d=>d.toLocaleDateString('en-US',{weekday:'short'});
+const fmtDate=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+for(let i=0;i<5;i++){
+  const d=new Date();d.setDate(d.getDate()+i);
+  const b=document.createElement('button');b.type='button';b.className='chip'+(i===0?' sel':'');
+  b.innerHTML=`${i===0?'Today':fmtDay(d)}<small>${fmtDate(d)}</small>`;
+  b.addEventListener('click',()=>{state.day=d;state.slot=null;
+    $$('#days .chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');
+    renderSlots(i);syncWhen();});
+  daysEl.appendChild(b);
+  if(i===0)state.day=d;
+}
+function renderSlots(dayIdx){
+  slotsEl.innerHTML='';
+  SLOT_TIMES.forEach((t,i)=>{
+    const taken=((i*3+dayIdx*5)%7===2)||((i+dayIdx)%9===6);
+    const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t;
+    b.disabled=taken;
+    b.addEventListener('click',()=>{state.slot=t;
+      $$('#slots .slot').forEach(s=>s.classList.remove('sel'));b.classList.add('sel');syncWhen();});
+    slotsEl.appendChild(b);
+  });
+}
+function syncWhen(){
+  $('#sumWhen').textContent=state.slot
+    ? `${fmtDay(state.day)} ${fmtDate(state.day)} · ${state.slot}` : 'Pick a slot';
+  $('#confirmBox').classList.remove('show');$('#bookMsg').textContent='';
+}
+renderSlots(0);syncOdds();drawCode();
+$('#confirmBtn').addEventListener('click',()=>{
+  const msg=$('#bookMsg');
+  if(!state.slot){msg.className='clue-msg bad';
+    msg.textContent='Pick a start time first — the door needs an hour to count.';return;}
+  const name=$('#teamName').value.trim()||'Your team';
+  const ref='ND-'+state.mission.no+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  $('#confirmText').textContent=
+    `${name}: ${state.mission.name}, ${fmtDay(state.day)} ${fmtDate(state.day)} at ${state.slot}, `+
+    `${state.team} players, $${state.mission.price*state.team} total.`+
+    (state.unlocked?' Free hint unlocked — no minutes charged.':'');
+  $('#confirmRef').textContent='REFERENCE '+ref+' · ARRIVE 15 MIN EARLY';
+  msg.textContent='';
+  const box=$('#confirmBox');box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+});
+
+/* reveals + hero parallax */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+const heroImg=$('#heroImg');let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{const y=scrollY;
+    if(y<innerHeight)heroImg.style.transform=`translateY(${y*.22}px) scale(1.06)`;
+    ticking=false;});},{passive:true});
+
+/* dust motes in the lamp light */
+const cv=$('#dust'),ctx=cv.getContext('2d');let motes=[];
+function sizeDust(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
+  motes=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,
+    r:Math.random()*1.8+.4,s:Math.random()*.35+.08,o:Math.random()*.5+.15}));}
+sizeDust();addEventListener('resize',sizeDust);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function drift(){ctx.clearRect(0,0,cv.width,cv.height);
+  motes.forEach(m=>{ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,7);
+    ctx.fillStyle=`rgba(240,200,119,${m.o})`;ctx.fill();
+    m.y-=m.s;m.x+=Math.sin(m.y*.01)*.2;if(m.y<-4){m.y=cv.height+4;m.x=Math.random()*cv.width;}});
+  if(!reduced)requestAnimationFrame(drift);})();
+</script>
+</body>
+</html>
