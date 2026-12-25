@@ -2,718 +2,582 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiln &amp; Kindred — A Pottery Studio Journal</title>
-<meta name="description" content="Kiln & Kindred pottery studio: this week's class timetable, a photo essay from wet clay to finished mug, house glazes and a tear-off booking form.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiln &amp; Kindred — Put Your Foot Down. Throw a Mug.</title>
+<meta name="description" content="Kiln & Kindred pottery studio. Scroll is the pedal: centre the clay, pull the walls, glaze it, fire it to 1,220°C, then book a real wheel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23ff6b1a%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2720%27 fill=%27%2317100a%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Fraunces:ital,opsz,wght@1,9..144,600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#fdfcfa; --ink:#1c1713; --ink2:#4a4038; --faint:#6e6156;
-  --terra:#9c3d1a; --terra-d:#7c2e10; --rule:#1c1713; --hair:#d9d2c9;
-  --display:"Playfair Display",Georgia,serif;
-  --body:"Newsreader",Georgia,serif;
-  --sans:"Archivo",system-ui,sans-serif;
+  --kiln:#17100a;        /* 60 — dark kiln-room field */
+  --kiln2:#221609;
+  --cream:#f4e7d3;       /* 30 — clay cream structure/text */
+  --cream-dim:#d8c3a5;
+  --fire:#ff6b1a;        /* 10 — kiln orange, action + climax only */
+  --fire-ink:#1c0e03;
+  --line:#4a3520;
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{overflow-x:clip}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.62}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--kiln);color:var(--cream);font-family:'Archivo',sans-serif;overflow-x:clip;line-height:1.5}
 img{display:block;max-width:100%}
-button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
-::selection{background:var(--terra);color:#fff}
-:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
-.page{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
-.caption{font-family:var(--sans);font-size:12.5px;line-height:1.55;color:var(--ink2)}
-.caption b{color:var(--ink);font-weight:600}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--fire);color:var(--fire-ink)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.serif-i{font-family:'Fraunces',serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0}
 
-/* ============ MASTHEAD ============ */
-.masthead{padding-top:22px;text-align:center}
-.issue-line{display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);
-  font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);
-  border-top:1px solid var(--rule);padding-top:10px}
-.issue-line .mid{color:var(--terra-d)}
-.wordmark{font-family:var(--display);font-weight:900;letter-spacing:-.015em;
-  font-size:clamp(52px,10.5vw,138px);line-height:1.02;padding:18px 0 6px}
-.wordmark em{font-style:italic;font-weight:500;color:var(--terra)}
-.standfirst{font-style:italic;font-size:clamp(17px,2vw,21px);color:var(--ink2);max-width:38em;margin:0 auto}
-.rule-double{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);height:5px;margin-top:22px}
-.contents{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;padding:13px 0;
-  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-.contents a{color:var(--ink);text-decoration:none;padding:2px 14px}
-.contents a+a{border-left:1px solid var(--hair)}
-.contents a:hover{color:var(--terra-d);text-decoration:underline;text-underline-offset:4px}
-.rule-thin{border-top:1px solid var(--rule)}
+/* oversized brand cursor — a clay disc that says what your hand does next */
+#cursor{position:fixed;left:0;top:0;width:92px;height:92px;border-radius:50%;background:var(--fire);color:var(--fire-ink);
+  display:none;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:13px;letter-spacing:.08em;
+  pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .35s}
+#cursor.big{width:128px;height:128px;background:var(--cream)}
+@media(hover:hover) and (pointer:fine){#cursor{display:flex}}
 
-/* ============ LEAD STORY ============ */
-.lead{padding:clamp(40px,6vw,72px) 0 0;text-align:center}
-.lead h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.4vw,84px);
-  line-height:1.04;letter-spacing:-.01em;max-width:15em;margin:0 auto}
-.lead h1 em{font-style:italic;font-weight:500;color:var(--terra)}
-.deck{font-size:clamp(19px,2.2vw,24px);line-height:1.5;color:var(--ink2);max-width:36em;margin:22px auto 0}
-.byline{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--faint);margin-top:24px}
-.byline b{color:var(--ink)}
-.lead-photo{margin-top:36px;text-align:left}
-.lead-photo .frame{overflow:hidden}
-.lead-photo img{width:100%;aspect-ratio:21/10;object-fit:cover;animation:slowScale 30s ease-in-out infinite alternate}
-@keyframes slowScale{from{transform:scale(1.01)}to{transform:scale(1.09)}}
-.lead-photo figcaption{display:flex;justify-content:space-between;gap:24px;
-  border-bottom:1px solid var(--hair);padding:12px 0 14px}
-.lead-photo .credit{white-space:nowrap;color:var(--faint)}
+/* top bar — instrument panel, not a nav menu */
+header{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(16px,4vw,44px);background:rgba(23,16,10,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{font-weight:900;letter-spacing:.06em;font-size:17px;color:var(--cream);text-decoration:none;white-space:nowrap}
+.logo b{color:var(--fire)}
+#tempRead{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;color:var(--fire);white-space:nowrap}
+#tempRead small{display:block;font-size:10px;letter-spacing:.18em;color:var(--cream-dim);font-weight:500}
+.book-btn{background:var(--fire);color:var(--fire-ink);border:0;border-radius:999px;padding:12px 22px;font-weight:900;font-size:14px;letter-spacing:.04em;min-height:48px;transition:transform .25s var(--ease)}
+.book-btn:hover{transform:scale(1.05)}
+@media(max-width:560px){#tempRead small{display:none}.logo{font-size:14px}.book-btn{padding:10px 16px;font-size:13px}}
 
-/* two-column editorial text */
-.columns{columns:2;column-gap:clamp(36px,5vw,72px);column-rule:1px solid var(--hair);
-  padding:clamp(36px,5vw,56px) 0 8px;text-align:justify;hyphens:auto}
-.columns p{margin-bottom:1.1em}
-.columns p:first-child::first-letter{font-family:var(--display);font-weight:900;color:var(--terra);
-  float:left;font-size:4.6em;line-height:.78;padding:6px 12px 0 0}
-.pullquote{break-inside:avoid;font-family:var(--display);font-style:italic;font-weight:500;
-  font-size:clamp(26px,3vw,34px);line-height:1.25;text-align:left;color:var(--ink);
-  border-top:3px solid var(--terra);padding-top:18px;margin:10px 0 22px}
-.pullquote footer{font-family:var(--sans);font-style:normal;font-size:11px;font-weight:600;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:12px}
+/* HERO — real photography, full bleed, one focal point */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:center 38%;will-change:transform}
+.hero .shade{position:absolute;inset:0;background:rgba(16,9,4,.52)}
+.hero-inner{position:relative;z-index:2;padding:120px clamp(16px,5vw,64px) 44px}
+.hero h1{font-size:clamp(52px,11.5vw,168px);line-height:.92;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;max-width:11ch}
+.hero h1 .serif-i{color:var(--fire);font-size:.94em}
+.hero p{margin-top:22px;font-size:clamp(17px,2.2vw,22px);max-width:34ch;color:var(--cream);font-weight:500}
+.hero p b{color:var(--fire)}
+.pedal-hint{margin-top:34px;display:flex;align-items:center;gap:16px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:var(--cream)}
+.pedal-hint .foot{width:54px;height:14px;background:var(--fire);border-radius:4px;transform-origin:left center;animation:pedal 1.6s var(--ease) infinite}
+@keyframes pedal{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+.hero-stats{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(244,231,211,.35);background:rgba(16,9,4,.72)}
+.hero-stats div{flex:1 1 140px;padding:16px clamp(16px,4vw,44px);border-right:1px solid rgba(244,231,211,.18)}
+.hero-stats b{display:block;font-size:26px;font-weight:900}
+.hero-stats span{font-size:13px;color:var(--cream-dim)}
 
-/* ============ SECTION HEADS ============ */
-section{padding:clamp(56px,8vw,104px) 0 0}
-.sec-head{border-top:3px solid var(--rule);padding-top:20px;display:flex;flex-wrap:wrap;
-  align-items:baseline;justify-content:space-between;gap:12px 32px}
-.sec-head h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,62px);line-height:1.05}
-.sec-head h2 em{font-style:italic;font-weight:500;color:var(--terra)}
-.sec-head .folio{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--faint)}
-.sec-intro{max-width:40em;color:var(--ink2);margin-top:16px;font-size:20px}
+/* THE THROW — pinned wheel, scroll is the pedal */
+.throw-wrap{height:520vh;position:relative;background:var(--kiln)}
+.throw-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 16px 76px}
+.throw-pin h2{font-size:clamp(38px,6.2vw,84px);font-weight:900;text-transform:uppercase;line-height:.95;text-align:center;min-height:1.9em;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:.28em;max-width:14ch}
+.throw-pin h2 .w{display:inline-block;will-change:transform,opacity}
+.throw-pin h2 .serif-i{color:var(--fire)}
+.wheel-stage{position:relative;margin-top:4px;width:min(47vh,86vw,520px);aspect-ratio:1}
+.ring{position:absolute;inset:0;animation:spin 26s linear infinite;will-change:transform}
+.ring text{font-family:'IBM Plex Mono',monospace;font-size:15.5px;letter-spacing:4.5px;fill:var(--cream-dim);font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+.disc{position:absolute;inset:11%;border-radius:50%;overflow:hidden;border:6px solid var(--cream);background:var(--kiln2);will-change:transform}
+.disc img{width:100%;height:100%;object-fit:cover;will-change:transform,filter}
+.stage-copy{margin-top:12px;text-align:center;max-width:46ch;font-size:clamp(16px,2vw,19px);color:var(--cream);min-height:2.6em}
+.stage-copy b{color:var(--fire)}
+.stage-dots{display:flex;gap:10px;margin-top:14px}
+.stage-dots i{width:34px;height:6px;border-radius:3px;background:var(--line);transition:background .4s}
+.stage-dots i.on{background:var(--fire)}
+.throw-meta{position:absolute;left:clamp(16px,4vw,44px);right:clamp(16px,4vw,44px);bottom:16px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--cream-dim)}
+.throw-meta b{color:var(--fire);font-size:17px}
+@media(max-width:560px){.wheel-stage{width:min(46vh,88vw)}.throw-pin h2{min-height:2.85em}.stage-copy{min-height:4.5em}}
 
-/* ============ TIMETABLE TABLE ============ */
-.dayfilter{display:flex;flex-wrap:wrap;gap:6px 26px;margin:34px 0 6px;
-  font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.dayfilter button{padding:6px 1px;color:var(--faint);border-bottom:2px solid transparent;transition:.25s}
-.dayfilter button:hover{color:var(--ink)}
-.dayfilter button.on{color:var(--terra-d);border-bottom-color:var(--terra)}
-table.timetable{width:100%;border-collapse:collapse;margin-top:14px}
-.timetable th{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;
-  text-transform:uppercase;text-align:left;color:var(--faint);
-  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 14px 12px 0}
-.timetable td{border-bottom:1px solid var(--hair);padding:20px 14px 20px 0;vertical-align:top}
-.timetable tbody tr{transition:background .3s}
-.timetable tbody tr:hover{background:#f7f2ea}
-.timetable tbody tr.sel{background:#f7f2ea;box-shadow:inset 4px 0 0 var(--terra)}
-.timetable tbody tr.hide{display:none}
-.timetable .when{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;white-space:nowrap;padding-top:26px}
-.timetable .when small{display:block;font-weight:500;color:var(--faint);letter-spacing:.04em;margin-top:3px}
-.timetable .cls-name{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.12}
-.timetable .cls-note{color:var(--ink2);font-size:16.5px;line-height:1.5;max-width:26em;margin-top:5px}
-.timetable .price{font-family:var(--display);font-size:26px;white-space:nowrap;padding-top:22px}
-.timetable .seats-cell{white-space:nowrap;padding-top:20px}
-.seat-step{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--ink)}
-.seat-step button{width:34px;height:38px;font-size:19px;line-height:1;transition:.2s}
-.seat-step button:hover{background:var(--ink);color:#fff}
-.seat-step output{font-family:var(--sans);font-weight:700;font-size:15px;min-width:26px;text-align:center}
-.seats-left{display:block;font-family:var(--sans);font-size:11.5px;color:var(--faint);margin-top:7px}
-.seats-left.low{color:var(--terra-d);font-weight:700}
-.reserve{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--terra-d);text-decoration:underline;text-underline-offset:5px;padding:8px 0;white-space:nowrap}
-.reserve:hover{color:var(--ink)}
-tr.sel .reserve{color:var(--ink)}
-.table-foot{font-family:var(--sans);font-size:12.5px;color:var(--faint);padding-top:14px}
+/* shared section shell */
+section.bench{padding:clamp(72px,11vw,140px) clamp(16px,5vw,64px);position:relative}
+section.bench h2{font-size:clamp(40px,7vw,92px);font-weight:900;text-transform:uppercase;line-height:.95;max-width:13ch}
+section.bench h2 .serif-i{color:var(--fire)}
+section.bench .lede{margin-top:18px;font-size:clamp(16px,2vw,20px);max-width:52ch;color:var(--cream)}
+.reveal{opacity:0;transform:translateX(46px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
 
-/* ============ PHOTO ESSAY ============ */
-.temp-bar{position:sticky;top:0;z-index:20;background:var(--paper);
-  border-bottom:1px solid var(--rule);padding:14px 0 12px;margin-top:36px}
-.temp-bar .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.temp-bar .temp-val{font-family:var(--display);font-size:30px;letter-spacing:0;color:var(--terra-d);text-transform:none}
-.temp-track{height:3px;background:var(--hair);margin-top:10px;position:relative}
-.temp-fill{position:absolute;inset:0 auto 0 0;width:3%;background:linear-gradient(90deg,var(--terra),#d96c2c);transition:width .2s linear}
-.essay{padding-top:20px}
-.plate{margin-top:clamp(48px,7vw,88px)}
-.plate .frame{overflow:hidden}
-.plate img{width:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.3,1)}
-.plate:hover img{transform:scale(1.035)}
-.plate figcaption{display:flex;gap:28px;border-bottom:1px solid var(--hair);padding:16px 0 18px;align-items:flex-start}
-.plate .no{font-family:var(--display);font-weight:900;font-size:clamp(40px,5vw,64px);line-height:.9;color:var(--terra)}
-.plate h3{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,38px);line-height:1.12}
-.plate h3 .deg{font-style:italic;font-weight:500;color:var(--terra-d);white-space:nowrap}
-.plate p{color:var(--ink2);max-width:38em;margin-top:8px}
-.plate.wide img{aspect-ratio:21/10}
-.plate.offset-r{margin-left:auto;width:min(76%,900px)}
-.plate.offset-r img{aspect-ratio:4/3}
-.plate.offset-l{width:min(76%,900px)}
-.plate.offset-l img{aspect-ratio:4/3}
+/* PEDAL LAB */
+.pedal-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+@media(max-width:860px){.pedal-grid{grid-template-columns:1fr}}
+.lab-wheel{position:relative;width:min(440px,88vw);aspect-ratio:1;margin:0 auto}
+.lab-wheel .disc{inset:4%}
+.lab-wheel .hub{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--fire);color:var(--fire-ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;text-align:center;z-index:3;border:4px solid var(--kiln)}
+.rpm-read{font-family:'IBM Plex Mono',monospace;font-size:clamp(44px,6vw,72px);font-weight:700;color:var(--fire);line-height:1}
+.rpm-read small{font-size:15px;color:var(--cream-dim);letter-spacing:.14em}
+#pedalStatus{margin-top:12px;font-size:19px;font-weight:700;min-height:2.6em}
+#pedalStatus span{color:var(--cream-dim);font-weight:500;font-size:16px;display:block}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:7px;background:var(--line);margin:30px 0 10px;outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;background:var(--fire);border:5px solid var(--cream);cursor:grab}
+input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--fire);border:5px solid var(--cream);cursor:grab}
+.range-labels{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--cream-dim)}
+.hold-pedal{margin-top:26px;width:100%;min-height:64px;border:0;border-radius:14px;background:var(--cream);color:var(--fire-ink);font-weight:900;font-size:17px;letter-spacing:.05em;transition:transform .15s,background .2s;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold-pedal:active,.hold-pedal.held{background:var(--fire);transform:translateY(4px) scale(.99)}
 
-/* ============ GLAZE PLATE ============ */
-.glaze-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  gap:clamp(32px,5vw,72px);margin-top:40px;align-items:start}
-.glaze-photo .frame{overflow:hidden;position:relative}
-.glaze-photo img{width:100%;aspect-ratio:4/3.1;object-fit:cover}
-.glaze-photo .wash{position:absolute;inset:0;background:var(--wash,#9c3d1a);
-  mix-blend-mode:multiply;opacity:.38;transition:background .6s}
-.glaze-photo figcaption{border-bottom:1px solid var(--hair);padding:12px 0 14px}
-.glaze-list{list-style:none}
-.glaze-list li{border-bottom:1px solid var(--hair)}
-.glaze-list li:first-child{border-top:1px solid var(--rule)}
-.swatch{display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:16px 6px;transition:.25s}
-.swatch:hover{background:#f7f2ea;padding-left:14px}
-.swatch .chip{width:44px;height:44px;flex:none;box-shadow:inset -6px -8px 12px rgba(0,0,0,.25),inset 4px 5px 9px rgba(255,255,255,.3)}
-.swatch .g-name{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.15}
-.swatch .g-note{display:block;font-family:var(--sans);font-size:12.5px;color:var(--faint);margin-top:2px}
-.swatch .g-price{margin-left:auto;font-family:var(--sans);font-size:13px;font-weight:700;white-space:nowrap}
-.swatch.on{background:#f7f2ea;box-shadow:inset 4px 0 0 var(--terra)}
-.swatch.on .g-name{color:var(--terra-d)}
+/* GLAZE DIP */
+.glaze-sec{background:var(--cream);color:var(--fire-ink)}
+.glaze-sec h2 .serif-i{color:#b33c00}
+.glaze-sec .lede{color:#3d2812}
+.glaze-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:48px}
+@media(max-width:860px){.glaze-grid{grid-template-columns:1fr}}
+.dip-tank{position:relative;border-radius:22px;overflow:hidden;background:#e7d5b8}
+.dip-tank img{width:100%;height:min(560px,72vw);object-fit:cover;will-change:transform,filter}
+.dip-tank .tint{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;transition:opacity .8s var(--ease);pointer-events:none}
+.vat{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.16em;font-size:14px;color:#fff;transition:background .6s}
+.glaze-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.glaze-btn{display:flex;align-items:center;gap:14px;text-align:left;background:#fff8ec;border:3px solid #d9c29c;border-radius:16px;padding:16px;min-height:76px;transition:border-color .25s,transform .25s var(--ease);color:var(--fire-ink)}
+.glaze-btn:hover{transform:translateY(-3px)}
+.glaze-btn[aria-pressed=true]{border-color:var(--fire-ink)}
+.glaze-btn .chip{width:42px;height:42px;border-radius:50%;flex:none;border:3px solid rgba(28,14,3,.25)}
+.glaze-btn b{display:block;font-size:17px}
+.glaze-btn span{font-size:13.5px;color:#5b4126}
+#glazeNote{margin-top:22px;font-size:18px;font-weight:700;min-height:2.6em}
+#glazeNote span{display:block;font-weight:500;color:#5b4126;font-size:16px;margin-top:4px}
 
-/* ============ MEMBERSHIP NOTE ============ */
-.member-photo{margin-top:40px}
-.member-photo .frame{overflow:hidden}
-.member-photo img{width:100%;aspect-ratio:21/9;object-fit:cover;animation:slowScale 36s ease-in-out infinite alternate}
-.member-photo figcaption{border-bottom:1px solid var(--hair);padding:12px 0 14px}
-.member-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px}
-.member-cols article{padding:28px 30px 6px 0}
-.member-cols article+article{border-left:1px solid var(--hair);padding-left:30px}
-.member-cols h3{font-family:var(--display);font-weight:700;font-size:27px}
-.member-cols .amt{font-family:var(--display);font-size:42px;color:var(--terra-d);margin:6px 0 4px}
-.member-cols .amt small{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--faint)}
-.member-cols p{color:var(--ink2);font-size:17px}
+/* KILN */
+.kiln-sec{background:var(--kiln2);overflow:hidden}
+.kiln-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+@media(max-width:860px){.kiln-grid{grid-template-columns:1fr}}
+.kiln-box{position:relative;border-radius:26px;overflow:hidden;border:2px solid var(--line)}
+.kiln-box img{width:100%;height:min(520px,70vw);object-fit:cover;filter:brightness(.82)}
+.kiln-glow{position:absolute;inset:0;background:#ff5a00;opacity:0;mix-blend-mode:screen;pointer-events:none}
+#emberCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kiln-temp{font-family:'IBM Plex Mono',monospace;font-size:clamp(58px,8.5vw,110px);font-weight:700;color:var(--fire);line-height:1}
+.kiln-temp small{font-size:.32em;color:var(--cream-dim)}
+#coneRead{margin-top:10px;font-family:'IBM Plex Mono',monospace;letter-spacing:.14em;font-size:14px;color:var(--cream-dim)}
+#kilnStatus{margin-top:16px;font-size:19px;font-weight:700;min-height:2.6em}
+#kilnStatus span{display:block;font-weight:500;color:var(--cream-dim);font-size:16px}
+.fire-btn{margin-top:24px;width:100%;min-height:72px;border:0;border-radius:16px;background:var(--fire);color:var(--fire-ink);font-weight:900;font-size:19px;letter-spacing:.06em;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
+.fire-btn:active,.fire-btn.held{transform:translateY(4px) scale(.99)}
+.temp-bar{height:16px;border-radius:8px;background:var(--line);margin-top:26px;overflow:hidden}
+.temp-bar i{display:block;height:100%;width:0;background:var(--fire);border-radius:8px}
 
-/* ============ TEAR-OFF BOOKING ============ */
-.tearoff{margin-top:clamp(64px,9vw,110px);border-top:2px dashed var(--ink);position:relative;
-  padding:clamp(36px,5vw,56px) 0 0}
-.tearoff::before{content:"✂";position:absolute;top:-17px;left:6%;background:var(--paper);
-  padding:0 10px;font-size:20px;color:var(--terra-d)}
-.tear-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(36px,6vw,84px);align-items:start}
-.tearoff h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,58px);line-height:1.06}
-.tearoff h2 em{font-style:italic;font-weight:500;color:var(--terra)}
-.tearoff .intro{color:var(--ink2);margin-top:16px;max-width:32em}
-.summary{margin-top:30px;border-top:1px solid var(--rule)}
-.summary .row{display:flex;justify-content:space-between;gap:20px;padding:13px 0;
-  border-bottom:1px solid var(--hair);font-size:18px}
-.summary .row span{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--faint);padding-top:5px}
-.summary .row b{font-weight:500;text-align:right}
-.summary .total{border-bottom:3px double var(--rule);align-items:baseline}
-.summary .total b{font-family:var(--display);font-weight:900;font-size:46px;color:var(--terra-d)}
-form.booking{display:grid;gap:22px}
-.field label{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
-.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);
-  font-family:var(--body);font-size:20px;color:var(--ink);padding:6px 2px 10px;border-radius:0}
-.field input:focus,.field textarea:focus{outline:none;border-bottom:2px solid var(--terra)}
-.field textarea{resize:vertical;min-height:64px}
-.submit{justify-self:start;background:var(--ink);color:#fff;font-family:var(--sans);
-  font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  padding:18px 34px;transition:.3s}
-.submit:hover{background:var(--terra-d);transform:translateY(-2px)}
-.form-note{font-family:var(--sans);font-size:12.5px;color:var(--faint)}
-.confirmation{display:none;border:1px solid var(--rule);padding:26px 28px;margin-top:6px}
-.confirmation.show{display:block;animation:fadeUp .6s ease both}
-.confirmation h3{font-family:var(--display);font-style:italic;font-weight:700;font-size:30px;color:var(--terra-d)}
-.confirmation p{color:var(--ink2);margin-top:8px}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* BOOK A WHEEL — circular seat map */
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:48px}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.day-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.day-pill{background:transparent;color:var(--cream);border:2px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;min-height:50px;transition:all .25s}
+.day-pill[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--fire-ink)}
+.seat-map{position:relative;width:min(460px,90vw);aspect-ratio:1;margin:6px auto 0}
+.seat-map .table{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;aspect-ratio:1;border-radius:50%;background:var(--kiln2);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.seat-map .table b{font-size:19px;line-height:1.15}
+.seat-map .table span{font-size:13px;color:var(--cream-dim);margin-top:5px}
+.wheel-seat{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--cream);background:var(--kiln2);color:var(--cream);font-weight:900;font-size:16px;transition:all .3s var(--ease);min-width:56px;min-height:56px}
+.wheel-seat small{display:block;font-size:10px;letter-spacing:.1em;font-weight:700}
+.wheel-seat:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.12)}
+.wheel-seat[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--fire-ink);transform:translate(-50%,-50%) scale(1.14)}
+.wheel-seat:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.ticket{background:var(--cream);color:var(--fire-ink);border-radius:22px;padding:clamp(22px,3.5vw,36px);position:relative;overflow:hidden}
+.ticket h3{font-size:28px;font-weight:900;text-transform:uppercase;line-height:1.05}
+.ticket .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:2px dashed #c9ab7d;font-size:16px}
+.ticket .row b{text-align:right}
+.ticket .total{font-size:22px;font-weight:900}
+.ticket label{display:block;margin-top:20px;font-weight:700;font-size:15px}
+.ticket input{width:100%;margin-top:8px;padding:15px;border:3px solid #c9ab7d;border-radius:12px;font:inherit;font-size:17px;background:#fff8ec;color:var(--fire-ink)}
+.confirm-btn{margin-top:22px;width:100%;min-height:64px;border:0;border-radius:14px;background:var(--fire-ink);color:var(--cream);font-weight:900;font-size:17px;letter-spacing:.04em;transition:transform .2s var(--ease)}
+.confirm-btn:hover{transform:scale(1.02)}
+.confirm-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#stamp{position:absolute;right:18px;top:74px;border:5px solid #b33c00;color:#b33c00;border-radius:12px;padding:8px 16px;font-weight:900;letter-spacing:.14em;font-size:19px;transform:rotate(14deg) scale(2.6);opacity:0;pointer-events:none}
+#stamp.slam{animation:slam .55s var(--ease) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(14deg) scale(2.6)}55%{opacity:1;transform:rotate(10deg) scale(.94)}100%{opacity:1;transform:rotate(11deg) scale(1)}}
+#bookMsg{margin-top:16px;font-weight:700;font-size:16px;min-height:2.4em}
 
-/* ============ COLOPHON ============ */
-.colophon{margin-top:clamp(64px,9vw,110px);border-top:3px solid var(--rule);padding:26px 0 48px;
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;align-items:baseline}
-.colophon .mark{font-family:var(--display);font-weight:900;font-size:34px}
-.colophon .mark em{font-style:italic;font-weight:500;color:var(--terra)}
-.colophon p{font-family:var(--sans);font-size:12.5px;color:var(--faint);max-width:34em;line-height:1.7}
-
-/* restrained editorial reveals — content visible without JS */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
-.js .reveal.in{opacity:1;transform:none}
-
-@media(max-width:860px){
-  body{font-size:18px}
-  .issue-line .mid{display:none}
-  .columns{columns:1;text-align:left}
-  .lead-photo img{aspect-ratio:4/3}
-  .lead-photo figcaption{flex-direction:column;gap:4px}
-  .timetable thead{display:none}
-  .timetable,.timetable tbody{display:block}
-  .timetable tbody tr{display:grid;grid-template-columns:1fr auto;align-items:start;
-    grid-template-areas:"when price" "cls cls" "seats reserve";
-    border-bottom:1px solid var(--hair);padding:18px 0 16px 14px}
-  .timetable tbody tr.hide{display:none}
-  .timetable td{border-bottom:0;padding:0 10px 0 0}
-  .timetable td:nth-child(1){grid-area:when}
-  .timetable td:nth-child(2){grid-area:cls;margin-top:8px}
-  .timetable td:nth-child(3){display:none}
-  .timetable td:nth-child(4){grid-area:seats;margin-top:14px}
-  .timetable td:nth-child(5){grid-area:price}
-  .timetable td:nth-child(6){grid-area:reserve;margin-top:20px;text-align:right}
-  .timetable .cls-name{font-size:24px}
-  .timetable .when{white-space:normal;font-size:12px;padding-top:8px}
-  .timetable .when small{display:inline;margin:0 0 0 8px}
-  .timetable .price{font-size:24px;padding-top:2px}
-  .timetable .seats-cell{padding-top:0}
-  .plate.offset-r,.plate.offset-l{width:100%}
-  .plate.wide img{aspect-ratio:4/3}
-  .plate figcaption{gap:18px}
-  .glaze-grid,.tear-grid{grid-template-columns:1fr}
-  .member-cols{grid-template-columns:1fr}
-  .member-cols article{padding:24px 0 4px}
-  .member-cols article+article{border-left:0;border-top:1px solid var(--hair);padding-left:0}
-  .member-photo img{aspect-ratio:4/3}
-  .contents a{padding:2px 9px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .js .reveal{opacity:1;transform:none}
-}
+/* classes strip + footer */
+.classes{border-top:1px solid var(--line)}
+.class-row{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.class-row b{font-size:clamp(21px,3.4vw,34px);font-weight:900;text-transform:uppercase}
+.class-row span{color:var(--cream-dim);font-size:15px}
+.class-row .price{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--fire);font-size:22px}
+@media(max-width:640px){.class-row{grid-template-columns:1fr auto}.class-row span{grid-column:1/-1}}
+footer{padding:70px clamp(16px,5vw,64px) 44px;background:#100a05}
+footer .word{font-size:clamp(44px,9vw,130px);font-weight:900;text-transform:uppercase;line-height:.95}
+footer .word b{color:var(--fire)}
+footer .cols{display:flex;flex-wrap:wrap;gap:28px 64px;margin-top:36px;color:var(--cream-dim);font-size:16px}
+footer .cols b{color:var(--cream);display:block;margin-bottom:6px}
+footer a{color:var(--fire)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="page">
-
-<!-- ================= MASTHEAD ================= -->
-<header class="masthead">
-  <div class="issue-line">
-    <span id="issueDate">This week</span>
-    <span class="mid">A pottery studio journal</span>
-    <span>Vol. IV · No. 12</span>
-  </div>
-  <div class="wordmark">Kiln <em>&amp;</em> Kindred</div>
-  <p class="standfirst">Classes, firings and the slow education of the hand — published weekly from the studio floor.</p>
-  <div class="rule-double"></div>
-  <nav class="contents" aria-label="Contents">
-    <a href="#story">The Story</a>
-    <a href="#timetable">Timetable</a>
-    <a href="#essay">Photo Essay</a>
-    <a href="#glazes">Glazes</a>
-    <a href="#membership">Membership</a>
-    <a href="#book">Book a Seat</a>
-  </nav>
-  <div class="rule-thin"></div>
+<div id="cursor" aria-hidden="true">THROW</div>
+<header>
+  <a class="logo" href="#top">KILN <b>&amp;</b> KINDRED</a>
+  <div id="tempRead"><small>KILN ROOM</small><span id="tempVal">24°C</span></div>
+  <button class="book-btn" data-goto="#book">Book a wheel</button>
 </header>
 
-<!-- ================= LEAD STORY ================= -->
-<article class="lead" id="story">
-  <h1>The slow art of the <em>Saturday mug</em></h1>
-  <p class="deck">Nobody needs another mug. And yet, every week, eight neighbours sit down at our wheels determined to make the one they will reach for first — wobble, thumbprint and all.</p>
-  <p class="byline">Words &amp; photographs from the studio · <b>Kiln &amp; Kindred</b></p>
-
-  <figure class="lead-photo reveal">
-    <div class="frame">
-      <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=1600&q=80&auto=format&fit=crop"
-           alt="Hands shaping wet clay into a vessel on a spinning pottery wheel">
-    </div>
-    <figcaption class="caption">
-      <span><b>Above:</b> centring three pounds of stoneware on wheel four, the moment every class either finds its rhythm or redecorates the apron.</span>
-      <span class="credit">Photograph · Unsplash</span>
-    </figcaption>
-  </figure>
-
-  <div class="columns reveal">
-    <p>There is a particular silence that falls over the studio about ten minutes into a class. The playlist is still playing, the wheels are still humming, but eight people have stopped talking at exactly the same time — because the clay has started to listen, and nobody wants to break the spell. It is the best argument we know for making things by hand: for two hours, the phone stays in the tote bag and the only notification is a wall of clay deciding whether to stand or fold.</p>
-    <p>Kiln &amp; Kindred began as two wheels in a borrowed garage and a kiln named, without much discussion, Brenda. Four years on there are eight wheels, forty house glazes and a shelf of almost-mugs waiting their turn in the fire — but the ritual has not changed. You arrive, you wedge your clay until the air bubbles give up, and you make one honest object. Everything else — the trimming, the bisque firing, the glaze, the long wait for the lid to lift — is the studio keeping its half of the bargain.</p>
-    <blockquote class="pullquote">“My mug leans two degrees to the left. It is the only thing in my kitchen that does, and I would not trade it for a straight one.”
-      <footer>— A Tuesday regular, first throw, week one</footer>
-    </blockquote>
-    <p>Every seat in the timetable below includes clay, tools, an apron and both firings; the price printed is the whole price. Beginners start on Tuesday evenings, couples take Wednesday, and Saturday belongs to families and to anyone brave enough to throw a serving bowl in one pull. Choose a day, set your seats in the table, pick a glaze further down the page — then tear off the form at the end, the way readers used to.</p>
-    <p>What you take home, roughly ten days later, is not really a mug. It is proof that your hands can still learn a slow thing in a fast week. The coffee, we are told, tastes marginally better. We make no guarantees, but we have yet to meet the person who went back to the factory-made one.</p>
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <img class="bg" id="heroImg" src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?q=80&w=1800&auto=format&fit=crop" alt="Mud-covered hands shaping a clay vessel on a spinning pottery wheel">
+  <div class="shade"></div>
+  <div class="hero-inner">
+    <h1>Put your foot <span class="serif-i">down.</span></h1>
+    <p>Everyone thinks the wheel will humiliate them. It won't. <b>Scroll is the pedal</b> — throw your first mug right here, then come do it with real mud.</p>
+    <div class="pedal-hint"><span class="foot"></span> SCROLL = PEDAL · KEEP IT SPINNING</div>
   </div>
-</article>
-
-<!-- ================= TIMETABLE ================= -->
-<section id="timetable">
-  <div class="sec-head reveal">
-    <h2>This week at <em>the wheels</em></h2>
-    <span class="folio">Page two · The timetable</span>
-  </div>
-  <p class="sec-intro reveal">Eight wheels, six days, one rule: the teacher reaches your side of the room. Filter by day, set your seats in the row, and reserve — the tear-off form at the end keeps count.</p>
-
-  <div class="dayfilter" role="group" aria-label="Filter classes by day">
-    <button class="on" data-day="all">All week</button>
-    <button data-day="Tue">Tue</button>
-    <button data-day="Wed">Wed</button>
-    <button data-day="Thu">Thu</button>
-    <button data-day="Fri">Fri</button>
-    <button data-day="Sat">Sat</button>
-    <button data-day="Sun">Sun</button>
-  </div>
-
-  <table class="timetable" id="classTable">
-    <thead>
-      <tr><th scope="col">Day &amp; time</th><th scope="col">Class</th><th scope="col">Notes</th><th scope="col">Seats</th><th scope="col">Price</th><th scope="col"><span aria-hidden="true">Reserve</span></th></tr>
-    </thead>
-    <tbody>
-      <tr class="sel" data-day="Tue" data-name="First Throw" data-when="Tuesday · 6:30 PM" data-price="48" data-left="5">
-        <td class="when">Tue<small>6:30 PM</small></td>
-        <td><div class="cls-name">First Throw</div><p class="cls-note">Never touched clay? Centre, open, pull — leave with a wobbly, wonderful mug.</p></td>
-        <td class="cls-note">Beginners · 2 hours · apron provided</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for First Throw">−</button><output>1</output><button class="plus" aria-label="One more seat for First Throw">+</button></span><span class="seats-left">5 wheels open</span></td>
-        <td class="price">$48</td>
-        <td><button class="reserve">Reserved ✓</button></td>
-      </tr>
-      <tr data-day="Wed" data-name="Date Night Duo" data-when="Wednesday · 7:00 PM" data-price="86" data-left="2">
-        <td class="when">Wed<small>7:00 PM</small></td>
-        <td><div class="cls-name">Date Night Duo</div><p class="cls-note">Two wheels side by side, one shared playlist, matching bowls by the end.</p></td>
-        <td class="cls-note">For two · 2 hours · price per pair</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for Date Night Duo">−</button><output>1</output><button class="plus" aria-label="One more seat for Date Night Duo">+</button></span><span class="seats-left low">Only 2 wheels open</span></td>
-        <td class="price">$86</td>
-        <td><button class="reserve">Reserve</button></td>
-      </tr>
-      <tr data-day="Thu" data-name="Trim &amp; Handle Lab" data-when="Thursday · 6:00 PM" data-price="42" data-left="6">
-        <td class="when">Thu<small>6:00 PM</small></td>
-        <td><div class="cls-name">Trim &amp; Handle Lab</div><p class="cls-note">Bring last week's leather-hard pieces. Feet, handles, and clean rims.</p></td>
-        <td class="cls-note">Returning makers · 90 minutes</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for Trim and Handle Lab">−</button><output>1</output><button class="plus" aria-label="One more seat for Trim and Handle Lab">+</button></span><span class="seats-left">6 wheels open</span></td>
-        <td class="price">$42</td>
-        <td><button class="reserve">Reserve</button></td>
-      </tr>
-      <tr data-day="Fri" data-name="Glaze Bar Friday" data-when="Friday · 5:30 PM" data-price="38" data-left="8">
-        <td class="when">Fri<small>5:30 PM</small></td>
-        <td><div class="cls-name">Glaze Bar Friday</div><p class="cls-note">Dip, pour and layer from forty studio glazes. Bisque pieces provided.</p></td>
-        <td class="cls-note">All levels · 90 minutes · pieces included</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for Glaze Bar Friday">−</button><output>1</output><button class="plus" aria-label="One more seat for Glaze Bar Friday">+</button></span><span class="seats-left">8 seats open</span></td>
-        <td class="price">$38</td>
-        <td><button class="reserve">Reserve</button></td>
-      </tr>
-      <tr data-day="Sat" data-name="Family Mud Morning" data-when="Saturday · 10:00 AM" data-price="54" data-left="3">
-        <td class="when">Sat<small>10:00 AM</small></td>
-        <td><div class="cls-name">Family Mud Morning</div><p class="cls-note">Kids and grown-ups at low wheels. Aprons sized for everyone.</p></td>
-        <td class="cls-note">Ages 6+ with an adult · 2 hours</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for Family Mud Morning">−</button><output>1</output><button class="plus" aria-label="One more seat for Family Mud Morning">+</button></span><span class="seats-left low">Only 3 wheels open</span></td>
-        <td class="price">$54</td>
-        <td><button class="reserve">Reserve</button></td>
-      </tr>
-      <tr data-day="Sat" data-name="Big Bowl Saturday" data-when="Saturday · 2:00 PM" data-price="58" data-left="4">
-        <td class="when">Sat<small>2:00 PM</small></td>
-        <td><div class="cls-name">Big Bowl Saturday</div><p class="cls-note">Three pounds of clay, one brave pull. Serving bowls that mean it.</p></td>
-        <td class="cls-note">Some experience · 2½ hours</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for Big Bowl Saturday">−</button><output>1</output><button class="plus" aria-label="One more seat for Big Bowl Saturday">+</button></span><span class="seats-left">4 wheels open</span></td>
-        <td class="price">$58</td>
-        <td><button class="reserve">Reserve</button></td>
-      </tr>
-      <tr data-day="Sun" data-name="Slow Sunday Handbuild" data-when="Sunday · 11:00 AM" data-price="44" data-left="7">
-        <td class="when">Sun<small>11:00 AM</small></td>
-        <td><div class="cls-name">Slow Sunday Handbuild</div><p class="cls-note">Pinch, coil and slab — no wheel, no rush, coffee within reach.</p></td>
-        <td class="cls-note">All levels · 2 hours · no wheel</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for Slow Sunday Handbuild">−</button><output>1</output><button class="plus" aria-label="One more seat for Slow Sunday Handbuild">+</button></span><span class="seats-left">7 seats open</span></td>
-        <td class="price">$44</td>
-        <td><button class="reserve">Reserve</button></td>
-      </tr>
-      <tr data-day="Sun" data-name="Kiln Opening Night" data-when="Sunday · 6:00 PM" data-price="25" data-left="10">
-        <td class="when">Sun<small>6:00 PM</small></td>
-        <td><div class="cls-name">Kiln Opening Night</div><p class="cls-note">Watch the lid lift on the week's firing and claim your finished pieces.</p></td>
-        <td class="cls-note">Spectators welcome · 1 hour</td>
-        <td class="seats-cell"><span class="seat-step"><button class="minus" aria-label="One fewer seat for Kiln Opening Night">−</button><output>1</output><button class="plus" aria-label="One more seat for Kiln Opening Night">+</button></span><span class="seats-left">10 seats open</span></td>
-        <td class="price">$25</td>
-        <td><button class="reserve">Reserve</button></td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="table-foot">Every price includes clay, tools, apron and both firings. Reschedule free up to 48 hours before class.</p>
-</section>
-
-<!-- ================= PHOTO ESSAY ================= -->
-<section id="essay">
-  <div class="sec-head reveal">
-    <h2>From mud to mug, <em>in five plates</em></h2>
-    <span class="folio">Pages three to five · Photo essay</span>
-  </div>
-  <p class="sec-intro reveal">One mug, followed from a one-pound lump to first coffee. Scroll, and the kiln thermometer above the plates climbs with you.</p>
-
-  <div class="temp-bar" aria-hidden="true">
-    <div class="row"><span>Kiln thermometer</span><span class="temp-val" id="tempVal">70°F</span></div>
-    <div class="temp-track"><div class="temp-fill" id="tempFill"></div></div>
-  </div>
-
-  <div class="essay" id="essayPlates">
-    <figure class="plate wide reveal" data-temp="70">
-      <div class="frame"><img src="https://images.pexels.com/photos/17846719/pexels-photo-17846719.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Wet clay being centred on a pottery wheel, seen from above"></div>
-      <figcaption>
-        <span class="no">01</span>
-        <div><h3>Wet clay <span class="deg">· 70°F</span></h3>
-        <p>A one-pound lump, wedged until the air bubbles give up. On the wheel it centres, opens, and rises into a mug shape in about twenty brave minutes. Photograph: Pexels.</p></div>
-      </figcaption>
-    </figure>
-
-    <figure class="plate offset-r reveal" data-temp="72">
-      <div class="frame"><img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=1200&q=80&auto=format&fit=crop" alt="Hands trimming and refining a clay vessel on the wheel"></div>
-      <figcaption>
-        <span class="no">02</span>
-        <div><h3>Trimmed <span class="deg">· 72°F</span></h3>
-        <p>Two days later it is leather-hard. We shave the foot, pull a handle, and sign the bottom — the part everyone flips over to check. Photograph: Unsplash.</p></div>
-      </figcaption>
-    </figure>
-
-    <figure class="plate offset-l reveal" data-temp="1940">
-      <div class="frame"><img src="https://images.pexels.com/photos/6611419/pexels-photo-6611419.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Shelves of pale bisque-fired bowls waiting for glaze"></div>
-      <figcaption>
-        <span class="no">03</span>
-        <div><h3>Bisque <span class="deg">· 1,940°F</span></h3>
-        <p>The first firing, cone 06, turns fragile clay into pale, porous ceramic. It rings faintly when you tap it, and it is thirsty for glaze. Photograph: Pexels.</p></div>
-      </figcaption>
-    </figure>
-
-    <figure class="plate offset-r reveal" data-temp="75">
-      <div class="frame"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=1200&q=80&auto=format&fit=crop" alt="Glazed ceramic plates and bowls in soft blue on a wooden shelf"></div>
-      <figcaption>
-        <span class="no">04</span>
-        <div><h3>Glazed <span class="deg">· 75°F</span></h3>
-        <p>Dip it, pour it, layer two colours and let them argue in the kiln. What looks chalky grey now is hiding its real colour. Photograph: Unsplash.</p></div>
-      </figcaption>
-    </figure>
-
-    <figure class="plate wide reveal" data-temp="2232">
-      <div class="frame"><img src="https://images.pexels.com/photos/8274442/pexels-photo-8274442.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A finished terracotta vessel standing in front of a kiln"></div>
-      <figcaption>
-        <span class="no">05</span>
-        <div><h3>Out of the kiln <span class="deg">· 2,232°F</span></h3>
-        <p>Twelve hours at full heat, cone 6, a day of cooling, then the lid lifts. Your mug — food-safe and unmistakably yours — ready for first coffee. Photograph: Pexels.</p></div>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= GLAZES ================= -->
-<section id="glazes">
-  <div class="sec-head reveal">
-    <h2>The glaze <em>plate</em></h2>
-    <span class="folio">Page six · House glazes</span>
-  </div>
-  <p class="sec-intro reveal">Six house glazes, mixed in the studio and tested on every clay we stock. Choose one and the plate — and your booking — changes its mind with you.</p>
-
-  <div class="glaze-grid">
-    <figure class="glaze-photo reveal">
-      <div class="frame">
-        <img src="https://images.unsplash.com/photo-1525974160448-038dacadcc71?w=1200&q=80&auto=format&fit=crop" alt="Speckled ceramic cups and a bottle vase on a studio table">
-        <div class="wash" id="glazeWash"></div>
-      </div>
-      <figcaption class="caption" id="glazeCaption"><b>Plate I.</b> Studio cups in <b>Terracotta</b> — warm, matte, honest. Included with every class.</figcaption>
-    </figure>
-
-    <ul class="glaze-list reveal" id="glazeList">
-      <li><button class="swatch on" data-name="Terracotta" data-color="#9c3d1a" data-fee="0" data-note="warm, matte, honest">
-        <span class="chip" style="background:#9c3d1a"></span>
-        <span><span class="g-name">Terracotta</span><span class="g-note">Warm, matte, honest</span></span>
-        <span class="g-price">Included</span></button></li>
-      <li><button class="swatch" data-name="River Blue" data-color="#2e5f7a" data-fee="0" data-note="deep water gloss">
-        <span class="chip" style="background:#2e5f7a"></span>
-        <span><span class="g-name">River Blue</span><span class="g-note">Deep water gloss</span></span>
-        <span class="g-price">Included</span></button></li>
-      <li><button class="swatch" data-name="Sage Smoke" data-color="#6f7f5e" data-fee="4" data-note="soft green-grey, breaks over texture">
-        <span class="chip" style="background:#6f7f5e"></span>
-        <span><span class="g-name">Sage Smoke</span><span class="g-note">Soft green-grey, breaks over texture</span></span>
-        <span class="g-price">+ $4</span></button></li>
-      <li><button class="swatch" data-name="Honey Amber" data-color="#b97e14" data-fee="4" data-note="pools gold in carved lines">
-        <span class="chip" style="background:#b97e14"></span>
-        <span><span class="g-name">Honey Amber</span><span class="g-note">Pools gold in carved lines</span></span>
-        <span class="g-price">+ $4</span></button></li>
-      <li><button class="swatch" data-name="Charcoal Ash" data-color="#38322e" data-fee="6" data-note="near-black satin, wood-ash flux">
-        <span class="chip" style="background:#38322e"></span>
-        <span><span class="g-name">Charcoal Ash</span><span class="g-note">Near-black satin, wood-ash flux</span></span>
-        <span class="g-price">+ $6</span></button></li>
-      <li><button class="swatch" data-name="Cream Speckle" data-color="#d9c49c" data-fee="0" data-note="oatmeal, freckled">
-        <span class="chip" style="background:#d9c49c"></span>
-        <span><span class="g-name">Cream Speckle</span><span class="g-note">Oatmeal, freckled</span></span>
-        <span class="g-price">Included</span></button></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= MEMBERSHIP ================= -->
-<section id="membership">
-  <div class="sec-head reveal">
-    <h2>Stay for <em>the shelf</em></h2>
-    <span class="folio">Page seven · Membership</span>
-  </div>
-  <p class="sec-intro reveal">Members get a labelled shelf, open-studio hours and first pick of kiln space. Your work-in-progress stops living in a tote bag.</p>
-
-  <figure class="member-photo reveal">
-    <div class="frame"><img src="https://images.pexels.com/photos/4706113/pexels-photo-4706113.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Pottery studio interior with wheels, shelves of clay pots and tools"></div>
-    <figcaption class="caption"><b>The studio floor:</b> eight wheels, forty glazes, and shelves of almost-mugs waiting their turn in the fire. Photograph: Pexels.</figcaption>
-  </figure>
-
-  <div class="member-cols reveal">
-    <article>
-      <h3>Shelf Starter</h3>
-      <div class="amt">$59 <small>/ month</small></div>
-      <p>Eight open-studio hours, half a labelled shelf, and five pounds of clay a month.</p>
-    </article>
-    <article>
-      <h3>Wheel Regular</h3>
-      <div class="amt">$99 <small>/ month</small></div>
-      <p>Twenty hours, a full shelf and tool locker, twelve pounds of clay, the glaze bar, and a monthly guest pass.</p>
-    </article>
-    <article>
-      <h3>Kiln Keeper</h3>
-      <div class="amt">$149 <small>/ month</small></div>
-      <p>Unlimited open studio, two shelves, kiln priority, twenty-five pounds of clay, and kiln opening nights free.</p>
-    </article>
-  </div>
-</section>
-
-<!-- ================= TEAR-OFF BOOKING ================= -->
-<div class="tearoff" id="book">
-  <div class="tear-grid">
-    <div class="reveal">
-      <h2>Tear here.<br><em>Book a seat.</em></h2>
-      <p class="intro">The old way, kept: fill in the form, and we hold your wheel. No card today — pay at the studio door, cash or card. Your summary updates as you choose above.</p>
-      <div class="summary" aria-live="polite">
-        <div class="row"><span>Class</span><b id="sumClass">First Throw</b></div>
-        <div class="row"><span>When</span><b id="sumWhen">Tuesday · 6:30 PM</b></div>
-        <div class="row"><span>Seats</span><b id="sumSeats">1 wheel</b></div>
-        <div class="row"><span>Glaze</span><b id="sumGlaze">Terracotta · included</b></div>
-        <div class="row total"><span>Total at the door</span><b id="sumTotal">$48</b></div>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <form class="booking" id="bookForm" novalidate>
-        <div class="field">
-          <label for="fName">Your name</label>
-          <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. June Okafor" required>
-        </div>
-        <div class="field">
-          <label for="fEmail">Email for the confirmation</label>
-          <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        </div>
-        <div class="field">
-          <label for="fNote">Anything we should know? (optional)</label>
-          <textarea id="fNote" name="note" placeholder="Left-handed, bringing a friend, first time since school…"></textarea>
-        </div>
-        <button class="submit" type="submit" id="submitBtn">Hold my seat</button>
-        <p class="form-note" id="formNote">Free reschedule up to 48 hours before class. We reply within one studio day.</p>
-      </form>
-      <div class="confirmation" id="confirmation" role="status">
-        <h3>Seat held — see you at the wheel.</h3>
-        <p id="confirmText"></p>
-      </div>
-    </div>
+  <div class="hero-stats">
+    <div><b>8</b><span>wheels, one teacher who reaches every seat</span></div>
+    <div><b>2 hrs</b><span>clay, tools, apron &amp; both firings included</span></div>
+    <div><b>1,220°C</b><span>your mug's second firing — we fire, you collect</span></div>
+    <div><b>$48</b><span>First Throw class, everything in</span></div>
   </div>
 </div>
 
-<!-- ================= COLOPHON ================= -->
-<footer class="colophon">
-  <div class="mark">Kiln <em>&amp;</em> Kindred</div>
-  <p>Open Tuesday to Sunday. Walk-ins welcome when a wheel is free; booking guarantees your seat and your clay.<br>
-  Concept website by Lodixo. Photography: Unsplash &amp; Pexels contributors. Set in Playfair Display &amp; Newsreader.</p>
+<!-- THE THROW: pinned spinning wheel, clay morphs mud -> mug, kiln warms -->
+<div class="throw-wrap" id="throwWrap">
+  <div class="throw-pin">
+    <h2 id="stageTitle" aria-live="polite"></h2>
+    <div class="wheel-stage">
+      <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+        <defs><path id="ringPath" d="M200,200 m-178,0 a178,178 0 1,1 356,0 a178,178 0 1,1 -356,0"/></defs>
+        <text><textPath href="#ringPath">KILN &amp; KINDRED · WET CLAY · WARM HANDS · NO PERFECT MUGS · </textPath></text>
+      </svg>
+      <div class="disc" id="throwDisc">
+        <img id="stageImg" src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?q=80&w=1100&auto=format&fit=crop" alt="Clay taking shape on the wheel">
+      </div>
+    </div>
+    <p class="stage-copy" id="stageCopy"></p>
+    <div class="stage-dots" id="stageDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="throw-meta"><span>STEP <b id="stepRead">1 / 5</b></span><span>WHEEL <b id="rpmRead">0 RPM</b></span><span>ROOM <b id="roomRead">24°C</b></span></div>
+  </div>
+</div>
+
+<!-- PEDAL LAB -->
+<section class="bench" id="pedal">
+  <h2 class="reveal">Your foot is the <span class="serif-i">engine.</span></h2>
+  <p class="lede reveal">Too slow and the clay slumps. Too fast and it leaves — dramatically, across the room. Find the speed where mud obeys. This is the whole skill, and it takes about ninety seconds to feel.</p>
+  <div class="pedal-grid">
+    <div class="lab-wheel reveal">
+      <div class="disc" id="labDisc"><img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?q=80&w=900&auto=format&fit=crop" alt="Hands centring clay on a pottery wheel"></div>
+      <div class="hub" id="labHub">MUD</div>
+    </div>
+    <div class="reveal">
+      <div class="rpm-read"><span id="labRpm">0</span> <small>RPM</small></div>
+      <p id="pedalStatus">Wheel is still.<span>Drag the pedal, or hold the big pedal down.</span></p>
+      <input type="range" id="pedalRange" min="0" max="220" value="0" aria-label="Pedal speed in revolutions per minute">
+      <div class="range-labels"><span>0 · SLUMP</span><span>90–140 · CENTRED</span><span>220 · AIRBORNE</span></div>
+      <button class="hold-pedal" id="holdPedal">HOLD THE PEDAL DOWN</button>
+    </div>
+  </div>
+</section>
+
+<!-- GLAZE DIP -->
+<section class="bench glaze-sec" id="glaze">
+  <h2 class="reveal">Now drown it in <span class="serif-i">colour.</span></h2>
+  <p class="lede reveal">Glaze goes on chalky and grey — a liar. The kiln decides the real colour. Dip the shelf below and pick the lie you like best; we'll mix it in the studio before your class.</p>
+  <div class="glaze-grid">
+    <div class="dip-tank reveal">
+      <img id="dipImg" src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=1200&auto=format&fit=crop" alt="Speckled handmade cups waiting for glaze">
+      <div class="tint" id="dipTint"></div>
+      <div class="vat" id="vatBar" style="background:#8a6a44">GLAZE VAT · UNDIPPED</div>
+    </div>
+    <div class="reveal">
+      <div class="glaze-btns" id="glazeBtns"></div>
+      <p id="glazeNote">Nothing dipped yet.<span>Every glaze is food-safe and tested on the clay we stock.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- KILN -->
+<section class="bench kiln-sec" id="kiln">
+  <h2 class="reveal">Hold it at <span class="serif-i">1,220 degrees.</span></h2>
+  <p class="lede reveal">This is the part nobody believes: your soft, wobbly mug goes into a brick box hotter than lava's surface, and comes out stone. Hold the button and fire it yourself. Let go and it cools — kilns don't wait.</p>
+  <div class="kiln-grid">
+    <div class="kiln-box reveal" id="kilnBox">
+      <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?q=80&w=1200&auto=format&fit=crop" alt="Finished stoneware vases cooling in the dark studio">
+      <div class="kiln-glow" id="kilnGlow"></div>
+      <canvas id="emberCanvas"></canvas>
+    </div>
+    <div class="reveal">
+      <div class="kiln-temp"><span id="kilnTemp">24</span><small> °C</small></div>
+      <p id="coneRead">CONE — · KILN COLD</p>
+      <div class="temp-bar"><i id="tempBar"></i></div>
+      <p id="kilnStatus">Cold kiln, soft mug.<span>Hold to fire. Watch the room warm up.</span></p>
+      <button class="fire-btn" id="fireBtn">HOLD TO FIRE THE KILN</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="bench" id="book">
+  <h2 class="reveal">Take a wheel. <span class="serif-i">Eight only.</span></h2>
+  <p class="lede reveal">One wheel, one apron, one mug-to-be per seat. Pick a day, tap your wheels around the table — bring a friend and the second wheel spins beside you.</p>
+  <div class="book-grid">
+    <div class="reveal">
+      <div class="day-pills" id="dayPills"></div>
+      <div class="seat-map" id="seatMap">
+        <div class="table"><b id="tableClass">First Throw</b><span id="tableWhen">Saturday · 10:00 AM</span></div>
+      </div>
+    </div>
+    <div class="ticket reveal">
+      <div id="stamp">SEAT HELD</div>
+      <h3>Your wheel ticket</h3>
+      <div class="row"><span>Class</span><b id="tClass">First Throw</b></div>
+      <div class="row"><span>When</span><b id="tWhen">Saturday · 10:00 AM</b></div>
+      <div class="row"><span>Wheels</span><b id="tSeats">none yet</b></div>
+      <div class="row"><span>Your glaze</span><b id="tGlaze">pick above ↑</b></div>
+      <div class="row"><span>Includes</span><b>Clay · tools · apron · 2 firings</b></div>
+      <div class="row total"><span>Total at studio</span><b id="tTotal">$0</b></div>
+      <label for="bookName">Name for the shelf label</label>
+      <input id="bookName" type="text" placeholder="e.g. Maya R." autocomplete="name">
+      <button class="confirm-btn" id="confirmBtn" disabled>Tap a wheel first</button>
+      <p id="bookMsg">Reschedule free up to 48 hours before. No questions, no guilt trip.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section class="bench classes" id="classes">
+  <h2 class="reveal">Every week, <span class="serif-i">same mud.</span></h2>
+  <div style="margin-top:44px" class="reveal">
+    <div class="class-row"><b>First Throw</b><span>Beginners · centre, open, pull, keep the wobble</span><span class="price">$48</span></div>
+    <div class="class-row"><b>Date Night Duo</b><span>Two wheels side by side, one shared shelf</span><span class="price">$86</span></div>
+    <div class="class-row"><b>Big Bowl Saturday</b><span>Three pounds of clay, zero small ambitions</span><span class="price">$58</span></div>
+    <div class="class-row"><b>Glaze Bar Friday</b><span>Bring bisque, layer two colours, trust the fire</span><span class="price">$38</span></div>
+    <div class="class-row"><b>Family Mud Morning</b><span>Kids at low wheels, grown-ups at real ones</span><span class="price">$34</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="word">Kiln <b>&amp;</b> Kindred</div>
+  <div class="cols">
+    <div><b>Studio</b>14 Potter's Lane<br>Open Tue–Sun, 9 AM – 9 PM</div>
+    <div><b>Collect your mug</b>Two weeks after class.<br>We text you when the kiln opens.</div>
+    <div><b>Talk to us</b><a href="mailto:hello@kilnandkindred.example">hello@kilnandkindred.example</a><br>Walk-ins if a wheel is free.</div>
+  </div>
 </footer>
 
-</div>
-
 <script>
-document.documentElement.classList.add('js');
+(function(){
+"use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* issue date line */
-$('#issueDate').textContent=new Date().toLocaleDateString('en-GB',
-  {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+/* oversized cursor disc — follows, names the next hand-action */
+const cursor=$('#cursor');let cx=innerWidth/2,cy=-200,tx=cx,ty=cy;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;
+  const hot=e.target.closest('button,input,a,.wheel-seat');
+  cursor.classList.toggle('big',!!hot);
+  cursor.textContent=hot?(e.target.closest('#fireBtn')?'FIRE':e.target.closest('#holdPedal')?'PEDAL':e.target.closest('.wheel-seat')?'SIT':e.target.closest('.glaze-btn')?'DIP':'GO'):'THROW';
+},{passive:true});
 
-/* ---- booking state ---- */
-const state={cls:'First Throw',when:'Tuesday · 6:30 PM',price:48,seats:1,
-             glaze:'Terracotta',glazeFee:0};
-function renderSummary(){
-  $('#sumClass').textContent=state.cls;
-  $('#sumWhen').textContent=state.when;
-  $('#sumSeats').textContent=state.seats+(state.seats===1?' wheel':' wheels');
-  $('#sumGlaze').textContent=state.glaze+(state.glazeFee?(' · +$'+state.glazeFee+' per seat'):' · included');
-  $('#sumTotal').textContent='$'+((state.price+state.glazeFee)*state.seats);
+/* smooth goto */
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.goto).scrollIntoView({behavior:reduced?'auto':'smooth'})));
+
+/* reveals — cut-the-curve partial travel, one direction (leftward current) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- THE THROW: scroll = pedal, clay morphs mud -> mug ---------- */
+const STAGES=[
+ {t:'Centre <span class="serif-i">the mud.</span>',c:'A one-pound lump, wedged until the air bubbles give up. <b>Your only job:</b> hold still and let the wheel do the arguing.',
+  img:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?q=80&w=1100&auto=format&fit=crop',scale:1.55,x:0,y:6,filter:'saturate(.85) brightness(.92)',room:24},
+ {t:'Open <span class="serif-i">it up.</span>',c:'Thumbs in, slow and brave. The lump becomes a bowl, then a promise. <b>Everyone gasps here.</b> Every single class.',
+  img:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?q=80&w=1100&auto=format&fit=crop',scale:1.3,x:-4,y:2,filter:'saturate(1) brightness(1)',room:41},
+ {t:'Pull <span class="serif-i">the walls.</span>',c:'Fingers inside, fingers outside, lift together. The wall climbs thinner than you believed mud could go. <b>This is the trick</b> — and it is learnable.',
+  img:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?q=80&w=1100&auto=format&fit=crop',scale:1.12,x:3,y:-3,filter:'saturate(1.1) brightness(1.05)',room:68},
+ {t:'Shape <span class="serif-i">the mug.</span>',c:'Belly it out, collar it in, sign the bottom with a pin tool. <b>The wobble stays.</b> The wobble is how you will know it is yours.',
+  img:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=1100&auto=format&fit=crop',scale:1.05,x:0,y:0,filter:'saturate(1.05)',room:96},
+ {t:'Let it <span class="serif-i">dry.</span>',c:'Two days leather-hard, a trim, a handle, then the kiln takes over. Scroll on — <b>you are about to fire it yourself.</b>',
+  img:'https://images.unsplash.com/photo-1525974160448-038dacadcc71?q=80&w=1100&auto=format&fit=crop',scale:1.02,x:0,y:0,filter:'saturate(1)',room:128}
+];
+const wrap=$('#throwWrap'),title=$('#stageTitle'),copy=$('#stageCopy'),img=$('#stageImg'),disc=$('#throwDisc');
+let stage=-1,spin=0,spinVel=0,lastY=scrollY,throwP=0;
+function setStage(i){
+  if(i===stage)return;stage=i;const s=STAGES[i];
+  /* waterfall word entry: binary opacity, rising cascade, shrinking gaps */
+  title.innerHTML=s.t.split(/(<[^>]+>[^<]*<\/[^>]+>|\S+)/g).filter(Boolean).map(w=>'<span class="w">'+w+'</span>').join(' ');
+  [...title.children].forEach((w,k)=>{w.style.opacity='0';w.style.transform='translateY(46px)';
+    setTimeout(()=>{w.style.transition='transform .5s cubic-bezier(.16,1,.3,1)';w.style.opacity='1';w.style.transform='none'},reduced?0:k*90);});
+  copy.innerHTML=s.c;
+  /* rack-focus swap: blur peaks, photo cuts, focus pulls back */
+  img.style.transition='filter .28s ease-in';img.style.filter='blur(9px) '+s.filter;
+  setTimeout(()=>{if(img.src!==s.img)img.src=s.img;
+    img.style.transition='transform 1.1s cubic-bezier(.16,1,.3,1),filter .55s ease-out';
+    img.style.transform='scale('+s.scale+') translate('+s.x+'%,'+s.y+'%)';img.style.filter='blur(0) '+s.filter;},reduced?0:280);
+  $$('#stageDots i').forEach((d,k)=>d.classList.toggle('on',k<=i));
+  $('#stepRead').textContent=(i+1)+' / 5';
+}
+setStage(0);
+
+/* ---------- PEDAL LAB ---------- */
+let rpm=0,rpmTarget=0,labSpin=0,holding=false,manualPedal=false;
+const range=$('#pedalRange');
+range.addEventListener('input',()=>{manualPedal=true;rpmTarget=+range.value});
+const holdBtn=$('#holdPedal');
+function holdStart(e){e.preventDefault();holding=true;manualPedal=false;holdBtn.classList.add('held')}
+function holdEnd(){holding=false;holdBtn.classList.remove('held')}
+holdBtn.addEventListener('pointerdown',holdStart);
+addEventListener('pointerup',holdEnd);holdBtn.addEventListener('pointerleave',holdEnd);
+let pedalState='';
+function pedalCopy(v){
+  const s=v<5?'still':v<90?'slump':v<=140?'centred':v<=185?'brave':'airborne';
+  if(s===pedalState)return;pedalState=s;
+  const map={still:['Wheel is still.','Drag the pedal, or hold the big pedal down.','MUD'],
+    slump:['Too slow — it slumps.','Clay needs speed to stand up. Push past 90.','SLUMP'],
+    centred:['Centred. Feel that?','Mud obeying. This is the speed your teacher will shout about.','CENTRED'],
+    brave:['Brave. Walls get thin here.','Fast is for pulling height — one wobble and it folds.','THIN!'],
+    airborne:['AIRBORNE.','That one lives on the studio wall now. We keep the splatter as a warning.','SPLAT']};
+  $('#pedalStatus').innerHTML=map[s][0]+'<span>'+map[s][1]+'</span>';
+  $('#labHub').textContent=map[s][2];
 }
 
-/* ---- day filter (text links) ---- */
-const rows=$$('#classTable tbody tr');
-$$('.dayfilter button').forEach(btn=>btn.addEventListener('click',()=>{
-  $$('.dayfilter button').forEach(b=>b.classList.toggle('on',b===btn));
-  const day=btn.dataset.day;
-  rows.forEach(r=>r.classList.toggle('hide',day!=='all'&&r.dataset.day!==day));
-}));
-
-/* ---- reserve a row + seat select inside the row ---- */
-function selectRow(row){
-  rows.forEach(r=>{
-    const on=r===row;
-    r.classList.toggle('sel',on);
-    r.querySelector('.reserve').textContent=on?'Reserved ✓':'Reserve';
+/* ---------- GLAZE DIP ---------- */
+const GLAZES=[
+ {name:'Kiln Orange',note:'breaks rusty on the rim',color:'#c7501a',vat:'#a63e10',say:'The house colour. Comes out of the fire looking like it means it.'},
+ {name:'River Blue',note:'deep where it pools',color:'#2c5d8a',vat:'#1f4566',say:'Pools dark in the thumbprint, pale on the edge. Never twice the same.'},
+ {name:'Sage Smoke',note:'soft matte green',color:'#7d8f69',vat:'#5d6e4c',say:'Quiet, matte, forgiving — the glaze beginners fall in love with.'},
+ {name:'Honey Amber',note:'glossy, runs a little',color:'#c98a1e',vat:'#9c6a12',say:'Runs down the wall like syrup. We put a cookie under it, just in case.'},
+ {name:'Charcoal Ash',note:'near-black, speckled',color:'#33302c',vat:'#232019',say:'Wood-ash speckle over black. Your coffee will look serious in this.'},
+ {name:'Cream Speckle',note:'the studio shelf look',color:'#d9c29c',vat:'#b89a6c',say:'The one from the shelf photo. Speckles bloom in the second firing.'}
+];
+let chosenGlaze=null;
+const gb=$('#glazeBtns');
+GLAZES.forEach((g,i)=>{
+  const b=document.createElement('button');b.className='glaze-btn';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="chip" style="background:'+g.color+'"></span><span><b>'+g.name+'</b><span>'+g.note+'</span></span>';
+  b.addEventListener('click',()=>{
+    $$('.glaze-btn').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+    chosenGlaze=g;
+    const dip=$('#dipImg'),tint=$('#dipTint');
+    /* dip: photo sinks into the vat, rises tinted — cause, then effect */
+    dip.style.transition='transform .55s cubic-bezier(.5,0,.8,.4)';dip.style.transform='translateY(46px)';
+    setTimeout(()=>{tint.style.background=g.color;tint.style.opacity='.42';
+      $('#vatBar').style.background=g.vat;$('#vatBar').textContent='GLAZE VAT · '+g.name.toUpperCase();
+      dip.style.transition='transform .9s cubic-bezier(.16,1,.3,1)';dip.style.transform='none';},reduced?0:560);
+    $('#glazeNote').innerHTML='Dipped in '+g.name+'.<span>'+g.say+'</span>';
+    $('#tGlaze').textContent=g.name;
   });
-  state.cls=row.dataset.name; state.when=row.dataset.when;
-  state.price=+row.dataset.price;
-  state.seats=+row.querySelector('output').textContent;
-  renderSummary();
-}
-rows.forEach(row=>{
-  row.querySelector('.reserve').addEventListener('click',()=>selectRow(row));
-  const out=row.querySelector('output'), left=+row.dataset.left;
-  row.querySelector('.plus').addEventListener('click',()=>{
-    out.textContent=Math.min(left,+out.textContent+1);
-    if(row.classList.contains('sel')){state.seats=+out.textContent;renderSummary();}
-    else selectRow(row);
-  });
-  row.querySelector('.minus').addEventListener('click',()=>{
-    out.textContent=Math.max(1,+out.textContent-1);
-    if(row.classList.contains('sel')){state.seats=+out.textContent;renderSummary();}
-    else selectRow(row);
-  });
+  gb.appendChild(b);
 });
 
-/* ---- glaze swatches: caption, wash, price ---- */
-$$('.swatch').forEach(sw=>sw.addEventListener('click',()=>{
-  $$('.swatch').forEach(x=>x.classList.toggle('on',x===sw));
-  state.glaze=sw.dataset.name; state.glazeFee=+sw.dataset.fee;
-  $('#glazeWash').style.setProperty('--wash',sw.dataset.color);
-  $('#glazeWash').style.background=sw.dataset.color;
-  $('#glazeCaption').innerHTML='<b>Plate I.</b> Studio cups in <b>'+state.glaze+'</b> — '+
-    sw.dataset.note+'. '+(state.glazeFee?('Adds $'+state.glazeFee+' per seat.'):'Included with every class.');
-  renderSummary();
-}));
-
-/* ---- scroll-linked kiln thermometer through the essay ---- */
-const plates=$$('.plate'), tempVal=$('#tempVal'), tempFill=$('#tempFill');
-let shownTemp=70, tempAnim=null;
-function setTemp(target){
-  cancelAnimationFrame(tempAnim);
-  const from=shownTemp, t0=performance.now();
-  (function tick(t){
-    const p=reduced?1:Math.min(1,(t-t0)/800), e=1-Math.pow(1-p,3);
-    shownTemp=Math.round(from+(target-from)*e);
-    tempVal.textContent=shownTemp.toLocaleString()+'°F';
-    tempFill.style.width=Math.max(3,Math.min(100,shownTemp/2232*100))+'%';
-    if(p<1) tempAnim=requestAnimationFrame(tick);
-  })(t0);
+/* ---------- KILN: hold to fire to 1,220°C ---------- */
+let kilnTemp=24,firing=false,fired=false;
+const fireBtn=$('#fireBtn');
+fireBtn.addEventListener('pointerdown',e=>{e.preventDefault();firing=true;fireBtn.classList.add('held')});
+addEventListener('pointerup',()=>{firing=false;fireBtn.classList.remove('held')});
+fireBtn.addEventListener('pointerleave',()=>{firing=false;fireBtn.classList.remove('held')});
+const cv=$('#emberCanvas'),ctx=cv.getContext('2d');let embers=[];
+function sizeCanvas(){const r=$('#kilnBox').getBoundingClientRect();cv.width=r.width;cv.height=r.height}
+addEventListener('resize',sizeCanvas);sizeCanvas();
+function coneFor(t){return t<600?'CONE — · WATER SMOKING OUT':t<1000?'CONE 04 · BISQUE TERRITORY':t<1180?'CONE 5 · GLAZE MELTING':'CONE 6 · STONEWARE'}
+let kilnState='';
+function kilnCopy(t){
+  const s=fired?'done':t<80?'cold':t<600?'warm':t<1000?'bisque':t<1180?'melt':'near';
+  if(s===kilnState)return;kilnState=s;
+  const map={cold:['Cold kiln, soft mug.','Hold to fire. Watch the room warm up.'],
+    warm:['Water is leaving the clay.','Steam first — rush this and mugs explode. Kilns teach patience.'],
+    bisque:['Bisque territory.','Porous, chalky, ready for glaze. Your mug is halfway to stone.'],
+    melt:['The glaze is melting.','That chalky grey lie is turning into colour right now.'],
+    near:['Almost. Hold… hold…','Cone 6 bends at 1,220°C. Do not let go now.'],
+    done:['1,220°C. Stoneware.','Your mug just became stone. It will outlive us all — book the wheel and make the real one.']};
+  $('#kilnStatus').innerHTML=map[s][0]+'<span>'+map[s][1]+'</span>';
 }
-const plateObs=new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting) setTemp(+e.target.dataset.temp); });
-},{rootMargin:'-45% 0px -45% 0px'});
-plates.forEach(p=>plateObs.observe(p));
 
-/* ---- tear-off form ---- */
-$('#bookForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=$('#fName').value.trim(), email=$('#fEmail').value.trim();
-  const note=$('#formNote');
-  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-    note.textContent='Please add your name and a valid email so we can hold the wheel.';
-    note.style.color='#7c2e10'; note.style.fontWeight='700';
-    (!name?$('#fName'):$('#fEmail')).focus();
-    return;
+/* ---------- BOOK A WHEEL: circular seat map ---------- */
+const DAYS=[
+ {day:'Saturday',time:'10:00 AM',cls:'First Throw',price:48,taken:[2,5]},
+ {day:'Saturday',time:'2:00 PM',cls:'Big Bowl Saturday',price:58,taken:[0,3,6]},
+ {day:'Friday',time:'6:30 PM',cls:'Glaze Bar Friday',price:38,taken:[1]},
+ {day:'Sunday',time:'11:00 AM',cls:'Family Mud Morning',price:34,taken:[4,7]},
+ {day:'Thursday',time:'7:00 PM',cls:'Date Night Duo',price:86,taken:[0,1,4,5]}
+];
+let dayIdx=0;const picked=new Set();
+const seatMap=$('#seatMap'),seats=[];
+for(let i=0;i<8;i++){
+  const a=(i/8)*Math.PI*2-Math.PI/2;
+  const b=document.createElement('button');b.className='wheel-seat';b.setAttribute('aria-pressed','false');
+  b.style.left=(50+Math.cos(a)*39)+'%';b.style.top=(50+Math.sin(a)*39)+'%';
+  b.innerHTML='W'+(i+1)+'<small>WHEEL</small>';b.setAttribute('aria-label','Wheel '+(i+1));
+  b.addEventListener('click',()=>{
+    if(picked.has(i)){picked.delete(i);b.setAttribute('aria-pressed','false')}
+    else if(picked.size>=4){$('#bookMsg').textContent='Four wheels is the table limit — one teacher, eight seats, no chaos.';return}
+    else{picked.add(i);b.setAttribute('aria-pressed','true')}
+    $('#stamp').classList.remove('slam');syncTicket();
+  });
+  seatMap.appendChild(b);seats.push(b);
+}
+const pills=$('#dayPills');
+DAYS.forEach((d,i)=>{
+  const b=document.createElement('button');b.className='day-pill';b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.textContent=d.day+' '+d.time;
+  b.addEventListener('click',()=>{dayIdx=i;picked.clear();
+    $$('.day-pill').forEach((x,k)=>x.setAttribute('aria-pressed',k===i?'true':'false'));
+    $('#stamp').classList.remove('slam');syncTicket();});
+  pills.appendChild(b);
+});
+function syncTicket(){
+  const d=DAYS[dayIdx];
+  seats.forEach((b,i)=>{b.disabled=d.taken.includes(i);
+    if(b.disabled){picked.delete(i);b.setAttribute('aria-pressed','false')}});
+  $('#tableClass').textContent=d.cls;$('#tableWhen').textContent=d.day+' · '+d.time;
+  $('#tClass').textContent=d.cls;$('#tWhen').textContent=d.day+' · '+d.time;
+  $('#tSeats').textContent=picked.size?[...picked].sort().map(i=>'Wheel '+(i+1)).join(', '):'none yet';
+  $('#tTotal').textContent='$'+(picked.size*d.price);
+  const btn=$('#confirmBtn');
+  btn.disabled=!picked.size;
+  btn.textContent=picked.size?('Hold '+picked.size+(picked.size>1?' wheels':' wheel')+' — $'+(picked.size*d.price)+' at studio'):'Tap a wheel first';
+}
+syncTicket();
+$('#confirmBtn').addEventListener('click',()=>{
+  const name=$('#bookName').value.trim(),d=DAYS[dayIdx];
+  const stamp=$('#stamp');stamp.classList.remove('slam');void stamp.offsetWidth;stamp.classList.add('slam');
+  $('#bookMsg').textContent='Held, '+(name||'future potter')+'. '+picked.size+' wheel'+(picked.size>1?'s':'')+' at '+d.cls+', '+d.day+' '+d.time+(chosenGlaze?', glaze '+chosenGlaze.name:'')+'. Pay at the studio — bring clothes that can take mud.';
+});
+
+/* ---------- master rAF: one current, causal motion, no idle wobble ---------- */
+const heroImg=$('#heroImg');let lastT=performance.now();
+function frame(now){
+  const dt=Math.min(.12,((now||performance.now())-lastT)/1000)||.016;lastT=now||performance.now();const f=dt*60;
+  /* cursor glide */
+  cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;
+  cursor.style.transform='translate('+(cx-46)+'px,'+(cy-46)+'px)';
+  /* hero parallax — camera with intent */
+  const sy=scrollY;
+  if(sy<innerHeight*1.2)heroImg.style.transform='translateY('+(sy*.16)+'px) scale(1.06)';
+  /* throw progress + scroll-velocity spin */
+  const r=wrap.getBoundingClientRect();
+  throwP=clamp(-r.top/(wrap.offsetHeight-innerHeight),0,1);
+  const vel=sy-lastY;lastY=sy;
+  spinVel=spinVel*Math.pow(.92,f)+clamp(vel,-60,60)*.55;
+  spin+=(spinVel*.14+(throwP>0&&throwP<1?.25:0))*f;
+  disc.style.transform='rotate('+spin+'deg)';
+  if(r.top<innerHeight&&r.bottom>0){
+    setStage(clamp(Math.floor(throwP*5),0,4));
+    const room=Math.round(24+throwP*104);
+    $('#roomRead').textContent=room+'°C';
+    $('#rpmRead').textContent=Math.round(clamp(Math.abs(spinVel)*3.2,0,180))+' RPM';
+    if(!firing&&kilnTemp<200)$('#tempVal').textContent=room+'°C';
   }
-  note.style.color=''; note.style.fontWeight='';
-  note.textContent='Free reschedule up to 48 hours before class. We reply within one studio day.';
-  $('#confirmText').textContent=name.split(' ')[0]+', '+state.seats+
-    (state.seats===1?' wheel is':' wheels are')+' held for '+state.cls+' ('+state.when+
-    ') in '+state.glaze+'. Total at the door: $'+((state.price+state.glazeFee)*state.seats)+
-    '. A confirmation is on its way to '+email+'.';
-  $('#confirmation').classList.add('show');
-  $('#submitBtn').textContent='Seat held ✓';
-  $('#confirmation').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
-});
-
-/* ---- restrained reveals, with a no-trap fallback ---- */
-const rObs=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add('in');rObs.unobserve(e.target);}
-}),{threshold:.12});
-$$('.reveal').forEach(el=>rObs.observe(el));
-setTimeout(()=>$$('.reveal').forEach(el=>{
-  if(el.getBoundingClientRect().top<innerHeight) el.classList.add('in');
-}),2500);
-
-renderSummary();
+  /* pedal lab physics */
+  if(holding)rpmTarget=clamp(rpmTarget+156*dt,0,220);else if(!manualPedal&&rpmTarget>0&&!holding)rpmTarget=Math.max(0,rpmTarget-33*dt);
+  rpm+=(rpmTarget-rpm)*(1-Math.pow(.945,f));
+  if(document.activeElement!==range)range.value=Math.round(rpmTarget);
+  labSpin+=rpm*2.7*dt;
+  const wob=rpm<5?0:rpm<90?(90-rpm)*.05:rpm<=140?.6:(rpm-140)*.09;
+  $('#labDisc').style.transform='rotate('+labSpin+'deg) translateX('+(Math.sin(labSpin*.7)*wob)+'px)';
+  $('#labRpm').textContent=Math.round(rpm);
+  pedalCopy(rpm);
+  /* kiln physics */
+  if(firing&&kilnTemp<1220)kilnTemp=Math.min(1220,kilnTemp+(kilnTemp>1100?138:204)*dt);
+  else if(!firing&&kilnTemp>24&&!fired)kilnTemp=Math.max(24,kilnTemp-69*dt);
+  if(kilnTemp>=1220&&!fired){fired=true;fireBtn.textContent='FIRED — CONE 6 DOWN ✓';}
+  const kt=Math.round(kilnTemp);
+  $('#kilnTemp').textContent=kt.toLocaleString();
+  $('#tempBar').style.width=(kilnTemp/1220*100)+'%';
+  $('#coneRead').textContent=coneFor(kilnTemp);
+  $('#kilnGlow').style.opacity=clamp((kilnTemp-300)/1400,0,.62);
+  if(firing||kilnTemp>200)$('#tempVal').textContent=kt.toLocaleString()+'°C';
+  kilnCopy(kilnTemp);
+  /* embers rise with heat */
+  if(kilnTemp>420&&embers.length<90&&Math.random()<.6)
+    embers.push({x:Math.random()*cv.width,y:cv.height+4,r:1+Math.random()*2.6,s:.6+Math.random()*1.8,drift:(Math.random()-.5)*.7});
+  ctx.clearRect(0,0,cv.width,cv.height);
+  embers=embers.filter(e=>e.y>-6);
+  embers.forEach(e=>{e.y-=e.s;e.x+=e.drift;ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,7);ctx.fillStyle='rgba(255,150,50,.9)';ctx.fill()});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>

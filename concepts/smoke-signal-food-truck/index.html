@@ -3,569 +3,624 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smoke Signal Kitchen — Today's Board &amp; The Route</title>
-<meta name="description" content="Read the chalkboard, tap dishes onto your paper ticket, and follow the truck down this week's route road.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23191c1b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ff8a70' font-family='sans-serif' font-weight='bold'%3ESS%3C/text%3E%3C/svg%3E">
+<title>Smoke Signal Kitchen — Follow the Smoke</title>
+<meta name="description" content="A smoked-food truck that moves every day. Follow the smoke trail, build your ticket, pick your heat, catch the truck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --char:#191c1b; --board:#202925; --board2:#18211d; --chalk:#f6f2e6; --chalk-dim:#d8d2bf;
-  --red:#b3271e; --red-bright:#ff8a70; --paper:#f3efe4; --paper2:#e9e2d0; --ink:#211d18; --muted:#5b5344;
-  --wood:#6e4a2f; --wood2:#54371f;
+  --cream:#FFF3DE;        /* 60 */
+  --paper:#FFF9EE;
+  --ink:#1C2A25;          /* 30 structure */
+  --teal:#14453D;
+  --chili:#B23A10;        /* 10 accent */
+  --chili-dark:#8F2C0B;
+  --sand:#F0DFC2;
+  --line:#D8C39A;
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip;line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.55}
 img{display:block;max-width:100%}
+a{color:inherit}
 button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--red-bright);outline-offset:2px}
-.anton{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase}
-.hand{font-family:'Caveat',cursive}
-.mono{font-family:'Space Mono',monospace}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:.98;letter-spacing:-.01em}
+::selection{background:var(--chili);color:#fff}
 
-/* ===== painted sign strip (not a nav) ===== */
-.sign{background:var(--char);color:var(--chalk);position:relative;overflow:hidden}
-.sign-in{width:min(1280px,94vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;flex-wrap:wrap;position:relative;z-index:2}
-.sign-name{font-family:'Anton';font-size:clamp(1.3rem,3.4vw,2rem);letter-spacing:.03em;text-transform:uppercase;line-height:1}
-.sign-name em{font-style:normal;color:var(--red-bright)}
-.sign-name small{display:block;font-family:'Space Mono';font-size:.62rem;letter-spacing:.3em;color:var(--chalk-dim);margin-top:.25rem;text-transform:uppercase}
-.sign-today{font-family:'Space Mono';font-size:.82rem;text-align:right;color:var(--chalk)}
-.sign-today b{color:#fff}
-.open-stamp{display:inline-block;border:3px double var(--red-bright);color:var(--red-bright);font-family:'Anton';
-  padding:.2rem .7rem;border-radius:4px;transform:rotate(-4deg);letter-spacing:.08em;font-size:.95rem;margin-left:.8rem;vertical-align:middle}
-.smoke{position:absolute;bottom:-50px;border-radius:50%;pointer-events:none;filter:blur(16px);
-  background:radial-gradient(circle,rgba(246,242,230,.34),rgba(246,242,230,0) 68%);animation:drift linear infinite;z-index:1}
-@keyframes drift{0%{transform:translate(0,0) scale(.7);opacity:0}20%{opacity:.8}100%{transform:translate(70px,-190px) scale(2.1);opacity:0}}
+/* ---------- oversized cursor (desktop) ---------- */
+#cursor{position:fixed;left:0;top:0;width:68px;height:68px;border-radius:50%;background:var(--chili);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;
+  letter-spacing:.08em;pointer-events:none;z-index:200;opacity:0;transform:translate(-50%,-50%) scale(.4);
+  transition:opacity .25s,background .25s}
+#cursor.on{opacity:1}
+@media(pointer:coarse){#cursor{display:none}}
 
-/* ===== board + ticket ===== */
-.board-zone{background:
-  radial-gradient(900px 420px at 18% -5%,rgba(179,39,30,.14),transparent 60%),
-  linear-gradient(180deg,#26221c,var(--char) 55%);padding:clamp(1rem,3vw,2rem) 0 clamp(2.4rem,5vw,4rem)}
-.board-grid{width:min(1280px,94vw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,.85fr);gap:clamp(1.2rem,3vw,2.4rem);align-items:start}
-.board{position:relative;background:
-  radial-gradient(600px 300px at 85% 0%,rgba(246,242,230,.07),transparent 60%),
-  radial-gradient(500px 260px at 8% 100%,rgba(246,242,230,.05),transparent 60%),
-  linear-gradient(160deg,var(--board),var(--board2));
-  color:var(--chalk);border:14px solid var(--wood);outline:3px solid var(--wood2);
-  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 90px rgba(0,0,0,.5);
-  padding:clamp(1.2rem,3.4vw,2.4rem)}
-.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(97deg,transparent 0 46px,rgba(246,242,230,.018) 46px 48px)}
-.board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:3px solid rgba(246,242,230,.75);padding-bottom:.9rem;position:relative}
-.board-head h1{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:.92}
-.board-head h1 span{color:var(--red-bright)}
-.board-head .chalk-note{font-family:'Caveat';font-size:clamp(1.3rem,2.6vw,1.7rem);color:var(--chalk);transform:rotate(-2deg);max-width:15rem;line-height:1.1}
-.board-head .chalk-note b{color:var(--red-bright)}
-.board-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);margin-top:1.3rem;position:relative}
-.col h2{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:1.35rem;letter-spacing:.06em;
-  border-bottom:2px dashed rgba(246,242,230,.45);padding-bottom:.35rem;margin-bottom:.7rem}
-.col h2 i{font-style:normal;color:var(--red-bright)}
-.item{display:flex;align-items:baseline;gap:.55rem;width:100%;background:none;border:none;color:var(--chalk);
-  text-align:left;padding:.5rem .35rem;border-radius:6px;transition:background .15s,transform .15s}
-.item:hover{background:rgba(246,242,230,.09);transform:translateX(4px)}
-.item .nm{font-family:'Caveat';font-size:1.55rem;font-weight:700;line-height:1.05}
-.item .ds{display:block;font-family:'Archivo';font-size:.78rem;color:var(--chalk-dim);line-height:1.35;margin-top:.15rem;max-width:19rem}
-.item .dots{flex:1;border-bottom:3px dotted rgba(246,242,230,.5);transform:translateY(-5px);min-width:1.2rem}
-.item .pr{font-family:'Space Mono';font-weight:700;font-size:1.05rem;color:#fff;white-space:nowrap}
-.item .add{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--chalk);display:grid;place-items:center;
-  font-weight:800;font-size:1.05rem;align-self:center;transition:all .15s;background:transparent;color:var(--chalk)}
-.item:hover .add{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(90deg)}
-.item .qty-badge{display:none;font-family:'Space Mono';font-size:.72rem;background:var(--red);color:#fff;
-  padding:.1rem .45rem;border-radius:99px;align-self:center;white-space:nowrap}
-.item.in-cart .qty-badge{display:inline-block}
-.board-foot{margin-top:1.4rem;border-top:3px solid rgba(246,242,230,.75);padding-top:1.1rem;display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;position:relative}
-.spice label{font-family:'Anton';text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem;display:block;margin-bottom:.45rem}
-.spice label span{color:var(--red-bright)}
-.spice input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;cursor:pointer;
-  background:linear-gradient(90deg,#8a8378,#c96a4a,var(--red))}
-.spice input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
-  background:var(--chalk);border:4px solid var(--char);cursor:grab}
-.spice input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--chalk);border:4px solid var(--char);cursor:grab}
-.spice-out{font-family:'Caveat';font-size:1.5rem;text-align:right;line-height:1.05;min-width:9rem}
-.spice-out small{display:block;font-family:'Archivo';font-size:.75rem;color:var(--chalk-dim)}
-.polaroids{display:flex;gap:1rem;margin-top:1.4rem;position:relative}
-.polaroid{background:#fff;padding:.5rem .5rem 1.6rem;width:31%;box-shadow:0 14px 30px rgba(0,0,0,.45);position:relative;transition:transform .25s}
-.polaroid:nth-child(1){transform:rotate(-3deg)} .polaroid:nth-child(2){transform:rotate(2deg) translateY(8px)} .polaroid:nth-child(3){transform:rotate(-1.5deg)}
-.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2}
-.polaroid img{width:100%;height:clamp(90px,14vw,160px);object-fit:cover}
-.polaroid figcaption{font-family:'Caveat';color:var(--ink);font-size:1.15rem;text-align:center;margin-top:.3rem;line-height:1}
-.polaroid::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);
-  width:74px;height:22px;background:rgba(246,242,230,.75);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+/* ---------- nav ---------- */
+nav{position:fixed;inset:14px 14px auto 14px;z-index:90;display:flex;align-items:center;gap:18px;
+  background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:10px 12px 10px 22px;
+  box-shadow:0 6px 0 rgba(28,42,37,.9)}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--chili)}
+.navlinks{display:flex;gap:20px;margin-left:auto}
+.navlinks a{text-decoration:none;font-weight:700;font-size:.92rem}
+.navlinks a:hover{color:var(--chili)}
+#navTicket{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:.92rem;white-space:nowrap}
+#navTicket:hover{background:var(--chili)}
+@media(max-width:640px){.navlinks{display:none}.logo{font-size:1rem}}
 
-/* ===== receipt ticket ===== */
-.ticket-wrap{position:sticky;top:1.2rem}
-.ticket{background:#fffdf4;color:var(--ink);font-family:'Space Mono',monospace;position:relative;
-  padding:1.4rem 1.4rem 1.7rem;box-shadow:0 26px 55px rgba(0,0,0,.5);transform:rotate(.7deg)}
-.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:14px;
-  background:radial-gradient(circle at 10px -3px,transparent 9px,#fffdf4 10px);background-size:22px 14px}
-.ticket::before{top:-13px;transform:rotate(180deg)} .ticket::after{bottom:-13px}
-.ticket-bar{display:none}
-.ticket h2{font-family:'Anton';font-weight:400;text-align:center;text-transform:uppercase;font-size:1.6rem;line-height:1}
-.ticket .sub{text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:.35rem 0 .9rem}
-.ticket .dash{border-top:2px dashed rgba(33,29,24,.4);margin:.85rem 0}
-.stop-line{background:var(--paper2);border-radius:6px;padding:.55rem .7rem;font-size:.8rem}
-.rowline{display:flex;justify-content:space-between;gap:.7rem;align-items:center;font-size:.86rem;padding:.3rem 0}
-.rowline.stamp-in{animation:stampIn .38s cubic-bezier(.2,1.5,.4,1)}
-@keyframes stampIn{0%{transform:scale(1.14) rotate(-1.2deg);opacity:.35}100%{transform:none;opacity:1}}
-.ticket .empty{text-align:center;color:var(--muted);padding:1.1rem 0;font-size:.85rem}
-.qty{display:inline-flex;align-items:center;gap:.4rem}
-.qty button{width:25px;height:25px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);
-  font-weight:800;line-height:1;font-size:1rem}
-.qty button:hover{background:var(--red);color:#fff;border-color:var(--red)}
-.total{font-size:1.18rem;font-weight:700}
-.time-chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.45rem 0}
-.time-chip{font-family:'Space Mono';font-weight:700;font-size:.78rem;padding:.42rem .65rem;border-radius:4px;
-  border:2px solid var(--ink);background:#fff;transition:all .15s}
-.time-chip.active{background:var(--ink);color:#fff}
-.confirm-btn{width:100%;margin-top:.8rem;background:var(--red);color:#fff;border:2px solid var(--ink);
-  font-family:'Anton';font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;padding:.9rem;border-radius:4px;
-  box-shadow:4px 4px 0 var(--ink);transition:all .15s}
-.confirm-btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.confirm-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-.order-stamp{position:absolute;right:.9rem;top:3.4rem;border:4px double var(--red);color:var(--red);
-  font-family:'Anton';text-transform:uppercase;font-size:1.1rem;padding:.3rem .7rem;border-radius:6px;
-  transform:rotate(-13deg) scale(2.6);opacity:0;pointer-events:none;background:rgba(255,253,244,.8);z-index:3}
-.order-stamp.on{animation:orderStamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
-@keyframes orderStamp{to{transform:rotate(-13deg) scale(1);opacity:1}}
-.ticket.printing{animation:printOut .65s cubic-bezier(.3,1.2,.4,1)}
-@keyframes printOut{0%{transform:rotate(.7deg) translateY(-22px)}55%{transform:rotate(-.8deg) translateY(8px)}100%{transform:rotate(.7deg) translateY(0)}}
-
-/* ===== route road ===== */
-.route-zone{padding:clamp(2.6rem,6vw,4.6rem) 0;background:
-  repeating-linear-gradient(0deg,transparent 0 34px,rgba(33,29,24,.035) 34px 35px),var(--paper)}
-.route-head{width:min(1080px,94vw);margin:0 auto 1rem}
-.route-head h2{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(2.3rem,6vw,4.2rem);line-height:.95}
-.route-head h2 span{color:var(--red)}
-.route-head p{color:var(--muted);max-width:34rem;margin-top:.6rem;font-size:1.02rem}
-.road{position:relative;width:min(1080px,94vw);margin:0 auto;padding:2.2rem 0 1rem}
-.road-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.truck{position:absolute;left:50%;top:0;width:74px;margin-left:-37px;z-index:5;pointer-events:none;
-  transition:top .9s cubic-bezier(.35,1.15,.4,1),left .9s cubic-bezier(.35,1.15,.4,1);filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
-.truck-body{background:var(--red);color:#fff;border:3px solid var(--char);border-radius:8px 14px 8px 8px;
-  font-family:'Anton';text-align:center;padding:.45rem 0 .3rem;font-size:.8rem;letter-spacing:.05em;line-height:1.05}
-.truck-body small{display:block;font-family:'Space Mono';font-size:.52rem;letter-spacing:.18em}
-.truck-wheels{display:flex;justify-content:space-between;padding:0 .55rem;margin-top:-7px}
-.truck-wheels i{width:16px;height:16px;border-radius:50%;background:var(--char);border:3px solid #fff}
-.truck.rolling .truck-body{animation:bob .28s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-3px) rotate(1deg)}}
-.stop{position:relative;display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;margin-bottom:clamp(1.6rem,4vw,3rem);z-index:2}
-.stop-card{grid-column:1;text-align:right;background:#fff;border:2px solid var(--ink);padding:1rem 1.2rem;
-  box-shadow:6px 6px 0 rgba(33,29,24,.85);cursor:pointer;transition:transform .2s,box-shadow .2s;width:100%;color:var(--ink)}
-.stop:nth-child(even) .stop-card{grid-column:3;text-align:left;box-shadow:-6px 6px 0 rgba(33,29,24,.85)}
-.stop-card:hover{transform:translateY(-4px)}
-.stop.active .stop-card{background:var(--char);color:var(--chalk)}
-.stop.active .stop-card .meta,.stop.active .stop-card p{color:var(--chalk-dim)}
-.stop-card .day{font-family:'Space Mono';font-weight:700;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
-.stop.active .stop-card .day{color:var(--red-bright)}
-.stop-card h3{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1;margin:.25rem 0}
-.stop-card .meta{font-family:'Space Mono';font-size:.8rem;color:var(--muted)}
-.stop-card p{color:var(--muted);font-size:.92rem;margin-top:.45rem}
-.stop-card .special{font-family:'Caveat';font-size:1.3rem;color:var(--red);margin-top:.35rem}
-.stop.active .stop-card .special{color:var(--red-bright)}
-.today-flag{display:inline-block;background:var(--red);color:#fff;font-family:'Space Mono';font-weight:700;
-  font-size:.64rem;letter-spacing:.16em;padding:.18rem .5rem;border-radius:3px;vertical-align:middle;margin-left:.5rem}
-.stop-photo{grid-column:3;position:relative}
-.stop:nth-child(even) .stop-photo{grid-column:1;grid-row:1}
-.stop-photo img{width:100%;height:clamp(150px,22vw,230px);object-fit:cover;border:2px solid var(--ink);
-  box-shadow:6px 6px 0 rgba(33,29,24,.85);filter:saturate(.92)}
-.stop:nth-child(even) .stop-photo img{box-shadow:-6px 6px 0 rgba(33,29,24,.85)}
-.mile{grid-column:2;grid-row:1;justify-self:center;width:44px;height:44px;border-radius:50%;background:var(--paper);
-  border:3px solid var(--char);display:grid;place-items:center;font-family:'Anton';font-size:.95rem;z-index:3;transition:all .25s}
-.stop.active .mile{background:var(--red);color:#fff;transform:scale(1.18)}
-
-/* ===== catering: small board + estimator ===== */
-.cater-zone{background:var(--char);color:var(--chalk);padding:clamp(2.6rem,6vw,4.6rem) 0;position:relative;overflow:hidden}
-.cater-grid{width:min(1180px,94vw);margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:stretch;position:relative;z-index:2}
-.cater-photo{position:relative;min-height:380px;border:10px solid var(--wood);outline:3px solid var(--wood2);overflow:hidden}
-.cater-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cater-photo figcaption{position:absolute;left:1rem;bottom:1rem;background:var(--board);color:var(--chalk);
-  font-family:'Caveat';font-size:1.6rem;padding:.35rem 1rem;transform:rotate(-2deg);border:2px solid rgba(246,242,230,.6)}
-.cater-panel h2{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:.95}
-.cater-panel h2 span{color:var(--red-bright)}
-.cater-panel>p{color:var(--chalk-dim);margin:.8rem 0 1.5rem;max-width:30rem}
-.cater-panel label{font-family:'Anton';text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem}
-.cater-panel label output{font-family:'Space Mono';color:var(--red-bright);font-size:1.15rem}
-.cater-panel input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;cursor:pointer;
-  background:linear-gradient(90deg,#8a8378,var(--red))}
-.cater-panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--chalk);border:4px solid var(--char);cursor:grab}
-.cater-panel input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--chalk);border:4px solid var(--char);cursor:grab}
-.pkg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.4rem 0}
-.pkg{background:transparent;border:2px dashed rgba(246,242,230,.55);color:var(--chalk);padding:1rem .7rem;text-align:center;transition:all .18s}
-.pkg:hover{transform:translateY(-4px);border-style:solid}
-.pkg.active{background:var(--chalk);color:var(--ink);border:2px solid var(--chalk);transform:rotate(-1deg)}
-.pkg b{font-family:'Anton';font-weight:400;text-transform:uppercase;display:block}
-.pkg .pp{font-family:'Space Mono';font-weight:700;font-size:1.45rem;color:var(--red-bright);display:block;margin:.3rem 0}
-.pkg.active .pp{color:var(--red)}
-.pkg span{font-size:.78rem;opacity:.85}
-.est-out{border-top:3px solid rgba(246,242,230,.75);padding-top:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.est-out .big{font-family:'Space Mono';font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1}
-.est-out small{color:var(--chalk-dim);display:block;margin-top:.3rem}
-.est-btn{background:var(--red);color:#fff;border:2px solid var(--chalk);font-family:'Anton';text-transform:uppercase;
-  letter-spacing:.05em;font-size:1.05rem;padding:.85rem 1.5rem;border-radius:4px;box-shadow:4px 4px 0 rgba(246,242,230,.85)}
-.est-btn:hover{transform:translate(-2px,-2px)}
-footer{background:var(--char);color:var(--chalk-dim);border-top:1px solid rgba(246,242,230,.18);padding:1.6rem 0 2rem;font-size:.88rem}
-.foot{width:min(1280px,94vw);margin:0 auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.foot b{color:var(--chalk);font-family:'Anton';font-weight:400;letter-spacing:.05em;text-transform:uppercase}
-
-@media(max-width:980px){
-  .board-grid{grid-template-columns:1fr}
-  .cater-grid{grid-template-columns:1fr}
-  .cater-photo{min-height:260px}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;padding-top:96px;overflow:hidden}
+.hero-copy{padding:6vh 5vw 8vh 6vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:3}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;border-radius:999px;
+  padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:700;width:fit-content}
+.pill .dot{width:10px;height:10px;border-radius:50%;background:#7BE495;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+h1{font-size:clamp(3.4rem,9.5vw,8.2rem);font-weight:800;margin:26px 0 8px;text-transform:uppercase}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+h1 .w span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+h1 .w:nth-child(2) span{animation-delay:.14s}
+h1 .w:nth-child(3) span{animation-delay:.28s;color:var(--chili)}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34ch;margin:14px 0 32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:17px 30px;font-size:1rem;
+  border:2px solid var(--ink);transition:transform .35s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-fire{background:var(--chili);color:#fff;border-color:var(--chili-dark);box-shadow:0 6px 0 var(--chili-dark)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.hero-photo{position:relative;min-height:52vh}
+.hero-photo img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:center 62%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:rgba(20,69,61,.14)}
+#smoke{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.route-chip{position:absolute;z-index:4;right:3vw;bottom:6vh;background:var(--paper);border:2px solid var(--ink);
+  border-radius:18px;padding:14px 18px;box-shadow:0 6px 0 rgba(28,42,37,.9);max-width:320px}
+.route-chip strong{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;display:block}
+.route-chip span{font-size:.9rem}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:84px}
+  .hero-copy{padding:4vh 6vw 3vh}
+  .hero-photo{min-height:40vh;order:2}
+  h1{font-size:3.1rem;margin:18px 0 4px}
+  .hero-sub{margin:10px 0 22px}
+  .btn{padding:14px 22px}
+  .pill{font-size:.72rem}
+  .route-chip{left:6vw;right:auto;bottom:16px}
 }
-@media(max-width:720px){
-  body{padding-bottom:76px}
-  .board{border-width:9px}
-  .board-cols{grid-template-columns:1fr;gap:.6rem}
-  .board-foot{grid-template-columns:1fr}
-  .spice-out{text-align:left}
-  .polaroid{width:32%;padding-bottom:1.2rem}
-  .polaroid figcaption{font-size:.95rem}
-  .sign-today{text-align:left}
-  /* receipt becomes a bottom sheet */
-  .ticket-wrap{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:80;transition:transform .45s cubic-bezier(.3,1.1,.4,1);
-    transform:translateY(calc(100% - 68px))}
-  .ticket-wrap.open{transform:translateY(0)}
-  .ticket{transform:none;max-height:82vh;overflow-y:auto;border-top:3px solid var(--ink);box-shadow:0 -18px 45px rgba(0,0,0,.5)}
-  .ticket::before{display:none}
-  .ticket-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;background:none;border:none;
-    font-family:'Space Mono';font-weight:700;font-size:.95rem;padding:.1rem 0 .8rem;color:var(--ink);min-height:44px}
-  .ticket-bar .bar-total{color:var(--red)}
-  .ticket-bar .chev{transition:transform .3s;font-size:1.2rem}
-  .ticket-wrap.open .chev{transform:rotate(180deg)}
-  /* road hugs the left edge, stops stack right of it */
-  .stop{grid-template-columns:56px 1fr;gap:.9rem}
-  .stop-card,.stop:nth-child(even) .stop-card{grid-column:2;text-align:left;box-shadow:5px 5px 0 rgba(33,29,24,.85)}
-  .stop-photo,.stop:nth-child(even) .stop-photo{grid-column:2;grid-row:2}
-  .stop-photo img{height:170px;box-shadow:5px 5px 0 rgba(33,29,24,.85)}
-  .mile{grid-column:1;grid-row:1/span 2;align-self:start;margin-top:.6rem}
-  .truck{width:60px;margin-left:-30px}
-  .pkg-row{grid-template-columns:1fr}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:14px 0;border-block:2px solid var(--ink)}
+.marquee-track{display:flex;width:max-content;animation:scroll 22s linear infinite}
+.marquee-track span{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem;text-transform:uppercase;padding-right:14px;white-space:nowrap}
+.marquee-track em{color:#F2A65A;font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:12vh 6vw}
+h2{font-size:clamp(2.4rem,6vw,4.8rem);font-weight:800;text-transform:uppercase;max-width:14ch}
+.lede{font-size:1.15rem;max-width:52ch;margin-top:18px}
+.rv{opacity:0;transform:translateX(-70px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- route (scroll-driven truck) ---------- */
+#route{padding:0}
+.route-scroll{height:320vh;position:relative}
+.route-stage{position:sticky;top:0;height:100svh;background:var(--teal);color:var(--cream);overflow:hidden;
+  display:flex;flex-direction:column;padding:110px 6vw 5vh}
+.route-stage h2{color:var(--cream)}
+.route-stage .lede{color:#E9F2EC}
+.route-map{position:relative;flex:1;margin-top:2vh;min-height:280px}
+.route-map svg{position:absolute;inset:0;width:100%;height:100%}
+#trailBg{fill:none;stroke:rgba(255,243,222,.28);stroke-width:5;stroke-dasharray:2 16;stroke-linecap:round}
+#trailDone{fill:none;stroke:#F2A65A;stroke-width:5;stroke-linecap:round}
+.stop-dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--teal);
+  border:4px solid var(--cream);transform:translate(-50%,-50%);transition:background .3s,transform .3s;z-index:3}
+.stop-dot.hit{background:#F2A65A;transform:translate(-50%,-50%) scale(1.25)}
+#truck{position:absolute;z-index:5;width:168px;transform:translate(-50%,-78%);will-change:left,top;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+#truck .body{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}
+#truck img{width:100%;height:92px;object-fit:cover;object-position:center 58%}
+#truck .tag{background:var(--chili);color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:700;
+  font-size:.72rem;text-align:center;padding:5px 4px;letter-spacing:.06em}
+.stop-card{position:relative;z-index:6;background:var(--paper);color:var(--ink);border:2px solid var(--ink);
+  border-radius:22px;padding:24px 28px;box-shadow:0 8px 0 rgba(0,0,0,.45);display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.stop-card .when{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--chili);font-size:1rem}
+.stop-card h3{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800}
+.stop-card p{max-width:44ch}
+.stop-nav{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.stop-nav button{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:11px 18px;font-weight:700}
+.stop-nav button.active{background:var(--ink);color:var(--cream)}
+.swap{animation:swap .8s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+  .route-stage{padding:96px 5vw 4vh}
+  #truck{width:128px}#truck img{height:70px}
+  .stop-card{padding:18px 20px;gap:12px}
+  .stop-nav{margin-left:0}
+  .stop-nav button{padding:9px 13px;font-size:.88rem}
 }
+
+/* ---------- menu + ticket ---------- */
+.menu-wrap{display:grid;grid-template-columns:1fr 360px;gap:44px;margin-top:7vh;align-items:start}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.dish{background:var(--paper);border:2px solid var(--ink);border-radius:24px;overflow:hidden;
+  box-shadow:0 6px 0 rgba(28,42,37,.9);transition:transform .45s var(--ease)}
+.dish:hover{transform:translateY(-6px) rotate(-.4deg)}
+.dish .ph{height:210px;overflow:hidden}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.dish:hover .ph img{transform:scale(1.09)}
+.dish .bd{padding:20px 22px 22px}
+.dish h3{font-size:1.45rem;font-weight:800}
+.dish p{font-size:.95rem;margin:7px 0 16px}
+.dish .row{display:flex;align-items:center;gap:12px}
+.price{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:1.2rem}
+.heat-dots{display:flex;gap:4px;margin-left:auto}
+.heat-dots i{width:11px;height:11px;border-radius:50%;background:var(--sand);border:1.5px solid var(--line)}
+.heat-dots i.on{background:var(--chili);border-color:var(--chili-dark)}
+.add{margin-top:16px;width:100%;background:var(--ink);color:var(--cream);border:0;border-radius:999px;
+  padding:15px;font-weight:700;font-size:1rem;transition:background .25s,transform .2s}
+.add:hover{background:var(--chili)}
+.add:active{transform:scale(.97)}
+.ticket{position:sticky;top:104px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;
+  padding:26px 24px;box-shadow:0 8px 0 rgba(28,42,37,.9);font-family:'IBM Plex Mono',monospace}
+.ticket h3{font-family:'IBM Plex Mono',monospace;font-size:1.05rem;letter-spacing:.1em;text-align:center}
+.ticket .sub{text-align:center;font-size:.8rem;margin:6px 0 18px}
+.ticket .rule{border-top:2px dashed var(--line);margin:16px 0}
+.tline{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:.92rem}
+.tline .nm{flex:1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:700;line-height:1}
+.t-empty{text-align:center;padding:22px 6px;font-size:.92rem}
+.t-total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem}
+#fire{width:100%;margin-top:20px;background:var(--chili);color:#fff;border:2px solid var(--chili-dark);
+  border-radius:999px;padding:16px;font-weight:700;font-size:1rem;box-shadow:0 5px 0 var(--chili-dark)}
+#fire:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+#stamp{display:none;text-align:center;margin-top:18px;border:3px solid var(--teal);color:var(--teal);
+  border-radius:10px;padding:12px;font-weight:700;transform:rotate(-3deg)}
+#stamp.show{display:block;animation:stampIn .55s var(--ease)}
+@keyframes stampIn{from{transform:rotate(-3deg) scale(2.1);opacity:0}to{transform:rotate(-3deg) scale(1);opacity:1}}
+@media(max-width:960px){.menu-wrap{grid-template-columns:1fr}.ticket{position:static}}
+@media(max-width:560px){.menu-grid{grid-template-columns:1fr}.dish .ph{height:230px}}
+
+/* floating ticket button */
+#floatTicket{position:fixed;right:18px;bottom:18px;z-index:95;background:var(--chili);color:#fff;border:2px solid var(--chili-dark);
+  border-radius:999px;padding:16px 24px;font-weight:700;font-size:1rem;box-shadow:0 7px 0 var(--chili-dark);
+  transform:translateY(140%);transition:transform .6s var(--ease)}
+#floatTicket.show{transform:none}
+#floatTicket.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.14) rotate(-2deg)}}
+.fly{position:fixed;z-index:150;border-radius:16px;object-fit:cover;pointer-events:none;border:3px solid var(--ink)}
+
+/* ---------- heat meter ---------- */
+#heat{background:var(--sand);transition:background 1s var(--ease)}
+.heat-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;margin-top:6vh;align-items:center}
+.meter{display:flex;gap:10px;margin:30px 0 14px}
+.meter i{flex:1;height:34px;border-radius:10px;background:var(--paper);border:2px solid var(--ink);transition:background .45s,transform .45s}
+.meter i.on{background:var(--chili);transform:translateY(-6px)}
+#heatLabel{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.4rem);text-transform:uppercase}
+#heatNote{font-size:1.08rem;max-width:42ch;margin-top:8px}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:14px;border-radius:999px;
+  background:var(--paper);border:2px solid var(--ink);margin-top:34px;outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;
+  background:var(--chili);border:3px solid var(--ink);cursor:grab;box-shadow:0 4px 0 rgba(28,42,37,.9)}
+input[type=range]::-moz-range-thumb{width:42px;height:42px;border-radius:50%;background:var(--chili);border:3px solid var(--ink);cursor:grab}
+.heat-scale{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:700;margin-top:12px}
+.rec{background:var(--paper);border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 7px 0 rgba(28,42,37,.9)}
+.rec img{width:100%;height:300px;object-fit:cover}
+.rec .bd{padding:22px 24px}
+.rec h3{font-size:1.7rem;font-weight:800}
+.rec p{margin:8px 0 4px}
+@media(max-width:860px){.heat-grid{grid-template-columns:1fr}.rec img{height:240px}}
+
+/* ---------- story / stats ---------- */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:7vh}
+.story-grid figure{border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 7px 0 rgba(28,42,37,.9)}
+.story-grid img{width:100%;height:420px;object-fit:cover;transition:transform 1.2s var(--ease)}
+.story-grid figure:hover img{transform:scale(1.06)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.stat{background:var(--ink);color:var(--cream);border-radius:22px;padding:30px 26px}
+.stat b{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;display:block;color:#F2A65A}
+.stat span{font-size:1rem}
+@media(max-width:760px){.story-grid{grid-template-columns:1fr}.story-grid img{height:300px}.stats{grid-template-columns:1fr}}
+
+/* ---------- final ---------- */
+.final{background:var(--teal);color:var(--cream);text-align:left}
+.final h2{color:var(--cream);max-width:16ch}
+.final .lede{color:#E9F2EC}
+.final .hero-cta{margin-top:38px}
+.final .btn-ghost{border-color:var(--cream);color:var(--cream)}
+.final .btn-ghost:hover{background:var(--cream);color:var(--teal)}
+footer{background:var(--ink);color:var(--cream);padding:34px 6vw 110px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:.95rem}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
-<!-- painted sign, not a nav bar -->
-<div class="sign">
-  <div class="smoke" style="left:62%;width:130px;height:130px;animation-duration:8s"></div>
-  <div class="smoke" style="left:78%;width:90px;height:90px;animation-duration:10s;animation-delay:2s"></div>
-  <div class="smoke" style="left:88%;width:160px;height:160px;animation-duration:12s;animation-delay:4s"></div>
-  <div class="sign-in">
-    <div class="sign-name">Smoke <em>Signal</em> Kitchen<small>Est. on wheels · Mon–Sat</small></div>
-    <div class="sign-today">TODAY — <b id="signStop">FRI · Festival Grounds</b><br><span id="signHrs">4:00 PM – 10:00 PM · Gate B</span><span class="open-stamp" id="openStamp">Smoker lit</span></div>
-  </div>
-</div>
+<div id="cursor" aria-hidden="true">TASTE</div>
 
-<!-- FIRST SCREEN: the chalkboard + your paper ticket -->
-<div class="board-zone">
-  <div class="board-grid">
-    <section class="board" aria-label="Today's menu board">
-      <div class="board-head">
-        <h1>Today's<br><span>board</span></h1>
-        <p class="chalk-note">tap a dish — it prints on your ticket →<br><b>brisket sells out by 8!</b></p>
-      </div>
-      <div class="board-cols" id="boardCols"></div>
-      <div class="board-foot">
-        <div class="spice">
-          <label for="spiceRange">Chalk your heat <span id="spiceName">— warm hug</span></label>
-          <input type="range" id="spiceRange" min="0" max="7" step="1" value="2" aria-label="Spice level">
+<nav>
+  <a class="logo" href="#top">Smoke <b>Signal</b> Kitchen</a>
+  <div class="navlinks">
+    <a href="#route">Today's route</a>
+    <a href="#menu">Menu</a>
+    <a href="#heat">Heat level</a>
+    <a href="#story">The smoke</a>
+  </div>
+  <button id="navTicket" type="button">My ticket · <span id="navCount">0</span></button>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <span class="pill"><span class="dot"></span> NOW SERVING · RIVERSIDE MARKET · <span id="countdown">--:--:--</span> LEFT</span>
+    <h1><span class="w"><span>The</span></span> <span class="w"><span>truck</span></span> <span class="w"><span>moves.</span></span></h1>
+    <p class="hero-sub">One truck. Four stops a day. Brisket that smoked for fourteen hours before you even woke up. Scroll — the truck drives the route with you.</p>
+    <div class="hero-cta">
+      <a class="btn btn-fire" href="#route" data-cursor="DRIVE">Catch today's route</a>
+      <a class="btn btn-ghost" href="#menu" data-cursor="TASTE">Build my ticket</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=1600&q=80&auto=format&fit=crop&rect=900,2000,4200,1900" alt="The blue Smoke Signal Kitchen food truck parked with its serving hatch open">
+  </div>
+  <div class="route-chip">
+    <strong>Next stop: University Gate, 1:30 PM</strong>
+    <span>The brisket sells out by the third stop. It always does.</span>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- ROUTE -->
+<section id="route">
+  <div class="route-scroll" id="routeScroll">
+    <div class="route-stage">
+      <h2>Today, the truck drives this line</h2>
+      <p class="lede">Keep scrolling. You are driving. Four stops, one smoker, no second chances on the brisket.</p>
+      <div class="route-map" id="routeMap">
+        <svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+          <path id="trailBg" d="M40,370 C200,30 340,430 520,190 C680,-10 820,360 960,90"></path>
+          <path id="trailDone" d="M40,370 C200,30 340,430 520,190 C680,-10 820,360 960,90"></path>
+        </svg>
+        <div id="truck" aria-hidden="true">
+          <div class="body">
+            <img src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=500&q=80&auto=format&fit=crop&rect=500,2100,5000,1800" alt="">
+            <div class="tag" id="truckTag">STOP 1 OF 4</div>
+          </div>
         </div>
-        <div class="spice-out"><span id="spiceCopy">Warm hug</span><small id="spiceDesc">House rub, gentle kick</small></div>
       </div>
-      <div class="polaroids">
-        <figure class="polaroid"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=700&q=80&auto=format&fit=crop" alt="Smoked ribs resting on a board"><figcaption>off the smoker</figcaption></figure>
-        <figure class="polaroid"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=700&q=80&auto=format&fit=crop" alt="Sliced brisket with bark"><figcaption>14-hour brisket</figcaption></figure>
-        <figure class="polaroid"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=700&q=80&auto=format&fit=crop" alt="Brisket street tacos with lime"><figcaption>taco o'clock</figcaption></figure>
-      </div>
-    </section>
-
-    <div class="ticket-wrap" id="ticketWrap">
-      <div class="ticket" id="ticket" aria-live="polite">
-        <button class="ticket-bar" id="ticketBar" type="button" aria-expanded="false">
-          <span>🧾 YOUR TICKET · <span id="barCount">0 items</span></span>
-          <span class="bar-total" id="barTotal">$0.00</span><span class="chev">▲</span>
-        </button>
-        <div class="order-stamp" id="orderStamp">Order ahead ✓</div>
-        <h2>Smoke Signal</h2>
-        <div class="sub">Kitchen ticket · No. <span id="ticketNo">1042</span></div>
-        <div class="stop-line" id="ticketStop">Pickup: <b>Fri · Festival Grounds</b></div>
-        <div class="dash"></div>
-        <div id="ticketLines"><div class="empty">Blank ticket.<br>Tap a dish on the board.</div></div>
-        <div class="dash"></div>
-        <div class="rowline"><span>Subtotal</span><span id="tSub">$0.00</span></div>
-        <div class="rowline"><span>Tax (8%)</span><span id="tTax">$0.00</span></div>
-        <div class="rowline total"><span>TOTAL</span><span id="tTotal">$0.00</span></div>
-        <div class="dash"></div>
-        <div style="font-size:.78rem;font-weight:700">PICKUP TIME</div>
-        <div class="time-chips" id="timeChips"></div>
-        <div class="rowline"><span>Heat</span><span id="tHeat">Warm hug</span></div>
-        <button class="confirm-btn" id="confirmBtn" type="button" disabled>Tap a dish first</button>
-        <div class="sub" style="margin:.9rem 0 0">Pay at the window · Card &amp; cash</div>
+      <div class="stop-card" id="stopCard">
+        <div>
+          <div class="when" id="stopWhen">11:00 AM – 1:00 PM</div>
+          <h3 id="stopName">Riverside Market</h3>
+          <p id="stopNote">Lunch crowd, river breeze. Ribs come off the smoker at 11:40 — be in line before that.</p>
+        </div>
+        <div class="stop-nav" id="stopNav" role="group" aria-label="Jump to a stop"></div>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- THE ROUTE ROAD -->
-<section class="route-zone" id="route">
-  <div class="route-head">
-    <h2>The route <span>road</span></h2>
-    <p>Six stops, one smoker. Tap a stop and the truck drives to it — your ticket pickup moves with it. Scroll, and it follows you down the road.</p>
-  </div>
-  <div class="road" id="road">
-    <svg class="road-svg" id="roadSvg" preserveAspectRatio="none" aria-hidden="true">
-      <path id="roadAsphalt" fill="none" stroke="#2b2b2b" stroke-width="34" stroke-linecap="round"/>
-      <path id="roadDash" fill="none" stroke="#f6f2e6" stroke-width="3.5" stroke-dasharray="16 18" stroke-linecap="round"/>
-    </svg>
-    <div class="truck" id="truck" aria-hidden="true">
-      <div class="truck-body">SMOKE<small>SIGNAL</small></div>
-      <div class="truck-wheels"><i></i><i></i></div>
-    </div>
-    <div id="stops"></div>
   </div>
 </section>
 
-<!-- CATERING -->
-<section class="cater-zone" id="catering">
-  <div class="smoke" style="left:8%;width:140px;height:140px;animation-duration:9s"></div>
-  <div class="smoke" style="left:90%;width:110px;height:110px;animation-duration:11s;animation-delay:3s"></div>
-  <div class="cater-grid">
-    <figure class="cater-photo">
-      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1400&q=80&auto=format&fit=crop" alt="Catering spread of grilled skewers, sauces and sides">
-      <figcaption>we park, you party</figcaption>
-    </figure>
-    <div class="cater-panel">
-      <h2>Book the truck,<br><span>skip the kitchen</span></h2>
-      <p>Weddings, work yards, backyard birthdays. Slide the guest count, chalk a package, get a straight number — no forms, no phone tag.</p>
-      <label for="guestRange">Hungry people <output id="guestOut">80 guests</output></label>
-      <input type="range" id="guestRange" min="20" max="300" step="10" value="80">
-      <div class="pkg-row" id="pkgRow"></div>
-      <div class="est-out">
-        <div><div class="big" id="estTotal">$2,080</div><small id="estDetail">80 guests · Full Smoke · about 3 hrs of service</small></div>
-        <button class="est-btn" id="estBtn" type="button">Hold my date</button>
-      </div>
-      <p style="color:var(--chalk-dim);font-size:.88rem;margin-top:1rem" id="estNote">Includes truck, crew of three, plates and napkins. Travel within 25 miles is on us.</p>
+<!-- MENU -->
+<section id="menu">
+  <h2 class="rv">Pick it. It flies to your ticket</h2>
+  <p class="lede rv">Tap add and watch your food land on the ticket. Order ahead, skip the line, the truck keeps your plate warm.</p>
+  <div class="menu-wrap">
+    <div class="menu-grid" id="menuGrid"></div>
+    <aside class="ticket" id="ticket" aria-live="polite">
+      <h3>SMOKE SIGNAL KITCHEN</h3>
+      <div class="sub">ticket <span id="ticketNo">#000</span> · pickup at the hatch</div>
+      <div class="rule"></div>
+      <div id="ticketLines"><div class="t-empty">Nothing on the grill yet.<br>Add something smoky.</div></div>
+      <div class="rule"></div>
+      <div class="t-total"><span>TOTAL</span><span id="ticketTotal">$0.00</span></div>
+      <button id="fire" type="button" disabled>Fire my ticket</button>
+      <div id="stamp">ON THE GRILL ✓<br><span id="stampNote">Ready in about 12 minutes</span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- HEAT -->
+<section id="heat">
+  <h2 class="rv">How brave is your tongue?</h2>
+  <p class="lede rv">Drag the heat. We will point you at the right plate — and warn you before you hurt yourself.</p>
+  <div class="heat-grid">
+    <div>
+      <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="heatLabel">Warm hug</div>
+      <p id="heatNote">Smoke first, spice second. The flavour does the talking.</p>
+      <input type="range" id="heatRange" min="0" max="4" step="1" value="1" aria-label="Spice heat level" data-cursor="DRAG">
+      <div class="heat-scale"><span>MILD</span><span>WARM</span><span>SPICY</span><span>HOT</span><span>SIGNAL</span></div>
     </div>
+    <article class="rec" id="recCard">
+      <img id="recImg" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80&auto=format&fit=crop" alt="Smoked ribs on a board with tomatoes and pickles">
+      <div class="bd">
+        <h3 id="recName">Backyard Ribs</h3>
+        <p id="recNote">Sweet glaze, gentle warmth, falls off the bone.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <h2 class="rv">The fire starts at 2 AM</h2>
+  <p class="lede rv">While the city sleeps, oak and cherry wood are already working. By the time the hatch opens, the smoke has done fourteen hours of cooking — we just slice and serve.</p>
+  <div class="story-grid">
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=1200&q=80&auto=format&fit=crop" alt="Sliced smoked ribs with a dark bark on a wooden board"></figure>
+    <figure class="rv"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&q=80&auto=format&fit=crop" alt="Grilled skewers and vegetables with sauces, seen from above"></figure>
+  </div>
+  <div class="stats">
+    <div class="stat rv"><b><span class="count" data-to="14">0</span>h</b><span>of smoke on every brisket, every single day</span></div>
+    <div class="stat rv"><b><span class="count" data-to="4">0</span></b><span>stops a day — miss one, catch the next</span></div>
+    <div class="stat rv"><b><span class="count" data-to="0">0</span></b><span>freezers on the truck. Cooked today or not at all</span></div>
+  </div>
+</section>
+
+<section class="final">
+  <h2 class="rv">Don't chase lunch. Catch it.</h2>
+  <p class="lede rv">The smoke is already up. Your only job is to be standing at the right corner when the hatch opens.</p>
+  <div class="hero-cta">
+    <a class="btn btn-fire" href="#route" data-cursor="DRIVE">See today's route</a>
+    <a class="btn btn-ghost" href="#menu" data-cursor="TASTE">Order ahead</a>
   </div>
 </section>
 
 <footer>
-  <div class="foot">
-    <b>Smoke Signal Kitchen</b>
-    <span>Mon–Sat on the route road · Catering seven days</span>
-    <span>Concept website by Lodixo</span>
-  </div>
+  <span><strong>Smoke Signal Kitchen</strong> — follow the smoke, four stops a day.</span>
+  <span>Oak &amp; cherry wood · No freezers · Brisket till it runs out</span>
 </footer>
 
+<button id="floatTicket" type="button">Ticket · <span id="floatCount">0</span> · <span id="floatTotal">$0</span></button>
+
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const money=n=>'$'+n.toFixed(2);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 
-const MENU=[
- {col:'From the smoker',items:[
-  {id:'brisket',name:'14-Hour Brisket Plate',price:18,desc:'Sliced thick, bark intact, pickles & white bread'},
-  {id:'ribs',name:'Smoke Signal Ribs',price:21,desc:'Half rack, mustard glaze, bone lets go clean'},
-  {id:'bowl',name:'Market Smoke Bowl',price:14,desc:'Smoked chicken, grains, market vegetables'}]},
- {col:'Hands & sides',items:[
-  {id:'tacos',name:'Brisket Street Tacos',price:13,desc:'Three corn tortillas, charred salsa, lime'},
-  {id:'burger',name:'Smash & Smoke Burger',price:15,desc:'Smashed patty, smoked cheddar, house pickles'},
-  {id:'fries',name:'Pit Fries',price:8,desc:'Hand-cut, rub-dusted, burnt-end crumble'}]}
+/* ---------- data ---------- */
+var U=function(id,w){return "https://images.unsplash.com/photo-"+id+"?w="+(w||800)+"&q=80&auto=format&fit=crop"};
+var DISHES=[
+ {id:"brisket",name:"14-Hour Brisket Plate",desc:"Sliced thick, bark like candy, pickles on the side. The one that sells out.",price:16,heat:2,img:U("1558030006-450675393462")},
+ {id:"ribs",name:"Backyard Ribs",desc:"Sweet glaze, gentle warmth, falls clean off the bone.",price:15,heat:1,img:U("1544025162-d76694265947")},
+ {id:"burger",name:"Smoke Stack Burger",desc:"Double smashed patty, smoked sauce, pickles doing heavy lifting.",price:13,heat:2,img:U("1568901346375-23c9450c58cd")},
+ {id:"tacos",name:"Signal Tacos ×3",desc:"Charred chicken, salsa verde, lime squeezed at the hatch.",price:12,heat:3,img:U("1551504734-5ee1c4a1479b")},
+ {id:"fries",name:"Ember Fries",desc:"Smoked paprika salt, parmesan snow, chipotle mayo for dipping.",price:7,heat:2,img:U("1573080496219-bb080dd4f877")},
+ {id:"lime-tacos",name:"Fire-Lime Tacos",desc:"Our hottest plate. Lime first, fire second, regret never.",price:13,heat:5,img:U("1565299585323-38d6b0865b47")}
 ];
-const DISHES=MENU.flatMap(c=>c.items);
-const STOPS=[
- {day:'Mon',name:'Downtown Lunch Row',hrs:'11:00 AM – 2:30 PM',where:'5th & Main, truck bay',special:'brisket melt Monday!',
-  img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80&auto=format&fit=crop',
-  note:'The lunch-rush stop. Order ahead by 10:30, skip the noon line.'},
- {day:'Tue',name:'Riverside Market',hrs:'10:00 AM – 3:00 PM',where:'Market hall, north door',special:'smoked corn & slaw bowls',
-  img:'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1200&q=80&auto=format&fit=crop',
-  note:'Market day: whatever the stalls had fresh lands beside the brisket.'},
- {day:'Wed',name:'Elm Park',hrs:'4:00 PM – 8:30 PM',where:'Great lawn, oak grove',special:'family tray night',
-  img:'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=1200&q=80&auto=format&fit=crop',
-  note:'Blankets on grass, trays in the middle, second helpings expected.'},
- {day:'Thu',name:'North Yard Taproom',hrs:'5:00 PM – 10:00 PM',where:'Taproom lot, light row',special:'rib tips & sharp pickles',
-  img:'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=80&auto=format&fit=crop',
-  note:'A menu written to sit next to a cold glass.'},
- {day:'Fri',name:'Festival Grounds',hrs:'4:00 PM – 10:00 PM',where:'Gate B, string lights',special:'burnt ends — festival only!',
-  img:'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1200&q=80&auto=format&fit=crop',
-  note:'Biggest night of the week. Burnt ends never see 8 PM.'},
- {day:'Sat',name:'Riverside Market',hrs:'9:00 AM – 4:00 PM',where:'Market hall, north door',special:'breakfast brisket hash',
-  img:'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1200&q=80&auto=format&fit=crop',
-  note:'Hash and eggs early, then straight into the full lunch board.'}
+var STOPS=[
+ {when:"11:00 AM – 1:00 PM",name:"Riverside Market",note:"Lunch crowd, river breeze. Ribs come off the smoker at 11:40 — be in line before that."},
+ {when:"1:30 PM – 3:30 PM",name:"University Gate",note:"Students, big appetites, small budgets. The burger was built for this corner."},
+ {when:"5:00 PM – 7:30 PM",name:"Old Town Square",note:"Golden hour, families, first dates. Tacos and ember fries run this stop."},
+ {when:"8:00 PM – 10:30 PM",name:"Night Market Row",note:"Last call for brisket — if any survived. Fire-lime tacos under the string lights."}
 ];
-const TODAY=4;
-const HEAT=[['No heat, all smoke','Rub only, sauce on the side'],['Gentle glow','A whisper of paprika'],
- ['Warm hug','House rub, gentle kick'],['Proper warmth','Chipotle joins the rub'],
- ['Sweat equity','Jalapeño slaw on everything'],['Window warning','We will ask twice'],
- ['Signal fire','Ghost-pepper glaze'],['Full alarm','Sign the napkin first']];
-const PKGS=[{name:'Backyard',pp:18,desc:'2 meats · 2 sides'},{name:'Full Smoke',pp:26,desc:'3 meats · 3 sides · cobbler'},
- {name:'Festival',pp:34,desc:'Whole board · late window'}];
+var HEAT=[
+ {label:"Gentle smoke",note:"All smoke, no sting. Kids and grandparents approve.",bg:"#F0DFC2",rec:1},
+ {label:"Warm hug",note:"Smoke first, spice second. The flavour does the talking.",bg:"#F3D9AE",rec:1},
+ {label:"Proper kick",note:"You will feel it. You will also go back for another bite.",bg:"#F0C48F",rec:0},
+ {label:"Sweat level",note:"Napkins ready. The tacos at this level mean business.",bg:"#EBA96E",rec:3},
+ {label:"Full signal",note:"Our hottest plate. Sign nothing, we warned you right here.",bg:"#E38A4C",rec:5}
+];
 
-/* ---- chalkboard ---- */
-const cart={};
-$('#boardCols').innerHTML=MENU.map(c=>`<div class="col"><h2>${c.col.replace(/(\S+)$/,'<i>$1</i>')}</h2>${
-  c.items.map(d=>`<button type="button" class="item" data-add="${d.id}" aria-label="Add ${d.name}, $${d.price}, to ticket">
-    <span><span class="nm">${d.name}</span><span class="ds">${d.desc}</span></span>
-    <span class="dots"></span><span class="qty-badge" data-badge="${d.id}"></span>
-    <span class="pr">$${d.price}</span><span class="add">+</span></button>`).join('')}</div>`).join('');
-$('#boardCols').addEventListener('click',e=>{
-  const b=e.target.closest('[data-add]'); if(!b)return;
-  cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;
-  renderTicket(b.dataset.add);
-});
+/* ---------- marquee ---------- */
+var words="Now serving <em>·</em> Riverside Market <em>·</em> Brisket till it runs out <em>·</em> Next stop University Gate 1:30 PM <em>·</em> ";
+$("#marqueeTrack").innerHTML="<span>"+words+"</span><span>"+words+"</span><span>"+words+"</span><span>"+words+"</span>";
 
-/* ---- ticket ---- */
-let pickupTime='5:30 PM';
-function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0);}
-function renderTicket(stampId){
-  const lines=Object.entries(cart).filter(([,q])=>q>0);
-  $('#ticketLines').innerHTML=!lines.length
-    ? '<div class="empty">Blank ticket.<br>Tap a dish on the board.</div>'
-    : lines.map(([id,q])=>{const d=DISHES.find(x=>x.id===id);
-      return `<div class="rowline${id===stampId?' stamp-in':''}"><span>${d.name}</span>
-        <span class="qty"><button type="button" data-dec="${id}" aria-label="Remove one ${d.name}">−</button>${q}
-        <button type="button" data-inc="${id}" aria-label="Add one ${d.name}">+</button></span>
-        <span>${money(d.price*q)}</span></div>`;}).join('');
-  const sub=lines.reduce((t,[id,q])=>t+DISHES.find(x=>x.id===id).price*q,0);
-  $('#tSub').textContent=money(sub); $('#tTax').textContent=money(sub*.08);
-  $('#tTotal').textContent=money(sub*1.08);
-  $('#barTotal').textContent=money(sub*1.08);
-  $('#barCount').textContent=cartCount()+(cartCount()===1?' item':' items');
-  DISHES.forEach(d=>{const bd=document.querySelector(`[data-badge="${d.id}"]`);
-    const btn=document.querySelector(`[data-add="${d.id}"]`);
-    bd.textContent='×'+(cart[d.id]||0); btn.classList.toggle('in-cart',!!cart[d.id]);});
-  $('#orderStamp').classList.remove('on');
-  const btn=$('#confirmBtn'); btn.disabled=!cartCount();
-  btn.textContent=cartCount()?`Confirm pickup · ${pickupTime}`:'Tap a dish first';
-  if(stampId&&!reduced){const t=$('#ticket');t.classList.remove('printing');void t.offsetWidth;t.classList.add('printing');}
+/* ---------- countdown to 1:00 PM (or 10:30 PM after) ---------- */
+function tick(){
+  var now=new Date(), end=new Date(now);
+  end.setHours(13,0,0,0);
+  if(now>end){end.setHours(22,30,0,0)}
+  if(now>end){end.setDate(end.getDate()+1);end.setHours(13,0,0,0)}
+  var s=Math.max(0,Math.floor((end-now)/1000));
+  var p=function(n){return (n<10?"0":"")+n};
+  $("#countdown").textContent=p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);
 }
-$('#ticketLines').addEventListener('click',e=>{
-  const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
-  if(inc){cart[inc.dataset.inc]++;renderTicket(inc.dataset.inc);}
-  if(dec){cart[dec.dataset.dec]=Math.max(0,cart[dec.dataset.dec]-1);renderTicket(null);}
-});
-const TIMES=['4:30 PM','5:00 PM','5:30 PM','6:00 PM','6:30 PM','7:00 PM'];
-$('#timeChips').innerHTML=TIMES.map(t=>`<button type="button" class="time-chip${t===pickupTime?' active':''}" data-time="${t}">${t}</button>`).join('');
-$('#timeChips').addEventListener('click',e=>{
-  const c=e.target.closest('[data-time]'); if(!c)return;
-  pickupTime=c.dataset.time;
-  $$('.time-chip').forEach(x=>x.classList.toggle('active',x===c));
-  renderTicket(null);
-});
-$('#confirmBtn').addEventListener('click',()=>{
-  if(!cartCount())return;
-  $('#ticketNo').textContent=1042+Math.floor(Math.random()*40);
-  const s=$('#orderStamp'); s.textContent='Order ahead ✓ '+pickupTime;
-  s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
-  $('#confirmBtn').textContent='Ticket sent to the window ✓';
-  if(innerWidth<=720)$('#ticketWrap').classList.add('open');
-});
-$('#ticketBar').addEventListener('click',()=>{
-  const w=$('#ticketWrap'); w.classList.toggle('open');
-  $('#ticketBar').setAttribute('aria-expanded',w.classList.contains('open'));
-});
+tick();setInterval(tick,1000);
 
-/* ---- spice ---- */
-function setSpice(){
-  const [name,desc]=HEAT[+$('#spiceRange').value];
-  $('#spiceName').textContent='— '+name.toLowerCase();
-  $('#spiceCopy').textContent=name; $('#spiceDesc').textContent=desc; $('#tHeat').textContent=name;
+/* ---------- smoke particles ---------- */
+var cv=$("#smoke"),ctx=cv.getContext("2d"),puffs=[];
+function sizeCanvas(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}
+sizeCanvas();addEventListener("resize",sizeCanvas);
+for(var i=0;i<26;i++){puffs.push({x:Math.random(),y:Math.random(),r:18+Math.random()*46,s:.0006+Math.random()*.0012,drift:(Math.random()-.5)*.0006})}
+(function smoke(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  puffs.forEach(function(p){
+    p.y-=p.s;p.x+=p.drift+Math.sin(p.y*9)*.0004;
+    if(p.y<-.12){p.y=1.1;p.x=.55+Math.random()*.4}
+    var a=.10*(1-Math.abs(p.y-.5));
+    ctx.beginPath();ctx.arc(p.x*cv.width,p.y*cv.height,p.r,0,7);
+    ctx.fillStyle="rgba(255,249,238,"+Math.max(0,a).toFixed(3)+")";ctx.fill();
+  });
+  requestAnimationFrame(smoke);
+})();
+
+/* ---------- hero parallax ---------- */
+addEventListener("scroll",function(){
+  var y=scrollY;
+  if(y<innerHeight){$("#heroImg").style.transform="translateY("+(y*-.08)+"px)"}
+},{passive:true});
+
+/* ---------- route: truck drives on scroll ---------- */
+var trail=$("#trailDone"),trailBg=$("#trailBg"),map=$("#routeMap"),truck=$("#truck");
+var LEN=trail.getTotalLength();
+trail.style.strokeDasharray=LEN;trail.style.strokeDashoffset=LEN;
+var stopEls=STOPS.map(function(_,i){
+  var pt=trailBg.getPointAtLength(LEN*[0.02,0.36,0.68,0.98][i]);
+  var d=document.createElement("div");d.className="stop-dot";
+  d.style.left=(pt.x/10)+"%";d.style.top=(pt.y/4.2)+"%";
+  map.appendChild(d);return d;
+});
+var nav=$("#stopNav"),navBtns=STOPS.map(function(s,i){
+  var b=document.createElement("button");b.type="button";b.textContent=(i+1)+". "+s.name.split(" ")[0];
+  b.addEventListener("click",function(){jumpToStop(i)});
+  nav.appendChild(b);return b;
+});
+var curStop=-1;
+function setStop(i){
+  if(i===curStop)return;curStop=i;
+  var card=$("#stopCard");
+  $("#stopWhen").textContent=STOPS[i].when;
+  $("#stopName").textContent=STOPS[i].name;
+  $("#stopNote").textContent=STOPS[i].note;
+  $("#truckTag").textContent="STOP "+(i+1)+" OF 4";
+  card.classList.remove("swap");void card.offsetWidth;card.classList.add("swap");
+  stopEls.forEach(function(d,j){d.classList.toggle("hit",j<=i)});
+  navBtns.forEach(function(b,j){b.classList.toggle("active",j===i)});
 }
-$('#spiceRange').addEventListener('input',setSpice); setSpice();
+function routeProgress(){
+  var sec=$("#routeScroll"),r=sec.getBoundingClientRect();
+  var total=sec.offsetHeight-innerHeight;
+  return Math.min(1,Math.max(0,-r.top/total));
+}
+function drive(){
+  var p=routeProgress();
+  var pt=trailBg.getPointAtLength(LEN*p);
+  truck.style.left=(pt.x/10)+"%";
+  truck.style.top=(pt.y/4.2)+"%";
+  trail.style.strokeDashoffset=LEN*(1-p);
+  setStop(p<.2?0:p<.52?1:p<.83?2:3);
+}
+function jumpToStop(i){
+  var sec=$("#routeScroll");
+  var top=sec.getBoundingClientRect().top+scrollY;
+  var target=top+(sec.offsetHeight-innerHeight)*[0.02,0.38,0.7,0.97][i];
+  scrollTo({top:target,behavior:"smooth"});
+}
+addEventListener("scroll",drive,{passive:true});
+addEventListener("resize",drive);
+drive();
 
-/* ---- route road ---- */
-let currentStop=TODAY, truckTimer=null;
-$('#stops').innerHTML=STOPS.map((s,i)=>`
- <div class="stop${i===TODAY?' active':''}" data-stop="${i}">
-   <button type="button" class="stop-card" data-goto="${i}" aria-label="Drive the truck to ${s.day}, ${s.name}">
-     <span class="day">${s.day}${i===TODAY?'<span class="today-flag">TODAY</span>':''}</span>
-     <h3>${s.name}</h3>
-     <div class="meta">${s.hrs}<br>${s.where}</div>
-     <p>${s.note}</p><div class="special">${s.special}</div>
-   </button>
-   <span class="mile">${i+1}</span>
-   <figure class="stop-photo"><img src="${s.img}" alt="${s.name} stop" loading="lazy"></figure>
- </div>`).join('');
-
-function roadPath(){
-  const road=$('#road'), svg=$('#roadSvg');
-  const W=road.clientWidth,H=road.clientHeight, mobile=innerWidth<=720;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const cx=mobile?28:W/2, amp=mobile?0:Math.min(90,W*.09);
-  let d=`M ${cx} 0`;
-  const seg=H/6;
-  for(let i=0;i<6;i++){
-    const y1=seg*(i+.5), y2=seg*(i+1), dir=i%2?1:-1;
-    d+=` C ${cx+dir*amp} ${y1-seg*.28}, ${cx+dir*amp} ${y1+seg*.28}, ${cx} ${y2}`;
+/* ---------- menu + ticket ---------- */
+var grid=$("#menuGrid"),cart={};
+DISHES.forEach(function(d){
+  var dots="";for(var i=1;i<=5;i++){dots+='<i class="'+(i<=d.heat?"on":"")+'"></i>'}
+  var el=document.createElement("article");el.className="dish rv";
+  el.innerHTML='<div class="ph"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy"></div>'+
+    '<div class="bd"><h3>'+d.name+'</h3><p>'+d.desc+'</p>'+
+    '<div class="row"><span class="price">$'+d.price.toFixed(2)+'</span>'+
+    '<span class="heat-dots" title="Heat '+d.heat+' of 5">'+dots+'</span></div>'+
+    '<button class="add" type="button" data-cursor="ADD">Add to ticket</button></div>';
+  el.querySelector(".add").addEventListener("click",function(){addToTicket(d,el.querySelector("img"))});
+  grid.appendChild(el);
+});
+function cartCount(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
+function cartTotal(){return Object.keys(cart).reduce(function(a,k){
+  var d=DISHES.filter(function(x){return x.id===k})[0];return a+d.price*cart[k]},0)}
+function renderTicket(){
+  var lines=$("#ticketLines"),keys=Object.keys(cart);
+  if(!keys.length){lines.innerHTML='<div class="t-empty">Nothing on the grill yet.<br>Add something smoky.</div>'}
+  else{
+    lines.innerHTML=keys.map(function(k){
+      var d=DISHES.filter(function(x){return x.id===k})[0];
+      return '<div class="tline"><span class="nm">'+d.name+'</span>'+
+        '<span class="qty"><button type="button" data-dec="'+k+'" aria-label="One less">−</button>'+cart[k]+
+        '<button type="button" data-inc="'+k+'" aria-label="One more">+</button></span>'+
+        '<span>$'+(d.price*cart[k]).toFixed(2)+'</span></div>';
+    }).join("");
+    $$("#ticketLines [data-inc]").forEach(function(b){b.addEventListener("click",function(){cart[b.dataset.inc]++;renderTicket()})});
+    $$("#ticketLines [data-dec]").forEach(function(b){b.addEventListener("click",function(){
+      cart[b.dataset.dec]--;if(cart[b.dataset.dec]<=0)delete cart[b.dataset.dec];renderTicket()})});
   }
-  $('#roadAsphalt').setAttribute('d',d);
-  $('#roadDash').setAttribute('d',d);
-  moveTruck(currentStop,false);
+  var n=cartCount(),t=cartTotal();
+  $("#ticketTotal").textContent="$"+t.toFixed(2);
+  $("#navCount").textContent=n;
+  $("#floatCount").textContent=n;
+  $("#floatTotal").textContent="$"+t.toFixed(0);
+  $("#floatTicket").classList.toggle("show",n>0);
+  $("#fire").disabled=n===0;
 }
-function moveTruck(i,roll=true){
-  const stopEl=document.querySelector(`[data-stop="${i}"]`), road=$('#road'), truck=$('#truck');
-  if(!stopEl)return;
-  const mile=stopEl.querySelector('.mile');
-  const r=road.getBoundingClientRect(), m=mile.getBoundingClientRect();
-  truck.style.left=(m.left-r.left+m.width/2)+'px';
-  truck.style.top=(m.top-r.top-58)+'px';
-  if(roll&&!reduced){truck.classList.add('rolling');
-    clearTimeout(truckTimer); truckTimer=setTimeout(()=>truck.classList.remove('rolling'),950);}
+function addToTicket(d,imgEl){
+  cart[d.id]=(cart[d.id]||0)+1;
+  $("#stamp").classList.remove("show");
+  var from=imgEl.getBoundingClientRect(),to=$("#floatTicket").getBoundingClientRect();
+  if(to.width===0){to=$("#navTicket").getBoundingClientRect()}
+  var fly=document.createElement("img");fly.src=d.img;fly.className="fly";fly.alt="";
+  fly.style.left=from.left+"px";fly.style.top=from.top+"px";
+  fly.style.width=from.width+"px";fly.style.height=from.height+"px";
+  document.body.appendChild(fly);
+  var dx=(to.left+to.width/2)-(from.left+from.width/2);
+  var dy=(to.top+to.height/2)-(from.top+from.height/2);
+  var anim=fly.animate([
+    {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1,borderRadius:"16px"},
+    {transform:"translate("+(dx*.55)+"px,"+(dy*.45-90)+"px) scale(.45) rotate(-6deg)",opacity:1,offset:.55},
+    {transform:"translate("+dx+"px,"+dy+"px) scale(.08) rotate(4deg)",opacity:.4,borderRadius:"50%"}
+  ],{duration:950,easing:"cubic-bezier(.16,1,.3,1)"});
+  anim.onfinish=function(){
+    fly.remove();renderTicket();
+    var f=$("#floatTicket");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump");
+  };
+  renderTicket();
 }
-function setStop(i,scroll=false){
-  currentStop=i; const s=STOPS[i];
-  $$('.stop').forEach((el,j)=>el.classList.toggle('active',j===i));
-  moveTruck(i);
-  $('#ticketStop').innerHTML=`Pickup: <b>${s.day} · ${s.name}</b>`;
-  $('#signStop').textContent=(i===TODAY?'FRI · ':'')+s.day.toUpperCase()+' · '+s.name;
-  $('#signHrs').textContent=s.hrs+' · '+s.where;
-  $('#openStamp').textContent=i===TODAY?'Smoker lit':'See you '+s.day;
-  renderTicket(null);
-  if(scroll)document.querySelector(`[data-stop="${i}"]`).scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
-}
-$('#stops').addEventListener('click',e=>{
-  const b=e.target.closest('[data-goto]'); if(b)setStop(+b.dataset.goto);
+$("#fire").addEventListener("click",function(){
+  var no=100+Math.floor(Math.random()*900);
+  $("#ticketNo").textContent="#"+no;
+  $("#stampNote").textContent="Ticket #"+no+" · ready in about 12 minutes at the hatch";
+  var st=$("#stamp");st.classList.remove("show");void st.offsetWidth;st.classList.add("show");
+  st.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
-/* truck follows scroll through stops */
-let scrollLock=false;
-const io=new IntersectionObserver(es=>{
-  if(scrollLock)return;
-  es.forEach(en=>{if(en.isIntersecting)setStop(+en.target.dataset.stop);});
-},{rootMargin:'-42% 0px -42% 0px'});
-$$('.stop').forEach(el=>io.observe(el));
-addEventListener('resize',roadPath);
-addEventListener('load',roadPath);
-roadPath(); setTimeout(roadPath,600);
+function gotoTicket(){$("#ticket").scrollIntoView({behavior:"smooth",block:"center"})}
+$("#floatTicket").addEventListener("click",gotoTicket);
+$("#navTicket").addEventListener("click",gotoTicket);
+renderTicket();
 
-/* ---- catering estimator ---- */
-let pkgIndex=1;
-$('#pkgRow').innerHTML=PKGS.map((p,i)=>`<button type="button" class="pkg${i===pkgIndex?' active':''}" data-pkg="${i}">
-  <b>${p.name}</b><span class="pp">$${p.pp}</span><span>${p.desc}<br>per guest</span></button>`).join('');
-$('#pkgRow').addEventListener('click',e=>{
-  const b=e.target.closest('[data-pkg]'); if(!b)return;
-  pkgIndex=+b.dataset.pkg;
-  $$('.pkg').forEach((x,j)=>x.classList.toggle('active',j===pkgIndex));
-  estimate();
-});
-function estimate(){
-  const g=+$('#guestRange').value,p=PKGS[pkgIndex];
-  $('#guestOut').textContent=g+' guests';
-  $('#estTotal').textContent='$'+(g*p.pp).toLocaleString('en-US');
-  $('#estDetail').textContent=`${g} guests · ${p.name} · about ${g<=60?2:g<=150?3:4} hrs of service`;
+/* ---------- heat meter ---------- */
+var range=$("#heatRange"),meterBars=$$("#meter i");
+function setHeat(v){
+  var h=HEAT[v];
+  meterBars.forEach(function(b,i){b.classList.toggle("on",i<=v)});
+  $("#heatLabel").textContent=h.label;
+  $("#heatNote").textContent=h.note;
+  $("#heat").style.background=h.bg;
+  var d=DISHES[h.rec],card=$("#recCard");
+  $("#recImg").src=d.img;$("#recImg").alt=d.name;
+  $("#recName").textContent="Try: "+d.name;
+  $("#recNote").textContent=d.desc+" ($"+d.price.toFixed(2)+")";
+  card.classList.remove("swap");void card.offsetWidth;card.classList.add("swap");
 }
-$('#guestRange').addEventListener('input',estimate); estimate();
-$('#estBtn').addEventListener('click',()=>{
-  const g=+$('#guestRange').value,p=PKGS[pkgIndex];
-  $('#estBtn').textContent='Date held ✓';
-  $('#estNote').textContent=`Held: ${p.name} for ${g} guests — ${$('#estTotal').textContent} estimate. We reply within a day to lock the calendar.`;
+range.addEventListener("input",function(){setHeat(+range.value)});
+setHeat(1);
+
+/* ---------- reveal + counters ---------- */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll(".count").forEach(function(c){
+      var to=+c.dataset.to,t0=performance.now();
+      (function step(t){
+        var p=Math.min(1,(t-t0)/1100);
+        c.textContent=Math.round(to*(1-Math.pow(1-p,3)));
+        if(p<1)requestAnimationFrame(step);
+      })(t0);
+    });
+    io.unobserve(e.target);
+  });
+},{threshold:.18});
+$$(".rv").forEach(function(el){io.observe(el)});
+
+/* ---------- oversized cursor ---------- */
+var cur=$("#cursor"),mx=-100,my=-100,cx=-100,cy=-100;
+addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;cur.classList.add("on")});
+document.addEventListener("mouseleave",function(){cur.classList.remove("on")});
+$$("[data-cursor],a,button,input").forEach(function(el){
+  el.addEventListener("mouseenter",function(){
+    cur.textContent=el.dataset&&el.dataset.cursor?el.dataset.cursor:"GO";
+    cur.style.transform="translate(-50%,-50%) scale(1)";
+  });
+  el.addEventListener("mouseleave",function(){cur.style.transform="translate(-50%,-50%) scale(.4)"});
 });
-renderTicket(null);
+(function cursorLoop(){
+  cx+=(mx-cx)*.16;cy+=(my-cy)*.16;
+  cur.style.left=cx+"px";cur.style.top=cy+"px";
+  requestAnimationFrame(cursorLoop);
+})();
+})();
 </script>
 </body>
 </html>
