@@ -50,20 +50,34 @@ nav{position:fixed;inset:14px 14px auto 14px;z-index:90;display:flex;align-items
 #navTicket:hover{background:var(--chili)}
 @media(max-width:640px){.navlinks{display:none}.logo{font-size:1rem}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;padding-top:96px;overflow:hidden}
-.hero-copy{padding:6vh 5vw 8vh 6vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:3}
-.pill{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;border-radius:999px;
-  padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:700;width:fit-content}
-.pill .dot{width:10px;height:10px;border-radius:50%;background:#7BE495;animation:pulse 1.4s infinite}
+/* ---------- hero: full-bleed truck, headline bottom-left on scrim ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--ink);isolation:isolate}
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:center 58%}
+/* dark scrim: strongest where the copy sits (bottom-left), photo stays alive top/right */
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(to right,rgba(10,20,16,.55) 0%,rgba(10,20,16,.18) 46%,rgba(10,20,16,0) 72%),
+    linear-gradient(to top,rgba(10,20,16,.93) 0%,rgba(10,20,16,.90) 42%,rgba(10,20,16,.52) 66%,rgba(10,20,16,.08) 88%)}
+#smoke{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* route status bar: departure-board strip under the nav */
+.route-status{position:absolute;z-index:4;top:96px;left:0;right:0;background:var(--ink);color:var(--cream);
+  border-bottom:3px solid var(--chili);padding:11px 6vw;display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;
+  font-family:'IBM Plex Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.route-status .now{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.route-status .dot{width:10px;height:10px;border-radius:50%;background:#7BE495;animation:pulse 1.4s infinite;flex:none}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
-h1{font-size:clamp(3.4rem,9.5vw,8.2rem);font-weight:800;margin:26px 0 8px;text-transform:uppercase}
+.route-status .next{margin-left:auto;color:#F2A65A;white-space:nowrap}
+.route-status .next span{color:var(--cream);font-weight:500}
+.hero-copy{position:absolute;z-index:3;left:0;bottom:0;max-width:min(920px,100%);
+  padding:0 6vw 7vh;color:var(--cream)}
+h1{font-size:clamp(3.4rem,9.5vw,8.2rem);font-weight:800;margin:0 0 8px;text-transform:uppercase;color:var(--cream)}
 h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
 h1 .w span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
 h1 .w:nth-child(2) span{animation-delay:.14s}
-h1 .w:nth-child(3) span{animation-delay:.28s;color:var(--chili)}
+h1 .w:nth-child(3) span{animation-delay:.28s;color:#F2A65A}
 @keyframes rise{to{transform:translateY(0)}}
-.hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34ch;margin:14px 0 32px}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:38ch;margin:14px 0 30px;color:#FFF9EE}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:17px 30px;font-size:1rem;
   border:2px solid var(--ink);transition:transform .35s var(--ease),background .25s,color .25s}
@@ -71,23 +85,15 @@ h1 .w:nth-child(3) span{animation-delay:.28s;color:var(--chili)}
 .btn-fire{background:var(--chili);color:#fff;border-color:var(--chili-dark);box-shadow:0 6px 0 var(--chili-dark)}
 .btn-ghost{background:transparent;color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:var(--cream)}
-.hero-photo{position:relative;min-height:52vh}
-.hero-photo img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:center 62%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:rgba(20,69,61,.14)}
-#smoke{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.route-chip{position:absolute;z-index:4;right:3vw;bottom:6vh;background:var(--paper);border:2px solid var(--ink);
-  border-radius:18px;padding:14px 18px;box-shadow:0 6px 0 rgba(28,42,37,.9);max-width:320px}
-.route-chip strong{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;display:block}
-.route-chip span{font-size:.9rem}
 @media(max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:84px}
-  .hero-copy{padding:4vh 6vw 3vh}
-  .hero-photo{min-height:40vh;order:2}
-  h1{font-size:3.1rem;margin:18px 0 4px}
-  .hero-sub{margin:10px 0 22px}
-  .btn{padding:14px 22px}
-  .pill{font-size:.72rem}
-  .route-chip{left:6vw;right:auto;bottom:16px}
+  .route-status{top:88px;padding:10px 6vw;font-size:.64rem;letter-spacing:0;display:block}
+  .route-status .now{display:flex;flex-wrap:wrap;gap:6px;white-space:normal}
+  .route-status .next{display:block;margin:5px 0 0;white-space:normal}
+  .hero-copy{padding:0 6vw 5vh}
+  .hero-photo img{object-position:76% 52%}
+  h1{font-size:3.35rem;margin:0 0 4px}
+  .hero-sub{margin:10px 0 22px;font-size:1.02rem}
+  .btn{padding:15px 26px}
 }
 
 /* ---------- marquee ---------- */
@@ -254,22 +260,20 @@ footer{background:var(--ink);color:var(--cream);padding:34px 6vw 110px;display:f
 </nav>
 
 <header class="hero" id="top">
+  <div class="hero-photo">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=1600&q=80&auto=format&fit=crop&rect=900,2000,4200,1900" alt="The blue Smoke Signal Kitchen food truck parked with its serving hatch open">
+  </div>
   <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="route-status">
+    <span class="now"><span class="dot"></span> NOW SERVING · RIVERSIDE MARKET · <span id="countdown">--:--:--</span> LEFT</span>
+    <span class="next">NEXT STOP: UNIVERSITY GATE, 1:30 PM <span>— the brisket sells out by the third stop. It always does.</span></span>
+  </div>
   <div class="hero-copy">
-    <span class="pill"><span class="dot"></span> NOW SERVING · RIVERSIDE MARKET · <span id="countdown">--:--:--</span> LEFT</span>
     <h1><span class="w"><span>The</span></span> <span class="w"><span>truck</span></span> <span class="w"><span>moves.</span></span></h1>
     <p class="hero-sub">One truck. Four stops a day. Brisket that smoked for fourteen hours before you even woke up. Scroll — the truck drives the route with you.</p>
     <div class="hero-cta">
       <a class="btn btn-fire" href="#route" data-cursor="DRIVE">Catch today's route</a>
-      <a class="btn btn-ghost" href="#menu" data-cursor="TASTE">Build my ticket</a>
     </div>
-  </div>
-  <div class="hero-photo">
-    <img id="heroImg" src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=1600&q=80&auto=format&fit=crop&rect=900,2000,4200,1900" alt="The blue Smoke Signal Kitchen food truck parked with its serving hatch open">
-  </div>
-  <div class="route-chip">
-    <strong>Next stop: University Gate, 1:30 PM</strong>
-    <span>The brisket sells out by the third stop. It always does.</span>
   </div>
 </header>
 
@@ -433,7 +437,7 @@ for(var i=0;i<26;i++){puffs.push({x:Math.random(),y:Math.random(),r:18+Math.rand
   puffs.forEach(function(p){
     p.y-=p.s;p.x+=p.drift+Math.sin(p.y*9)*.0004;
     if(p.y<-.12){p.y=1.1;p.x=.55+Math.random()*.4}
-    var a=.10*(1-Math.abs(p.y-.5));
+    var a=.045*(1-Math.abs(p.y-.5));
     ctx.beginPath();ctx.arc(p.x*cv.width,p.y*cv.height,p.r,0,7);
     ctx.fillStyle="rgba(255,249,238,"+Math.max(0,a).toFixed(3)+")";ctx.fill();
   });
