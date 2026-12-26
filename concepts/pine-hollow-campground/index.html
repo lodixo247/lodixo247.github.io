@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pine Hollow Camp — Pick your site right on the map</title>
+<meta name="description" content="A map-first campground concept: tap a pin on the aerial camp map, see the site, price your nights, and get your camp pass. A Lodixo concept website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#153626; --forest2:#0e281b; --moss:#5d8266; --parch:#f5eedd; --parch2:#eadfc6;
+  --bark:#33241a; --amber:#e9a13b; --amber2:#c97f1d; --cream:#fffaf0; --ink:#22301f;
+  --shadow:0 18px 44px rgba(10,30,18,.35); --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Public Sans",system-ui,sans-serif;background:var(--parch);color:var(--ink);line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;line-height:1.02;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+section{position:relative;overflow-x:clip}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.sec-pad{padding:clamp(64px,9vw,118px) 0}
+h2{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:900;color:var(--forest)}
+.lede{font-size:clamp(1.02rem,2vw,1.22rem);max-width:56ch;margin-top:16px;color:#41503c}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:var(--cream);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.86rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#7ee08a;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+
+/* ---------- MAP HERO ---------- */
+#map{height:100svh;min-height:620px;background:var(--forest2);overflow:hidden}
+#map .aerial{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translate(-.6%,-.4%)}to{transform:scale(1.1) translate(.8%,.7%)}}
+#map .shade{position:absolute;inset:0;background:rgba(10,32,20,.18)}
+#flies{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fly{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd98a;box-shadow:0 0 12px 4px rgba(255,205,110,.55);opacity:0;animation:fly var(--d) ease-in-out var(--dl) infinite}
+@keyframes fly{0%{opacity:0;transform:translate(0,0)}18%{opacity:.95}45%{transform:translate(var(--x1),var(--y1));opacity:.5}72%{opacity:1}100%{opacity:0;transform:translate(var(--x2),var(--y2))}}
+.map-title{position:absolute;top:clamp(16px,4vh,40px);left:clamp(16px,4vw,48px);z-index:6;background:rgba(14,40,27,.88);color:var(--cream);border-radius:26px;padding:clamp(18px,3vw,30px);max-width:min(470px,86vw);box-shadow:var(--shadow)}
+.map-title h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:900}
+.map-title h1 em{color:var(--amber);font-style:italic}
+.map-title p{margin-top:10px;font-size:clamp(.98rem,2vw,1.12rem);color:#e8e2cf;max-width:38ch}
+.map-title .pill{margin-top:16px;background:var(--amber);color:var(--bark)}
+.map-legend{position:absolute;top:clamp(16px,4vh,40px);right:clamp(16px,4vw,48px);z-index:6;background:rgba(255,250,240,.94);border-radius:18px;padding:14px 18px;font-size:.85rem;font-weight:600;color:var(--bark);box-shadow:var(--shadow);display:grid;gap:6px}
+.map-legend span{display:flex;align-items:center;gap:9px}
+.lg-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;flex:none}
+.pin{position:absolute;z-index:5;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;transition:opacity .4s,filter .4s}
+.pin .bubble{position:relative;background:var(--amber);color:var(--bark);font-weight:800;font-size:.92rem;border:3px solid #fff;border-radius:999px;padding:9px 14px;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:nowrap;transition:transform .35s cubic-bezier(.2,1.4,.4,1),background .3s}
+.pin .stem{width:4px;height:20px;background:#fff;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin .ground{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--forest);margin-top:-3px}
+.pin::before,.pin::after{content:"";position:absolute;bottom:-6px;left:50%;width:52px;height:52px;border:3px solid rgba(255,213,130,.9);border-radius:50%;transform:translateX(-50%) scale(.25);opacity:0;animation:ripple 2.6s ease-out infinite;pointer-events:none}
+.pin::after{animation-delay:1.3s}
+@keyframes ripple{0%{transform:translateX(-50%) scale(.25);opacity:.95}70%{opacity:.25}100%{transform:translateX(-50%) scale(1.5);opacity:0}}
+.pin:hover .bubble,.pin.sel .bubble{transform:scale(1.16) translateY(-4px)}
+.pin.sel .bubble{background:#fff}
+.pin.reserved .bubble{background:#7ee08a}
+.pin.dim{opacity:.28;filter:grayscale(.7)}
+.pin.dim::before,.pin.dim::after{animation:none;opacity:0}
+.map-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:104px;z-index:6;background:rgba(14,40,27,.88);color:var(--cream);padding:10px 20px;border-radius:999px;font-weight:700;font-size:.92rem;white-space:nowrap;transition:opacity .4s,transform .4s}
+.map-hint.gone{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none}
+
+/* bottom sheet */
+.sheet{position:absolute;left:50%;bottom:96px;z-index:8;width:min(680px,94vw);background:var(--cream);border-radius:28px;box-shadow:var(--shadow);transform:translate(-50%,calc(100% + 140px));transition:transform .65s cubic-bezier(.22,1.25,.36,1);overflow:hidden}
+.sheet.open{transform:translate(-50%,0)}
+.sheet-in{display:grid;grid-template-columns:190px 1fr;min-height:196px}
+.sheet img{width:100%;height:100%;object-fit:cover}
+.sheet-body{padding:20px 22px 18px}
+.sheet-body h3{padding-right:44px;font-size:1.75rem;font-weight:900;color:var(--forest)}
+.sheet-specs{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}
+.chip{background:var(--parch2);color:var(--bark);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700}
+.sheet-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sheet-price{font-weight:800;color:var(--forest);font-size:1.05rem}
+.sheet-price small{display:block;font-weight:600;color:#6a735f;font-size:.8rem}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:var(--bark);font-weight:800;border-radius:999px;padding:14px 26px;font-size:1rem;box-shadow:0 10px 22px rgba(201,127,29,.35);transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#f2b355}
+.btn:active{transform:scale(.97)}
+.btn.done{background:#3f7d4e;color:#fff}
+.sheet-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(14,40,27,.85);color:#fff;font-size:1.15rem;line-height:1;z-index:2}
+
+/* floating bottom pill nav */
+.pillnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:4px;background:rgba(14,40,27,.94);border-radius:999px;padding:7px;box-shadow:0 16px 40px rgba(8,26,16,.45);max-width:96vw}
+.pillnav a{color:#dfe6d2;text-decoration:none;font-weight:700;font-size:.9rem;padding:10px 17px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+.pillnav a.on{background:var(--amber);color:var(--bark)}
+.pillnav a .badge[hidden]{display:none}
+.pillnav a .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:#7ee08a;color:var(--forest2);font-size:.72rem;margin-left:6px;padding:0 5px}
+
+/* ---------- DATES ---------- */
+#dates{background:var(--parch)}
+.date-card{margin-top:38px;background:var(--cream);border:2px solid var(--parch2);border-radius:30px;padding:clamp(20px,4vw,38px);display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:28px;box-shadow:0 14px 34px rgba(51,36,26,.09)}
+.field label{display:block;font-weight:800;color:var(--forest);margin-bottom:10px;font-size:.95rem}
+.field input[type=date]{width:100%;font:inherit;font-weight:700;padding:14px 16px;border:2px solid var(--parch2);border-radius:16px;background:#fff;color:var(--bark)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:52px;height:52px;border-radius:50%;background:var(--forest);color:#fff;font-size:1.5rem;font-weight:800;transition:transform .2s}
+.stepper button:active{transform:scale(.9)}
+.stepper output{font-family:"Fraunces",serif;font-size:2.5rem;font-weight:900;color:var(--forest);min-width:64px;text-align:center}
+.stepper small{display:block;text-align:center;font-weight:700;color:#6a735f;margin-top:-8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:12px 20px;border-radius:999px;border:2px solid var(--forest);font-weight:800;color:var(--forest);transition:background .25s,color .25s,transform .25s}
+.seg button.on{background:var(--forest);color:var(--cream);transform:scale(1.05)}
+.date-note{margin-top:18px;font-weight:700;color:var(--bark)}
+.date-note b{color:var(--amber2)}
+
+/* ---------- SITE STRIP ---------- */
+#sites{background:var(--forest);color:var(--cream);overflow:hidden}
+#sites h2{color:var(--cream)}
+#sites .lede{color:#cfdcc6}
+.strip{display:flex;gap:22px;overflow-x:auto;padding:42px max(4vw,calc((100vw - 1180px)/2)) 26px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip.dragging{cursor:grabbing;scroll-snap-type:none}
+.site-card{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:var(--cream);color:var(--ink);border-radius:28px;overflow:hidden;text-align:left;box-shadow:var(--shadow);transition:transform .4s cubic-bezier(.2,1.3,.4,1);padding:0}
+.site-card:hover{transform:translateY(-8px) rotate(-.6deg)}
+.site-card .ph{height:210px;overflow:hidden;position:relative}
+.site-card .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.site-card .tag{position:absolute;top:14px;left:14px;background:var(--amber);color:var(--bark);font-weight:800;border-radius:999px;padding:6px 14px;font-size:.82rem}
+.site-card .held{position:absolute;top:14px;right:14px;background:#3f7d4e;color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.82rem;display:none}
+.site-card.held .held{display:block}
+.site-card .bd{padding:20px 22px 24px}
+.site-card h3{font-size:1.55rem;font-weight:900;color:var(--forest)}
+.site-card p{color:#55614c;font-size:.94rem;margin:7px 0 14px}
+.site-card .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--parch2);padding-top:14px}
+.site-card .pr b{font-family:"Fraunces",serif;font-size:1.7rem;color:var(--forest)}
+.site-card .pr span{font-weight:700;color:#6a735f;font-size:.85rem;text-align:right}
+.progress{height:6px;background:rgba(255,250,240,.22);border-radius:99px;margin:6px auto 0;width:min(1180px,92vw);overflow:hidden}
+.progress i{display:block;height:100%;width:12%;background:var(--amber);border-radius:99px;transition:width .15s linear}
+</style>
+</head>
+<body>
+<style>
+/* ---------- DAY TIMELINE ---------- */
+#day{background:var(--parch);overflow:hidden}
+.sunbar{display:flex;align-items:center;gap:16px;margin-top:34px;font-weight:800;color:var(--forest)}
+.sun-track{position:relative;flex:1;height:64px}
+.sun-track::before{content:"";position:absolute;left:0;right:0;bottom:14px;border-top:3px dashed #c9b98f}
+#sun{position:absolute;bottom:6px;left:0;width:46px;height:46px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 8px rgba(233,161,59,.25),0 0 34px rgba(233,161,59,.65);display:grid;place-items:center;font-size:1.25rem;transition:background .5s;will-change:transform}
+#sun.night{background:#2c4460;box-shadow:0 0 0 8px rgba(44,68,96,.22),0 0 26px rgba(120,160,220,.5)}
+#clock{font-family:"Fraunces",serif;font-size:1.9rem;font-weight:900;min-width:118px;text-align:right}
+.day-strip{display:flex;gap:22px;overflow-x:auto;padding:30px max(4vw,calc((100vw - 1180px)/2)) 34px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.day-strip::-webkit-scrollbar{display:none}
+.moment{flex:0 0 min(400px,84vw);scroll-snap-align:center;border-radius:30px;overflow:hidden;background:var(--forest2);color:var(--cream);box-shadow:var(--shadow)}
+.moment .ph{height:270px;overflow:hidden}
+.moment .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform}
+.moment .bd{padding:22px 26px 28px}
+.moment time{font-weight:800;color:var(--amber);font-size:1.02rem}
+.moment h3{font-size:1.85rem;font-weight:900;margin:6px 0 8px}
+.moment p{color:#d8e2cc;font-size:.98rem}
+
+/* ---------- TRAIL / AMENITIES ---------- */
+#trail{background:var(--cream)}
+.trail{position:relative;margin-top:52px;padding:10px 0}
+.trail-line{position:absolute;left:50%;top:0;bottom:0;width:5px;transform:translateX(-50%);background:var(--parch2);border-radius:99px;overflow:hidden}
+.trail-line i{display:block;width:100%;height:0;background:var(--moss);border-radius:99px}
+.stop{position:relative;width:calc(50% - 54px);margin-bottom:44px;background:#fff;border:2px solid var(--parch2);border-radius:26px;overflow:hidden;box-shadow:0 12px 28px rgba(51,36,26,.08);transition:transform .5s cubic-bezier(.2,1.3,.4,1),border-color .4s}
+.stop:nth-child(odd){margin-left:auto}
+.stop .ph{height:170px;overflow:hidden}
+.stop .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.stop.lit{border-color:var(--amber);transform:scale(1.025)}
+.stop.lit .ph img{transform:scale(1.09)}
+.stop .bd{padding:18px 22px 22px}
+.stop h3{font-size:1.45rem;font-weight:900;color:var(--forest)}
+.stop p{color:#55614c;font-size:.95rem;margin-top:6px}
+.stop .mile{position:absolute;top:18px;left:18px;background:var(--forest);color:var(--cream);font-weight:800;border-radius:999px;padding:6px 14px;font-size:.8rem}
+.stop::before{content:"";position:absolute;top:34px;width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--parch2);transition:border-color .4s,background .4s;z-index:2}
+.stop:nth-child(even)::before{right:-66px}
+.stop:nth-child(odd)::before{left:-66px}
+.stop.lit::before{border-color:var(--amber);background:var(--forest)}
+
+/* ---------- FAQ ---------- */
+#faq{background:var(--parch)}
+.faq{margin-top:38px;display:grid;gap:14px}
+.faq-item{background:var(--cream);border:2px solid var(--parch2);border-radius:22px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:22px 26px;font-family:"Fraunces",serif;font-size:1.3rem;font-weight:700;color:var(--forest)}
+.faq-q .plus{flex:none;width:38px;height:38px;border-radius:50%;background:var(--amber);color:var(--bark);display:grid;place-items:center;font-family:"Public Sans",sans-serif;font-weight:800;font-size:1.3rem;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.faq-item.open .plus{transform:rotate(135deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.4,0,.2,1)}
+.faq-a p{padding:0 26px 24px;color:#41503c;max-width:68ch}
+
+/* ---------- CAMP PASS ---------- */
+#pass{background:var(--forest2);color:var(--cream);overflow:hidden}
+#pass h2{color:var(--cream)}
+#pass .lede{color:#cfdcc6}
+.pass-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,64px);margin-top:44px;align-items:start}
+.summary{background:rgba(255,250,240,.07);border:2px solid rgba(255,250,240,.18);border-radius:28px;padding:28px}
+.summary h3{font-size:1.6rem;font-weight:900;margin-bottom:18px}
+.sum-row{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px dashed rgba(255,250,240,.22);font-weight:600}
+.sum-row b{text-align:right}
+.sum-row.total{border-bottom:0;font-size:1.25rem}
+.sum-row.total b{font-family:"Fraunces",serif;font-size:2rem;color:var(--amber)}
+.summary label{display:block;font-weight:800;margin:20px 0 9px}
+.summary input{width:100%;font:inherit;font-weight:700;padding:14px 16px;border-radius:16px;border:2px solid rgba(255,250,240,.3);background:rgba(255,250,240,.1);color:#fff}
+.summary input::placeholder{color:#b9c6ac}
+.summary .btn{width:100%;justify-content:center;margin-top:20px;padding:17px}
+.pass-msg{margin-top:14px;font-weight:700;color:#ffd98a;min-height:1.5em}
+.pass-msg.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-4px)}}
+.pass-stage{perspective:1400px}
+.pass-card{position:relative;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.3,1.15,.35,1);min-height:430px}
+.pass-card.flipped{transform:rotateY(180deg)}
+.pass-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:32px;overflow:hidden;box-shadow:var(--shadow)}
+.pass-front img{width:100%;height:100%;object-fit:cover}
+.pass-front .cap{position:absolute;left:22px;right:22px;bottom:22px;background:rgba(14,40,27,.9);border-radius:22px;padding:20px 24px}
+.pass-front .cap h3{font-size:1.9rem;font-weight:900}
+.pass-front .cap p{color:#dfe6d2;margin-top:5px;font-weight:600}
+.pass-back{transform:rotateY(180deg);background:var(--cream);color:var(--bark);display:grid;grid-template-columns:1fr 168px}
+.pass-back .main{padding:30px 30px 26px;position:relative}
+.pass-back h3{font-size:2rem;font-weight:900;color:var(--forest)}
+.pass-back .rows{margin-top:18px;display:grid;gap:11px;font-weight:600}
+.pass-back .rows span{color:#6a735f;font-size:.82rem;font-weight:800;display:block}
+.pass-back .stub{border-left:3px dashed #d8c9a4;padding:26px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:var(--parch)}
+#gatePattern{display:grid;grid-template-columns:repeat(9,11px);gap:3px;padding:12px;background:#fff;border-radius:14px;border:2px solid var(--parch2)}
+#gatePattern i{width:11px;height:11px;border-radius:2px;background:transparent}
+#gatePattern i.on{background:var(--forest)}
+.stub small{font-weight:700;color:#6a735f;font-size:.76rem;line-height:1.4}
+.stamp{position:absolute;right:22px;bottom:24px;border:4px solid #3f7d4e;color:#3f7d4e;font-weight:900;letter-spacing:.08em;border-radius:12px;padding:8px 16px;transform:rotate(-9deg) scale(2.4);opacity:0}
+.pass-card.flipped .stamp{animation:slam .5s .75s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes slam{to{transform:rotate(-9deg) scale(1);opacity:1}}
+
+footer{background:var(--forest2);color:#c9d6bd;padding:56px 0 130px;border-top:2px solid rgba(255,250,240,.14)}
+footer .big{font-family:"Fraunces",serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream)}
+footer p{margin-top:14px;max-width:64ch}
+footer .fine{margin-top:26px;font-size:.86rem;color:#93a887}
+
+/* reveals: waterfall entry, JS-armed only so no-JS never hides content */
+.js .rv{opacity:0;transform:translateY(46px) rotate(.6deg)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .85s cubic-bezier(.16,1.25,.3,1)}
+.js .rv-l{opacity:0;transform:translateX(-64px)}
+.js .rv-r{opacity:0;transform:translateX(64px)}
+.js .rv-l.in,.js .rv-r.in{opacity:1;transform:none;transition:opacity .5s ease,transform .9s cubic-bezier(.16,1.25,.3,1)}
+
+@media (max-width:820px){
+  .map-legend{display:none}
+  .sheet{bottom:92px}
+  .sheet-in{grid-template-columns:118px 1fr;min-height:172px}
+  .sheet-body{padding:16px 18px 14px}
+  .sheet-body h3{font-size:1.35rem}
+  .date-card{grid-template-columns:1fr;gap:22px}
+  .pass-grid{grid-template-columns:1fr}
+  .pass-back{grid-template-columns:1fr 132px}
+  .stop{width:calc(100% - 56px);margin-left:56px!important}
+  .trail-line{left:24px}
+  .stop::before{left:-44px!important;right:auto!important}
+  .pillnav{gap:2px;padding:6px}
+  .pillnav a{padding:9px 10px;font-size:.8rem}
+  .pin[data-id="A3"]{left:15%!important;top:53%!important}
+  .pin[data-id="A12"]{left:41%!important;top:49%!important}
+  .pin[data-id="C9"]{left:69%!important;top:53%!important}
+  .pin[data-id="A7"]{left:24%!important;top:70%!important}
+  .pin[data-id="B4"]{left:53%!important;top:72%!important}
+  .pin[data-id="D2"]{left:83%!important;top:68%!important}
+  .sheet-body h3{font-size:1.28rem}
+  #gatePattern{grid-template-columns:repeat(9,9px);gap:2px;padding:10px}
+  #gatePattern i{width:9px;height:9px}
+  #clock{min-width:96px;font-size:1.55rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .js .rv,.js .rv-l,.js .rv-r{opacity:1;transform:none}
+  .fly{display:none}
+}
+</style>
+
+<!-- ============ MAP HERO ============ -->
+<section id="map" aria-label="Camp map">
+  <img class="aerial" src="https://images.unsplash.com/photo-1476231682828-37e571bc172f?q=80&w=1920&auto=format&fit=crop" alt="Aerial view over the pine forest with the camp road curving through the trees">
+  <div class="shade"></div>
+  <div id="flies" aria-hidden="true"></div>
+  <div class="map-title">
+    <h1>Pine Hollow <em>Camp</em></h1>
+    <p>This is the whole campground from above. Every pin is a real site — tap one, see exactly where you'd sleep, and hold it.</p>
+    <span class="pill"><span class="dot"></span><span id="availLine">6 sites on the map · tap a pin</span></span>
+  </div>
+  <div class="map-legend" aria-hidden="true">
+    <span><i class="lg-dot" style="background:#e9a13b"></i>Open site</span>
+    <span><i class="lg-dot" style="background:#7ee08a"></i>Held for you</span>
+    <span><i class="lg-dot" style="background:#fff"></i>You're looking at it</span>
+  </div>
+  <div id="pins"></div>
+  <p class="map-hint" id="mapHint">👆 Tap a pin on the map</p>
+
+  <div class="sheet" id="sheet" role="dialog" aria-label="Site details">
+    <button class="sheet-close" id="sheetClose" aria-label="Close site details">✕</button>
+    <div class="sheet-in">
+      <img id="sheetImg" src="" alt="">
+      <div class="sheet-body">
+        <h3 id="sheetName">Site</h3>
+        <div class="sheet-specs" id="sheetSpecs"></div>
+        <div class="sheet-row">
+          <p class="sheet-price"><span id="sheetTotal">$0</span><small id="sheetPer">per night</small></p>
+          <button class="btn" id="reserveBtn">Hold this site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATES ============ -->
+<section id="dates" class="sec-pad">
+  <div class="wrap">
+    <h2 class="rv">When are you<br>coming out?</h2>
+    <p class="lede rv">Change the dates and every price on this page — map pins, site cards, your camp pass — reprices itself instantly. Friday and Saturday nights run $8 more.</p>
+    <div class="date-card rv">
+      <div class="field">
+        <label for="arrival">Arrival day</label>
+        <input type="date" id="arrival">
+      </div>
+      <div class="field">
+        <label>How many nights?</label>
+        <div class="stepper">
+          <button id="nightsMinus" aria-label="One night fewer">−</button>
+          <div><output id="nightsOut">2</output><small>nights</small></div>
+          <button id="nightsPlus" aria-label="One night more">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>What are you sleeping in?</label>
+        <div class="seg" id="rigSeg">
+          <button data-rig="any" class="on">Anything</button>
+          <button data-rig="tent">Tent</button>
+          <button data-rig="rv">RV / van</button>
+          <button data-rig="cabin">Cabin</button>
+        </div>
+      </div>
+    </div>
+    <p class="date-note" id="dateNote"></p>
+  </div>
+</section>
+
+<!-- ============ SITE STRIP ============ -->
+<section id="sites" class="sec-pad">
+  <div class="wrap">
+    <h2 class="rv">Walk the loop,<br>site by site.</h2>
+    <p class="lede rv">Drag sideways like you're strolling the camp road. Tap any site and we'll fly you back to its pin on the map.</p>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="progress" aria-hidden="true"><i id="stripProg"></i></div>
+</section>
+
+<!-- ============ A DAY AT CAMP ============ -->
+<section id="day" class="sec-pad">
+  <div class="wrap">
+    <h2 class="rv">One day here,<br>dawn to dark.</h2>
+    <p class="lede rv">Slide through the day. The sun overhead keeps time with you — by the last card, it's properly night.</p>
+    <div class="sunbar" aria-hidden="true">
+      <span>6 AM</span>
+      <div class="sun-track"><div id="sun">☀️</div></div>
+      <span id="clock">6:00 AM</span>
+    </div>
+  </div>
+  <div class="day-strip" id="dayStrip">
+    <article class="moment"><div class="ph"><img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000&auto=format&fit=crop" alt="Tent pitched on a ridge as the sun rises over misty hills"></div><div class="bd"><time>6:12 AM</time><h3>Sunrise over the ridge</h3><p>Coffee on the picnic table while the mist burns off the meadow. The whole camp is still quiet.</p></div></article>
+    <article class="moment"><div class="ph"><img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?q=80&w=1000&auto=format&fit=crop" alt="Wooden dock reaching into a still, mirror-flat lake"></div><div class="bd"><time>9:30 AM</time><h3>First swim off the dock</h3><p>The lake is glass before the breeze picks up. Cannonballs earn respect, not complaints.</p></div></article>
+    <article class="moment"><div class="ph"><img src="https://images.unsplash.com/photo-1445307806294-bff7f67ff225?q=80&w=1000&auto=format&fit=crop" alt="Camper resting in a red hammock strung between pines above the lake"></div><div class="bd"><time>1:15 PM</time><h3>Hammock hours</h3><p>Every site has two pines the right distance apart. We checked. That's the whole amenity, and it's enough.</p></div></article>
+    <article class="moment"><div class="ph"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1000&auto=format&fit=crop" alt="Wooden boat bow pointing across a turquoise lake toward the mountains"></div><div class="bd"><time>4:40 PM</time><h3>Row out, drift back</h3><p>Boats and kayaks from the dock shed, first come first served. The far shore is the best fishing.</p></div></article>
+    <article class="moment"><div class="ph"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop" alt="Campers gathered around a fire ring at dusk under the pines"></div><div class="bd"><time>8:05 PM</time><h3>Fire ring o'clock</h3><p>Firewood bundles at the camp store. S'mores are a food group here and nobody will argue.</p></div></article>
+    <article class="moment"><div class="ph"><img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?q=80&w=1000&auto=format&fit=crop" alt="Tent glowing beside a campfire under a star-filled night sky"></div><div class="bd"><time>10:48 PM</time><h3>Stars doing their thing</h3><p>No streetlights, no glow on the horizon. Quiet hours start at ten — the sky takes over from there.</p></div></article>
+  </div>
+  <div class="progress" style="background:rgba(21,54,38,.15)" aria-hidden="true"><i id="dayProg"></i></div>
+</section>
+
+<!-- ============ AMENITIES TRAIL ============ -->
+<section id="trail" class="sec-pad">
+  <div class="wrap">
+    <h2 class="rv">Everything's a<br>short walk.</h2>
+    <p class="lede rv">Follow the trail down the page — each stop lights up as you reach it, just like the path markers after dark.</p>
+    <div class="trail" id="trailPath">
+      <div class="trail-line" aria-hidden="true"><i id="trailFill"></i></div>
+      <article class="stop rv-l"><span class="mile">Stop 1 · 2 min</span><div class="ph"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1000&auto=format&fit=crop" alt="Sunlight falling through tall pine trunks onto the forest path"></div><div class="bd"><h3>The pine trail</h3><p>A shaded loop through the old pines, flat enough for small legs and morning coffee walks.</p></div></article>
+      <article class="stop rv-r"><span class="mile">Stop 2 · 3 min</span><div class="ph"><img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?q=80&w=1000&auto=format&fit=crop" alt="The camp dock on calm blue water"></div><div class="bd"><h3>Lake dock &amp; swim beach</h3><p>Sandy entry for kids, deep water off the end of the dock, boats and kayaks at the shed.</p></div></article>
+      <article class="stop rv-l"><span class="mile">Stop 3 · 1 min</span><div class="ph"><img src="https://images.unsplash.com/photo-1486915309851-b0cc1f8a0084?q=80&w=1000&auto=format&fit=crop" alt="Campfire burning bright with sparks rising into the evening"></div><div class="bd"><h3>Firewood &amp; camp store</h3><p>Dry split wood, ice, marshmallows, and the things you forgot — batteries, bug spray, a second lighter.</p></div></article>
+      <article class="stop rv-r"><span class="mile">Stop 4 · 4 min</span><div class="ph"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop" alt="Hikers with backpacks on a mountain trail"></div><div class="bd"><h3>Trailhead to the ridge</h3><p>The ridge trail starts behind site D2. Ninety minutes up, and the whole lake fits in one photo.</p></div></article>
+      <article class="stop rv-l"><span class="mile">Stop 5 · 2 min</span><div class="ph"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000&auto=format&fit=crop" alt="Milky Way arching over snowy mountain peaks at night"></div><div class="bd"><h3>The dark-sky meadow</h3><p>Our one rule out here: no white lights after ten. Bring a red headlamp and see the Milky Way properly.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="sec-pad">
+  <div class="wrap">
+    <h2 class="rv">Before you<br>back in.</h2>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What time is check-in and check-out?<span class="plus">+</span></button><div class="faq-a"><p>Check-in from 2 PM, check-out by 11 AM. Arriving after dark? Your camp pass has the gate pattern — roll in quietly and settle up in the morning.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I bring my dog?<span class="plus">+</span></button><div class="faq-a"><p>Yes — two dogs per site, on a leash in the loop and free at the swim beach before 9 AM. Site A7 was practically designed by a dog.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What hookups does each site have?<span class="plus">+</span></button><div class="faq-a"><p>Tap any pin on the map and the card tells you plainly: water, electric (30/50 amp), sewer, pad length and how much shade you'll get. No guessing from a spreadsheet.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What if it rains the whole weekend?<span class="plus">+</span></button><div class="faq-a"><p>Move your dates free up to 48 hours before arrival. Inside 48 hours, half your stay becomes credit for a drier weekend.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMP PASS ============ -->
+<section id="pass" class="sec-pad">
+  <div class="wrap">
+    <h2 class="rv">Your camp pass,<br>ready at the gate.</h2>
+    <p class="lede rv">Hold a site on the map, check the numbers, and issue your pass. It flips over like the real thing they'll scan at the gate.</p>
+    <div class="pass-grid">
+      <div class="summary rv">
+        <h3>Booking summary</h3>
+        <div class="sum-row"><span>Site</span><b id="sumSite">None held yet</b></div>
+        <div class="sum-row"><span>Arrival</span><b id="sumArrival">—</b></div>
+        <div class="sum-row"><span>Nights</span><b id="sumNights">2</b></div>
+        <div class="sum-row"><span>Nightly rate</span><b id="sumRate">—</b></div>
+        <div class="sum-row"><span>Weekend nights (+$8)</span><b id="sumWeekend">—</b></div>
+        <div class="sum-row total"><span>Total due at camp</span><b id="sumTotal">$0</b></div>
+        <label for="guestName">Name for the pass</label>
+        <input id="guestName" type="text" placeholder="e.g. The Alvarez family" autocomplete="name">
+        <button class="btn" id="issueBtn">Issue my camp pass 🎟️</button>
+        <p class="pass-msg" id="passMsg" role="status"></p>
+      </div>
+      <div class="pass-stage rv">
+        <div class="pass-card" id="passCard">
+          <div class="pass-face pass-front">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200&auto=format&fit=crop" alt="Wooden boathouse on a still mountain lake at dawn">
+            <div class="cap"><h3>Your pass is waiting</h3><p id="frontCap">Hold a site on the map, then issue your pass — it flips over right here.</p></div>
+          </div>
+          <div class="pass-face pass-back">
+            <div class="main">
+              <h3>Pine Hollow Camp</h3>
+              <div class="rows">
+                <p><span>GUEST</span><b id="passGuest">—</b></p>
+                <p><span>SITE</span><b id="passSite">—</b></p>
+                <p><span>ARRIVAL · NIGHTS</span><b id="passDates">—</b></p>
+                <p><span>TOTAL DUE AT CAMP</span><b id="passTotal">—</b></p>
+              </div>
+              <div class="stamp">SITE HELD ✓</div>
+            </div>
+            <div class="stub">
+              <div id="gatePattern" aria-hidden="true"></div>
+              <small>Gate pattern<br>(concept demo —<br>not a scannable code)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">See you under the pines. 🌲</p>
+    <p>Pine Hollow Camp is a Lodixo concept website — a design demo with sample sites and prices, not a real campground taking bookings. Built to show how a campground site could let guests pick their exact site right on the map.</p>
+    <p class="fine">Photography: Unsplash (licensed stock). Concept by Lodixo — message “WEBSITE” to get one like this for your business.</p>
+  </div>
+</footer>
+
+<nav class="pillnav" aria-label="Camp sections">
+  <a href="#map" data-nav="map" class="on">🗺️ Map</a>
+  <a href="#sites" data-nav="sites">⛺ Sites</a>
+  <a href="#day" data-nav="day">☀️ A day</a>
+  <a href="#trail" data-nav="trail">🌲 Trail</a>
+  <a href="#pass" data-nav="pass">🎟️ Pass<span class="badge" id="passBadge" hidden>1</span></a>
+</nav>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const U = id => `https://images.unsplash.com/photo-${id}?q=80&w=1000&auto=format&fit=crop`;
+const SITES = [
+ {id:'A3', name:'A3 · Fern Hollow', rig:'tent', price:38, x:24, y:54, img:'1504280390367-361c6d9f38f4',
+  blurb:'Wake up inside the pines — deep shade, fern floor, the creek audible at night.',
+  specs:['Tent site','Water + electric','Deep shade','40 ft pad','Creek side']},
+ {id:'A7', name:'A7 · Lakeside', rig:'tent', price:34, x:30, y:66, img:'1508873696983-2dfd5898f08b',
+  blurb:'Tent door opens straight onto the water. Sunrise hits your pillow first.',
+  specs:['Tent site','No hookups','Morning sun','Lake front','Dogs love it']},
+ {id:'A12', name:'A12 · Airstream Row', rig:'rv', price:64, x:45, y:38, img:'1523987355523-c7b5b0dd90a7',
+  blurb:'Pull through, plug in, put the awning out. Dusk here is a whole event.',
+  specs:['RV site','Full hookup · 50 amp','Partial shade','65 ft pull-thru','Sewer']},
+ {id:'B4', name:'B4 · The Red Cabin', rig:'cabin', price:118, x:59, y:64, img:'1518780664697-55e3ad937233',
+  blurb:'A real bed, a wood stove, and a porch made for doing nothing slowly.',
+  specs:['Glamping cabin','Sleeps 4','Full bathroom','Wood stove','Porch']},
+ {id:'C9', name:'C9 · Van Meadow', rig:'rv', price:42, x:72, y:40, img:'1527786356703-4b100091cd2c',
+  blurb:'Open sky for pop-tops and solar panels, meadow grass under your wheels.',
+  specs:['Campervan','Electric · 30 amp','Open sky','35 ft pad','Meadow view']},
+ {id:'D2', name:'D2 · Group Meadow', rig:'tent', price:56, x:85, y:62, img:'1533873984035-25970ab07461',
+  blurb:'Room for the whole crew and three tents, dawn mist included at no charge.',
+  specs:['Group site','Water tap','Up to 12 campers','3 tents','Big fire ring']},
+];
+const state = { nights:2, rig:'any', selected:null, reserved:null, arrival:null };
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const money = n => '$' + n.toLocaleString('en-US');
+
+/* fireflies */
+if(!reduced){
+  const box = $('#flies');
+  for(let i=0;i<26;i++){
+    const f=document.createElement('i'); f.className='fly';
+    f.style.left=(4+Math.random()*92)+'%'; f.style.top=(18+Math.random()*72)+'%';
+    f.style.setProperty('--d',(5+Math.random()*6)+'s');
+    f.style.setProperty('--dl',(-Math.random()*8)+'s');
+    f.style.setProperty('--x1',(Math.random()*90-45)+'px'); f.style.setProperty('--y1',(Math.random()*70-50)+'px');
+    f.style.setProperty('--x2',(Math.random()*130-65)+'px'); f.style.setProperty('--y2',(Math.random()*90-70)+'px');
+    box.appendChild(f);
+  }
+}
+
+/* pricing */
+function weekendNights(){
+  if(!state.arrival) return 0;
+  let w=0; const d=new Date(state.arrival);
+  for(let i=0;i<state.nights;i++){ const day=d.getDay(); if(day===5||day===6) w++; d.setDate(d.getDate()+1); }
+  return w;
+}
+const totalFor = s => s.price*state.nights + weekendNights()*8;
+function countTo(el, val){
+  const from = parseInt((el.dataset.v||'0'),10); el.dataset.v = val;
+  if(reduced || from===val){ el.textContent = money(val); return; }
+  const t0=performance.now(), dur=550;
+  (function tick(t){ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent = money(Math.round(from+(val-from)*e));
+    if(p<1) requestAnimationFrame(tick); })(t0);
+}
+
+/* pins */
+const pinsBox = $('#pins');
+SITES.forEach(s=>{
+  const b=document.createElement('button');
+  b.className='pin'; b.dataset.id=s.id; b.style.left=s.x+'%'; b.style.top=s.y+'%';
+  b.setAttribute('aria-label', `Site ${s.name}, ${money(s.price)} per night`);
+  b.innerHTML=`<span class="bubble">${s.id} · ${money(s.price)}</span><span class="stem"></span><span class="ground"></span>`;
+  b.addEventListener('click',()=>selectSite(s.id,true));
+  pinsBox.appendChild(b);
+});
+const pinOf = id => pinsBox.querySelector(`[data-id="${id}"]`);
+
+/* site strip cards */
+const strip = $('#strip');
+SITES.forEach(s=>{
+  const c=document.createElement('button');
+  c.className='site-card'; c.dataset.id=s.id;
+  c.innerHTML=`<span class="ph" style="display:block"><img src="${U(s.img)}" alt="${s.name} at Pine Hollow Camp" loading="lazy"><span class="tag">${s.id}</span><span class="held">✓ Held for you</span></span>
+    <span class="bd" style="display:block"><h3>${s.name.split('· ')[1]}</h3><p>${s.blurb}</p>
+    <span class="pr"><b data-total>${money(totalFor(s))}</b><span data-per>${money(s.price)}/night · ${state.nights} nights</span></span></span>`;
+  c.addEventListener('click',()=>{ document.querySelector('#map').scrollIntoView({behavior:reduced?'auto':'smooth'}); setTimeout(()=>selectSite(s.id,true), reduced?50:650); });
+  strip.appendChild(c);
+});
+
+/* sheet + selection */
+const sheet=$('#sheet');
+function selectSite(id, open){
+  state.selected=id;
+  const s=SITES.find(x=>x.id===id);
+  $$('.pin').forEach(p=>p.classList.toggle('sel', p.dataset.id===id));
+  $('#sheetImg').src=U(s.img); $('#sheetImg').alt=s.name;
+  $('#sheetName').textContent=s.name;
+  $('#sheetSpecs').innerHTML=s.specs.map(x=>`<span class="chip">${x}</span>`).join('');
+  refreshSheet(s);
+  if(open){ sheet.classList.add('open'); $('#mapHint').classList.add('gone'); }
+}
+function refreshSheet(s){
+  s = s || SITES.find(x=>x.id===state.selected); if(!s) return;
+  countTo($('#sheetTotal'), totalFor(s));
+  const w=weekendNights();
+  $('#sheetPer').textContent = `${money(s.price)}/night × ${state.nights} nights` + (w?` · incl. ${w} weekend night${w>1?'s':''} +$8`:'');
+  const btn=$('#reserveBtn');
+  if(state.reserved===s.id){ btn.textContent='✓ Held for you — see your pass'; btn.classList.add('done'); }
+  else { btn.textContent='Hold this site'; btn.classList.remove('done'); }
+}
+$('#sheetClose').addEventListener('click',()=>sheet.classList.remove('open'));
+$('#reserveBtn').addEventListener('click',()=>{
+  const s=SITES.find(x=>x.id===state.selected); if(!s) return;
+  if(state.reserved===s.id){ document.querySelector('#pass').scrollIntoView({behavior:reduced?'auto':'smooth'}); return; }
+  state.reserved=s.id;
+  $$('.pin').forEach(p=>p.classList.toggle('reserved', p.dataset.id===s.id));
+  $$('.site-card').forEach(c=>c.classList.toggle('held', c.dataset.id===s.id));
+  $('#passBadge').hidden=false;
+  $('#availLine').textContent=`${s.id} held for you · ${SITES.length-1} still open`;
+  $('#frontCap').textContent=`${s.name} is held. Issue your pass and it flips over right here.`;
+  unflip(); refreshSheet(s); refreshSummary();
+});
+
+/* dates */
+const arrivalInput=$('#arrival');
+(function initArrival(){
+  const d=new Date(); d.setDate(d.getDate()+14);
+  state.arrival=d; arrivalInput.value=d.toISOString().slice(0,10);
+  arrivalInput.min=new Date().toISOString().slice(0,10);
+})();
+arrivalInput.addEventListener('change',()=>{
+  if(arrivalInput.value) state.arrival=new Date(arrivalInput.value+'T12:00:00');
+  reprice();
+});
+$('#nightsMinus').addEventListener('click',()=>{ state.nights=Math.max(1,state.nights-1); reprice(); });
+$('#nightsPlus').addEventListener('click',()=>{ state.nights=Math.min(14,state.nights+1); reprice(); });
+$('#rigSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  state.rig=b.dataset.rig;
+  $$('#rigSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  SITES.forEach(s=>{
+    const match = state.rig==='any' || s.rig===state.rig;
+    pinOf(s.id).classList.toggle('dim',!match);
+    const card=strip.querySelector(`[data-id="${s.id}"]`);
+    card.style.opacity=match?'1':'.38'; card.style.filter=match?'':'grayscale(.7)';
+  });
+  const n=SITES.filter(s=>state.rig==='any'||s.rig===state.rig).length;
+  $('#availLine').textContent = state.reserved ? `${state.reserved} held · ${n} match your rig`
+    : `${n} site${n>1?'s':''} match · tap a pin on the map`;
+});
+function fmtDate(d){ return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+function reprice(){
+  $('#nightsOut').textContent=state.nights;
+  const w=weekendNights();
+  $('#dateNote').innerHTML = `Arriving <b>${fmtDate(state.arrival)}</b> for <b>${state.nights} night${state.nights>1?'s':''}</b>` +
+    (w?` — that includes <b>${w} weekend night${w>1?'s':''}</b> at +$8.`:' — no weekend nights, no weekend bump.');
+  SITES.forEach(s=>{
+    const card=strip.querySelector(`[data-id="${s.id}"]`);
+    countTo(card.querySelector('[data-total]'), totalFor(s));
+    card.querySelector('[data-per]').textContent=`${money(s.price)}/night · ${state.nights} night${state.nights>1?'s':''}`;
+  });
+  refreshSheet(); refreshSummary(); unflip();
+}
+
+/* summary + pass */
+function refreshSummary(){
+  const s=SITES.find(x=>x.id===state.reserved);
+  $('#sumArrival').textContent=fmtDate(state.arrival);
+  $('#sumNights').textContent=state.nights;
+  if(!s){ $('#sumSite').textContent='None held yet'; $('#sumRate').textContent='—'; $('#sumWeekend').textContent='—'; countTo($('#sumTotal'),0); return; }
+  $('#sumSite').textContent=s.name;
+  $('#sumRate').textContent=money(s.price)+' / night';
+  const w=weekendNights();
+  $('#sumWeekend').textContent=w?`${w} × $8 = ${money(w*8)}`:'None';
+  countTo($('#sumTotal'), totalFor(s));
+}
+function unflip(){ $('#passCard').classList.remove('flipped'); }
+(function gatePattern(){
+  const g=$('#gatePattern'); let seed=7;
+  for(let i=0;i<81;i++){ seed=(seed*37+11)%97; const c=document.createElement('i');
+    const corner=(i<27&&i%9<3)||(i<27&&i%9>5)||(i>53&&i%9<3);
+    if(corner||seed%5<2) c.classList.add('on'); g.appendChild(c); }
+})();
+$('#issueBtn').addEventListener('click',()=>{
+  const s=SITES.find(x=>x.id===state.reserved);
+  const msg=$('#passMsg');
+  if(!s){
+    msg.textContent='Hold a site on the map first — tap a pin up top. 👆';
+    msg.classList.remove('shake'); void msg.offsetWidth; msg.classList.add('shake');
+    document.querySelector('#map').scrollIntoView({behavior:reduced?'auto':'smooth'});
+    return;
+  }
+  $('#passGuest').textContent=$('#guestName').value.trim()||'Guest camper';
+  $('#passSite').textContent=s.name;
+  $('#passDates').textContent=`${fmtDate(state.arrival)} · ${state.nights} night${state.nights>1?'s':''}`;
+  $('#passTotal').textContent=money(totalFor(s));
+  msg.textContent='Pass issued — see you at the gate. 🌲';
+  $('#passCard').classList.add('flipped');
+});
+
+/* horizontal strips: drag, progress, parallax */
+function wireStrip(el, prog, onScroll){
+  let down=false,startX=0,startL=0,moved=false;
+  el.addEventListener('pointerdown',e=>{ down=true;moved=false;startX=e.clientX;startL=el.scrollLeft; el.classList.add('dragging'); });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-startX; if(Math.abs(dx)>6) moved=true; el.scrollLeft=startL-dx; });
+  addEventListener('pointerup',()=>{ down=false; el.classList.remove('dragging'); });
+  el.addEventListener('click',e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+  const upd=()=>{
+    const max=el.scrollWidth-el.clientWidth, p=max>0?el.scrollLeft/max:0;
+    prog.style.width=(12+p*88)+'%';
+    el.querySelectorAll('.ph img').forEach(img=>{
+      const r=img.parentElement.getBoundingClientRect(), c=(r.left+r.width/2-innerWidth/2)/innerWidth;
+      img.style.transform=`scale(1.16) translateX(${(-c*26).toFixed(1)}px)`;
+    });
+    if(onScroll) onScroll(p);
+  };
+  el.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  upd();
+}
+wireStrip(strip, $('#stripProg'));
+const sun=$('#sun'), clock=$('#clock');
+wireStrip($('#dayStrip'), $('#dayProg'), p=>{
+  const track=sun.parentElement.clientWidth-46;
+  const arc=Math.sin(p*Math.PI)*34;
+  sun.style.transform=`translate(${p*track}px, ${-arc}px)`;
+  const mins=6*60 + p*(16*60+48); /* 6:00 AM -> 10:48 PM */
+  let h=Math.floor(mins/60), m=Math.floor(mins%60);
+  const ap=h>=12?'PM':'AM'; h=h%12||12;
+  clock.textContent=`${h}:${String(m).padStart(2,'0')} ${ap}`;
+  const night=p>.82;
+  sun.classList.toggle('night',night); sun.textContent=night?'🌙':'☀️';
+});
+
+/* trail fill + stops light up */
+const trail=$('#trailPath');
+addEventListener('scroll',()=>{
+  const r=trail.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(innerHeight*.62-r.top)/r.height));
+  $('#trailFill').style.height=(p*100)+'%';
+},{passive:true});
+
+/* FAQ */
+$$('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q'), a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open=item.classList.toggle('open');
+    q.setAttribute('aria-expanded',open);
+    a.style.maxHeight=open?a.scrollHeight+'px':'0';
+  });
+});
+
+/* reveals + stop lighting + nav state */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.classList.contains('stop')) e.target.classList.add('lit'); io.unobserve(e.target); }
+}),{threshold:.32});
+$$('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+setTimeout(()=>$$('.rv,.rv-l,.rv-r').forEach(el=>el.classList.add('in')), 4000); /* never stuck hidden */
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting) $$('.pillnav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id));
+}),{rootMargin:'-42% 0px -52% 0px'});
+['map','sites','day','trail','pass'].forEach(id=>navIO.observe(document.getElementById(id)));
+
+reprice();
+</script>
+</body>
+</html>

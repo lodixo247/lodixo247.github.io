@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hartwood Furniture Workshop — Built on the bench, made for your room</title>
+<meta name="description" content="Configure a dining table, lounge chair, side table or bench in solid wood. Watch it take shape on the Hartwood bench, then send a work order.">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://images.unsplash.com"><link rel="icon" href="data:,"><link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--walnut:#24150d;--walnut2:#372114;--paper:#fbf6ec;--ink:#2c1a0f;--clay:#a63f22;--clay2:#c75b39;--sand:#e8dcc8;--line:rgba(251,246,236,.22);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+img{display:block;max-width:100%}button{font:inherit;cursor:pointer}::selection{background:var(--clay);color:#fff}
+#progress{position:fixed;inset:0 auto auto 0;height:4px;background:var(--clay2);width:0;z-index:90}
+header{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,40px);mix-blend-mode:difference;color:#fff}
+.logo{font-weight:900;letter-spacing:.14em;font-size:15px}.logo em{font-family:Fraunces,serif;text-transform:none;letter-spacing:0;font-weight:500}
+nav{display:flex;gap:18px;font-size:12px;font-weight:800;letter-spacing:.12em}nav a{color:#fff;text-decoration:none}nav b{color:#ffb59d}
+@media(max-width:760px){nav a span{display:none}nav{gap:11px;font-size:11px}header{padding:12px 14px}}
+/* BENCH */
+.bench{display:grid;grid-template-columns:45% 55%;background:var(--walnut);color:var(--paper);min-height:100vh}
+.controls{padding:96px clamp(20px,4vw,56px) 48px}
+.controls h1{font-size:clamp(38px,4.6vw,68px);line-height:.96;letter-spacing:-.03em;font-weight:900}
+.controls h1 em{font-family:Fraunces,serif;font-weight:500;color:#f0b79f}
+.lede{margin:18px 0 8px;font-size:17px;line-height:1.55;color:#f3e6d4;max-width:46ch}
+.step{padding:26px 0;border-top:1px solid var(--line)}
+.step h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;display:flex;gap:12px;align-items:baseline}
+.step h2 b{color:#f0b79f;font-family:Fraunces,serif;font-size:22px;letter-spacing:0}
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.piece{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;transition:.35s var(--ease)}
+.piece small{display:block;color:#e5cdb2;margin-top:4px;line-height:1.4}
+.piece:hover{transform:translateY(-3px);border-color:#f0b79f}
+.piece[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.piece[aria-pressed=true] small{color:#6b4630}
+.swatches{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}
+.swatch{background:none;border:0;color:var(--paper);text-align:center;font-size:12px;font-weight:700;width:72px}
+.swatch i{display:block;width:64px;height:64px;margin:0 auto 7px;border-radius:50%;background-size:cover;background-position:center;outline:2px solid transparent;outline-offset:4px;transition:.4s var(--ease)}
+.swatch:hover i{transform:scale(1.08) rotate(-3deg)}
+.swatch[aria-pressed=true] i{outline-color:var(--clay2);transform:scale(1.1)}
+input[type=range]{width:100%;accent-color:var(--clay2);height:44px}
+.dimread{font-family:Fraunces,serif;font-size:34px}.dimread small{font-family:Archivo;font-size:13px;color:#e5cdb2}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg button{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-weight:700;transition:.3s}
+.seg button[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:#fff;transform:translateY(-2px)}
+.ticketline{display:flex;justify-content:space-between;align-items:end;gap:16px;background:var(--paper);color:var(--ink);border-radius:18px;padding:20px;margin-top:8px}
+.price{font-size:clamp(34px,4vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.spec{font-size:13px;line-height:1.6;color:#5b3a26;max-width:26ch}
+.cta{display:inline-block;margin-top:16px;background:var(--clay);color:#fff;border:0;border-radius:999px;padding:16px 26px;font-weight:900;text-decoration:none;transition:.3s}
+.cta:hover{transform:translateY(-3px) scale(1.02)}
+.note{font-size:12.5px;color:#dcc3a8;margin-top:12px;line-height:1.55}
+.stagewrap{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;contain:paint;background:#180d07}
+.stage img.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s var(--ease),transform 6s linear}
+.stage img.layer.on{opacity:1;transform:scale(1.14)}
+.stage .shade{position:absolute;inset:auto 0 0 0;padding:28px clamp(20px,3vw,44px);background:rgba(24,13,7,.72);color:#fff;backdrop-filter:blur(6px)}
+.stage .shade h3{font-size:clamp(26px,3vw,42px);letter-spacing:-.02em}.stage .shade h3 em{font-family:Fraunces,serif;font-weight:500;color:#f0b79f}
+.stage .shade p{color:#f3e6d4;margin-top:6px;line-height:1.5;max-width:52ch}
+.grain{position:absolute;top:84px;right:22px;width:118px;height:118px;border-radius:50%;border:4px solid var(--paper);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.grain img{width:100%;height:100%;object-fit:cover;animation:spinSlow 24s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg) scale(1.25)}}
+.grainlabel{position:absolute;top:212px;right:22px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.1em;padding:7px 10px;border-radius:999px;text-transform:uppercase}
+.measure{position:absolute;left:8%;right:8%;bottom:196px;color:#fff;font-weight:900;letter-spacing:.12em;font-size:12px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.measure i{display:block;height:2px;background:#fff;margin-top:8px;position:relative;transition:width .5s var(--ease)}
+.measure i:before,.measure i:after{content:"";position:absolute;top:-7px;width:2px;height:16px;background:#fff}.measure i:after{right:0}
+.ticker{background:var(--clay);color:#fff;overflow:hidden;contain:paint;padding:13px 0;font-weight:900;letter-spacing:.14em;font-size:13px;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:900px){
+ .bench{grid-template-columns:1fr}
+ .bench{display:flex;flex-direction:column}.stagewrap{order:-1;position:sticky;top:0;z-index:6;height:52vh;flex:none}.stage{height:52vh}.controls{position:relative;z-index:1;background:var(--walnut)}
+ .controls{padding-top:34px}
+ .measure{bottom:118px}.grain{width:84px;height:84px;top:86px}.grainlabel{top:178px}
+ .stage .shade p{display:none}
+}
+/* sections */
+section.block{padding:clamp(64px,9vw,120px) clamp(20px,5vw,72px)}
+.block h2.big{font-size:clamp(38px,6vw,84px);letter-spacing:-.035em;line-height:.95;font-weight:900;max-width:12ch}
+.block h2.big em{font-family:Fraunces,serif;font-weight:500;color:var(--clay)}
+.block .sub{margin-top:16px;font-size:17px;line-height:1.6;max-width:58ch;color:#53351f}
+.rv{transform:translateY(46px);clip-path:inset(0 0 18% 0);transition:transform 1s var(--ease),clip-path 1s var(--ease)}
+.rv.in{transform:none;clip-path:inset(0 0 0 0)}
+/* journey horizontal */
+.journey{height:340vh;background:var(--walnut);color:var(--paper);position:relative}
+.jsticky{position:sticky;top:0;height:100vh;overflow:hidden;contain:paint;padding:84px 0 40px}
+.jsticky h2{padding:0 clamp(20px,5vw,72px);font-size:clamp(36px,5.4vw,72px);letter-spacing:-.03em;line-height:.95}
+.jsticky h2 em{font-family:Fraunces,serif;font-weight:500;color:#f0b79f}
+.jtrack{display:flex;gap:22px;padding:36px clamp(20px,5vw,72px);will-change:transform;width:max-content}
+.jcard{width:min(430px,78vw);flex:none}
+.jcard .ph{height:46vh;border-radius:22px;overflow:hidden}.jcard img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.jcard b{font-family:Fraunces,serif;font-size:44px;color:#f0b79f}
+.jcard h3{font-size:26px;margin:4px 0 8px}.jcard p{color:#ecd9c2;line-height:1.6}
+.jbar{height:4px;background:rgba(255,255,255,.2);margin:6px clamp(20px,5vw,72px)}.jbar i{display:block;height:100%;width:0;background:var(--clay2)}
+/* lookbook drag */
+.dragwrap{overflow:hidden;contain:paint;cursor:grab;margin-top:40px}.dragwrap:active{cursor:grabbing}
+.dragtrack{display:flex;gap:18px;width:max-content;will-change:transform;padding-bottom:8px}
+.look{width:min(380px,76vw);flex:none}.look .ph{height:420px;border-radius:22px;overflow:hidden}
+.look img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s var(--ease)}
+.look:hover img{transform:scale(1.07)}
+.look figcaption{display:flex;justify-content:space-between;padding:12px 4px;font-weight:800}.look figcaption span{color:var(--clay);font-family:Fraunces,serif}
+.hint{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-top:14px}
+/* materials */
+.mats{display:flex;gap:10px;height:440px;margin-top:40px}
+.mat{flex:1;border-radius:20px;overflow:hidden;position:relative;transition:flex 0.9s var(--ease);min-width:0}
+.mat img{width:100%;height:100%;object-fit:cover}
+.mat span{position:absolute;left:16px;bottom:16px;background:var(--paper);padding:9px 13px;border-radius:999px;font-weight:900;font-size:13px;white-space:nowrap}
+.mat:hover,.mat:focus-within{flex:2.6}
+@media(max-width:700px){.mats{height:340px}.mat span{font-size:11px;left:8px}}
+/* care */
+.care{background:var(--sand)}
+.caregrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px;align-items:center}
+.caregrid .ph{border-radius:24px;overflow:hidden;height:420px}.caregrid img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.carebtns{display:grid;gap:10px}
+.carebtns button{text-align:left;background:var(--paper);border:2px solid transparent;border-radius:16px;padding:18px;transition:.35s}
+.carebtns button[aria-pressed=true]{border-color:var(--clay);transform:translateX(8px)}
+.carebtns b{font-size:18px}.carebtns p{margin-top:6px;line-height:1.55;color:#53351f}
+@media(max-width:820px){.caregrid{grid-template-columns:1fr}.caregrid .ph{height:280px}}
+/* faq + commission */
+.faq details{border-top:2px solid var(--ink);padding:20px 4px}
+.faq summary{font-size:20px;font-weight:900;cursor:pointer;list-style:none}
+.faq p{margin-top:10px;line-height:1.65;color:#53351f;max-width:65ch}
+.commission{background:var(--walnut);color:var(--paper)}
+.comgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+form{display:grid;gap:14px}label{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+input,textarea,select{width:100%;margin-top:7px;padding:15px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.workorder{overflow:hidden;background:var(--paper);color:var(--ink);border-radius:8px;padding:28px;position:relative;transform:rotate(-1.2deg);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.workorder h3{font-size:28px;letter-spacing:-.02em}.workorder dl{margin-top:18px;display:grid;gap:10px}
+.workorder dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed #b99b7d;padding-bottom:8px}
+.workorder dt{color:#6b4630}.workorder dd{font-weight:900;text-align:right}
+.stamp{position:absolute;right:18px;top:20px;border:3px solid var(--clay);color:var(--clay);font-weight:900;letter-spacing:.12em;padding:8px 12px;border-radius:8px;transform:rotate(9deg) scale(2.4);opacity:0}
+.stamp.on{animation:stamp .55s var(--ease) forwards}
+@keyframes stamp{to{transform:rotate(9deg) scale(1);opacity:1}}
+@media(max-width:860px){.comgrid{grid-template-columns:1fr}}
+footer{padding:44px clamp(20px,5vw,72px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#180d07;color:#f3e6d4}
+footer b{letter-spacing:.14em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{transform:none;clip-path:none}.journey{height:auto}.jsticky{position:static;height:auto}.jtrack{flex-wrap:wrap;width:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="logo">HART<em>wood</em></div>
+<nav aria-label="Index">
+<a href="#bench"><b>01</b> <span>Bench</span></a><a href="#journey"><b>02</b> <span>Journey</span></a><a href="#lookbook"><b>03</b> <span>Lookbook</span></a><a href="#care"><b>04</b> <span>Care</span></a><a href="#commission"><b>05</b> <span>Commission</span></a>
+</nav></header>
+
+<main>
+<!-- 01 BENCH -->
+<div class="bench" id="bench">
+ <div class="controls">
+  <h1>Stand at the bench. <em>Build it</em> with us.</h1>
+  <p class="lede">Hartwood is a custom furniture workshop. You do not pick from a catalogue — you choose the piece, the tree, the size and the finish, and watch the work order take shape before a single board is cut.</p>
+
+  <div class="step"><h2><b>1</b> The piece</h2>
+   <div class="pieces" id="pieces"></div>
+  </div>
+
+  <div class="step"><h2><b>2</b> The tree</h2>
+   <div class="swatches" id="swatches"></div>
+   <p class="note" id="woodNote"></p>
+  </div>
+
+  <div class="step"><h2><b>3</b> The size</h2>
+   <div class="dimread"><span id="dimVal">72</span>″ <small id="dimLabel">long — seats six comfortably</small></div>
+   <input type="range" id="size" min="48" max="108" step="2" value="72" aria-label="Length in inches">
+  </div>
+
+  <div class="step"><h2><b>4</b> Finish &amp; legs</h2>
+   <div class="seg" id="finishes"></div>
+   <div class="seg" id="legs"></div>
+  </div>
+
+  <div class="ticketline">
+   <div><div class="spec" id="spec"></div></div>
+   <div class="price" id="price">$0</div>
+  </div>
+  <a class="cta" href="#commission">Send this to the bench →</a>
+  <p class="note">Guide price for the configuration above. Final quote is confirmed on your work order after we check board availability — no payment is taken on this page. Stage photography is illustrative of each piece; your finish is matched from the real grain sample shown.</p>
+ </div>
+
+ <div class="stagewrap"><div class="stage" aria-live="polite">
+  <img class="layer on" id="layerA" alt="Configured furniture piece on the Hartwood bench stage">
+  <img class="layer" id="layerB" alt="">
+  <div class="grain"><img id="grainImg" alt="Close-up of the selected wood grain"></div>
+  <div class="grainlabel" id="grainLabel">Walnut grain</div>
+  <div class="measure"><span id="measureLabel">72 INCHES</span><i id="measureLine"></i></div>
+  <div class="shade"><h3 id="stageTitle"></h3><p id="stageText"></p></div>
+ </div></div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div id="tickerText"></div></div>
+
+<!-- 02 JOURNEY -->
+<section class="journey" id="journey"><div class="jsticky">
+ <h2>Tree to table, <em>one bench</em> at a time.</h2>
+ <div class="jtrack" id="jtrack"></div>
+ <div class="jbar"><i id="jbarFill"></i></div>
+</div></section>
+
+<!-- 03 LOOKBOOK -->
+<section class="block" id="lookbook">
+ <h2 class="big rv">Pieces already <em>living</em> somewhere.</h2>
+ <p class="sub rv">Drag the rail. Every form below started as a work order like the one you just built — solid boards, joinery you can feel with a fingertip, finish you can repair at home.</p>
+ <div class="dragwrap" id="dragwrap"><div class="dragtrack" id="dragtrack"></div></div>
+ <p class="hint">← Drag to explore →</p>
+</section>
+
+<!-- MATERIALS -->
+<section class="block" style="padding-top:0">
+ <h2 class="big rv">Four trees. <em>No veneer.</em></h2>
+ <p class="sub rv">Hover or tap a board to open it up. Grain is not printed, matched or faked — the swatch you chose on the bench is the species we cut.</p>
+ <div class="mats" id="mats"></div>
+</section>
+
+<!-- 04 CARE -->
+<section class="block care" id="care">
+ <h2 class="big rv">Solid wood asks <em>very little.</em></h2>
+ <div class="caregrid">
+  <div class="ph"><img id="careImg" alt="Caring for solid wood furniture"></div>
+  <div class="carebtns" id="careBtns"></div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="block faq">
+ <h2 class="big rv">Before you <em>commission.</em></h2>
+ <div style="margin-top:36px">
+  <details><summary>How long does a piece take?</summary><p>Most tables and chairs leave the bench in four to seven weeks, depending on board drying and finish curing. Your work order carries a bench date, and we send a photo when your boards are laid out — before glue-up, while changes are still easy.</p></details>
+  <details><summary>Can I change the size after ordering?</summary><p>Yes, until glue-up. Length, height and edge profile can move; species changes depend on board stock. That is exactly why the configurator shows real dimensions instead of “small / medium / large”.</p></details>
+  <details><summary>What if the grain looks different from the photo?</summary><p>It will — that is the point of solid wood. The stage photo shows the form; the grain disc shows the species. Before cutting, you approve a photo of your actual boards.</p></details>
+  <details><summary>Delivery and assembly?</summary><p>Pieces travel blanketed, legs removed where the design allows, with the hardware and a care kit in the crate. White-glove placement can be added on the work order.</p></details>
+ </div>
+</section>
+
+<!-- 05 COMMISSION -->
+<section class="block commission" id="commission">
+ <h2 class="big rv">Pin it to <em>the bench.</em></h2>
+ <p class="sub rv" style="color:#ecd9c2">Tell us where it will live. Your configuration rides along automatically — the ticket on the right is what the maker reads.</p>
+ <div class="comgrid">
+  <form id="form">
+   <label>Your name<input name="name" required autocomplete="name" placeholder="Jordan Ellis"></label>
+   <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+   <label>Room &amp; notes<textarea name="notes" rows="4" placeholder="Dining room, north light, two kids, one very large dog…"></textarea></label>
+   <button class="cta" type="submit" style="justify-self:start">Create my work order</button>
+   <p class="note" id="formNote">Concept demonstration — submitting creates the ticket on this page only.</p>
+  </form>
+  <div class="workorder" id="ticket">
+   <h3>Work order</h3><div class="stamp" id="stamp">ON THE BENCH</div>
+   <dl id="ticketRows"></dl>
+   <p class="note" style="color:#6b4630">Maker checks board stock, confirms final quote and bench date by email. Nothing is charged here.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer><b>HARTWOOD FURNITURE WORKSHOP</b><span>Tree to table — solid wood, made to order.</span><span>Lodixo concept website</span></footer>
+
+<script>
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+const P=(id,w=1600)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const PIECES=[
+ {id:'table',name:'Dining Table',desc:'Breadboard ends, seats the whole argument',base:2400,img:U('1604578762246-41134e37f9cc'),title:'The table that <em>gathers.</em>',text:'Solid top, breadboard ends, room for elbows and second helpings. Sized to your room, not a warehouse.'},
+ {id:'chair',name:'Lounge Chair',desc:'Steam-bent back, hand-shaped arms',base:1150,img:U('1617364852223-75f57e78dc96'),title:'A chair with <em>a posture.</em>',text:'Shaped where your back actually rests. Sit in it once and every flat-pack chair feels like a waiting room.'},
+ {id:'side',name:'Side Table',desc:'One board, folded into a companion',base:680,img:U('1611486212557-88be5ff6f941'),title:'Small piece, <em>serious joinery.</em>',text:'Books below, coffee above, grain running unbroken around the fold. The quietest thing in the room.'},
+ {id:'bench',name:'Bench & Stool',desc:'Entryway, foot of bed, extra seat',base:540,img:U('1503602642458-232111445657'),title:'The hardest-working <em>seat.</em>',text:'Shoes on, bags down, one more guest squeezed in. Built like a table, sized like a promise.'}
+];
+const WOODS=[
+ {id:'walnut',name:'Walnut',mult:1.25,img:P(326311,800),note:'American black walnut — deep chocolate heartwood, grain that moves in evening light. Our most commissioned tree.'},
+ {id:'oak',name:'White Oak',mult:1.0,img:P(129733,800),note:'White oak — pale, straight, famously tough. Takes a hardwax finish beautifully and hides family life.'},
+ {id:'cherry',name:'Cherry',mult:1.12,img:P(172276,800),note:'Cherry — warm red-brown that deepens a shade every year it lives with you. The heirloom choice.'},
+ {id:'ash',name:'Ash',mult:0.92,img:P(172277,800),note:'Ash — light, springy, dramatic cathedral grain. The brightest board on the bench.'}
+];
+const FINISHES=[{name:'Hardwax oil',add:0},{name:'Matte lacquer',add:140},{name:'Ebonised',add:220}];
+const LEGS=[{name:'Tapered wood',add:0},{name:'Turned',add:180},{name:'Blackened steel',add:260}];
+const state={piece:0,wood:0,size:72,finish:0,legs:0};
+const $=s=>document.querySelector(s);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* build controls */
+$('#pieces').innerHTML=PIECES.map((p,i)=>`<button class="piece" data-i="${i}" aria-pressed="${i==0}"><b>${p.name}</b><small>${p.desc}</small></button>`).join('');
+$('#swatches').innerHTML=WOODS.map((w,i)=>`<button class="swatch" data-i="${i}" aria-pressed="${i==0}"><i style="background-image:url(${w.img})"></i>${w.name}</button>`).join('');
+$('#finishes').innerHTML=FINISHES.map((f,i)=>`<button data-i="${i}" aria-pressed="${i==0}">${f.name}</button>`).join('');
+$('#legs').innerHTML=LEGS.map((f,i)=>`<button data-i="${i}" aria-pressed="${i==0}">${f.name} legs</button>`).join('');
+$('#tickerText').textContent=('SOLID WOOD ✦ NO VENEER ✦ MADE TO ORDER ✦ TREE TO TABLE ✦ REPAIRABLE FOR LIFE ✦ ').repeat(4);
+
+let shownPrice=0,front=$('#layerA'),back=$('#layerB');
+function swapPhoto(src){
+ if(front.src===src)return;
+ back.src=src;back.onload=()=>{back.classList.add('on');front.classList.remove('on');[front,back]=[back,front];};
+}
+function price(){const p=PIECES[state.piece],w=WOODS[state.wood];
+ return Math.round((p.base*w.mult*(0.72+state.size/130)+FINISHES[state.finish].add+LEGS[state.legs].add)/10)*10;}
+function render(animate=true){
+ const p=PIECES[state.piece],w=WOODS[state.wood];
+ swapPhoto(p.img);
+ $('#grainImg').src=w.img;$('#grainLabel').textContent=w.name+' grain';$('#woodNote').textContent=w.note;
+ $('#stageTitle').innerHTML=p.title;$('#stageText').textContent=p.text;
+ $('#dimVal').textContent=state.size;
+ $('#dimLabel').textContent=state.size<60?'long — an intimate two-to-four':state.size<84?'long — seats six comfortably':'long — bring the whole street';
+ $('#measureLabel').textContent=state.size+' INCHES';
+ $('#measureLine').style.width=((state.size-40)/80*100)+'%';
+ $('#spec').textContent=`${p.name} · ${w.name} · ${state.size}″ · ${FINISHES[state.finish].name} · ${LEGS[state.legs].name} legs`;
+ const target=price(),from=shownPrice,t0=performance.now();
+ if(!animate||reduced){shownPrice=target;$('#price').textContent='$'+target.toLocaleString();}
+ else{(function tick(t){const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);
+   shownPrice=Math.round(from+(target-from)*e);$('#price').textContent='$'+shownPrice.toLocaleString();
+   if(k<1)requestAnimationFrame(tick);})(t0);}
+ $('#ticketRows').innerHTML=[['Piece',p.name],['Species',w.name],['Length',state.size+' inches'],['Finish',FINISHES[state.finish].name],['Legs',LEGS[state.legs].name],['Guide price','$'+target.toLocaleString()]]
+  .map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+}
+function pressGroup(sel,fn){document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');fn(+b.dataset.i);render();});}
+pressGroup('#pieces .piece',i=>state.piece=i);
+pressGroup('#swatches .swatch',i=>state.wood=i);
+pressGroup('#finishes button',i=>state.finish=i);
+pressGroup('#legs button',i=>state.legs=i);
+$('#size').addEventListener('input',e=>{state.size=+e.target.value;render();});
+front.src=PIECES[0].img;render(false);
+
+/* journey */
+const JOURNEY=[
+ ['Choose the tree','Boards are laid out and photographed for your approval — grain, knots, character, before anything is cut.',P(4491881)],
+ ['Cut & joint','Milled flat, rested, milled again. Wood moves; patience is how we stop it moving later.',P(8961340)],
+ ['Joinery','Mortise, tenon, dovetail — joints that hold without relying on screws or hope.',P(4491882)],
+ ['Finish by hand','Oil worked in warm, coat over coat, until the grain stands up and says hello.',P(221027)],
+ ['Home','Blanketed, crated, placed. Then it stops being furniture and starts being where life happens.',U('1519710164239-da123dc03ef4')]
+];
+$('#jtrack').innerHTML=JOURNEY.map((j,i)=>`<article class="jcard"><div class="ph"><img src="${j[2]}" alt="${j[0]} at the Hartwood workshop" loading="lazy"></div><b>0${i+1}</b><h3>${j[0]}</h3><p>${j[1]}</p></article>`).join('');
+
+/* lookbook */
+const LOOK=[
+ ['Gathering table','Walnut',U('1519710164239-da123dc03ef4')],['Reading corner','Oak',U('1493663284031-b7e3aefcae8e')],
+ ['Family sofa frame','Ash',U('1540574163026-643ea20ade25')],['Loft commission','Cherry',U('1538688525198-9b88f6f53126')],
+ ['Side companion','Oak',U('1611486212557-88be5ff6f941')],['Sunroom chair','Ash',U('1586023492125-27b2c045efd7')],
+ ['Hall cabinet','Walnut',U('1595428774223-ef52624120d2')],['Evening lounge','Cherry',U('1618220179428-22790b461013')]
+];
+$('#dragtrack').innerHTML=LOOK.map(l=>`<figure class="look"><div class="ph"><img src="${l[2]}" alt="${l[0]} in ${l[1]}" loading="lazy"></div><figcaption>${l[0]}<span>${l[1]}</span></figcaption></figure>`).join('');
+$('#mats').innerHTML=WOODS.map(w=>`<div class="mat" tabindex="0"><img src="${w.img}" alt="${w.name} wood grain"><span>${w.name.replace('White ','')}</span></div>`).join('');
+
+/* care */
+const CARE=[
+ ['Wipe, don’t soak','A barely-damp cloth, then dry. Standing water is the only real enemy solid wood has.',P(221027)],
+ ['Oil once a year','Ten minutes with the care kit in your crate. The grain darkens, drinks, and looks new again.',P(172276)],
+ ['Dents are repairable','A damp cloth and a warm iron lifts most dents — because there is real wood all the way through.',P(175039)]
+];
+$('#careBtns').innerHTML=CARE.map((c,i)=>`<button data-i="${i}" aria-pressed="${i==0}"><b>${c[0]}</b><p>${c[1]}</p></button>`).join('');
+$('#careImg').src=CARE[0][2];
+document.querySelectorAll('#careBtns button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#careBtns button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');const img=$('#careImg');
+ img.style.transform='scale(1.12) rotate(-1deg)';img.src=CARE[+b.dataset.i][2];
+ setTimeout(()=>img.style.transform='scale(1)',60);});
+
+/* drag with inertia */
+(()=>{const wrap=$('#dragwrap'),track=$('#dragtrack');let x=0,v=0,down=false,sx=0,tx=0,raf;
+ const max=()=>Math.max(0,track.scrollWidth-wrap.clientWidth);
+ const apply=()=>{x=Math.max(-max(),Math.min(0,x));track.style.transform=`translateX(${x}px)`;};
+ wrap.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;tx=x;v=0;cancelAnimationFrame(raf);wrap.setPointerCapture(e.pointerId);});
+ wrap.addEventListener('pointermove',e=>{if(!down)return;const nx=tx+(e.clientX-sx);v=nx-x;x=nx;apply();});
+ const up=()=>{if(!down)return;down=false;if(reduced)return;
+  (function glide(){v*=0.94;x+=v;apply();if(Math.abs(v)>0.4)raf=requestAnimationFrame(glide);})();};
+ wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);})();
+
+/* scroll: progress, journey pan, parallax */
+const journey=$('#journey'),jtrack=$('#jtrack');
+function onScroll(){
+ const h=document.documentElement;
+ $('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ if(!reduced){
+  const r=journey.getBoundingClientRect(),total=journey.offsetHeight-innerHeight;
+  const k=Math.max(0,Math.min(1,-r.top/total));
+  const dist=Math.max(0,jtrack.scrollWidth-innerWidth+80);
+  jtrack.style.transform=`translateX(${-k*dist}px)`;
+  $('#jbarFill').style.width=(k*100)+'%';
+  document.querySelectorAll('.jcard img').forEach((im,i)=>{im.style.transform=`scale(1.12) translateX(${(k-0.5)*36*(i%2?1:-1)}px)`;});
+ }
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
+
+/* centred reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0.45});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* form -> ticket stamp */
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const name=new FormData(e.target).get('name');
+ $('#stamp').classList.remove('on');void $('#stamp').offsetWidth;$('#stamp').classList.add('on');
+ $('#ticket').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+ $('#formNote').textContent=`Ticket pinned, ${name}. In the live workshop this is where the maker replies with board photos and a bench date.`;});
+</script>
+</body>
+</html>

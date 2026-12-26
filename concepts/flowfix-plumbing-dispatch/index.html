@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowFix Plumbing — Emergency Dispatch Console</title>
+<meta name="description" content="Tap your symptom. Watch a FlowFix van get dispatched to your door with a live ETA and an honest price range before anyone picks up a wrench.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#07182b; --navy2:#0b233c; --panel:#0e2c49; --panel2:#123453;
+ --ink:#f2f7fc; --mut:#b9cbdd; --line:#27507a;
+ --acc:#ff7a1a; --accT:#ffa25e; --cyan:#35d3e8; --ok:#3ee08a; --bad:#ff5d5d;
+ --cond:"Barlow Condensed",Arial Narrow,sans-serif; --body:"Barlow",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--accT)}
+h1,h2,h3{font-family:var(--cond);text-transform:uppercase;line-height:.95;letter-spacing:.01em;font-weight:700}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.sec-head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head h2{font-size:clamp(44px,7vw,84px)}
+.sec-head p{color:var(--mut);max-width:46ch;font-size:18px}
+.sec-num{font-family:var(--mono);color:var(--accT);font-size:15px;font-weight:700;border:2px solid var(--acc);padding:6px 10px}
+/* scroll pipe progress */
+#pipe{position:fixed;left:0;top:0;height:5px;width:0;background:var(--acc);z-index:90}
+/* status strip */
+.strip{position:sticky;top:0;z-index:80;background:#04101e;border-bottom:2px solid var(--line)}
+.strip-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:var(--cond);font-size:34px;font-weight:700;letter-spacing:.03em;line-height:1}
+.logo b{color:var(--acc)}
+.logo small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.32em;color:var(--mut);font-weight:600}
+.stat{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--mut)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ok);flex:none;animation:pulse 1.6s infinite}
+.dot.amber{background:var(--acc)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,224,138,.55)}70%{box-shadow:0 0 0 10px rgba(62,224,138,0)}100%{box-shadow:0 0 0 0 rgba(62,224,138,0)}}
+.strip nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+.strip nav a{color:var(--ink);text-decoration:none;font-family:var(--cond);font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.strip nav a:hover{color:var(--accT)}
+.callbtn{background:var(--acc);color:#1c0e00;font-family:var(--cond);font-weight:700;font-size:21px;letter-spacing:.05em;padding:10px 20px;text-decoration:none;text-transform:uppercase;transition:transform .18s}
+.callbtn:hover{transform:translateY(-2px)}
+/* HERO dispatch board */
+.hero{padding:30px 0 0;background:var(--navy2);border-bottom:2px solid var(--line)}
+.hero h1{font-size:clamp(46px,7.2vw,96px);max-width:16ch}
+.hero h1 .hl{color:var(--acc)}
+.hero-sub{color:var(--mut);font-size:19px;max-width:62ch;margin:12px 0 22px}
+.board{display:grid;grid-template-columns:400px 1fr;gap:0;border:2px solid var(--line);background:var(--panel)}
+.board-left{padding:24px;border-right:2px solid var(--line)}
+.board-left h3{font-size:30px;margin-bottom:6px}
+.board-left>p{color:var(--mut);font-size:15px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--navy2);border:2px solid var(--line);color:var(--ink);padding:16px 12px;text-align:left;cursor:pointer;font-family:var(--body);transition:border-color .15s,transform .15s,background .15s;min-height:92px}
+.tile:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.tile.on{border-color:var(--acc);background:#2a1c0d}
+.tile .ic{font-size:24px;display:block;margin-bottom:6px}
+.tile b{font-family:var(--cond);font-size:22px;letter-spacing:.03em;text-transform:uppercase;display:block;line-height:1}
+.tile span{font-size:13px;color:var(--mut)}
+.tile .sev{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accT);letter-spacing:.1em}
+.map{position:relative;min-height:480px;overflow:hidden;background:#04101e}
+.map img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .5s}
+.map .scrim{position:absolute;inset:0;background:rgba(4,16,30,.38)}
+.map svg.route{position:absolute;inset:0;width:100%;height:100%}
+#routePath{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-dasharray:14 12;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+#routeBase{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2}
+.pin{position:absolute;transform:translate(-50%,-100%);text-align:center;z-index:3}
+.pin .tag{background:#04101e;border:2px solid var(--cyan);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;padding:5px 9px;white-space:nowrap}
+.pin .stem{width:2px;height:22px;background:var(--cyan);margin:0 auto}
+.pin .pt{width:13px;height:13px;border-radius:50%;background:var(--cyan);margin:0 auto;animation:pulse 1.6s infinite}
+#van{position:absolute;z-index:4;transform:translate(-50%,-50%);background:var(--acc);color:#1c0e00;font-family:var(--cond);font-weight:700;font-size:19px;letter-spacing:.04em;padding:7px 13px;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.5);white-space:nowrap}
+.readout{position:absolute;left:16px;right:16px;bottom:16px;z-index:5;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+.ro{background:rgba(4,16,30,.93);border:2px solid var(--line);padding:14px 16px}
+.ro label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--mut);font-weight:700;display:block}
+.ro .big{font-family:var(--mono);font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.1;color:#fff}
+.ro .big em{font-style:normal;color:var(--accT)}
+.ro small{color:var(--mut);font-size:13px}
+.dispatch-log{border:2px solid var(--line);border-top:0;background:#04101e;padding:14px 20px;font-family:var(--mono);font-size:14px;display:flex;gap:26px;flex-wrap:wrap;color:var(--mut)}
+.dispatch-log b{color:var(--ok)}
+.dispatch-log .step{opacity:.38;transition:opacity .3s}
+.dispatch-log .step.done{opacity:1;color:var(--ink)}
+/* ticker */
+.ticker{overflow:hidden;background:var(--acc);color:#1c0e00;padding:10px 0;border-bottom:2px solid #04101e}
+.ticker-in{display:flex;gap:48px;white-space:nowrap;font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase;animation:tick 26s linear infinite;width:max-content}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* queue */
+.queue{display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:start}
+.qboard{border:2px solid var(--line);background:var(--panel)}
+.qhead,.qrow{display:grid;grid-template-columns:92px 1fr 130px 110px;gap:14px;padding:15px 20px;align-items:center}
+.qhead{background:#04101e;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--mut);font-weight:700}
+.qrow{border-top:1px solid var(--line);transition:background .3s}
+.qrow.flash{background:#173d63}
+.qrow.new{animation:slidein .7s cubic-bezier(.2,.9,.25,1)}
+@keyframes slidein{from{transform:translateX(-46px);opacity:0}to{transform:none;opacity:1}}
+.qrow .id{font-family:var(--mono);font-weight:700;color:var(--cyan)}
+.qrow b{font-family:var(--cond);font-size:24px;text-transform:uppercase;letter-spacing:.02em;display:block;line-height:1}
+.qrow small{color:var(--mut)}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:5px 10px;border:2px solid;text-align:center;white-space:nowrap}
+.pill.enroute{color:var(--accT);border-color:var(--acc)}
+.pill.onsite{color:var(--ok);border-color:var(--ok)}
+.pill.queued{color:var(--cyan);border-color:var(--cyan)}
+.qeta{font-family:var(--mono);font-weight:700;font-size:20px;text-align:right}
+.qeta small{display:block;font-size:11px;color:var(--mut);letter-spacing:.14em}
+.side-photo{position:relative;overflow:hidden;border:2px solid var(--line)}
+.side-photo img{width:100%;height:100%;object-fit:cover;min-height:340px;will-change:transform}
+.side-photo figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(4,16,30,.92);padding:14px 18px;font-family:var(--mono);font-size:13px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.counter{background:var(--panel);border:2px solid var(--line);padding:16px;text-align:center}
+.counter .n{font-family:var(--mono);font-size:36px;font-weight:700;color:#fff}
+.counter label{font-size:13px;color:var(--mut);display:block}
+/* repair table */
+.rtable{border:2px solid var(--line);background:var(--panel)}
+.rrow{border-top:1px solid var(--line)}
+.rrow:first-child{border-top:0}
+.rbtn{width:100%;background:none;border:0;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:64px 1fr 150px 130px 40px;gap:16px;align-items:center;padding:20px;text-align:left;font-family:var(--body)}
+.rbtn:hover{background:var(--panel2)}
+.rbtn .no{font-family:var(--mono);color:var(--accT);font-weight:700;font-size:18px}
+.rbtn b{font-family:var(--cond);font-size:clamp(26px,3.4vw,38px);text-transform:uppercase;line-height:1;display:block}
+.rbtn small{color:var(--mut);font-size:15px}
+.rbtn .price{font-family:var(--mono);font-weight:700;font-size:21px;color:#fff;text-align:right}
+.rbtn .price small{display:block;color:var(--mut);font-size:11px;letter-spacing:.12em}
+.rbtn .dur{font-family:var(--mono);color:var(--cyan);font-weight:600;text-align:right}
+.rbtn .chev{font-size:26px;color:var(--accT);transition:transform .35s;text-align:center}
+.rrow.open .chev{transform:rotate(180deg)}
+.rbody{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.9,.25,1)}
+.rrow.open .rbody{max-height:340px}
+.rbody-in{display:grid;grid-template-columns:280px 1fr auto;gap:24px;padding:4px 20px 24px 84px;align-items:center}
+.rbody-in img{width:100%;height:170px;object-fit:cover;border:2px solid var(--line)}
+.rbody-in p{color:var(--mut)}
+.rbody-in ul{list-style:none;margin-top:10px}
+.rbody-in li{padding:3px 0 3px 24px;position:relative}
+.rbody-in li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.pickbtn{background:var(--acc);border:0;color:#1c0e00;font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.05em;padding:14px 22px;cursor:pointer;text-transform:uppercase;transition:transform .18s;white-space:nowrap}
+.pickbtn:hover{transform:translateY(-2px)}
+/* shutoff */
+.shut{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.shut-photo{position:relative;overflow:hidden;border:2px solid var(--line);min-height:460px}
+.shut-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.flowbar{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(4,16,30,.93);border:2px solid var(--line);padding:14px 16px}
+.flowbar label{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--mut);font-weight:700;display:flex;justify-content:space-between}
+.flowbar .track{height:16px;background:#1b3c5e;margin-top:8px;overflow:hidden}
+#flowFill{height:100%;width:100%;background:var(--cyan);transition:width 1s cubic-bezier(.2,.9,.25,1)}
+.steps{display:flex;flex-direction:column;gap:12px}
+.stepcard{background:var(--panel);border:2px solid var(--line);padding:20px 22px;display:grid;grid-template-columns:58px 1fr auto;gap:18px;align-items:center;cursor:pointer;text-align:left;color:var(--ink);font-family:var(--body);width:100%;transition:border-color .2s,background .2s}
+.stepcard:hover{border-color:var(--cyan)}
+.stepcard .sn{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--accT);border:2px solid var(--acc);width:56px;height:56px;display:grid;place-items:center}
+.stepcard.done{border-color:var(--ok);background:#0c2b33}
+.stepcard.done .sn{color:var(--ok);border-color:var(--ok)}
+.stepcard b{font-family:var(--cond);font-size:28px;text-transform:uppercase;display:block;line-height:1}
+.stepcard p{color:var(--mut);font-size:15px}
+.stepcard .tick{font-size:30px;color:var(--ok);opacity:0;transform:scale(.4);transition:.3s}
+.stepcard.done .tick{opacity:1;transform:scale(1)}
+#shutMsg{font-family:var(--mono);font-size:15px;color:var(--accT);min-height:24px}
+/* estimator */
+.est>*{min-width:0}.queue>*,.shut>*,.book>*,.board>*{min-width:0}
+.est{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.est-panel{background:var(--panel);border:2px solid var(--line);padding:28px}
+.est-panel h3{font-size:32px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{background:var(--navy2);border:2px solid var(--line);color:var(--ink);font-family:var(--cond);font-size:21px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:10px 18px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--cyan)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1c0e00}
+.slider-row{margin-bottom:26px}
+.slider-row label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--mut);margin-bottom:10px}
+.slider-row label output{color:var(--accT);font-size:16px}
+input[type=range]{width:100%;appearance:none;height:10px;background:#1b3c5e;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:34px;height:34px;background:var(--acc);border:3px solid #fff;border-radius:50%;cursor:grab}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;background:var(--acc);border:3px solid #fff;border-radius:50%;cursor:grab}
+.est-out{background:#04101e;border:2px solid var(--acc);padding:28px;position:sticky;top:96px}
+.est-out label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--mut);font-weight:700}
+#estPrice{font-family:var(--mono);font-size:clamp(44px,6vw,66px);font-weight:700;color:#fff;line-height:1.05}
+#estPrice em{font-style:normal;color:var(--accT)}
+.bbar{margin-top:16px}
+.bbar label{display:flex;justify-content:space-between;letter-spacing:.08em}
+.bbar .track{height:12px;background:#1b3c5e;margin-top:6px;overflow:hidden}
+.bbar .fill{height:100%;background:var(--cyan);transition:width .6s cubic-bezier(.2,.9,.25,1)}
+.bbar .fill.orange{background:var(--acc)}
+.est-note{color:var(--mut);font-size:14px;margin-top:18px}
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+form.bform{background:var(--panel);border:2px solid var(--line);padding:28px;display:grid;gap:18px}
+.bform label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--mut);display:grid;gap:8px}
+.bform input,.bform select{background:var(--navy2);border:2px solid var(--line);color:var(--ink);font-family:var(--body);font-size:17px;padding:14px 16px;width:100%}
+.bform input:focus,.bform select:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
+.bform .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bigbtn{background:var(--acc);border:0;color:#1c0e00;font-family:var(--cond);font-weight:700;font-size:28px;letter-spacing:.05em;padding:18px;cursor:pointer;text-transform:uppercase;transition:transform .18s}
+.bigbtn:hover{transform:translateY(-2px)}
+.ticket{background:#f4f8fc;color:#0b233c;border:2px solid var(--line);padding:30px;position:relative;overflow:hidden;min-height:420px}
+.ticket h3{font-size:38px}
+.ticket .tno{font-family:var(--mono);font-weight:700;color:#b34a00}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:22px 0;font-size:16px}
+.ticket dt{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#48637f;font-weight:700;padding-top:3px}
+.ticket dd{font-weight:600}
+.ticket .perf{border-top:3px dashed #9db8cf;margin:20px 0}
+.ticket p{color:#35506d}
+#stamp{position:absolute;right:22px;top:96px;border:5px solid #c2410c;color:#c2410c;font-family:var(--cond);font-weight:700;font-size:40px;letter-spacing:.08em;padding:6px 18px;transform:rotate(-12deg) scale(2.4);opacity:0;pointer-events:none;text-transform:uppercase}
+#stamp.hit{animation:slam .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.book-photo{border:2px solid var(--line);overflow:hidden;margin-top:26px}
+.book-photo img{width:100%;height:240px;object-fit:cover;will-change:transform}
+/* faq */
+.faq{border:2px solid var(--line);background:var(--panel)}
+.frow{border-top:1px solid var(--line)} .frow:first-child{border-top:0}
+.fbtn{width:100%;background:none;border:0;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px;text-align:left;font-family:var(--cond);font-size:clamp(24px,3vw,32px);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.fbtn span{color:var(--accT);font-size:30px;transition:transform .35s}
+.frow.open .fbtn span{transform:rotate(45deg)}
+.fbody{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.9,.25,1)}
+.frow.open .fbody{max-height:260px}
+.fbody p{padding:0 22px 24px;color:var(--mut);max-width:78ch}
+footer{background:#04101e;border-top:2px solid var(--line);padding:56px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{color:var(--mut);max-width:52ch}
+footer .mono{color:var(--accT)}
+/* reveals: only when JS on, centred trigger */
+html.js .rv{opacity:0;transform:translateX(-56px)}
+html.js .rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.16,.84,.3,1)}
+@media(max-width:1600px){.strip .stat{display:none}.strip-in{gap:14px}.strip nav{gap:14px}}
+@media(max-width:980px){
+ .board,.queue,.shut,.est,.book{grid-template-columns:1fr}
+ .board-left{border-right:0;border-bottom:2px solid var(--line)}
+ .map{min-height:460px}
+ .rbody-in{grid-template-columns:1fr;padding:4px 20px 24px}
+ .est-out{position:static}
+ section{padding:60px 0}
+}
+@media(max-width:640px){
+ .strip nav{display:none}.strip .stat{display:none}.callbtn{font-size:19px;padding:9px 16px}.strip-in{gap:12px}
+ .readout{grid-template-columns:1fr 1fr}
+ .readout .ro:first-child{grid-column:1/-1}
+ .qhead{display:none}
+ .qrow{grid-template-columns:1fr auto;grid-template-areas:"job pill" "job eta"}
+ .qrow .id{display:none}
+ .rbtn{grid-template-columns:1fr auto 32px}
+ .rbtn .no,.rbtn .dur{display:none}
+ .bform .two{grid-template-columns:1fr}
+ .counters{grid-template-columns:repeat(3,1fr)}
+ .counter .n{font-size:26px}
+ .stepcard{grid-template-columns:48px 1fr auto;padding:16px}
+ .stepcard .sn{width:46px;height:46px;font-size:24px}
+ #stamp{font-size:30px;top:auto;bottom:118px;right:12px}
+ .ticket{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}
+ html.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="pipe" aria-hidden="true"></div>
+
+<header class="strip">
+ <div class="strip-in">
+  <div class="logo">FLOW<b>FIX</b><small>PLUMBING · DISPATCH</small></div>
+  <div class="stat"><span class="dot"></span> DISPATCH OPEN</div>
+  <div class="stat"><span class="dot amber"></span> <span id="vansFree">3</span>&nbsp;VANS FREE</div>
+  <div class="stat mono clockstat" id="clock">--:--:--</div>
+  <nav>
+   <a href="#queue">Live queue</a><a href="#repairs">Repairs</a><a href="#shutoff">Shut-off</a><a href="#estimate">Estimate</a><a href="#book">Book</a>
+  </nav>
+  <a class="callbtn" href="#book">Dispatch a van</a>
+ </div>
+</header>
+
+<!-- HERO : LIVE DISPATCH BOARD -->
+<div class="hero">
+ <div class="wrap">
+  <h1>Water where it <span class="hl">shouldn't be?</span></h1>
+  <p class="hero-sub">Don't describe it to a call centre. Tap the symptom — the board assigns the nearest van, draws its route to your door, and locks a price range before anyone picks up a wrench.</p>
+
+  <div class="board" id="board">
+   <div class="board-left">
+    <h3>What's happening?</h3>
+    <p>Tap one. Dispatch does the rest — watch the van move.</p>
+    <div class="tiles" id="tiles"></div>
+   </div>
+   <div class="map" id="map">
+    <img class="ph" id="mapPhoto" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1600&q=80&auto=format&fit=crop" alt="Chrome bath taps and shower hose, close up">
+    <div class="scrim"></div>
+    <svg class="route" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+     <path id="routeBase" d="M70,430 C210,430 230,300 360,300 S560,180 700,120"/>
+     <path id="routePath" d="M70,430 C210,430 230,300 360,300 S560,180 700,120"/>
+    </svg>
+    <div class="pin" style="left:8.75%;top:82.7%"><div class="tag">DEPOT</div><div class="stem"></div><div class="pt"></div></div>
+    <div class="pin" style="left:87.5%;top:23%"><div class="tag">YOUR DOOR</div><div class="stem"></div><div class="pt"></div></div>
+    <div id="van">🚐 VAN 4</div>
+    <div class="readout">
+     <div class="ro"><label>ASSIGNED TECHNICIAN</label><div class="big" id="roTech">—</div><small id="roTechSub">Tap a symptom to dispatch</small></div>
+     <div class="ro"><label>ARRIVAL ETA</label><div class="big"><em id="roEta">--</em> MIN</div><small id="roDist">route not plotted yet</small></div>
+     <div class="ro"><label>LOCKED PRICE RANGE</label><div class="big" id="roPrice">$—</div><small>agreed before work starts</small></div>
+    </div>
+   </div>
+  </div>
+  <div class="dispatch-log" id="dlog">
+   <span class="step" data-s="0"><b>01</b> SYMPTOM LOGGED</span>
+   <span class="step" data-s="1"><b>02</b> NEAREST VAN FOUND</span>
+   <span class="step" data-s="2"><b>03</b> ROUTE PLOTTED</span>
+   <span class="step" data-s="3"><b>04</b> PRICE LOCKED</span>
+   <span class="step" data-s="4"><b>05</b> VAN ROLLING</span>
+  </div>
+ </div>
+ <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+</div>
+
+<!-- LIVE QUEUE -->
+<section id="queue">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="sec-num">01</span><h2>The board, live</h2>
+  <p>Every job on the road right now — the same board our dispatcher watches. ETAs tick down in real time; finished jobs clear and new ones roll in.</p></div>
+  <div class="queue">
+   <div class="qboard rv">
+    <div class="qhead"><span>JOB</span><span>WORK</span><span>STATUS</span><span style="text-align:right">ETA</span></div>
+    <div id="qrows"></div>
+   </div>
+   <div>
+    <figure class="side-photo rv">
+     <img data-parallax src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1000&q=80&auto=format&fit=crop" alt="A rack of pipe wrenches and pliers in a plumber's van">
+     <figcaption>Every van carries the full rack — no “back to the shop for a part.”</figcaption>
+    </figure>
+    <div class="counters rv">
+     <div class="counter"><span class="n" data-count="14">0</span><label>vans on the road</label></div>
+     <div class="counter"><span class="n" data-count="38">0</span><label>min median arrival*</label></div>
+     <div class="counter"><span class="n" data-count="24">0</span><label>hours, every day</label></div>
+    </div>
+    <p style="color:var(--mut);font-size:13px;margin-top:10px">*Concept-site figure shown to demonstrate the board — a live business would publish its real median here.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- REPAIR MENU -->
+<section id="repairs" style="background:var(--navy2);border-block:2px solid var(--line)">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="sec-num">02</span><h2>Repair menu</h2>
+  <p>Flat ranges, printed before you call. Open a row to see exactly what's included — then send it straight to the estimator.</p></div>
+  <div class="rtable rv" id="rtable"></div>
+ </div>
+</section>
+
+<!-- SHUT-OFF GUIDE -->
+<section id="shutoff">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="sec-num">03</span><h2>Stop the water first</h2>
+  <p>A burst pipe pours roughly 40 litres a minute into your floor. Do these four things while the van rolls — tap each one off and watch the flow die.</p></div>
+  <div class="shut">
+   <div class="shut-photo rv">
+    <img data-parallax src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=1400&q=80&auto=format&fit=crop" alt="Steel water pipes and valves against a brick wall">
+    <div class="flowbar">
+     <label><span>WATER FLOWING INTO YOUR HOME</span><span id="flowPct">100%</span></label>
+     <div class="track"><div id="flowFill"></div></div>
+    </div>
+   </div>
+   <div>
+    <div class="steps rv" id="steps"></div>
+    <p id="shutMsg" style="margin-top:16px">Start at the top — the valve is the whole game.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ESTIMATOR -->
+<section id="estimate" style="background:var(--navy2);border-block:2px solid var(--line)">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="sec-num">04</span><h2>Price it yourself</h2>
+  <p>No “we'll see when we get there.” Pick the fixture, slide the severity, and the same maths our dispatcher uses gives you the range.</p></div>
+  <div class="est">
+   <div class="est-panel rv">
+    <h3>1 · What broke?</h3>
+    <div class="chips" id="estChips"></div>
+    <h3>2 · How bad is it?</h3>
+    <div class="slider-row">
+     <label><span>SEVERITY — DRIP TO FLOOD</span><output id="sevOut">Steady leak</output></label>
+     <input type="range" id="sev" min="0" max="100" value="40" aria-label="Severity">
+    </div>
+    <div class="slider-row">
+     <label><span>ACCESS — OPEN WALL TO BURIED</span><output id="accOut">Under a sink</output></label>
+     <input type="range" id="acc" min="0" max="100" value="30" aria-label="Access difficulty">
+    </div>
+    <p style="color:var(--mut)">Severity drives parts and time. Access drives labour — a pipe you can see is a pipe you can fix fast.</p>
+   </div>
+   <div class="est-out rv">
+    <label>YOUR ESTIMATED RANGE</label>
+    <div id="estPrice">$—</div>
+    <div class="bbar"><label><span>PARTS</span><span id="partsVal">$0</span></label><div class="track"><div class="fill" id="partsBar" style="width:20%"></div></div></div>
+    <div class="bbar"><label><span>LABOUR</span><span id="labVal">$0</span></label><div class="track"><div class="fill orange" id="labBar" style="width:20%"></div></div></div>
+    <div class="bbar"><label><span>TIME ON SITE</span><span id="timeVal">—</span></label><div class="track"><div class="fill" id="timeBar" style="width:20%"></div></div></div>
+    <p class="est-note">The technician confirms the exact figure on site before work begins. If it lands outside this range, you approve the change first — or we leave, no charge for the visit.</p>
+    <button class="pickbtn" id="estBook" style="margin-top:20px;width:100%">Book at this range →</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="sec-num">05</span><h2>Get on the board</h2>
+  <p>Four fields and you're a job number on the dispatch board — not a voicemail someone might hear tomorrow.</p></div>
+  <div class="book">
+   <div class="rv">
+    <form class="bform" id="bform" novalidate>
+     <div class="two">
+      <label>YOUR NAME<input id="fName" type="text" autocomplete="name" placeholder="Alex Rivera"></label>
+      <label>PHONE<input id="fPhone" type="tel" autocomplete="tel" placeholder="(555) 014-2200"></label>
+     </div>
+     <label>WHAT'S HAPPENING?
+      <select id="fSym">
+       <option>Burst pipe</option><option>Blocked drain</option><option>No hot water</option>
+       <option>Leaking toilet</option><option>Sewer backup</option><option>Dripping tap</option>
+      </select>
+     </label>
+     <label>WHEN?
+      <select id="fWhen">
+       <option>Right now — it's an emergency</option><option>Today, next available van</option>
+       <option>Tomorrow morning</option><option>Tomorrow afternoon</option>
+      </select>
+     </label>
+     <button class="bigbtn" type="submit">Dispatch my van</button>
+     <p id="formMsg" class="mono" style="font-size:14px;color:var(--accT);min-height:20px"></p>
+    </form>
+    <figure class="book-photo">
+     <img data-parallax src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1400&q=80&auto=format&fit=crop" alt="A finished bathroom with freestanding tub and vessel sink">
+    </figure>
+   </div>
+   <div class="ticket rv" id="ticket">
+    <h3>Dispatch ticket</h3>
+    <div class="tno" id="tNo">NO TICKET YET — THE BOARD IS WAITING</div>
+    <dl>
+     <dt>CUSTOMER</dt><dd id="tName">—</dd>
+     <dt>JOB</dt><dd id="tJob">—</dd>
+     <dt>WHEN</dt><dd id="tWhen">—</dd>
+     <dt>VAN</dt><dd id="tVan">—</dd>
+     <dt>PRICE</dt><dd id="tPrice">Locked range shown before work</dd>
+    </dl>
+    <div class="perf"></div>
+    <p>Your technician calls when the van turns onto your street. Keep the shut-off valve closed and a towel under the leak until then — you've already done the hard part.</p>
+    <div id="stamp">Dispatched</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="sec-num">06</span><h2>Before you ask</h2></div>
+  <div class="faq rv" id="faq"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap foot">
+  <div>
+   <div class="logo">FLOW<b>FIX</b><small>PLUMBING · DISPATCH</small></div>
+   <p style="margin-top:16px">Emergency plumbing run like a dispatch board: tap the symptom, watch the van, know the price before the wrench turns.</p>
+  </div>
+  <div>
+   <p class="mono">OPEN 24 HOURS · EVERY DAY</p>
+   <p style="margin-top:10px">This is a Lodixo concept website, designed to show what a local plumbing company's site could do. FlowFix is a demonstration brand — job numbers, ETAs and prices on this page are illustrative, not a live service.</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* clock + scroll pipe */
+setInterval(()=>{ $('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour12:false}); },500);
+addEventListener('scroll',()=>{
+ const h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ $('#pipe').style.width=(p*100)+'%';
+ if(!RM) $$('[data-parallax]').forEach(img=>{
+   const r=img.parentElement.getBoundingClientRect();
+   if(r.bottom>0&&r.top<innerHeight) img.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.06}px) scale(1.12)`;
+ });
+},{passive:true});
+
+/* reveals — fire when section reaches screen centre band */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-18% 0px -18% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return; cio.unobserve(e.target);
+ const end=+e.target.dataset.count, t0=performance.now();
+ (function tick(t){const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1&&!RM)requestAnimationFrame(tick);else e.target.textContent=end;})(t0);
+}),{rootMargin:'-20% 0px -20% 0px'});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- DISPATCH BOARD ---------- */
+const U=id=>`https://images.unsplash.com/photo-${id}?w=1600&q=80&auto=format&fit=crop`;
+const SYM=[
+ {name:'Burst pipe',ic:'💥',sev:'CRITICAL',sub:'Water everywhere, now',tech:'M. Okafor',van:'VAN 4',eta:24,dist:'3.1 mi · lights-and-sirens pace',lo:320,hi:640,photo:U('1607472586893-edb57bdc0e39'),alt:'Steel pipes and valves on a brick wall'},
+ {name:'Blocked drain',ic:'🌀',sev:'URGENT',sub:'Sink or shower backing up',tech:'J. Lindqvist',van:'VAN 7',eta:41,dist:'4.6 mi · one stop finishing',lo:140,hi:290,photo:U('1584622650111-993a426fbf0a'),alt:'A modern bathroom with glass shower and vanity'},
+ {name:'No hot water',ic:'🥶',sev:'URGENT',sub:'Cold showers this morning',tech:'R. Delgado',van:'VAN 2',eta:52,dist:'5.8 mi · heater parts aboard',lo:180,hi:520,photo:U('1558618666-fcd25c85cd64'),alt:'A plumber working on a pipe fitting with a torch'},
+ {name:'Leaking toilet',ic:'🚽',sev:'STEADY',sub:'Base, tank or supply line',tech:'S. Whitaker',van:'VAN 9',eta:63,dist:'6.4 mi · seals and valves aboard',lo:120,hi:260,photo:U('1552321554-5fefe8c9ef14'),alt:'A small bright bathroom with pedestal sink and toilet'},
+ {name:'Sewer backup',ic:'⚠️',sev:'CRITICAL',sub:'Nothing drains, smell rising',tech:'M. Okafor',van:'VAN 4',eta:33,dist:'3.9 mi · camera rig aboard',lo:380,hi:890,photo:'https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=1600',alt:'Hands tightening a brass valve on a steel pipe'},
+ {name:'Dripping tap',ic:'💧',sev:'STEADY',sub:'That drip has a rhythm now',tech:'J. Lindqvist',van:'VAN 7',eta:78,dist:'7.2 mi · cartridge kit aboard',lo:90,hi:190,photo:U('1585704032915-c3400ca199e7'),alt:'Chrome bath taps and shower hose, close up'},
+];
+const tilesEl=$('#tiles');
+SYM.forEach((s,i)=>{
+ const b=document.createElement('button');b.className='tile';b.type='button';
+ b.innerHTML=`<span class="ic">${s.ic}</span><b>${s.name}</b><span>${s.sub}</span><br><span class="sev">${s.sev}</span>`;
+ b.onclick=()=>dispatch(i,b); tilesEl.appendChild(b);
+});
+const path=$('#routePath'), van=$('#van'), map=$('#map');
+const PLEN=path.getTotalLength();
+path.style.strokeDasharray='14 12';
+let vanAnim=null;
+function placeVan(p){ /* p 0..1 along route, in % of map box */
+ const pt=path.getPointAtLength(PLEN*p);
+ van.style.left=(pt.x/800*100)+'%'; van.style.top=(pt.y/520*100)+'%';
+}
+placeVan(0);
+function countTo(el,to,fmt,dur=1100){
+ const from=parseFloat(el.dataset.v||0),t0=performance.now();
+ (function tick(t){const p=RM?1:Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+  el.textContent=fmt(from+(to-from)*e); if(p<1)requestAnimationFrame(tick); else el.dataset.v=to;})(t0);
+}
+let current=SYM[5];
+function dispatch(i,btn){
+ $$('.tile').forEach(t=>t.classList.remove('on')); btn.classList.add('on');
+ const s=SYM[i]; current=s;
+ const img=$('#mapPhoto'); img.style.opacity=0;
+ setTimeout(()=>{img.src=s.photo;img.alt=s.alt;img.onload=()=>img.style.opacity=.92;setTimeout(()=>img.style.opacity=.92,350);},RM?0:280);
+ const steps=$$('#dlog .step'); steps.forEach(x=>x.classList.remove('done'));
+ steps.forEach((x,k)=>setTimeout(()=>x.classList.add('done'),RM?0:250+k*420));
+ van.textContent='🚐 '+s.van;
+ $('#roTech').textContent=s.tech;
+ $('#roTechSub').textContent=s.name+' · '+s.van.toLowerCase()+' assigned';
+ $('#roDist').textContent=s.dist;
+ countTo($('#roEta'),s.eta,v=>Math.round(v));
+ countTo($('#roPrice'),s.hi,v=>'$'+s.lo+'–'+Math.round(v));
+ $('#fSym').selectedIndex=i;
+ if(vanAnim)cancelAnimationFrame(vanAnim);
+ const t0=performance.now(),dur=RM?1:2400;
+ (function run(t){const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  placeVan(e*.97); if(p<1)vanAnim=requestAnimationFrame(run);})(t0);
+ $('#vansFree').textContent=Math.max(1,3-(i%3));
+}
+/* auto-dispatch the drip on load so the board is alive immediately */
+setTimeout(()=>dispatch(5,tilesEl.children[5]),600);
+
+/* ticker */
+const tickItems=['Burst pipe? Shut the main valve first','Price locked before work starts','Vans carry the full parts rack','Open 24 hours, every day','No fix, no call-out fee','Tap a symptom — watch your van roll'];
+$('#ticker').innerHTML=[...tickItems,...tickItems].map(t=>`<span>◆ ${t}</span>`).join('');
+
+/* ---------- LIVE QUEUE ---------- */
+let jobs=[
+ {id:'FF-2417',work:'Burst pipe — kitchen line',sub:'Van 4 · M. Okafor',st:'enroute',eta:24},
+ {id:'FF-2418',work:'Water heater swap',sub:'Van 2 · R. Delgado',st:'onsite',eta:0},
+ {id:'FF-2419',work:'Blocked shower drain',sub:'Van 7 · J. Lindqvist',st:'enroute',eta:41},
+ {id:'FF-2420',work:'Toilet rebuild',sub:'Van 9 · S. Whitaker',st:'queued',eta:63},
+ {id:'FF-2421',work:'Sewer camera inspection',sub:'Van 4 · next after FF-2417',st:'queued',eta:96},
+];
+const pool=[
+ {work:'Dripping kitchen tap',sub:'Van 7 · J. Lindqvist'},{work:'Radiator valve leak',sub:'Van 2 · R. Delgado'},
+ {work:'Frozen outdoor spigot',sub:'Van 9 · S. Whitaker'},{work:'Garbage disposal jam',sub:'Van 4 · M. Okafor'},
+ {work:'Shower cartridge change',sub:'Van 7 · J. Lindqvist'},
+];
+let jobNo=2422,poolI=0;
+const ST={enroute:'EN ROUTE',onsite:'ON SITE',queued:'QUEUED'};
+function renderQueue(flashId){
+ $('#qrows').innerHTML=jobs.map(j=>`
+  <div class="qrow ${j.id===flashId?'flash':''} ${j.fresh?'new':''}">
+   <span class="id">${j.id}</span>
+   <span><b>${j.work}</b><small>${j.sub}</small></span>
+   <span class="pill ${j.st}">${ST[j.st]}</span>
+   <span class="qeta">${j.st==='onsite'?'—':j.eta+'<small>MIN</small>'}</span>
+  </div>`).join('');
+ jobs.forEach(j=>j.fresh=false);
+}
+renderQueue();
+setInterval(()=>{ /* board ticks: ETAs fall, states advance, finished clear */
+ let changed=null;
+ jobs.forEach(j=>{
+  if(j.st==='enroute'){j.eta=Math.max(1,j.eta-1);if(j.eta<=2){j.st='onsite';j.eta=0;changed=j.id;}}
+  else if(j.st==='queued'){j.eta=Math.max(5,j.eta-2);}
+ });
+ const onsite=jobs.filter(j=>j.st==='onsite');
+ if(onsite.length>1){ /* oldest on-site job completes, a new one rolls in */
+  jobs=jobs.filter(j=>j!==onsite[0]);
+  const q=jobs.find(j=>j.st==='queued'); if(q){q.st='enroute';changed=q.id;}
+  const p=pool[poolI++%pool.length];
+  jobs.push({id:'FF-'+(jobNo++),work:p.work,sub:p.sub,st:'queued',eta:70+Math.floor(Math.random()*40),fresh:true});
+ }
+ renderQueue(changed);
+},4000);
+
+/* ---------- REPAIR MENU ---------- */
+const REPAIRS=[
+ {name:'Burst pipe repair',sub:'Cut out, replace, pressure-test',lo:320,hi:640,dur:'1–2 hrs',img:U('1607472586893-edb57bdc0e39'),alt:'Steel pipes and valves on brick',desc:'We isolate the break, cut out the failed section and fit new pipe — then pressure-test the whole run so the next weak joint shows itself while we are still there.',inc:['Emergency isolation & drain-down','New pipe section, matched material','Full pressure test before we leave']},
+ {name:'Drain clearing',sub:'Camera-checked, not just poked',lo:140,hi:290,dur:'45–90 min',img:U('1584622650111-993a426fbf0a'),alt:'Bathroom vanity and shower',desc:'A camera goes in first so we clear the actual blockage — roots, grease or a collapsed section — instead of guessing with a cable.',inc:['Camera inspection included','Machine clearing to the main','Flow test at full pressure']},
+ {name:'Water heater repair',sub:'Elements, thermostats, full swaps',lo:180,hi:520,dur:'1–3 hrs',img:U('1558618666-fcd25c85cd64'),alt:'Plumber heating a pipe fitting',desc:'Cold water has four usual causes. We test all four on the spot and repair the one that failed — a full swap only when the tank itself is done.',inc:['Element & thermostat testing','Same-day parts from the van','Temperature set & safety-checked']},
+ {name:'Toilet repair',sub:'Leaks, running, weak flush',lo:120,hi:260,dur:'45–75 min',img:U('1552321554-5fefe8c9ef14'),alt:'Small bright bathroom',desc:'Base leaks rot floors quietly. We pull, inspect the flange, reseal and rebuild the internals so it flushes once, properly, and stops.',inc:['New wax seal & flange check','Fill valve & flapper rebuild','Leak test over three flushes']},
+ {name:'Tap & fixture repair',sub:'Drips, cartridges, new fittings',lo:90,hi:190,dur:'30–60 min',img:U('1585704032915-c3400ca199e7'),alt:'Chrome bath taps close up',desc:'A dripping tap wastes a bathtub of water a week. Cartridge or washer, we carry both — and can fit a new fixture while the water is off.',inc:['Cartridge / washer replacement','Supply lines checked','Aerator cleaned or replaced']},
+];
+$('#rtable').innerHTML=REPAIRS.map((r,i)=>`
+ <div class="rrow">
+  <button class="rbtn" type="button" aria-expanded="false">
+   <span class="no">R-${String(i+1).padStart(2,'0')}</span>
+   <span><b>${r.name}</b><small>${r.sub}</small></span>
+   <span class="dur">${r.dur}</span>
+   <span class="price">$${r.lo}–${r.hi}<small>FLAT RANGE</small></span>
+   <span class="chev">▾</span>
+  </button>
+  <div class="rbody"><div class="rbody-in">
+   <img src="${r.img.replace('w=1600','w=800')}" alt="${r.alt}" loading="lazy">
+   <div><p>${r.desc}</p><ul>${r.inc.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <button class="pickbtn" type="button" data-pick="${i}">Estimate mine →</button>
+  </div></div>
+ </div>`).join('');
+$$('.rrow').forEach(row=>{
+ row.querySelector('.rbtn').onclick=()=>{
+  const open=row.classList.contains('open');
+  $$('.rrow').forEach(r=>{r.classList.remove('open');r.querySelector('.rbtn').setAttribute('aria-expanded','false')});
+  if(!open){row.classList.add('open');row.querySelector('.rbtn').setAttribute('aria-expanded','true');}
+ };
+});
+$$('[data-pick]').forEach(b=>b.onclick=()=>{
+ setFixture(+b.dataset.pick);
+ document.getElementById('estimate').scrollIntoView({behavior:RM?'auto':'smooth'});
+});
+
+/* ---------- SHUT-OFF GUIDE ---------- */
+const STEPS=[
+ {t:'Find the main valve',p:'Usually where the water line enters the house — basement wall, garage, or a meter box at the street. It has a wheel or a lever handle.',flow:100},
+ {t:'Turn it fully clockwise',p:'Wheel: keep turning until it stops. Lever: swing it a quarter-turn so it sits across the pipe. Do not force the last inch.',flow:45},
+ {t:'Open the lowest tap',p:'A basement or ground-floor tap drains the pipes downward, away from the break. Leave it open — sputtering is normal.',flow:18},
+ {t:'Kill the water heater',p:'Gas: turn the dial to PILOT. Electric: switch its breaker off. A drained heater left heating can destroy itself.',flow:0},
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`
+ <button class="stepcard" type="button" data-i="${i}">
+  <span class="sn">${i+1}</span><span><b>${s.t}</b><p>${s.p}</p></span><span class="tick">✓</span>
+ </button>`).join('');
+const doneSteps=new Set();
+$$('.stepcard').forEach(card=>card.onclick=()=>{
+ const i=+card.dataset.i;
+ doneSteps.has(i)?doneSteps.delete(i):doneSteps.add(i);
+ card.classList.toggle('done',doneSteps.has(i));
+ /* flow = lowest remaining step's flow, in order */
+ let flow=100;
+ for(let k=0;k<STEPS.length;k++){ if(doneSteps.has(k)) flow=STEPS[k].flow; else break; }
+ $('#flowFill').style.width=flow+'%';
+ $('#flowPct').textContent=flow+'%';
+ $('#flowFill').style.background=flow===0?'var(--ok)':'var(--cyan)';
+ $('#shutMsg').textContent =
+  flow===0 ? '✓ Flow stopped. Now the van just has to fix a pipe — not save a floor.' :
+  doneSteps.size===0 ? 'Start at the top — the valve is the whole game.' :
+  `Good. ${4-doneSteps.size} step${4-doneSteps.size>1?'s':''} to go — flow is down to ${flow}%.`;
+});
+
+/* ---------- ESTIMATOR ---------- */
+const FIX=[
+ {name:'Burst pipe',base:300,parts:.45},{name:'Blocked drain',base:170,parts:.25},
+ {name:'Water heater',base:300,parts:.6},{name:'Toilet',base:160,parts:.35},{name:'Tap / fixture',base:120,parts:.4},
+];
+let fixI=0;
+$('#estChips').innerHTML=FIX.map((f,i)=>`<button class="chip" type="button" data-i="${i}">${f.name}</button>`).join('');
+function setFixture(i){fixI=i;$$('#estChips .chip').forEach((c,k)=>c.classList.toggle('on',k===i));estimate();}
+$$('#estChips .chip').forEach(c=>c.onclick=()=>setFixture(+c.dataset.i));
+const sevWords=[[15,'Slow drip'],[40,'Steady leak'],[65,'Spraying / backing up'],[85,'Flooding'],[101,'Full emergency']];
+const accWords=[[15,'Fully exposed'],[40,'Under a sink'],[65,'Behind a panel'],[85,'Inside a wall'],[101,'Under the slab']];
+const word=(v,ws)=>ws.find(w=>v<w[0])[1];
+let estLo=0,estHi=0;
+function estimate(){
+ const sev=+$('#sev').value, acc=+$('#acc').value, f=FIX[fixI];
+ $('#sevOut').textContent=word(sev,sevWords);
+ $('#accOut').textContent=word(acc,accWords);
+ const total=f.base*(0.7+sev/100*0.9)*(0.75+acc/100*0.8);
+ estLo=Math.round(total*0.85/5)*5; estHi=Math.round(total*1.2/5)*5;
+ const parts=Math.round(total*f.parts), labour=Math.round(total-parts);
+ const mins=Math.round(35+sev*0.9+acc*0.8);
+ countTo($('#estPrice'),estHi,v=>'$'+estLo+'–'+Math.round(v),600);
+ $('#partsVal').textContent='$'+parts; $('#labVal').textContent='$'+labour;
+ $('#timeVal').textContent=mins>=120?(mins/60).toFixed(1)+' hrs':mins+' min';
+ $('#partsBar').style.width=Math.min(100,parts/6)+'%';
+ $('#labBar').style.width=Math.min(100,labour/6)+'%';
+ $('#timeBar').style.width=Math.min(100,mins/2.4)+'%';
+}
+$('#sev').oninput=estimate; $('#acc').oninput=estimate;
+setFixture(0);
+$('#estBook').onclick=()=>{
+ $('#fSym').selectedIndex=[0,1,2,3,0,5][fixI];
+ $('#tPrice').textContent='$'+estLo+'–'+estHi+' (your estimate)';
+ document.getElementById('book').scrollIntoView({behavior:RM?'auto':'smooth'});
+};
+
+/* ---------- BOOKING ---------- */
+$('#bform').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('#fName').value.trim(), phone=$('#fPhone').value.trim();
+ if(!name||phone.replace(/\D/g,'').length<7){
+  $('#formMsg').textContent='⚠ Add your name and a phone number the van can call.';
+  return;
+ }
+ $('#formMsg').textContent='';
+ const no='FF-'+(2422+Math.floor(Math.random()*400));
+ $('#tNo').textContent='JOB '+no+' · ON THE BOARD NOW';
+ $('#tName').textContent=name;
+ $('#tJob').textContent=$('#fSym').value;
+ $('#tWhen').textContent=$('#fWhen').value;
+ $('#tVan').textContent=current.van+' · '+current.tech+' · ETA '+current.eta+' min';
+ if(!$('#tPrice').textContent.includes('estimate'))
+  $('#tPrice').textContent='$'+current.lo+'–'+current.hi+' locked range';
+ const st=$('#stamp'); st.classList.remove('hit'); void st.offsetWidth; st.classList.add('hit');
+ jobs.unshift({id:no,work:$('#fSym').value+' — your job',sub:current.van+' · '+current.tech,st:'enroute',eta:current.eta,fresh:true});
+ jobs=jobs.slice(0,5); renderQueue(no);
+ document.getElementById('ticket').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+};
+
+/* ---------- FAQ ---------- */
+const FAQ=[
+ ['What does “price locked” actually mean?','Before work starts, your technician confirms a flat figure inside the range you saw here. If opening the wall reveals something bigger, you approve the new figure first — or we pack up and the visit costs nothing.'],
+ ['How fast is “emergency,” honestly?','The board shows the real queue, not a promise. When you tap a symptom, the ETA comes from the nearest van\'s actual position. If every van is committed, the board says so and gives you the next slot instead of a fantasy number.'],
+ ['Do I need to shut the water off before you arrive?','For a burst or spraying pipe, yes — the four steps above take two minutes and can save your floor. For drips and blockages, leave everything as it is; seeing it misbehave helps us diagnose it.'],
+ ['What if it turns out to be a bigger job?','You get the camera footage or the failed part in your hand, a written figure, and time to decide. The emergency fix to make it safe is always priced separately from the full repair.'],
+ ['Which areas do the vans cover?','A live FlowFix would list its real service area here. This concept page keeps the board area-agnostic so the design can be judged on how it works, not where.'],
+];
+$('#faq').innerHTML=FAQ.map(([q,a])=>`
+ <div class="frow"><button class="fbtn" type="button">${q}<span>+</span></button>
+ <div class="fbody"><p>${a}</p></div></div>`).join('');
+$$('.frow').forEach(r=>r.querySelector('.fbtn').onclick=()=>{
+ const open=r.classList.contains('open');
+ $$('.frow').forEach(x=>x.classList.remove('open'));
+ if(!open)r.classList.add('open');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keylight Piano Studio — Play your first song this week</title>
+<meta name="description" content="Keylight Piano Studio concept website. Playable keyboard, melody game, lesson paths for kids, teens and adults, weekly timetable and free trial lesson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16120c; --ink2:#221c13; --ivory:#f7f1e1; --ivory2:#efe4cb;
+  --brass:#c99b3f; --brass-l:#e3bc62; --brass-d:#7c5c14;
+  --line:rgba(247,241,225,.18); --line-d:rgba(22,18,12,.16);
+  --serif:"Playfair Display",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass-l);outline-offset:2px}
+
+/* ---------- side rail (desktop) / keys bar (mobile) ---------- */
+.rail{position:fixed;left:0;top:0;bottom:0;width:84px;background:#0e0b07;border-right:1px solid var(--line);z-index:60;display:flex;flex-direction:column;align-items:center;padding:22px 0;gap:8px}
+.rail .mark{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--brass-l);line-height:1}
+.rail .mark small{display:block;font-family:var(--sans);font-weight:800;font-size:8.5px;letter-spacing:.32em;color:var(--ivory);margin-top:5px;text-align:center}
+.rail nav{display:flex;flex-direction:column;gap:4px;margin-top:34px;width:100%}
+.rail nav a{text-decoration:none;text-align:center;padding:11px 2px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,241,225,.72);border-left:3px solid transparent;transition:color .25s,border-color .25s,background .25s}
+.rail nav a:hover,.rail nav a.on{color:var(--brass-l);border-left-color:var(--brass);background:rgba(201,155,63,.08)}
+.rail .metro-mini{margin-top:auto;width:34px;height:52px;position:relative}
+.rail .metro-mini i{position:absolute;left:50%;bottom:6px;width:3px;height:42px;background:var(--brass);transform-origin:50% 100%;animation:swing 1s ease-in-out infinite alternate;border-radius:2px}
+.rail .metro-mini b{position:absolute;left:50%;bottom:26px;width:11px;height:11px;margin-left:-5.5px;background:var(--ivory);border-radius:2px;animation:swing 1s ease-in-out infinite alternate;transform-origin:50% 26px}
+@keyframes swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+main{margin-left:84px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative}
+
+/* ---------- hero : photo band + playable instrument ---------- */
+.hero-photo{position:relative;height:min(56vh,540px);min-height:380px;overflow:hidden;background:#0e0b07}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.06);will-change:transform}
+.hero-shade{position:absolute;inset:0;background:rgba(14,11,7,.46)}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.hero-copy h1{font-family:var(--serif);font-weight:900;font-size:clamp(52px,9.5vw,124px);line-height:.95;letter-spacing:-.01em;text-shadow:0 4px 34px rgba(0,0,0,.55)}
+.hero-copy h1 em{font-style:italic;color:var(--brass-l)}
+.hero-copy p{margin-top:16px;font-size:clamp(16px,2.2vw,21px);font-weight:500;max-width:620px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero-copy .cta-row{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;border:0;text-decoration:none;font-weight:800;font-size:15px;padding:15px 28px;border-radius:999px;transition:transform .18s,background .25s,color .25s}
+.btn-brass{background:var(--brass);color:#1c1507}
+.btn-brass:hover{background:var(--brass-l);transform:translateY(-2px)}
+.btn-ghost{background:rgba(14,11,7,.55);color:var(--ivory);border:1.5px solid rgba(247,241,225,.65)}
+.btn-ghost:hover{border-color:var(--brass-l);color:var(--brass-l);transform:translateY(-2px)}
+.float-note{position:absolute;color:var(--brass-l);font-family:var(--serif);pointer-events:none;opacity:0;animation:floatUp 3.4s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) rotate(-6deg)}18%{opacity:.95}100%{opacity:0;transform:translateY(-150px) rotate(14deg)}}
+
+.instrument{background:var(--ink2);border-top:4px solid var(--brass);padding:26px 0 34px}
+.inst-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.inst-head h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,48px);font-weight:700;line-height:1.05}
+.inst-head h2 em{color:var(--brass-l);font-style:italic}
+.note-readout{display:flex;align-items:center;gap:14px}
+.note-big{font-family:var(--serif);font-size:56px;font-weight:900;color:var(--brass-l);min-width:92px;text-align:center;line-height:1;border:1.5px solid var(--line);border-radius:14px;padding:8px 4px;background:#0e0b07}
+.note-readout span{font-size:13px;color:rgba(247,241,225,.78);max-width:150px;line-height:1.45}
+.keyboard{position:relative;display:flex;height:230px;border-radius:0 0 16px 16px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.wkey{flex:1;background:var(--ivory);border-right:1px solid #cfc3a6;position:relative;transform-origin:50% 0;transition:transform .07s,background .15s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.wkey:last-child{border-right:0}
+.wkey label{font-size:11px;font-weight:800;letter-spacing:.08em;color:#8a7c5c;pointer-events:none}
+.wkey.down{background:var(--ivory2);transform:translateY(5px) scaleY(.985)}
+.wkey.lit{background:var(--brass-l)}
+.wkey.good{background:#b7d99a}
+.wkey.bad{background:#e5a294}
+.bkey{position:absolute;top:0;width:4.4%;height:58%;background:#14100a;border-radius:0 0 7px 7px;z-index:3;transform:translateX(-50%);transform-origin:50% 0;transition:transform .07s,background .15s;box-shadow:0 8px 14px rgba(0,0,0,.45)}
+.bkey.down{background:#3a2f1c;transform:translateX(-50%) translateY(4px) scaleY(.97)}
+.bkey.lit{background:var(--brass)}
+.bkey.good{background:#7fae5c}
+.bkey.bad{background:#c46a55}
+.game-bar{margin-top:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#0e0b07;border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.game-bar .g-title{font-family:var(--serif);font-size:22px;font-weight:700}
+.game-bar p{font-size:14.5px;color:rgba(247,241,225,.8);flex:1;min-width:200px}
+.score{display:flex;gap:18px;text-align:center}
+.score b{display:block;font-family:var(--serif);font-size:30px;color:var(--brass-l);line-height:1}
+.score span{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,241,225,.65)}
+.progress-dots{display:flex;gap:7px}
+.progress-dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--brass);transition:background .2s,transform .2s}
+.progress-dots i.hit{background:var(--brass);transform:scale(1.25)}
+
+/* ---------- lesson path : walking up the staff ---------- */
+.path-sec{background:var(--ivory);color:var(--ink);padding:96px 0 90px;overflow:hidden}
+.sec-title{font-family:var(--serif);font-weight:900;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.01em}
+.sec-title em{font-style:italic;color:var(--brass-d)}
+.sec-lead{margin-top:16px;max-width:600px;font-size:18px;color:#3d3627}
+.age-tabs{display:flex;gap:10px;margin:36px 0 8px;flex-wrap:wrap}
+.age-tabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:800;font-size:15px;padding:12px 24px;border-radius:999px;transition:background .25s,color .25s,transform .18s}
+.age-tabs button:hover{transform:translateY(-2px)}
+.age-tabs button.on{background:var(--ink);color:var(--brass-l)}
+.staff{position:relative;margin-top:26px;padding:10px 0 6px}
+.staff-lines{position:absolute;left:0;right:0;top:44px;bottom:64px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.staff-lines i{display:block;height:2px;background:rgba(22,18,12,.22);transform-origin:0 50%}
+.staff-draw{position:absolute;left:0;top:44px;height:4px;background:var(--brass);width:0;border-radius:2px;pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.step{display:flex;flex-direction:column;justify-content:flex-end;min-height:340px}
+.step .card{background:#fffdf6;border:1.5px solid var(--line-d);border-radius:18px;padding:20px 18px;box-shadow:0 14px 30px rgba(22,18,12,.10);transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.step .num{font-family:var(--serif);font-size:15px;font-weight:900;color:var(--brass-d)}
+.step h3{font-family:var(--serif);font-size:23px;line-height:1.15;margin:6px 0 8px}
+.step p{font-size:14.5px;color:#4a4231;line-height:1.55}
+.step .note-dot{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--brass-l);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;margin:0 auto 14px;transition:transform .35s,background .35s}
+.step.lit .note-dot{background:var(--brass);color:#1c1507;transform:scale(1.3) rotate(-8deg)}
+.path-photo{margin-top:64px;display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.path-photo figure{overflow:hidden;border-radius:20px;position:relative}
+.path-photo img{width:100%;height:100%;min-height:280px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.path-photo figure:hover img{transform:scale(1.05)}
+.path-photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(14,11,7,.82);color:var(--ivory);font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:999px}
+
+/* ---------- teachers ---------- */
+.teachers{padding:96px 0}
+.teachers .sec-lead{color:rgba(247,241,225,.8)}
+.teacher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.tcard{perspective:1200px;height:460px;background:none;border:0;text-align:left;padding:0}
+.tinner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.25,.8,.25,1)}
+.tcard.flipped .tinner{transform:rotateY(180deg)}
+.tface{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden}
+.tfront img{width:100%;height:100%;object-fit:cover}
+.tfront .tname{display:block;position:absolute;left:0;right:0;bottom:0;background:rgba(14,11,7,.85);padding:18px 22px;color:var(--ivory)}
+.tfront .tname h3{font-family:var(--serif);font-size:28px;line-height:1.1}
+.tfront .tname p{font-size:14px;color:var(--brass-l);font-weight:700}
+.tfront .flip-hint{position:absolute;top:16px;right:16px;background:var(--brass);color:#1c1507;font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:7px 13px;border-radius:999px}
+.tback{background:var(--ivory);color:var(--ink);transform:rotateY(180deg);padding:30px 28px;display:flex;flex-direction:column}
+.tback h3{font-family:var(--serif);font-size:30px;line-height:1.1}
+.tback .role{color:var(--brass-d);font-weight:800;font-size:14px;margin:4px 0 16px}
+.tback p{font-size:15.5px;color:#3d3627}
+.tback ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.tback li{font-size:14.5px;font-weight:600;padding-left:26px;position:relative}
+.tback li::before{content:"♪";position:absolute;left:0;color:var(--brass-d);font-family:var(--serif)}
+.tback .back-hint{margin-top:auto;font-size:12.5px;font-weight:700;color:#6b5f45}
+.hall-band{margin-top:56px;border-radius:22px;overflow:hidden;position:relative;height:340px}
+.hall-band img{width:100%;height:130%;object-fit:cover;will-change:transform}
+.hall-band .hall-copy{position:absolute;left:28px;bottom:28px;background:rgba(14,11,7,.85);border-radius:16px;padding:20px 24px;max-width:440px}
+.hall-copy h3{font-family:var(--serif);font-size:27px;line-height:1.15}
+.hall-copy p{font-size:14.5px;color:rgba(247,241,225,.85);margin-top:6px}
+
+/* ---------- timetable + ticket ---------- */
+.schedule{background:var(--ivory);color:var(--ink);padding:96px 0}
+.sched-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;margin-top:44px;align-items:start}
+.table-scroll{overflow-x:auto;border:1.5px solid var(--line-d);border-radius:20px;background:#fffdf6}
+table.timetable{border-collapse:collapse;width:100%;min-width:620px}
+.timetable th,.timetable td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line-d);font-size:14.5px}
+.timetable th{font-family:var(--serif);font-size:18px;background:var(--ink);color:var(--ivory)}
+.timetable td.time{font-weight:800;white-space:nowrap;color:#4a4231}
+.slot{border:2px solid var(--brass);background:transparent;color:var(--brass-d);font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s,transform .15s;min-height:40px}
+.slot:hover{background:var(--brass);color:#1c1507;transform:scale(1.06)}
+.slot.taken{border-color:#d8cdb2;color:#a99c7d;background:#f1ead8;cursor:not-allowed;text-decoration:line-through}
+.slot.picked{background:var(--ink);border-color:var(--ink);color:var(--brass-l)}
+.ticket{background:var(--ink);color:var(--ivory);border-radius:22px;padding:30px 28px;position:relative;overflow:hidden;box-shadow:0 26px 50px rgba(22,18,12,.28)}
+.ticket::before,.ticket::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--ivory);top:62%}
+.ticket::before{left:-17px}.ticket::after{right:-17px}
+.ticket h3{font-family:var(--serif);font-size:30px;line-height:1.1}
+.ticket .t-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed rgba(247,241,225,.3);font-size:15px}
+.ticket .t-row span{color:rgba(247,241,225,.7)}
+.ticket .t-row b{text-align:right}
+.ticket .perf{border-top:2px dashed rgba(247,241,225,.4);margin:20px -28px 0;padding:20px 28px 0}
+.ticket .btn{width:100%;text-align:center}
+.stamp{position:absolute;right:22px;top:168px;border:3px solid var(--brass-l);color:var(--brass-l);font-weight:900;letter-spacing:.16em;font-size:15px;padding:7px 14px;border-radius:8px;transform:rotate(-11deg) scale(2.4);opacity:0;pointer-events:none}
+.stamp.on{animation:stampIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stampIn{to{transform:rotate(-11deg) scale(1);opacity:1}}
+
+/* ---------- pricing ---------- */
+.pricing{padding:96px 0}
+.bill-toggle{display:inline-flex;background:#0e0b07;border:1px solid var(--line);border-radius:999px;padding:5px;margin-top:30px}
+.bill-toggle button{border:0;background:transparent;color:rgba(247,241,225,.75);font-weight:800;font-size:14.5px;padding:11px 24px;border-radius:999px;transition:background .25s,color .25s}
+.bill-toggle button.on{background:var(--brass);color:#1c1507}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.plan{background:var(--ink2);border:1.5px solid var(--line);border-radius:22px;padding:32px 28px;transition:transform .35s,border-color .35s;display:flex;flex-direction:column}
+.plan:hover{transform:translateY(-8px)}
+.plan.picked{border-color:var(--brass);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.plan h3{font-family:var(--serif);font-size:27px}
+.plan .who{font-size:14px;color:rgba(247,241,225,.75);margin-top:4px}
+.plan .price{font-family:var(--serif);font-size:58px;font-weight:900;color:var(--brass-l);line-height:1;margin:22px 0 4px}
+.plan .per{font-size:13.5px;color:rgba(247,241,225,.7)}
+.plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:11px;font-size:15px}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"♪";position:absolute;left:0;color:var(--brass-l);font-family:var(--serif)}
+.plan .btn{margin-top:auto;text-align:center}
+.plan .btn-ghost{background:transparent}
+
+/* ---------- faq + finale ---------- */
+.faq{background:var(--ivory);color:var(--ink);padding:96px 0}
+.faq-list{margin-top:40px;border-top:1.5px solid var(--line-d)}
+.faq-item{border-bottom:1.5px solid var(--line-d)}
+.faq-q{width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 4px;font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;color:var(--ink)}
+.faq-q .plus{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:22px;font-weight:600;transition:transform .4s,background .3s,color .3s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--ink);color:var(--brass-l)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.25,.8,.25,1)}
+.faq-a p{padding:0 4px 26px;max-width:720px;color:#3d3627;font-size:16.5px}
+.finale{position:relative;overflow:hidden}
+.finale img{width:100%;height:520px;object-fit:cover;object-position:50% 55%}
+.finale .shade{position:absolute;inset:0;background:rgba(14,11,7,.58)}
+.finale-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.finale-copy h2{font-family:var(--serif);font-weight:900;font-size:clamp(40px,7vw,84px);line-height:1.02;max-width:820px}
+.finale-copy h2 em{color:var(--brass-l);font-style:italic}
+.finale-copy p{margin:18px 0 28px;font-size:18px;max-width:540px}
+footer{background:#0e0b07;padding:44px 0 110px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
+.foot .fmark{font-family:var(--serif);font-size:26px;font-weight:900}
+.foot .fmark em{color:var(--brass-l)}
+.foot p{font-size:13.5px;color:rgba(247,241,225,.68);max-width:520px}
+
+/* reveal — initial state set by JS only, never stuck hidden */
+.rv{transition:transform .9s cubic-bezier(.2,.85,.25,1),opacity .9s}
+.rv.pre{opacity:0;transform:translateY(46px)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .rail{left:0;right:0;top:auto;bottom:0;width:auto;height:66px;flex-direction:row;padding:0;border-right:0;border-top:3px solid var(--brass);background:#0e0b07}
+  .rail .mark,.rail .metro-mini{display:none}
+  .rail nav{flex-direction:row;margin:0;height:100%}
+  .rail nav a{flex:1;display:flex;align-items:center;justify-content:center;background:var(--ivory);color:var(--ink);border-left:0;border-right:1px solid #cfc3a6;font-size:10px;padding:0 2px}
+  .rail nav a:last-child{border-right:0}
+  .rail nav a:hover,.rail nav a.on{background:var(--brass-l);color:#1c1507}
+  main{margin-left:0}
+  .wrap{padding:0 18px}
+  .keyboard{height:190px}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{min-height:0}
+  .step .card{transform:none!important}
+  .teacher-grid,.plans{grid-template-columns:1fr}
+  .tcard{height:430px}
+  .sched-grid,.path-photo{grid-template-columns:1fr}
+  .note-big{font-size:44px;min-width:76px}
+  .hero-photo{min-height:420px}
+  footer{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv.pre{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="rail" aria-label="Keylight navigation">
+  <div class="mark">K<small>KEYLIGHT</small></div>
+  <nav id="railNav">
+    <a href="#play" class="on">Play</a>
+    <a href="#path">Path</a>
+    <a href="#teachers">Teachers</a>
+    <a href="#times">Times</a>
+    <a href="#plans">Plans</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="metro-mini" aria-hidden="true"><i></i><b></b></div>
+</header>
+
+<main>
+<!-- HERO + INSTRUMENT -->
+<section id="play">
+  <div class="hero-photo" id="heroPhoto">
+    <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=1800&q=80&auto=format&fit=crop" alt="Grand piano keys in warm studio light">
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <h1>Your first song<br>starts with <em>one key.</em></h1>
+      <p>Keylight Piano Studio teaches kids, teens and adults to play real songs from the very first lesson — no dry drills, no waiting months to make music.</p>
+      <div class="cta-row">
+        <a class="btn btn-brass" href="#times">Claim a free trial lesson</a>
+        <a class="btn btn-ghost" href="#path">See the lesson path</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="instrument">
+    <div class="wrap">
+      <div class="inst-head">
+        <h2>Go on — <em>press a key.</em><br>This piano is real.</h2>
+        <div class="note-readout">
+          <div class="note-big" id="noteBig">C</div>
+          <span id="noteHint">Tap any key. The note you play lights up here, just like it will in your first lesson.</span>
+        </div>
+      </div>
+      <div class="keyboard" id="keyboard" role="group" aria-label="Playable piano keyboard, two octaves"></div>
+      <div class="game-bar">
+        <div>
+          <div class="g-title">Follow the light</div>
+          <div class="progress-dots" id="dots" aria-hidden="true"></div>
+        </div>
+        <p id="gameMsg">Watch the keys light up and play a short melody, then repeat it back. Eight notes. That is genuinely how lesson one works.</p>
+        <div class="score">
+          <div><b id="scoreVal">0</b><span>Score</span></div>
+          <div><b id="streakVal">0</b><span>Streak</span></div>
+        </div>
+        <button class="btn btn-brass" id="gameBtn" type="button">Play the melody</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON PATH -->
+<section class="path-sec" id="path">
+  <div class="wrap">
+    <h2 class="sec-title rv">Learning piano is<br>walking <em>up the staff.</em></h2>
+    <p class="sec-lead rv">Every student climbs the same five notes — first song, both hands, reading music, playing with feeling, performing. Pick an age and watch the path re-lay itself for that student.</p>
+    <div class="age-tabs" role="tablist" aria-label="Choose student age">
+      <button type="button" class="on" data-age="kids">Kids 5–9</button>
+      <button type="button" data-age="teens">Teens 10–17</button>
+      <button type="button" data-age="adults">Adults 18+</button>
+    </div>
+    <div class="staff" id="staff">
+      <div class="staff-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="staff-draw" id="staffDraw" aria-hidden="true"></div>
+      <div class="steps" id="steps"></div>
+    </div>
+    <div class="path-photo">
+      <figure class="rv">
+        <img src="https://images.unsplash.com/photo-1552422535-c45813c61732?w=1400&q=80&auto=format&fit=crop" alt="A student's hands playing an upright piano during a lesson" loading="lazy">
+        <figcaption>Hands on keys from minute one</figcaption>
+      </figure>
+      <figure class="rv">
+        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=1200&q=80&auto=format&fit=crop" alt="Open sheet music on a piano stand" loading="lazy">
+        <figcaption>Reading music, taught as a story</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="teachers" id="teachers">
+  <div class="wrap">
+    <h2 class="sec-title rv">Three teachers.<br>Three ways <em>into the music.</em></h2>
+    <p class="sec-lead rv">Tap a card to flip it over and see how each teacher runs a lesson. Your trial lesson is matched to the teacher who fits your age and the music you love.</p>
+    <div class="teacher-grid">
+      <button type="button" class="tcard rv" aria-label="Flip card for Maya Chen, kids piano teacher">
+        <span class="tinner">
+          <span class="tface tfront">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=900&q=80&auto=format&fit=crop" alt="Portrait of Maya Chen" loading="lazy">
+            <span class="flip-hint">TAP TO FLIP</span>
+            <span class="tname"><h3>Maya Chen</h3><p>Kids 5–9 · first songs &amp; games</p></span>
+          </span>
+          <span class="tface tback">
+            <h3>Maya Chen</h3><div class="role">Kids 5–9 · first songs &amp; games</div>
+            <p>Maya turns every lesson into a game the child wants to win — follow-the-light melodies, rhythm clapping, and a sticker chart that actually means something.</p>
+            <ul><li>30-minute lessons built for short attention spans</li><li>Parents get a practice plan after every lesson</li><li>First full song usually inside four weeks</li></ul>
+            <div class="back-hint">Tap again to flip back</div>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="tcard rv" aria-label="Flip card for Daniel Okafor, pop and jazz piano teacher">
+        <span class="tinner">
+          <span class="tface tfront">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop" alt="Portrait of Daniel Okafor" loading="lazy">
+            <span class="flip-hint">TAP TO FLIP</span>
+            <span class="tname"><h3>Daniel Okafor</h3><p>Teens &amp; adults · pop, jazz &amp; chords</p></span>
+          </span>
+          <span class="tface tback">
+            <h3>Daniel Okafor</h3><div class="role">Teens &amp; adults · pop, jazz &amp; chords</div>
+            <p>Daniel starts from the songs already on your playlist. Chords first, theory as you need it — so you are playing music you love while the technique catches up.</p>
+            <ul><li>Chord charts and lead sheets from lesson one</li><li>Improvisation without the fear</li><li>Optional exam and audition preparation</li></ul>
+            <div class="back-hint">Tap again to flip back</div>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="tcard rv" aria-label="Flip card for Walter Lindqvist, classical piano teacher">
+        <span class="tinner">
+          <span class="tface tfront">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=900&q=80&auto=format&fit=crop" alt="Portrait of Walter Lindqvist" loading="lazy">
+            <span class="flip-hint">TAP TO FLIP</span>
+            <span class="tname"><h3>Walter Lindqvist</h3><p>Classical · technique &amp; repertoire</p></span>
+          </span>
+          <span class="tface tback">
+            <h3>Walter Lindqvist</h3><div class="role">Classical · technique &amp; repertoire</div>
+            <p>Walter teaches the slow craft properly: posture, touch, phrasing, and the great repertoire broken into pieces a returning adult can genuinely master.</p>
+            <ul><li>Structured technique that protects your hands</li><li>Bach to Chopin, paced to your level</li><li>Studio recitals twice a year, always optional</li></ul>
+            <div class="back-hint">Tap again to flip back</div>
+          </span>
+        </span>
+      </button>
+    </div>
+    <div class="hall-band rv">
+      <img id="hallImg" src="https://images.unsplash.com/photo-1519683109079-d5f539e1542f?w=1800&q=80&auto=format&fit=crop" alt="A concert hall with an orchestra on stage" loading="lazy">
+      <div class="hall-copy">
+        <h3>It ends on a stage — if you want it to.</h3>
+        <p>Twice a year Keylight students who feel ready play for family and friends. Nobody is pushed; everybody is invited.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMETABLE + TICKET -->
+<section class="schedule" id="times">
+  <div class="wrap">
+    <h2 class="sec-title rv">Pick a time.<br>Your trial lesson is <em>free.</em></h2>
+    <p class="sec-lead rv">This is the real weekly grid shape: tap any open slot and your trial ticket fills itself in. Crossed-out times are already taken by weekly students.</p>
+    <div class="sched-grid">
+      <div class="table-scroll rv">
+        <table class="timetable" id="timetable" aria-label="Weekly trial lesson timetable"></table>
+      </div>
+      <aside class="ticket rv" aria-live="polite">
+        <div class="stamp" id="stamp">CLAIMED</div>
+        <h3>Free trial ticket</h3>
+        <div class="t-row"><span>Studio</span><b>Keylight Piano Studio</b></div>
+        <div class="t-row"><span>Day &amp; time</span><b id="tWhen">Pick a slot →</b></div>
+        <div class="t-row"><span>Student</span><b id="tAge">Kids 5–9</b></div>
+        <div class="t-row"><span>Plan after trial</span><b id="tPlan">Weekly 30</b></div>
+        <div class="t-row"><span>Price today</span><b>$0 — first lesson free</b></div>
+        <div class="perf">
+          <button type="button" class="btn btn-brass" id="claimBtn" disabled style="opacity:.45">Pick a time first</button>
+          <p id="claimMsg" style="font-size:13.5px;color:rgba(247,241,225,.72);margin-top:14px;text-align:center">No card, no commitment. Bring nothing — the piano is here.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="plans">
+  <div class="wrap">
+    <h2 class="sec-title rv">Simple plans,<br><em>no surprises</em> in the fine print.</h2>
+    <div class="bill-toggle" role="group" aria-label="Billing period">
+      <button type="button" class="on" data-bill="monthly">Monthly</button>
+      <button type="button" data-bill="term">Per term · save 12%</button>
+    </div>
+    <div class="plans" id="plansGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="sec-title rv">Questions every<br>parent <em>asks us first.</em></h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale">
+  <img src="https://images.unsplash.com/photo-1571974599782-87624638275e?w=1800&q=80&auto=format&fit=crop" alt="Piano keys glowing in soft evening light" loading="lazy">
+  <div class="shade"></div>
+  <div class="finale-copy">
+    <h2 class="rv">The piano is tuned.<br>The light is <em>on your key.</em></h2>
+    <p class="rv">Claim a free trial lesson, play a real song in your first half hour, and decide after — not before.</p>
+    <a class="btn btn-brass rv" href="#times">Claim my free trial lesson</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="fmark">Key<em>light</em> Piano Studio</div>
+    <p>Concept website designed by Lodixo for a piano / music school. Teacher names, timetable and prices are sample content for the concept — a real studio would drop in its own. Photos: Unsplash.</p>
+  </div>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- playable keyboard ---------- */
+var NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var kb=document.getElementById("keyboard"), noteBig=document.getElementById("noteBig"), noteHint=document.getElementById("noteHint");
+var keys={}, whiteCount=0, audio=null;
+function freq(midi){return 440*Math.pow(2,(midi-69)/12);}
+function tone(midi){
+  try{
+    if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==="suspended") audio.resume();
+    var t=audio.currentTime, g=audio.createGain(), o1=audio.createOscillator(), o2=audio.createOscillator();
+    o1.type="triangle"; o1.frequency.value=freq(midi);
+    o2.type="sine"; o2.frequency.value=freq(midi)*2;
+    var g2=audio.createGain(); g2.gain.value=.25;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.5,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(audio.destination);
+    o1.start(t); o2.start(t); o1.stop(t+1.7); o2.stop(t+1.7);
+  }catch(e){}
+}
+function floatNote(el){
+  if(reduced) return;
+  var r=el.getBoundingClientRect(), host=document.getElementById("heroPhoto");
+  var n=document.createElement("span"); n.className="float-note"; n.textContent="♪";
+  n.style.left=(r.left+r.width/2-10)+"px"; n.style.top=(r.top-14)+"px";
+  n.style.position="fixed"; n.style.zIndex=55; n.style.fontSize=(26+Math.random()*20)+"px";
+  document.body.appendChild(n); setTimeout(function(){n.remove();},3500);
+}
+var game={playing:false,accepting:false,seq:[64,64,65,67,67,65,64,62],idx:0,score:0,streak:0};
+var dotsBox=document.getElementById("dots"), gameMsg=document.getElementById("gameMsg"), gameBtn=document.getElementById("gameBtn");
+game.seq.forEach(function(){var d=document.createElement("i");dotsBox.appendChild(d);});
+function setDots(){Array.prototype.forEach.call(dotsBox.children,function(d,i){d.className=i<game.idx?"hit":"";});}
+function pressKey(midi,fromGame){
+  var el=keys[midi]; if(!el) return;
+  el.classList.add("down"); setTimeout(function(){el.classList.remove("down");},190);
+  tone(midi);
+  noteBig.textContent=NAMES[midi%12];
+  noteHint.textContent="That was "+NAMES[midi%12]+(Math.floor(midi/12)-1)+". In lesson one, you will chain eight of those into a song.";
+  floatNote(el);
+  if(game.accepting && !fromGame){
+    if(midi===game.seq[game.idx]){
+      el.classList.add("good"); setTimeout(function(){el.classList.remove("good");},420);
+      game.idx++; game.score+=10; game.streak++; setDots();
+      if(game.idx>=game.seq.length){
+        game.accepting=false; game.score+=50;
+        gameMsg.textContent="You just played the opening of Ode to Joy. That is a real first-lesson win — claim a free trial and finish the song with a teacher.";
+        gameBtn.textContent="Play it again";
+      }else{
+        gameMsg.textContent="Yes — "+game.idx+" of "+game.seq.length+". Keep following the light in your head.";
+      }
+    }else{
+      el.classList.add("bad"); setTimeout(function(){el.classList.remove("bad");},420);
+      game.streak=0;
+      gameMsg.textContent="Not that key — no penalty, that is what practice is. Listen in your head and try the next note again.";
+    }
+    document.getElementById("scoreVal").textContent=game.score;
+    document.getElementById("streakVal").textContent=game.streak;
+  }
+}
+for(var midi=60;midi<=84;midi++){
+  (function(m){
+    var name=NAMES[m%12], black=name.indexOf("#")>-1, el=document.createElement("button");
+    el.type="button"; el.setAttribute("aria-label","Play note "+name+(Math.floor(m/12)-1));
+    if(black){
+      el.className="bkey"; el.style.left=(whiteCount/15*100)+"%";
+    }else{
+      el.className="wkey"; el.innerHTML="<label>"+name+"</label>"; whiteCount++;
+    }
+    el.addEventListener("pointerdown",function(ev){ev.preventDefault();pressKey(m,false);});
+    kb.appendChild(el); keys[m]=el;
+  })(midi);
+}
+gameBtn.addEventListener("click",function(){
+  if(game.playing) return;
+  game.playing=true; game.accepting=false; game.idx=0; setDots();
+  gameBtn.textContent="Listen…"; gameMsg.textContent="Watch the light travel across the keys. Your turn in a moment.";
+  game.seq.forEach(function(m,i){
+    setTimeout(function(){
+      var el=keys[m]; el.classList.add("lit"); pressKey(m,true);
+      setTimeout(function(){el.classList.remove("lit");},430);
+      if(i===game.seq.length-1){
+        setTimeout(function(){
+          game.playing=false; game.accepting=true;
+          gameBtn.textContent="Your turn — repeat it";
+          gameMsg.textContent="Now you. Repeat the eight notes on the keyboard above.";
+        },560);
+      }
+    }, i*540);
+  });
+});
+
+/* ambient floating notes over hero */
+if(!reduced){
+  setInterval(function(){
+    var host=document.getElementById("heroPhoto"), r=host.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight) return;
+    var n=document.createElement("span"); n.className="float-note"; n.textContent=Math.random()>.5?"♪":"♫";
+    n.style.left=(8+Math.random()*84)+"%"; n.style.bottom=(12+Math.random()*30)+"%";
+    n.style.fontSize=(20+Math.random()*26)+"px";
+    host.appendChild(n); setTimeout(function(){n.remove();},3500);
+  },1600);
+}
+
+/* ---------- lesson path ---------- */
+var PATHS={
+  kids:{label:"Kids 5–9",steps:[
+    ["First song","Follow-the-light games turn into a real tune in the first lesson — Ode to Joy is the usual opener."],
+    ["Both hands","Left hand joins in as the 'drum', right hand carries the melody. Coordination through play, not drills."],
+    ["Reading music","Notes become characters on the staff. Kids read short lines before they know they are 'reading'."],
+    ["Playing with feeling","Loud, soft, fast, sneaky — dynamics taught as storytelling, so expression arrives early."],
+    ["First performance","A friendly studio recital for family. Two short pieces, huge applause, sticker on the chart."]]},
+  teens:{label:"Teens 10–17",steps:[
+    ["Your playlist first","We start with a song you already love, simplified to chords you can play in week one."],
+    ["Chords & patterns","The four-chord engine behind most pop, plus bass patterns that make it sound full."],
+    ["Reading & lead sheets","Chord charts, then staff reading — both, because real musicians use both."],
+    ["Improvise","Scales become a playground: solo over a backing track without freezing up."],
+    ["Stage or studio","Recital, school audition, or recording your own track — your call, we prepare you."]]},
+  adults:{label:"Adults 18+",steps:[
+    ["Back at the keys","Returning after years away, or starting at 40 — the first lesson ends with a song under your hands."],
+    ["Technique that lasts","Posture, touch and practice habits that fit a working week: 15 focused minutes beat an hour of guilt."],
+    ["Reading with confidence","Staff reading rebuilt step by step, tied to pieces you actually want to play."],
+    ["Repertoire you love","Bach, Chopin, film scores, jazz standards — a graded path toward the music that brought you here."],
+    ["Play for people","Optional studio recitals and duet evenings. Music is better shared, when you are ready."]]}
+};
+var stepsBox=document.getElementById("steps"), currentAge="kids";
+function renderPath(age){
+  currentAge=age; stepsBox.innerHTML="";
+  PATHS[age].steps.forEach(function(s,i){
+    var d=document.createElement("div"); d.className="step";
+    var lift=window.innerWidth>900 ? i*46 : 0;
+    d.innerHTML='<div class="note-dot">♪</div><div class="card" style="transform:translateY(-'+lift+'px)"><div class="num">NOTE '+(i+1)+' OF 5</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';
+    stepsBox.appendChild(d);
+    if(!reduced){
+      d.querySelector(".card").animate(
+        [{transform:"translateY("+(40-lift)+"px)",opacity:.0},{transform:"translateY(-"+lift+"px)",opacity:1}],
+        {duration:650,delay:i*110,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"});
+    }
+  });
+  document.getElementById("tAge").textContent=PATHS[age].label;
+  watchSteps();
+}
+document.querySelectorAll(".age-tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".age-tabs button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); renderPath(b.dataset.age);
+  });
+});
+function watchSteps(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("lit"); } });
+  },{rootMargin:"-38% 0px -38% 0px"});
+  stepsBox.querySelectorAll(".step").forEach(function(s){io.observe(s);});
+}
+renderPath("kids");
+window.addEventListener("resize",function(){renderPath(currentAge);});
+
+/* ---------- teacher flip ---------- */
+document.querySelectorAll(".tcard").forEach(function(c){
+  c.addEventListener("click",function(){c.classList.toggle("flipped");});
+});
+
+/* ---------- timetable + ticket ---------- */
+var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat"], TIMES=["3:30 PM","4:30 PM","5:30 PM","6:30 PM"];
+var TAKEN={"Mon-4:30 PM":1,"Tue-3:30 PM":1,"Tue-5:30 PM":1,"Wed-4:30 PM":1,"Thu-6:30 PM":1,"Fri-3:30 PM":1,"Fri-5:30 PM":1,"Sat-4:30 PM":1,"Wed-6:30 PM":1,"Thu-3:30 PM":1};
+var tt=document.getElementById("timetable"), picked=null;
+var head="<tr><th>Time</th>"+DAYS.map(function(d){return "<th>"+d+"</th>";}).join("")+"</tr>";
+var rows=TIMES.map(function(t){
+  return "<tr><td class='time'>"+t+"</td>"+DAYS.map(function(d){
+    var k=d+"-"+t;
+    if(TAKEN[k]) return "<td><button type='button' class='slot taken' disabled aria-label='"+d+" "+t+" taken'>Taken</button></td>";
+    return "<td><button type='button' class='slot' data-slot='"+d+" · "+t+"'>Open</button></td>";
+  }).join("")+"</tr>";
+}).join("");
+tt.innerHTML=head+rows;
+var claimBtn=document.getElementById("claimBtn");
+tt.querySelectorAll(".slot:not(.taken)").forEach(function(b){
+  b.addEventListener("click",function(){
+    tt.querySelectorAll(".slot").forEach(function(x){x.classList.remove("picked"); if(!x.classList.contains("taken"))x.textContent="Open";});
+    b.classList.add("picked"); b.textContent="Picked"; picked=b.dataset.slot;
+    document.getElementById("tWhen").textContent=picked;
+    document.getElementById("stamp").classList.remove("on");
+    claimBtn.disabled=false; claimBtn.style.opacity=1;
+    claimBtn.textContent="Claim this free trial";
+    document.getElementById("claimMsg").textContent="No card, no commitment. Bring nothing — the piano is here.";
+  });
+});
+claimBtn.addEventListener("click",function(){
+  if(!picked) return;
+  document.getElementById("stamp").classList.add("on");
+  claimBtn.textContent="Trial claimed — see you "+picked;
+  document.getElementById("claimMsg").textContent="On a live studio site this tap would send the booking and a reminder text. Here in the concept, your ticket is stamped and ready to show.";
+  [60,64,67,72].forEach(function(m,i){setTimeout(function(){tone(m);},i*130);});
+});
+
+/* ---------- pricing ---------- */
+var PLANS=[
+  {name:"Weekly 30",who:"Kids and busy beginners",m:140,feats:["One 30-minute lesson every week","Practice plan after every lesson","Studio recital invitation","Pause any month, no fee"]},
+  {name:"Weekly 45",who:"Teens and progressing students",m:190,feats:["One 45-minute lesson every week","Chords, reading and improvisation","Exam and audition preparation","Practice plan + progress notes"]},
+  {name:"Weekly 60",who:"Adults and serious repertoire",m:240,feats:["One 60-minute lesson every week","Technique and full repertoire path","Duet evenings and recitals","Flexible rescheduling, same week"]}
+];
+var bill="monthly", plansGrid=document.getElementById("plansGrid");
+function renderPlans(){
+  plansGrid.innerHTML="";
+  PLANS.forEach(function(p,i){
+    var price=bill==="monthly"?p.m:Math.round(p.m*3*0.88);
+    var per=bill==="monthly"?"per month · 4 lessons":"per term · 12 lessons, 12% saved";
+    var d=document.createElement("div"); d.className="plan rv in"+(i===0?" picked":"");
+    d.innerHTML="<h3>"+p.name+"</h3><div class='who'>"+p.who+"</div><div class='price'>$"+price+"</div><div class='per'>"+per+"</div><ul>"+
+      p.feats.map(function(f){return "<li>"+f+"</li>";}).join("")+"</ul>"+
+      "<button type='button' class='btn "+(i===0?"btn-brass":"btn-ghost")+"'>Choose "+p.name+"</button>";
+    d.querySelector("button").addEventListener("click",function(){
+      plansGrid.querySelectorAll(".plan").forEach(function(x){x.classList.remove("picked");});
+      d.classList.add("picked");
+      document.getElementById("tPlan").textContent=p.name+" · $"+price+(bill==="monthly"?"/mo":"/term");
+      document.getElementById("times").scrollIntoView({behavior:reduced?"auto":"smooth"});
+    });
+    plansGrid.appendChild(d);
+    var priceEl=d.querySelector(".price");
+    if(!reduced){
+      var from=0, start=null;
+      (function tick(ts){ if(!start)start=ts; var k=Math.min(1,(ts-start)/700);
+        priceEl.textContent="$"+Math.round(price*(1-Math.pow(1-k,3)));
+        if(k<1) requestAnimationFrame(tick); })(performance.now());
+    }
+  });
+}
+document.querySelectorAll(".bill-toggle button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".bill-toggle button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); bill=b.dataset.bill; renderPlans();
+  });
+});
+renderPlans();
+
+/* ---------- FAQ ---------- */
+var FAQS=[
+  ["Do we need a piano at home to start?","No. The free trial and the first month work fine without one — most families start on an affordable weighted keyboard once they know their child is hooked. We will tell you exactly what to look for and what to avoid, and we never sell instruments."],
+  ["What age can my child start?","Most children are ready at five, when they can sit for 30 minutes and tell left from right. If your four-year-old is desperate to play, book the trial anyway — Maya will tell you honestly whether to start now or wait a few months."],
+  ["I played as a kid and quit. Is it too late to come back?","It is the most common story in the studio. Returning adults usually recover their old reading within a few months and pass their childhood level within a year, because now they are choosing the music."],
+  ["What if we miss a lesson?","Life happens. Reschedule with 24 hours' notice and the lesson moves to another open slot the same week — the timetable above is exactly how simple it stays."],
+  ["Are there exams or recitals we must do?","Neither is compulsory. Exams are available for students who want a certificate or an audition goal, and recitals are an invitation, never a requirement. Plenty of happy students just play for themselves."]];
+var faqList=document.getElementById("faqList");
+FAQS.forEach(function(f){
+  var item=document.createElement("div"); item.className="faq-item";
+  item.innerHTML="<button type='button' class='faq-q' aria-expanded='false'><span>"+f[0]+"</span><span class='plus'>+</span></button><div class='faq-a'><p>"+f[1]+"</p></div>";
+  var q=item.querySelector(".faq-q"), a=item.querySelector(".faq-a");
+  q.addEventListener("click",function(){
+    var open=item.classList.contains("open");
+    faqList.querySelectorAll(".faq-item").forEach(function(x){x.classList.remove("open");x.querySelector(".faq-a").style.maxHeight="0px";x.querySelector(".faq-q").setAttribute("aria-expanded","false");});
+    if(!open){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";q.setAttribute("aria-expanded","true");}
+  });
+  faqList.appendChild(item);
+});
+
+/* ---------- scroll motion: staff draw, parallax, reveals, nav ---------- */
+var heroImg=document.querySelector(".hero-photo img"), hallImg=document.getElementById("hallImg"), staffDraw=document.getElementById("staffDraw"), staff=document.getElementById("staff");
+function onScroll(){
+  var y=window.scrollY, vh=window.innerHeight;
+  if(!reduced){
+    heroImg.style.transform="scale(1.06) translateY("+Math.min(60,y*.14)+"px)";
+    var hr=hallImg.parentElement.getBoundingClientRect();
+    if(hr.bottom>0&&hr.top<vh) hallImg.style.transform="translateY("+((hr.top-vh/2)*-.09)+"px)";
+  }
+  var sr=staff.getBoundingClientRect();
+  var prog=Math.max(0,Math.min(1,(vh*.72-sr.top)/Math.max(1,sr.height)));
+  staffDraw.style.width=(prog*100)+"%";
+}
+window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+var rvIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); e.target.classList.remove("pre"); rvIO.unobserve(e.target);} });
+},{rootMargin:"-14% 0px -14% 0px"});
+document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("pre"); rvIO.observe(el); });
+var secIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      document.querySelectorAll("#railNav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id);});
+    }
+  });
+},{rootMargin:"-45% 0px -45% 0px"});
+["play","path","teachers","times","plans","faq"].forEach(function(id){var s=document.getElementById(id); if(s) secIO.observe(s);});
+})();
+</script>
+</body>
+</html>
