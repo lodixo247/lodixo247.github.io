@@ -16,9 +16,9 @@ Expert in **English, বাংলা and Banglish** — it replies in the langua
 **Anything else you ask** — letter, email, application, notice, certificate, report, plan, table, calculation, draft: the agent makes the file for you (md/txt/pdf/csv/xlsx) in `output/`.
 
 Examples:
-- `total due koto?` · `Dhruba Music Station er due koto?` · `মোট বকেয়া কত?`
+- `total due koto?` · `<partner> er due koto?` · `মোট বকেয়া কত?`
 - `top due kar kar?` · `pending invoice list dao`
-- `invoice banao HW Productions er jonno`
+- `invoice banao <partner> er jonno`
 - `notun partner add koro: XYZ Music` · `add period Dec'26 to Jan'27`
 - `Example Records ke Oct'26 to Nov'26 period e Tk 60000 paid mark koro` → agent asks confirmation → `ha`
 - `ekta letter banao partner payment reminder niye` · `calculate 125000 + 47500 * 2`
@@ -40,7 +40,7 @@ cp "/path/Shadhin_Music_Partner_Report_Upto_Nov_2026.xlsx" data/master.xlsx
 python -m shadhin_hr_agent serve     # web chat: http://127.0.0.1:8765
 python -m shadhin_hr_agent chat      # terminal chat
 python -m shadhin_hr_agent summary
-python -m shadhin_hr_agent invoice "Dhruba Music Station"
+python -m shadhin_hr_agent invoice "<partner name>"
 ```
 
 No master yet? Demo with synthetic data: `python -m shadhin_hr_agent.sample data/master.xlsx`
