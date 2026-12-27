@@ -159,10 +159,10 @@ function findPartner(text){
  const low=text.toLowerCase();let best=null;
  for(const p of DATA.partners){if(low.includes(p.n.toLowerCase())&&(!best||p.n.length>best.n.length))best=p}
  if(best)return best;
- const stop=new Set(['total','due','koto','bolo','partner','info','report','invoice','pending','top','kar','ache','dao','bill','paid','payment','banao','make','add','notun','period','summary','the','what','how','much','er','ta','mark','letter','last','month','silo','chilo','music','records','production','entertainment','media','studio','agreement','date','khobor','kobe','when']);
+ const stop=new Set(['total','due','koto','bolo','partner','info','report','invoice','pending','top','kar','ache','dao','bill','paid','payment','banao','make','add','notun','period','summary','the','what','how','much','er','ta','mark','letter','last','month','silo','chilo','music','records','production','entertainment','media','studio','agreement','date','khobor','kobe','when','mot','bokeya','shob','sob','ke','kara','pay','nai','hoise','sent','serial','history','gula','konta','month','ei','paise','koto','ache','list','dao','bolo','dekhao','janau','jante','chai','lagbe']);
  const words=(low.match(/[a-z][a-z&.'-]{2,}/g)||[]).filter(w=>!stop.has(w));
  // score by matched distinctive tokens; require a clear winner, never guess
- let scored=DATA.partners.map(p=>({p,score:words.filter(w=>p.n.toLowerCase().includes(w)).length}))
+ let scored=DATA.partners.map(p=>({p,score:words.filter(w=>p.n.toLowerCase().split(/[^a-z0-9]+/).includes(w)).length}))
    .filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
  if(scored.length&&scored[0].score>=2)return scored[0].p;
  if(scored.length===1)return scored[0].p;
@@ -207,8 +207,23 @@ function answer(q){
    if(/\b(no|na|cancel)\b|না/.test(low)){pending=null;return 'Cancel korlam Chhayful — kichui change hoyni.'}}
  if(/^(hello|hi|hey|assalamu)/.test(low)||/tumi ke|who are you|তুমি কে|ki korte paro/.test(low))
    return 'Assalamu alaikum Chhayful. Ami Shadhin HR Agent.\nMaster file theke partner due/payment, period report, pending invoice, invoice banano, add/edit (confirmation + backup shoho), ar letter/email/report shoho je kono file banate pari.\nEnglish, বাংলা ba Banglish e bolo.';
+ if(/^(mot|total|shob|sob|overall|summary)/.test(low)||/mot bokeya|total due|shob partner|sob partner|overall/.test(low)){
+   const sm=DATA.summary;
+   return 'Master summary: '+sm.partners+' partners, '+sm.periods+' periods\nTotal bill: '+money(sm.bill)+'\nTotal paid: '+money(sm.paid)+'\nTOTAL DUE: '+money(sm.due)}
+ if(/period gula|period list|koyta period|last period konta|sesher period/.test(low))
+   return 'Periods ('+DATA.periods.length+'), last: '+DATA.periods[DATA.periods.length-1]+'\n'+DATA.periods.map(x=>'- '+x).join('\n');
+ if(/ke ke payment pay nai|kara payment pay nai|payment pay nai kara|due ache kara/.test(low)){
+   const items=DATA.partners.filter(x=>x.d>0).sort((a,b)=>b.d-a.d);
+   return 'Due ache emon partner '+items.length+' jon. Top 10:\n'+items.slice(0,10).map(x=>'- '+x.n+': due '+money(x.d)+', paid '+money(x.p)).join('\n')}
+ if(/ei month|ei mash|current month|last period.*total|total.*last period/.test(low)&&DATA.partners.length&&DATA.partners[0].per){
+   const lp=DATA.periods[DATA.periods.length-1];
+   const tb=DATA.partners.reduce((a,x)=>a+x.per[x.per.length-1][1],0);
+   const tp=DATA.partners.reduce((a,x)=>a+x.per[x.per.length-1][3],0);
+   return 'Last period ('+lp+') total:\nBill: '+money(tb)+'\nPaid: '+money(tp)+'\nDue: '+money(tb-tp)}
  let partner=findPartner(q);
- if(partner)lastPartner=partner;else partner=lastPartner;
+ if(partner)lastPartner=partner;
+ else if(/ami|oi|ota|eta|tar|or |nov|dec|jan|feb|mar|apr|may|jun|jul|aug|sep|oct/.test(low))partner=lastPartner;
+ else partner=null;
  const _mon=q.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b/);
  if(partner&&_mon&&partner.per&&!/total|top|pending/.test(low)){
    const mon=_mon[1].slice(0,3);
@@ -235,7 +250,7 @@ function answer(q){
  if(calc&&/calculate|hisab|হিসাব|koto hoy/.test(low)){
    try{return calc[1]+' = '+money(Function('return '+calc[1].replace(/,/g,'').replace(/x/g,'*'))())}catch(e){}}
  if(/add partner|notun partner|new partner/.test(low)){
-   const nm=q.replace(/.*(add partner|notun partner|new partner)\s*[:\-]?\s*/i,'').trim();
+   const nm=q.replace(/.*(add partner|notun partner|new partner)\s*[:\-]?\s*/i,'').replace(/^(add koro|koro|korun|dao)\s+/i,'').trim();
    if(nm){DATA.partners.push({n:nm,s:'',a:'',b:0,p:0,d:0,last:[DATA.periods[DATA.periods.length-1],0,0,0,'',0,''],due:[]});
    return 'Hoye geche Chhayful ✔ Notun partner "'+nm+'" sheet e add korechi. Main file lagle bolo: "main file dao".'}
    return 'Chhayful, notun partner er name ta bolo.'}
