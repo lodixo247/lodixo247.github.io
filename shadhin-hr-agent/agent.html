@@ -250,6 +250,14 @@ function answer(q){
    const rows=[...partner.due].slice(-8).reverse().map(r=>'- '+r[0]+': due '+money(r[3])+' (bill '+money(r[1])+', paid '+money(r[2])+')').join('\n');
    return partner.n+' (Sl '+(partner.s||'-')+', agreement '+(partner.a||'-')+')\nTotal bill: '+money(partner.b)+' | Paid: '+money(partner.p)+
      '\nTOTAL DUE: '+money(partner.d)+(rows?'\n'+rows:'\nKono due nai ✔')}
+ if(/due|paid|payment|bill|bokeya|বকেয়া/.test(low)){
+   const stop2=new Set(['total','due','koto','bolo','partner','info','report','invoice','pending','top','kar','ache','dao','bill','paid','payment','er','ta','last','month','silo','chilo','kobe','when','how','much','the','what','shob','sob','mot']);
+   const words=(low.match(/[a-z][a-z&.'-]{2,}/g)||[]).filter(w=>!stop2.has(w));
+   if(words.length){
+     const close=DATA.partners.filter(x=>words.some(w=>x.n.toLowerCase().includes(w))).slice(0,8);
+     return 'Chhayful, "'+words.join(' ')+'" name e master file e kono partner nai.'+
+       (close.length?'\nKachakachi name gula:\n'+close.map(x=>'- '+x.n+': due '+money(x.d)+', paid '+money(x.p)).join('\n')+
+       '\nEr moddhe konta? Name ta bolo, shob info diye dibo.':'\nName er spelling ta check kore abar bolo.');}}
  if(/period/.test(low))return 'Periods ('+DATA.periods.length+'):\n'+DATA.periods.map(p=>'- '+p).join('\n');
  if(/total|summary|mot|মোট|shob|sob|overall|status|বকেয়া/.test(low)){
    const s=DATA.summary;
