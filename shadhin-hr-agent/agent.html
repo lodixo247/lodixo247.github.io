@@ -119,13 +119,14 @@ async function parseMaster(buf){
   for(let r=3;r<400;r++){
     const name=get(r,2);
     if(!name||typeof name!=='string'||/^total/i.test(name.trim())) break;
-    let bill=0,paid=0; const due=[];
+    let bill=0,paid=0; const due=[]; const per=[];
     for(const p of periods){
       const b=num(r,p.col), inv=num(r,p.col+2), pd=num(r,p.col+3);
       const dueCell=get(r,p.col+5);
       const d=typeof dueCell==='number'?dueCell:(b-pd);
       bill+=b; paid+=pd;
       if(Math.abs(d)>0.005) due.push([p.name,round2(b),round2(pd),round2(d)]);
+      per.push([p.name,round2(b),round2(inv),round2(pd),get(r,p.col+4)?String(get(r,p.col+4)):'',round2(d),get(r,p.col+1)?String(get(r,p.col+1)):'']);
     }
     const lastP=periods[periods.length-1];
     const agreement=get(r,4);
@@ -134,7 +135,7 @@ async function parseMaster(buf){
       last:[lastP.name,round2(num(r,lastP.col)),round2(num(r,lastP.col+2)),round2(num(r,lastP.col+3)),
             get(r,lastP.col+4)?String(get(r,lastP.col+4)):'',round2(num(r,lastP.col)-num(r,lastP.col+3)),
             get(r,lastP.col+1)?String(get(r,lastP.col+1)):''],
-      due});
+      due,per});
   }
   const summary={bill:round2(partners.reduce((a,p)=>a+p.b,0)),paid:round2(partners.reduce((a,p)=>a+p.p,0)),
     due:round2(partners.reduce((a,p)=>a+p.d,0)),partners:partners.length,periods:periods.length,
@@ -209,15 +210,15 @@ function answer(q){
  let partner=findPartner(q);
  if(partner)lastPartner=partner;else partner=lastPartner;
  const _mon=q.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b/);
- if(partner&&_mon&&!/total|top|pending/.test(low)){
+ if(partner&&_mon&&partner.per&&!/total|top|pending/.test(low)){
    const mon=_mon[1].slice(0,3);
-   const cands=partner.due.filter(r=>r[0].toLowerCase().includes(mon));
-   const isLast=partner.last[0].toLowerCase().includes(mon);
-   if(isLast){const L=partner.last;
-     return 'Chhayful, '+partner.n+' er '+L[0]+' period:\nBill: '+money(L[1])+' | Invoice received: '+money(L[2])+
-       '\nPayment/Paid: '+money(L[3])+(L[4]?' ('+L[4]+')':'')+' | Due: '+money(L[5])+'\nReport sent: '+(L[6]||'na')}
+   const yr=q.match(/\b(20\d{2})\b/)||q.match(/'(\d{2})\b/);
+   const yy=yr?(yr[1].length===4?yr[1].slice(2):yr[1]):null;
+   let cands=partner.per.filter(r=>r[0].toLowerCase().includes(mon)&&(!yy||r[0].includes("'"+yy)||r[0].includes(yy)));
+   if(!cands.length)cands=partner.per.filter(r=>r[0].toLowerCase().includes(mon));
    if(cands.length){const r=cands[cands.length-1];
-     return 'Chhayful, '+partner.n+' er '+r[0]+' period:\nBill: '+money(r[1])+' | Payment/Paid: '+money(r[2])+' | Due: '+money(r[3])}}
+     return 'Chhayful, '+partner.n+' er '+r[0]+' period:\nBill: '+money(r[1])+' | Invoice received: '+money(r[2])+
+       '\nPayment/Paid: '+money(r[3])+(r[4]?' ('+r[4]+')':'')+' | Due: '+money(r[5])+'\nReport sent: '+(r[6]||'na')}}
  // READ question about last month/latest payment — never treat as a write
  if(partner&&/last month|latest|sesher|শেষ|goto mash|previous/.test(low)){
    const L=partner.last;
