@@ -1,0 +1,218 @@
+/* RuhiFlow v9 motion system — readable CSS, descendant selectors intact, never minify spaces away */
+:root {
+  --rf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --rf-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --rf-green: #008060;
+  --rf-green-dark: #006e52;
+}
+html { scroll-behavior: smooth; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Scroll reveal: hidden only when JS confirmed (html.rf-js); IO adds .in */
+html.rf-js .reveal {
+  opacity: 0 !important;
+  transform: translateY(20px) !important;
+  transition: opacity 640ms var(--rf-ease-out), transform 640ms var(--rf-ease-out) !important;
+  transition-delay: var(--rf-d, 0ms) !important;
+}
+html.rf-js .reveal.in { opacity: 1 !important; transform: translateY(0) !important; }
+html.rf-js .sec > h2.reveal, html.rf-js .story > h2.reveal { transform: translateY(26px) !important; }
+html.rf-js .sec > h2.reveal.in, html.rf-js .story > h2.reveal.in { transform: translateY(0) !important; }
+
+/* Hero waterfall entrance */
+@keyframes rf-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rf-rise-soft { from { opacity: 0; transform: translateY(16px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rf-chip-in { from { opacity: 0; transform: translateY(10px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rf-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+html.rf-js .rf-rise { animation: rf-rise 720ms var(--rf-ease-out) both; animation-delay: var(--rf-d, 0ms); }
+html.rf-js .rf-rise-soft { animation: rf-rise-soft 680ms var(--rf-ease-out) both; animation-delay: var(--rf-d, 0ms); }
+html.rf-js .sitehead { animation: rf-rise-soft 560ms var(--rf-ease-out) both; }
+html.rf-js .hero .fxchip { animation: rf-chip-in 560ms var(--rf-ease-out) both; animation-delay: var(--rf-d, 500ms); }
+@media (min-width: 861px) {
+  html.rf-js .hero .fxchip {
+    animation: rf-chip-in 560ms var(--rf-ease-out) both, rf-drift 6.5s var(--rf-ease-in-out) infinite;
+    animation-delay: var(--rf-d, 500ms), calc(var(--rf-d, 500ms) + 700ms);
+  }
+}
+
+/* Micro-interactions */
+a, button, .btn, .cta a, .primary, .ghost, .black, summary, .tab, .nav, .jump a {
+  transition: transform 160ms var(--rf-ease-out), box-shadow 220ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cta a:hover, .primary:hover, a.btn:hover, button:hover { transform: translateY(-2px); }
+  .sitehead nav a:hover { color: var(--rf-green-dark); }
+  .jcard, .hcard, .door, .pricecard, .toolcard, .corecard {
+    transition: opacity 640ms var(--rf-ease-out), transform 260ms var(--rf-ease-out), box-shadow 260ms ease, border-color 260ms ease;
+  }
+  .jcard:hover, .hcard:hover, .door:hover, .pricecard:hover, .toolcard:hover, .corecard:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 18px 44px rgba(10, 40, 28, 0.14);
+    border-color: rgba(0, 128, 96, 0.35);
+  }
+  .kpi:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(10, 40, 28, 0.12); }
+  .nav:hover { transform: translateX(2px); }
+}
+.cta a:active, .primary:active, a.btn:active, button:active { transform: translateY(0) scale(0.97); transition-duration: 110ms; }
+:focus-visible { outline: 3px solid rgba(0, 128, 96, 0.55); outline-offset: 3px; border-radius: 6px; }
+.sitehead nav a { position: relative; }
+.sitehead nav a::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px;
+  background: var(--rf-green); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 260ms var(--rf-ease-out);
+}
+.sitehead nav a:hover::after, .sitehead nav a:focus-visible::after { transform: scaleX(1); }
+
+/* Buttons: text always inside the box */
+button, .btn, .cta a, .primary, .ghost, .black, .jump a, .tab, summary {
+  max-width: 100%; overflow-wrap: break-word; line-height: 1.25;
+}
+.cta a { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; }
+
+/* Hero drain card */
+.drain .row { transition: opacity 480ms var(--rf-ease-out), transform 480ms var(--rf-ease-out) !important; }
+.drain .row:not(.on) { opacity: 0.45; transform: translateX(-6px); }
+.drain .row.on { opacity: 1; transform: translateX(0); }
+.trackbar { overflow: hidden; }
+.trackbar i {
+  display: block; height: 100%; width: 100% !important;
+  background: linear-gradient(90deg, var(--rf-green-dark), var(--rf-green));
+  border-radius: 99px;
+  transform: scaleX(0.25); transform-origin: left center;
+  transition: transform 760ms var(--rf-ease-out) !important;
+}
+#drainProfit, .amt, .kpi .val, .num { font-variant-numeric: tabular-nums; }
+
+/* Story stage */
+.story .stage { position: relative; }
+.story .step {
+  transition: opacity 520ms var(--rf-ease-out), transform 520ms var(--rf-ease-out), border-color 320ms ease, background-color 320ms ease, box-shadow 320ms ease !important;
+  cursor: pointer;
+}
+html.rf-js .story .step { opacity: 0.42; transform: translateY(10px); }
+html.rf-js .story .step.on { opacity: 1; transform: translateY(0); }
+.story .step.now { border-color: rgba(0, 128, 96, 0.55) !important; box-shadow: 0 14px 36px rgba(10, 40, 28, 0.13); }
+.story .step .n { transition: transform 380ms var(--rf-ease-out), background-color 300ms ease, color 300ms ease; }
+.story .step.now .n { transform: scale(1.14); }
+.story .step .save { transition: opacity 420ms ease, transform 420ms var(--rf-ease-out); }
+html.rf-js .story .step:not(.on) .save { opacity: 0; transform: translateX(8px); }
+.story .cursor {
+  display: block !important;
+  position: absolute; left: 0; top: 0; width: 34px; height: 34px;
+  pointer-events: none; z-index: 5;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  transform: translate3d(24px, 120px, 0);
+  transition: transform 680ms var(--rf-ease-in-out) !important;
+  will-change: transform;
+}
+.leakbar { position: relative; overflow: hidden; background: rgba(228, 87, 46, 0.22) !important; }
+.leakbar::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--rf-green-dark), var(--rf-green));
+  border-radius: 99px;
+  transform: scaleX(calc(var(--keep, 41) / 100));
+  transform-origin: left center;
+  transition: transform 820ms var(--rf-ease-out);
+}
+.story .profitline .amt { transition: color 320ms ease; }
+.story .stage.sealed .profitline .amt { color: var(--rf-green-dark); }
+
+/* Tool pages */
+.rfout, [data-rf-demo-out] { transition: opacity 240ms ease; }
+@keyframes rf-result-pop { from { opacity: 0.35; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.rf-pop { animation: rf-result-pop 320ms var(--rf-ease-out) both; }
+input, select, textarea { transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(0, 128, 96, 0.65) !important;
+  box-shadow: 0 0 0 4px rgba(0, 128, 96, 0.14);
+  outline: none;
+}
+
+/* Dashboard */
+.kpi, .panel, .card { transition: transform 240ms var(--rf-ease-out), box-shadow 240ms ease, border-color 240ms ease; }
+.nav { transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--rf-ease-out); }
+.bar i { transform-origin: bottom center; transition: transform 720ms var(--rf-ease-out) !important; }
+.step { transition: opacity 420ms ease, transform 420ms var(--rf-ease-out), background-color 300ms ease, border-color 300ms ease; }
+
+/* Mobile hero: approved layout — Sign in visible, only 2 chips, one row */
+@media (max-width: 860px) {
+  .sitehead .signin { display: inline-flex !important; align-items: center; min-height: 44px; padding: 9px 4px; font-size: 13px; white-space: nowrap; }
+  .hero .fxchips {
+    position: static !important; display: flex !important; flex-wrap: nowrap !important;
+    gap: 8px; justify-content: center; margin: 14px auto 2px; max-width: 100%;
+    pointer-events: none !important;
+  }
+  .hero .fxchip { position: static !important; opacity: 1; font-size: 10.5px; padding: 7px 9px; white-space: nowrap; max-width: 49vw; overflow: hidden; text-overflow: ellipsis; }
+  .hero .fxchip.fc3, .hero .fxchip.fc4 { display: none !important; }
+  .hero h1 { letter-spacing: -0.02em; }
+}
+@media (max-width: 400px) {
+  .hero .fxchip { font-size: 9.5px; padding: 6px 7px; gap: 5px; }
+  .sitehead .signin { font-size: 12.5px; padding: 9px 2px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; transition-delay: 0ms !important;
+  }
+  html.rf-js .reveal, html.rf-js .story .step { opacity: 1 !important; transform: none !important; }
+  .story .cursor { display: none !important; }
+  .drain .row { opacity: 1 !important; transform: none !important; }
+}
+
+/* v9 round 2 fixes from screenshot audit */
+/* Pure-CSS hero waterfall: starts at first paint, no JS flash-then-hide */
+html.rf-js .hero h1 { animation: rf-rise 720ms var(--rf-ease-out) 60ms both; }
+html.rf-js .hero .lead { animation: rf-rise 720ms var(--rf-ease-out) 220ms both; }
+html.rf-js .hero .cta a:nth-child(1) { animation: rf-rise-soft 680ms var(--rf-ease-out) 340ms both; }
+html.rf-js .hero .cta a:nth-child(2) { animation: rf-rise-soft 680ms var(--rf-ease-out) 410ms both; }
+html.rf-js .hero .cta a:nth-child(3) { animation: rf-rise-soft 680ms var(--rf-ease-out) 480ms both; }
+html.rf-js .hero .ctanote { animation: rf-rise-soft 680ms var(--rf-ease-out) 560ms both; }
+html.rf-js .hero .drain { animation: rf-rise 760ms var(--rf-ease-out) 640ms both; }
+html.rf-js .hero .fxchip.fc1 { animation-delay: 520ms; }
+html.rf-js .hero .fxchip.fc2 { animation-delay: 580ms; }
+html.rf-js .hero .fxchip.fc3 { animation-delay: 640ms; }
+html.rf-js .hero .fxchip.fc4 { animation-delay: 700ms; }
+@media (min-width: 861px) {
+  html.rf-js .hero .fxchip.fc1 { animation-delay: 520ms, 1220ms; }
+  html.rf-js .hero .fxchip.fc2 { animation-delay: 580ms, 1280ms; }
+  html.rf-js .hero .fxchip.fc3 { animation-delay: 640ms, 1340ms; }
+  html.rf-js .hero .fxchip.fc4 { animation-delay: 700ms, 1400ms; }
+}
+/* Story stage header row (chart .bar rules were stacking it) */
+.story .stage .bar {
+  display: flex !important; flex-direction: row !important;
+  justify-content: space-between !important; align-items: center !important;
+  gap: 12px; flex-wrap: nowrap; text-align: left !important; font-weight: 750;
+}
+.story .stage .bar .sample {
+  background: rgba(0, 128, 96, 0.1); color: var(--rf-green-dark);
+  padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 750; white-space: nowrap;
+}
+.story .profitline { align-items: flex-end; }
+@media (max-width: 860px) {
+  .sitehead .headactions { display: flex !important; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .sitehead .signin { order: 1; }
+  .sitehead .btn-green { order: 2; white-space: nowrap; }
+  .sitehead .menubtn { order: 3; flex: 0 0 44px; }
+  .sitehead .logo img { max-height: 30px; width: auto; }
+  .story .stage .bar { font-size: 13px; }
+}
+@media (max-width: 860px) {
+  .sitehead .headright { display: flex !important; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .sitehead .headright .btn { order: 2; white-space: nowrap; }
+}
+.bar i { transition: height 720ms var(--rf-ease-out) !important; }
+
+/* Gate-2 fixes 2026-12-27: chart definite height (1440 bars were 2px), JS-off visible, Ask button wrap */
+#bars { height: 300px; align-items: stretch; }
+#bars .bar { height: 100%; }
+#bars .bar i { min-height: 2px; }
+@media (max-width: 860px) { #bars { height: 240px; } }
+html:not(.rf-js) .reveal { opacity: 1 !important; transform: none !important; }
+#askBtn, #askBtn2 { white-space: normal; text-align: center; height: auto; line-height: 1.3; }
