@@ -49,81 +49,63 @@ const DEEP1={
  accuracy:'Accurate only when COGS, shipping and ad share are connected per product — missing COGS is flagged, never invented. CLV uses a 2.2 repeat-order assumption and is labeled an estimate. Product split below is sample-store data until Shopify is connected.'
  };})(),
 
-/* ================= 2. MARGIN GUARD ================= */
-'margin-guard':(()=>{
+/* ================= 2. SEO + SPEED BULK OPTIMIZER ================= */
+'seo-speed-bulk-optimizer':(()=>{
  const calc=v=>{
-  const after=v.price*(1-v.disc/100);
-  const margin=after?(after-v.cost)/after*100:0;
-  const ok=margin>=v.floor;
-  const maxDisc=Math.max(0,(1-v.cost/((1-v.floor/100)*v.price))*100);
-  const profit=after-v.cost, floorProfit=after*v.floor/100;
-  const needPrice=(v.cost/(1-v.floor/100))/(1-v.disc/100);
-  const ladder=[0,10,20,Math.round(maxDisc*10)/10,v.disc,40].map(d=>{
-   const p=v.price*(1-d/100);return {d,p,m:p?(p-v.cost)/p*100:0};});
-  const codes=[['WELCOME10',10],['BUNDLE15',15],['VIP20',20],['STUDENT25',25],['FLASH'+fmt(v.disc,0)+' (current code)',v.disc],['CLEARANCE40',40]]
-   .map(([code,d])=>{const p=v.price*(1-d/100),m=p?(p-v.cost)/p*100:0;
-    return {code,d,p,profit:p-v.cost,m,ok:m>=v.floor};});
-  return {after,margin,ok,maxDisc,profit,floorProfit,needPrice,ladder,codes,leak100:Math.max(0,floorProfit-profit)*100};
+  const missingPct=v.products?v.missing/v.products*100:0;
+  const imgPct=v.products?v.images/v.products*100:0;
+  const score=Math.max(0,Math.round(100-missingPct*0.6-Math.min(25,imgPct*0.2)-Math.max(0,v.load-2.5)*6));
+  const rows=[['Missing / duplicate meta',v.missing,'Bulk titles + meta drafted'],
+   ['Oversized product images',v.images,'Compressed + resized in bulk'],
+   ['Products scanned',v.products,'Titles, meta, alt text, image weight'],
+   ['Slowest template (sample)',fmt(v.load,1)+'s','Image + app-script weight flagged']];
+  return {missingPct,imgPct,score,rows,ready:Math.max(0,v.products-v.missing)};
  };
  return {
- source:'Shopify product price + full unit cost (product, shipping, fees) + discount code % + your margin floor',
- formula:'Price after code = price × (1 − discount %). Margin = (price after code − total cost) ÷ price after code. Biggest safe discount = 1 − cost ÷ ((1 − floor %) × price). Code is allowed only when margin ≥ floor.',
+ source:'Shopify products (titles, meta, images, alt text) + theme speed signals — sample store until connected',
+ formula:'SEO readiness score = 100 − 0.6×(% products missing meta) − image-weight penalty − load-time penalty over 2.5s. It is a triage score, not a ranking promise.',
  kpis:v=>{const c=calc(v);return [
-  ['Margin after this code',fmt(c.margin,1)+'%',c.ok?'ALLOWED — above your '+fmt(v.floor,0)+'% floor':'BLOCKED — below your '+fmt(v.floor,0)+'% floor'],
-  ['Price after code',money(c.after),'was '+money(v.price)+' before '+fmt(v.disc,0)+'% off'],
-  ['Biggest safe discount',fmt(c.maxDisc,1)+'%','any deeper and margin breaks the floor'],
-  ['Profit if it ran',money(c.profit)+'/order','floor needs '+money(c.floorProfit)+'/order at this price']];},
- bars:v=>{const c=calc(v);return c.ladder.map(x=>['Discount '+fmt(x.d,1)+'%',Math.max(0,Math.min(100,Math.round(x.m))),fmt(x.m,1)+'% margin · '+money(x.p)]);},
- cols:['Discount code','Discount','Price after','Profit / order','Margin','Guard verdict'],
- table:v=>{const c=calc(v);return c.codes.map(x=>[x.code,fmt(x.d,0)+'%',money(x.p),money(x.profit),fmt(x.m,1)+'%',x.ok?'Allowed':'Blocked']);},
- insight:v=>{const c=calc(v);return c.ok
-  ? 'This code keeps '+fmt(c.margin,1)+'% margin, so it can run. You still have headroom to '+fmt(c.maxDisc,1)+'% before the floor breaks — use that room for a bundle push instead of a deeper blanket code.'
-  : 'At '+fmt(v.disc,0)+'% off, margin falls to '+fmt(c.margin,1)+'% and leaks '+money(c.leak100)+' per 100 orders versus your floor. Next action: cap this code at '+fmt(c.maxDisc,1)+'% or raise the list price to '+money(c.needPrice)+' before running it.';},
- rules:[['Auto-cap deep codes','Cap any code at the biggest safe discount instead of letting it leak',1],
-        ['Block below floor','Stop checkout codes that break the margin floor, with a clear customer message',1],
-        ['Override alert','Alert me if anyone manually overrides the guard',0]],
- accuracy:'Exact arithmetic on the price and cost in the sample store — it is only as true as your total cost figure, so shipping and fees must be inside it. Code list is a sample set; live codes sync from Shopify discounts.'
+  ['SEO readiness (sample)',fmt(c.score,0)+'/100',fmt(c.ready,0)+' of '+fmt(v.products,0)+' products ready'],
+  ['Missing meta',fmt(v.missing,0)+' products',fmt(c.missingPct,1)+'% of catalog — bulk fix drafted'],
+  ['Oversized images',fmt(v.images,0)+' images','compress + resize before they slow pages'],
+  ['Load signal (sample)',fmt(v.load,1)+'s','target under 2.5s on product pages']];},
+ bars:v=>{const c=calc(v);return [['Products ready',v.products?Math.round(c.ready/v.products*100):0,fmt(c.ready,0)+' ready'],['Missing meta',Math.round(c.missingPct),fmt(v.missing,0)+' to fix'],['Image weight',Math.min(100,Math.round(c.imgPct)),fmt(v.images,0)+' oversized']];},
+ cols:['Check','Count','Bulk action'],
+ table:v=>calc(v).rows,
+ insight:v=>{const c=calc(v);return 'Fix the '+fmt(v.missing,0)+' missing-meta products first — that is the fastest bulk win. Then compress '+fmt(v.images,0)+' oversized images; speed fixes help shoppers stay, but no tool can promise a Google ranking.';},
+ rules:[['Bulk meta drafts','Draft titles/meta for missing products, you approve before publish',1],
+        ['Image compression','Compress oversized product images in bulk, originals kept',1],
+        ['Weekly re-scan','Re-check new products every week and flag regressions',0]],
+ accuracy:'Counts are from the sample catalog until your store connects. SEO fixes improve readiness; rankings depend on Google and competitors and are never guaranteed.'
  };})(),
 
-/* ================= 3. WHATSAPP RECOVERY ================= */
-'whatsapp-recovery':(()=>{
+/* ================= 3. EMAIL FLOW AUDIT + TEMPLATES ================= */
+'email-flow-audit-templates':(()=>{
  const calc=v=>{
-  const rate=v.sent?v.recovered/v.sent*100:0;
-  const revenue=v.recovered*v.value;
-  const quota=2000, left=Math.max(0,quota-v.sent);
-  const funnel=[['Sent',v.sent],['Delivered (sample 94%)',Math.round(v.sent*.94)],
-   ['Read (sample 68%)',Math.round(v.sent*.68)],['Replied (sample 9%)',Math.round(v.sent*.09)],
-   ['Back to checkout (sample 5.5%)',Math.round(v.sent*.055)],['Recovered orders',v.recovered]];
-  const flows=[['Abandoned cart — 1 hour',520,12],['Abandoned cart — 24 hours',310,7],
-   ['COD confirmation',180,5],['Browse abandon',130,2],['Winback — 30 days',70,1],['Payment failed',30,0]]
-   .map(([n,s,r])=>({n,s:Math.round(s/1240*v.sent),r:Math.round(r/27*v.recovered)}));
-  flows[0].s+=v.sent-flows.reduce((a,f)=>a+f.s,0);
-  flows[0].r+=v.recovered-flows.reduce((a,f)=>a+f.r,0);
-  flows.forEach(f=>{f.rate=f.s?f.r/f.s*100:0;f.rev=f.r*v.value;
-   f.status=f.rate>=rate?'Scale up':f.rate>0?'Keep testing':'Fix or pause';});
-  const best=flows.reduce((a,b)=>b.rate>a.rate?b:a,flows[0]);
-  return {rate,revenue,quota,left,funnel,flows,best,
-   per100:v.sent?revenue/v.sent*100:0, projOrders:left*rate/100, projRevenue:left*rate/100*v.value};
+  const score=Math.max(0,Math.round(100-v.issues*3-Math.max(0,30-v.openRate)-Math.max(0,4-v.clickRate)*5));
+  const rows=[['Welcome flow','2 emails','Template ready — margin-safe first offer'],
+   ['Abandoned cart','3 emails','Template ready — no blanket deep discount'],
+   ['Post-purchase','2 emails','Template ready — review ask after delivery'],
+   ['Winback','1 email','Template ready — profit-checked incentive'],
+   ['Issues found in audit',fmt(v.issues,0),'Broken links, missing flows, deep-discount leaks']];
+  return {score,rows};
  };
  return {
- source:'Shopify abandoned checkouts + customer phone numbers (opted-in) + WhatsApp message delivery/read/reply events + recovered orders',
- formula:'Recovery rate = recovered orders ÷ messages sent. Recovered revenue (est.) = recovered orders × average cart value. Revenue per 100 sends = recovered revenue ÷ sent × 100. Funnel stages use labeled sample rates until live WhatsApp events connect.',
+ source:'Your existing email flows (welcome, cart, post-purchase, winback) + open/click rates you connect — audit + templates only, no sending service included',
+ formula:'Flow health score = 100 − 3×audit issues − open-rate gap under 30% − click-rate gap under 4%. A triage score for fixing flows, not a revenue promise.',
  kpis:v=>{const c=calc(v);return [
-  ['Orders recovered',fmt(v.recovered,0),fmt(c.rate,1)+'% of '+fmt(v.sent,0)+' messages sent'],
-  ['Recovered revenue (est.)',money(c.revenue),'at '+money(v.value)+' average cart value'],
-  ['Revenue per 100 sends',money(c.per100),'your benchmark for judging every flow'],
-  ['Sends left this month',fmt(c.left,0)+' / '+fmt(c.quota,0),'quota resets monthly']];},
- bars:v=>{const c=calc(v);return c.funnel.map(([n,x])=>[n,v.sent?Math.round(x/v.sent*100):0,fmt(x,0)+' · '+fmt(v.sent?x/v.sent*100:0,1)+'%']);},
- cols:['Flow','Sends','Recovered','Rate','Revenue (est.)','Verdict'],
- table:v=>{const c=calc(v);
-  const rows=c.flows.map(f=>[f.n,fmt(f.s,0),fmt(f.r,0),fmt(f.rate,1)+'%',money(f.rev),f.status]);
-  rows.push(['TOTAL',fmt(v.sent,0),fmt(v.recovered,0),fmt(c.rate,1)+'%',money(c.revenue),'—']);
-  return rows;},
- insight:v=>{const c=calc(v);return 'Best flow is "'+c.best.n+'" at '+fmt(c.best.rate,1)+'% vs '+fmt(c.rate,1)+'% overall. Your remaining '+fmt(c.left,0)+' sends at the current rate project to about '+fmt(c.projOrders,0)+' more orders ≈ '+money(c.projRevenue)+' (estimate, not a promise). Next action: send the 1-hour cart flow first while intent is hot, and stop messaging anyone who already ordered or opted out.';},
- rules:[['1-hour cart reminder','Message opted-in shoppers 1 hour after abandonment, once',1],
-        ['Stop on order or opt-out','Never message a customer who bought or replied STOP',1],
-        ['COD confirmation','Ask COD buyers to confirm on WhatsApp before courier pickup',0]],
- accuracy:'Recovery is counted only when an order follows within the attribution window; revenue uses your average cart value, so it is an estimate. Funnel stage rates and flow split are sample data. Messages go only to opted-in numbers with approved templates — no spam, no guaranteed recovery rate.'
+  ['Flow health (sample)',fmt(c.score,0)+'/100',fmt(v.flows,0)+' flows audited'],
+  ['Issues found',fmt(v.issues,0),'fix list ranked by likely impact'],
+  ['Open rate (sample)',fmt(v.openRate,0)+'%','benchmark 30% for healthy flows'],
+  ['Click rate (sample)',fmt(v.clickRate,1)+'%','benchmark 4% — templates target this']];},
+ bars:v=>[['Open rate vs 30%',Math.min(100,Math.round(v.openRate/30*100)),fmt(v.openRate,0)+'%'],['Click rate vs 4%',Math.min(100,Math.round(v.clickRate/4*100)),fmt(v.clickRate,1)+'%'],['Flows covered',Math.min(100,Math.round(v.flows/6*100)),fmt(v.flows,0)+' of 6 core flows']],
+ cols:['Flow','Shape','Audit result'],
+ table:v=>calc(v).rows,
+ insight:v=>{const c=calc(v);return 'Start with the abandoned-cart template: it usually carries the most revenue per send. Paste templates into your own sender (Klaviyo, Shopify Email, etc.) — RuhiFlow does not send email for you and no sending service is included.';},
+ rules:[['Margin-safe offers','Templates never offer a discount that breaks your margin floor',1],
+        ['Stop on purchase','Every template includes stop-on-order / unsubscribe checks',1],
+        ['Quarterly re-audit','Re-audit flows each quarter and refresh templates',0]],
+ accuracy:'Audit uses the sample flow data until you connect or paste your flow stats. Templates are copy you send from your own email service; results depend on your list and offer.'
  };})(),
 
 /* ================= 4. REVIEW COLLECTION (Judge.me-level) ================= */
@@ -221,7 +203,7 @@ const DEEP1={
  };
  return {
  source:'Shopify cart + checkout + post-purchase offers + add-on price/cost + observed take rate per offer',
- formula:'Takers = orders × take rate. Extra revenue = takers × add-on price. Extra profit = takers × (add-on price − add-on cost). Blended AOV = basket + take rate × add-on price. Every offer must pass the 25% margin-guard floor.',
+ formula:'Takers = orders × take rate. Extra revenue = takers × add-on price. Extra profit = takers × (add-on price − add-on cost). Blended AOV = basket + take rate × add-on price. Every offer must pass the 25% seo-speed-bulk-optimizer floor.',
  kpis:v=>{const c=calc(v);return [
   ['Basket with add-on',money(v.base)+' → '+money(v.base+v.add),'blended AOV '+money(c.blended)+' (+'+money(v.take/100*v.add)+' lift) across all orders'],
   ['Extra profit / month',money(c.extraProfit),'from '+fmt(c.takers,0)+' takers at '+fmt(v.take,0)+'% take rate'],
@@ -241,50 +223,39 @@ const DEEP1={
  accuracy:'Take rate is your input/observed rate — projections scale linearly and are estimates, not promises; some add-on sales may cannibalise full-price sales. Secondary offers are sample data until your store connects.'
  };})(),
 
-/* ================= 7. DAILY PROFIT-LEAK DIGEST ================= */
-'daily-profit-leak-digest':(()=>{
+/* ================= 7. POPUPS + PUSH TARGETING ================= */
+'popups-push-targeting':(()=>{
  const calc=v=>{
-  const rtoLoss=v.rto*v.rtoCost;
-  const parts=[['Discount codes below margin floor',128,'Stopped by margin guard'],
-   ['Shipping charged under carrier cost',74,'Stopped — zone rates fixed'],
-   ['Card-fee mismatch on payouts',41,'Stopped — fee table corrected'],
-   ['Duplicate refund caught',39,'Stopped before payout'],
-   ['Price error on one variant',30,'Stopped — price restored']]
-   .map(([n,x,s])=>({n,amt:x/312*v.leak,status:s}));
-  parts[0].amt+=v.leak-parts.reduce((a,p)=>a+p.amt,0);
-  const items=parts.concat([
-   {n:'Ad waste — ROAS under 1.5 ad set',amt:v.waste,status:'Found — pause suggested'},
-   {n:'COD returns (RTO) courier loss',amt:rtoLoss,status:fmt(v.rto,0)+' parcels returned'}]);
-  const total=items.reduce((a,x)=>a+x.amt,0);
-  items.forEach(x=>x.share=total?x.amt/total*100:0);
-  return {rtoLoss,items,total,actionable:v.waste+rtoLoss/2,
-   protectedPct:v.profit?v.leak/v.profit*100:0};
+  const shown=v.visitors*v.showRate/100;
+  const clicks=shown*v.clickRate/100;
+  const orders=clicks*v.convRate/100;
+  const revenue=orders*v.aov;
+  const rows=[['Exit-intent popup','Leaving, cart over $40','Margin-checked offer only'],
+   ['Free-shipping bar popup','Cart under free-shipping line','Shows exact amount left'],
+   ['Web-push opt-in','Second visit, no purchase yet','Ask once, never nag'],
+   ['Back-in-stock push','Viewed sold-out variant','One push when restocked']];
+  return {shown,clicks,orders,revenue,rows};
  };
  return {
- source:'Overnight run across Shopify orders, discount codes, carrier charges, payout fees, ad spend and COD return (RTO) records',
- formula:'Total leaks surfaced = margin leaks stopped + ad waste found + (COD returns × cost per return). Each leak category is a labeled share of the stopped total. Actionable tomorrow (est.) = ad waste + half the RTO loss, assuming confirmation calls prevent half the returns.',
+ source:'Storefront visits, cart value and intent signals + web-push subscribers — sample traffic until connected',
+ formula:'Estimated orders = visitors × popup show rate × click rate × conversion rate. Revenue (est.) = orders × average order value. Estimates only — targeting rules decide who ever sees a popup.',
  kpis:v=>{const c=calc(v);return [
-  ['True profit yesterday',money(v.profit),'after COGS, fees, ads and returns · sent 9:00 am'],
-  ['Margin leaks stopped',money(v.leak),fmt(c.protectedPct,0)+'% of yesterday\'s profit protected'],
-  ['Ad waste found',money(v.waste),'ad set running under 1.5 ROAS'],
-  ['COD return loss',money(c.rtoLoss),fmt(v.rto,0)+' returns × '+money(v.rtoCost)+' courier cost']];},
- bars:v=>{const c=calc(v);return c.items.map(x=>[x.n,Math.round(x.share),money(x.amt)+' · '+fmt(x.share,0)+'%']);},
- cols:['Leak found overnight','Amount','Status','Next action'],
- table:v=>{const c=calc(v);
-  const acts=['Keep guard on','Review zone rates monthly','Reconcile payouts weekly',
-   'Two-person refund check','Price-change alert on','Pause the ad set today','Confirm COD by WhatsApp/call'];
-  const rows=c.items.map((x,i)=>[x.n,money(x.amt),x.status,acts[i]]);
-  rows.push(['TOTAL surfaced (yesterday)',money(c.total),'—','Sent today 9:00 am · covers yesterday']);
-  return rows;},
- insight:v=>{const c=calc(v);return 'Yesterday the guard protected '+money(v.leak)+' before it left the store. Still on the table: '+money(v.waste)+' of ad waste plus '+money(c.rtoLoss)+' of COD return loss — acting on both projects about '+money(c.actionable)+' recovered today (estimate). Next action: pause the under-1.5 ROAS ad set and confirm today\'s COD orders before courier pickup.';},
- rules:[['9:00 am digest','One WhatsApp + email summary every morning, no spam',1],
-        ['Big-leak instant alert','Alert immediately when a single leak passes $100',1],
-        ['Auto-pause weak ads','Pause ad sets under 1.5 ROAS after 3 days (you approve first)',0]],
- accuracy:'Leak amounts are computed from order, fee and carrier records; the category split is sample data until your store connects, and ad-waste attribution depends on your ad platform reporting. Recoverable amounts are estimates, never guaranteed savings.'
+  ['Popups shown (sample)',fmt(c.shown,0),fmt(v.showRate,0)+'% of '+fmt(v.visitors,0)+' visitors targeted'],
+  ['Popup clicks (est.)',fmt(c.clicks,0),fmt(v.clickRate,1)+'% click rate'],
+  ['Orders from popups (est.)',fmt(c.orders,1),fmt(v.convRate,1)+'% of clicks convert'],
+  ['Revenue (est.)',money(c.revenue),'at '+money(v.aov)+' average order — estimate, not a promise']];},
+ bars:v=>{const c=calc(v);return [['Targeted visitors',Math.round(v.showRate),fmt(c.shown,0)+' shown'],['Click rate',Math.min(100,Math.round(v.clickRate*10)),fmt(v.clickRate,1)+'%'],['Push subscribers',Math.min(100,Math.round(v.pushSubs/20)),fmt(v.pushSubs,0)+' subscribers (sample)']];},
+ cols:['Targeting rule','Who sees it','Guardrail'],
+ table:v=>calc(v).rows,
+ insight:v=>{const c=calc(v);return 'Only '+fmt(v.showRate,0)+'% of visitors see a popup — targeting is the product. Widening show rate lifts clicks but annoys buyers; keep offers margin-checked so popups never train shoppers to wait for discounts.';},
+ rules:[['Intent targeting only','Show popups on exit intent, cart threshold or second visit — never on arrival',1],
+        ['Margin-checked offers','Popup discounts must pass the Profit analytics margin floor',1],
+        ['Push frequency cap','Maximum 2 web-push messages per week per subscriber',0]],
+ accuracy:'Traffic and rates are sample data until your storefront connects. Revenue is an estimate from your rates, never guaranteed.'
  };})(),
 
 /* ================= 8. ACCOUNTING & TAX SYNC ================= */
-'accounting-tax-sync':(()=>{
+'invoice-suite-tax-sync':(()=>{
  const calc=v=>{
   const net=v.sales-v.refunds-v.fees;
   const tax=(v.sales-v.refunds)*v.taxPct/(100+v.taxPct);
