@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shadhin HR Agent</title></head><body style="margin:0;background:#eef3f7;padding:14px"><style>
 *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{background:#fff;color:#12263a;border:1px solid #dfe9f1;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #06283d1f}
+.wrap{max-width:980px;margin:0 auto;background:#fff;color:#12263a;border:1px solid #dfe9f1;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #06283d1f}
 .head{display:flex;align-items:center;gap:14px;padding:14px 20px;background:linear-gradient(120deg,#04263c,#065a80 75%,#0098d8);color:#fff}
 .head .logo{background:#fff;border-radius:11px;padding:6px 10px;display:flex}
 .head .logo img{height:34px;display:block}
@@ -16,7 +16,7 @@
 .stat{padding:12px 18px;border-right:1px solid #e3ebf2}.stat:last-child{border-right:0}
 .stat small{display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#5b7186;font-weight:700}
 .stat strong{font-size:15.5px}
-#chat{overflow:auto;padding:18px;display:flex;flex-direction:column;gap:11px;min-height:280px;max-height:420px;background:linear-gradient(#f7fafc,#fff 35%)}
+#chat{overflow:auto;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-height:52vh;max-height:62vh;background:linear-gradient(#f7fafc,#fff 35%)}
 .msg{padding:11px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.55;max-width:84%;font-size:14px;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
 .me{align-self:flex-end;background:linear-gradient(140deg,#00a8e8,#0077b6);color:#fff;border-bottom-right-radius:5px;box-shadow:0 6px 16px #0098d833}
@@ -174,6 +174,15 @@ function mainFileLink(){
  return 'data:text/csv;charset=utf-8,'+encodeURIComponent(head+rows)}
 function answer(q){
  const low=q.toLowerCase();
+ if(/ki ki help|ki korte paro|help korte|what can you do|tumi ki paro|ki ki paro|help koro/.test(low))
+   return 'Chhayful, ami ja ja korte pari:\n1. Master file theke je kono info — partner due, last month payment, period report, top due, pending invoice\n2. Invoice, letter, email, report banano\n3. Notun partner / period add kora\n4. Bill, payment, invoice, report update kora\n5. Updated main file download deya\n\nProthome 📎 diye master XLSX attach koro, tarpor ja lagbe bolo.';
+ if(/master file ase|main file ase|file ase.*kase|master file ache/.test(low))
+   return DATA.partners.length
+     ? 'Hae Chhayful, master file amar kase ache ✔ '+DATA.summary.partners+' partners, '+DATA.summary.periods+' periods load kora ache. Ja ask korba ei file thekei answer dibo.'
+     : 'Na Chhayful, ekhono master file pai nai. 📎 button diye master XLSX attach koro, sathe sathe load kore nibo. Data shudhu tomar browser ei thakbe.';
+ if(!DATA.partners.length&&/due|payment|bill|partner|invoice|total|top|pending|period|update|add/.test(low)
+    &&!/letter|email/.test(low))
+   return 'Chhayful, age master file ta dao — 📎 diye XLSX attach koro. File load holei tomar question er answer dibo.';
  if(/main file|master file|updated file|file ta dao|file download|download/.test(low)){
    return {text:'Chhayful, updated main file ready ✔ Nicher button e click kore download koro. (Preview te CSV, full agent e asol updated master XLSX paba.)',
            download:mainFileLink(),filename:'Shadhin_Partner_Report_UPDATED.csv'}}
@@ -245,7 +254,7 @@ function answer(q){
  if(/total|summary|mot|মোট|shob|sob|overall|status|বকেয়া/.test(low)){
    const s=DATA.summary;
    return 'Master summary: '+s.partners+' partners, '+s.periods+' periods\nTotal bill: '+money(s.bill)+'\nTotal paid: '+money(s.paid)+'\nTOTAL DUE: '+money(s.due)}
- return 'Chhayful, bujhlam na thik. Evabe bolo: "total due koto?", "Feedback er last month payment koto silo?", "top due kar?", ba je kono partner er name.'}
+ return 'Chhayful, bujhlam na thik. Evabe bolo: "total due koto?", "last month payment koto silo?", "top due kar?", ba je kono partner er name.'}
 function ask(q){
  if(!q.trim())return;add(q,true);
  const t=document.createElement('div');t.className='typing';t.style.display='block';
