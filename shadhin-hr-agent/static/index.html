@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadhin HR Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef3f7;color:#12263a;height:100dvh}
+.app{max-width:920px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#fff;box-shadow:0 0 40px #06283d14}
+header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #e3ebf2}
+header img{height:40px}
+header h1{font-size:17px;margin:0;letter-spacing:-.2px}
+header p{margin:2px 0 0;font-size:12.5px;color:#5b7186}
+.status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:#0a7d4f;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 4px #12b76a22}
+#chat{flex:1;overflow:auto;padding:22px 20px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(#f7fafc,#fff)}
+.msg{padding:12px 15px;border-radius:16px;white-space:pre-wrap;line-height:1.55;max-width:82%;font-size:14.5px}
+.me{align-self:flex-end;background:#0098d8;color:#fff;border-bottom-right-radius:5px}
+.agent{align-self:flex-start;background:#fff;border:1px solid #e3ebf2;border-bottom-left-radius:5px;box-shadow:0 2px 10px #06283d0d}
+.typing{align-self:flex-start;color:#5b7186;font-size:13px;padding:8px 4px;display:none}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#0098d8;margin-right:3px;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 20px 4px;background:#fff}
+.chip{background:#f0f7fb;color:#075a80;border:1px solid #cfe8f5;padding:7px 12px;border-radius:99px;font-size:12.5px;cursor:pointer}
+.chip:hover{background:#e0f1fa}
+form{display:flex;gap:9px;padding:14px 20px 18px;background:#fff}
+input{flex:1;padding:13px 15px;border-radius:12px;border:1px solid #cfdde8;font-size:15px;outline:none;min-width:0}
+input:focus{border-color:#0098d8;box-shadow:0 0 0 3px #0098d822}
+button.send{padding:13px 20px;border:0;border-radius:12px;background:#0098d8;color:#fff;font-weight:700;cursor:pointer}
+button.send:hover{background:#0085bd}.attach{display:flex;align-items:center;padding:0 14px;border:1px solid #cfdde8;border-radius:12px;cursor:pointer;font-size:18px;background:#f7fafc}
+@media(max-width:640px){.msg{max-width:92%}header img{height:32px}}
+</style></head><body>
+<div class="app">
+<header><img src="/assets/shadhin-logo.png" alt="Shadhin">
+<div><h1>Shadhin HR Agent</h1><p>Partner report assistant for Chhayful · English · বাংলা · Banglish</p></div>
+<div class="status"><span class="dot"></span>Online</div></header>
+<div id="chat"><div class="msg agent">Assalamu alaikum Chhayful. Ami Shadhin HR Agent. Master file theke partner due, payment, invoice, report — ja lagbe bolo. English, বাংলা ba Banglish, jekono vabe.</div></div>
+<div class="typing" id="typing"><i></i><i></i><i></i> Agent likhche…</div>
+<div class="chips">
+<button class="chip" onclick="ask(this.textContent)">total due koto?</button>
+<button class="chip" onclick="ask(this.textContent)">Feedback er last month payment koto silo?</button>
+<button class="chip" onclick="ask(this.textContent)">top due kar kar?</button>
+<button class="chip" onclick="ask(this.textContent)">মোট বকেয়া কত?</button>
+<button class="chip" onclick="ask(this.textContent)">pending invoice list dao</button>
+</div>
+<form id="f"><label class="attach" title="File attach koro">📎<input type="file" id="file" hidden></label><input id="i" placeholder="Message likho, Chhayful…" autocomplete="off"><button class="send">Send</button></form>
+</div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('i'),typing=document.getElementById('typing');
+function add(t,cls){const d=document.createElement('div');d.className='msg '+cls;
+ if(cls==='agent'&&t.includes('/files/')){const parts=t.split(/(\/files\/[^\s)]+)/g);
+   parts.forEach(x=>{if(x.startsWith('/files/')){const a=document.createElement('a');a.href=x;a.download='';
+     a.textContent='⬇ Download updated main file';a.style.cssText='display:inline-block;margin-top:8px;background:#0098d8;color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:10px';
+     d.appendChild(a)}else d.appendChild(document.createTextNode(x))})}
+ else d.textContent=t;
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function ask(t){
+ add(t,'me');typing.style.display='block';chat.scrollTop=chat.scrollHeight;
+ const started=Date.now();
+ let reply;
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t,session:'web'})});
+ const j=await r.json();reply=j.reply||j.error||'Error';}
+ catch(e){reply='Server error: '+e}
+ // human pace: never instant — reply lands after 1.2–2s total
+ const wait=Math.max(0,1200+Math.random()*800-(Date.now()-started));
+ setTimeout(()=>{typing.style.display='none';add(reply,'agent')},wait);
+}
+document.getElementById('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ add('📎 '+f.name,'me');typing.style.display='block';
+ const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
+ let reply;try{const res=await fetch('/api/attach',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({filename:f.name,content_base64:b64})});const j=await res.json();
+   reply=j.ok?(j.kind==='master'?('Chhayful, notun master file set hoye geche ✔ '+j.partners+' partners, '+j.periods+' periods. Ekhon ja ask korba ei file thekei answer dibo.')
+     :('Chhayful, file peyechi ✔ '+j.filename+' save korechi ('+j.saved+'). Eta niye ki korte hobe bolo.')):('Attach holo na: '+j.error)}
+ catch(err){reply='Attach error: '+err}
+ setTimeout(()=>{typing.style.display='none';add(reply,'agent')},1200+Math.random()*800);
+ e.target.value=''};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const t=input.value.trim();if(t){input.value='';ask(t)}};
+</script></body></html>

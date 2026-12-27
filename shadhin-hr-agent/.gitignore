@@ -1,0 +1,10 @@
+# Master / real financial data NEVER goes to GitHub
+data/*.xlsx
+data/backups/
+data/audit-log.jsonl
+output/*
+!output/.gitkeep
+.env
+__pycache__/
+*.pyc
+preview-widget.html
