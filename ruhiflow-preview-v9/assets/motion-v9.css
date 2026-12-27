@@ -216,3 +216,202 @@ html.rf-js .hero .fxchip.fc4 { animation-delay: 700ms; }
 @media (max-width: 860px) { #bars { height: 240px; } }
 html:not(.rf-js) .reveal { opacity: 1 !important; transform: none !important; }
 #askBtn, #askBtn2 { white-space: normal; text-align: center; height: auto; line-height: 1.3; }
+
+/* v10 free-tools visibility guard (shared motion CSS): tool cards are content,
+   never hidden by scroll-reveal; .on (inline IO) counts same as .in (motion IO). */
+.toolcard { opacity: 1 !important; transform: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  .toolcard:hover { transform: translateY(-4px) !important; }
+}
+html.rf-js .reveal.on { opacity: 1 !important; transform: translateY(0) !important; }
+
+/* ============================================================
+   DESIGN RESTORE v10 (2026-12-27) - shared-file change, design-audit worker.
+   Root cause: minifier ate descendant spaces in inline CSS on every page
+   (.ambient.a1, .hero.lead, .sitehead.logo, .pricecard.price ...), so
+   approved home v22 / hero v12 / dashboard v6 rules never matched:
+   ambient blobs 0x0 on all pages, flat sage, broken rows/pills/header.
+   Below: exact declarations re-issued with correct descendant selectors,
+   original cascade order. Story content + free-tools listing untouched.
+   NEVER minify selector spaces away.
+   ============================================================ */
+.tool .foot .btn { padding:7px 12px;font-size:13px;border-radius:7px }
+.waterfall .keep { border-top:1px solid var(--stroke);padding-top:8px;font-size:13px }
+.waterfall .keep b { color:var(--green-bright) }
+.ambient .a1 { width:560px;height:560px;left:-160px;top:-180px;background:#b9d8c6;opacity:.85 }
+.ambient .a2 { width:640px;height:640px;right:-220px;top:6%;background:#c9d4c9;opacity:.8 }
+.ambient .a3 { width:520px;height:520px;left:32%;top:52%;background:#d5ddd2;opacity:.75 }
+.ambient .a4 { width:420px;height:420px;right:8%;bottom:-200px;background:#a9cbb8;opacity:.7 }
+.sidefoot .meter { background:rgba(255,255,255,.22) }
+.prow .tic { width:42px;height:42px;flex:none;border-radius:11px;display:grid;place-items:center;
+ background:#101412;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25) }
+.sitehead .logo { padding:0 }
+.sitehead .btn { white-space:nowrap }
+.hero .lead { max-width:700px;margin:26px auto 0;font-size:19px;line-height:1.55;color:#333 }
+.drain .dhead { display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:750 }
+.drain .keep { border-top:1px solid rgba(20,20,20,.14);padding-top:12px;font-size:18px }
+.drain .keep b { color:#006e52;font-size:24px }
+.drain .trackbar { height:8px;border-radius:99px;background:rgba(10,10,10,.12);overflow:hidden;margin-top:16px }
+.drain .trackbar i { display:block;height:100%;width:100%;transform-origin:left center;background:#008060;border-radius:99px;transition:width.6s cubic-bezier(.2,.8,.2,1) }
+.jcard .n { width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0a0a0a;color:#fff;font-weight:800 }
+.hcard .num { font-family:"IBM Plex Mono",monospace;font-size:13px;color:#006e52;font-weight:800 }
+.tabnum .v { font-size:52px;font-weight:800;letter-spacing:-.03em }
+.tabnum .v em { font-style:normal;color:#35c48d }
+.leakrow .sw { width:46px;height:26px;border-radius:99px;background:rgba(10,10,10,.22);position:relative;flex:none;transition:.35s }
+.leakrow .sw:after { content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.35s cubic-bezier(.2,.8,.2,1) }
+.leaktotal .v { font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1 }
+.leaktotal .v em { font-style:normal;color:#35c48d }
+.leaktotal .barline { height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:20px }
+.leaktotal .barline i { display:block;height:100%;width:0;background:#35c48d;transition:width.6s cubic-bezier(.2,.8,.2,1) }
+@media(max-width:900px) { .leaktotal .v { font-size:50px } }
+.marginlab .verdict2 { font-size:44px;font-weight:800 }
+.marginlab .verdict2 em { font-style:normal;color:#35c48d }
+.door .cnt { font-size:48px;font-weight:800;letter-spacing:-.03em }
+.pricecard .price { font-size:52px;font-weight:800;letter-spacing:-.03em;margin:14px 0 2px }
+.pricecard .per { color:#4d4d4d;font-size:13px }
+.pricecard .cta { margin-top:auto;justify-content:stretch }
+.pricecard .cta a { flex:1;text-align:center }
+.footbrand .locale { margin-top:18px;flex-wrap:wrap }
+.footbar .right { margin-left:auto }
+.hero .lead { position:relative;z-index:1 }
+.hero .cta { position:relative;z-index:1 }
+.hero .drain { position:relative;z-index:1 }
+@media(min-width:1180px) { .sitehead .logo { justify-self:start } }
+@media(min-width:1180px) and (max-width:1439px) { .sitehead .btn { padding:10px 13px;font-size:13.5px } }
+@media(max-width:760px) { .sitehead .logo b { font-size:17px } }
+@media(max-width:760px) { .sitehead .btn { padding:10px 13px;font-size:13.5px;border-radius:9px } }
+@media(max-width:760px) { .hero .lead { font-size:16px;line-height:1.55;margin-top:20px } }
+@media(max-width:760px) { .drain .keep { font-size:16px } }
+@media(max-width:760px) { .drain .keep b { font-size:21px } }
+@media(max-width:370px) { .sitehead .logo b { font-size:15.5px } }
+@media(max-width:370px) { .sitehead .btn { padding:9px 10px;font-size:12.5px } }
+.sitehead .logo { gap:9px }
+.sitehead .logo b { font-size:17px;letter-spacing:-.02em }
+.sitehead .btn { border-radius:9px;padding:10px 16px;font-size:14px }
+@media(max-width:760px) { .sitehead .btn { padding:9px 13px;font-size:13.5px } }
+.headleft .headctl { margin:0 }
+.headleft .locale select { max-width:none }
+.headleft .locale select[data-country] { max-width:172px }
+@media(max-width:760px) { .sitehead .logo { order:1 } }
+.drain .trackbar i { transition:width.85s cubic-bezier(.22,.61,.21,1) }
+.headleft .headctl { border-left:1px solid rgba(20,20,20,.10);padding-left:14px }
+.headleft .locale select[data-lang] { max-width:92px }
+.headleft .locale select[data-country] { max-width:164px }
+.sitehead .btn { border-radius:999px;padding:11px 19px }
+@media(min-width:1180px) and (max-width:1439px) { .headleft .headctl { padding-left:10px } }
+@media(min-width:1180px) and (max-width:1439px) { .headleft .locale select[data-country] { max-width:138px } }
+@media(max-width:760px) { .sitehead .btn { padding:10px 15px } }
+@media(max-width:370px) { .sitehead .logo b { font-size:15px } }
+@media(max-width:370px) { .sitehead .btn { font-size:12.5px;padding:9px 11px } }
+.sitehead .logo { display:flex;align-items:center }
+.sitehead .logo img { height:30px;width:auto;display:block }
+@media(max-width:760px) { .sitehead .logo img { height:26px } }
+@media(max-width:370px) { .sitehead .logo img { height:23px } }
+.drain .keep b { color:#005c44!important }
+@media(max-width:760px) { .navrow .nav { flex:0 0 auto;min-height:44px } }
+@media(max-width:760px) { .sitehead .logo img { max-width:36vw;height:auto;max-height:26px } }
+@media(max-width:760px) { .headright .btn { white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:10px 13px } }
+@media(max-width:760px) { .demo .row { flex-wrap:wrap } }
+@media(max-width:760px) { .footbrand .logo img { height:30px;width:auto } }
+@media(max-width:760px) { .footgrid .logo img { height:30px;width:auto } }
+@media(max-width:760px) { .topbar .search { order:3;flex:1 1 100%;max-width:none;min-height:48px } }
+@media(max-width:760px) { .topbar .search input { font-size:16px!important;min-height:40px } }
+@media(max-width:760px) { .bars .bar { flex:1 1 0;min-width:0 } }
+@media(max-width:380px) { .headright .btn { padding:10px 10px;font-size:13px } }
+@media(max-width:720px) { .topbar .moblogo { height:28px;width:auto } }
+@media(max-width:720px) { .topbar .searchwrap { flex:1 1 100%;order:5 } }
+@media(max-width:720px) { .topbar .avatar { flex:none } }
+@media(max-width:720px) { .topbar .burger { min-height:40px;padding:6px 10px } }
+@media(max-width:720px) { .topbar .search input { min-height:44px } }
+@media(max-width:720px) { .topbar .search { min-height:44px } }
+@media(max-width:720px) { .topbar .avatar { width:40px;height:40px;min-height:40px } }
+@media(max-width:760px) { .topbar .avatar { order:2;margin-left:auto } }
+@media(max-width:760px) { .topbar .search { display:none!important } }
+@media(max-width:760px) { .topbar .avatar { order:5!important;margin-left:auto!important;flex:none } }
+@media(max-width:760px) { .topbar .moblogo { max-width:110px!important } }
+@media(max-width:760px) { .topbar .moblogo { max-width:96px!important } }
+@media(max-width:760px) { .topbar .avatar { grid-column:4;grid-row:1 } }
+@media(max-width:760px) { .shell .navrow { display:flex!important;overflow-x:auto;gap:8px;padding-bottom:6px } }
+@media(max-width:760px) { .shell .nav { flex:0 0 auto;min-height:44px } }
+@media(max-width:400px) { .headright .btn { padding-left:10px!important;padding-right:10px!important;font-size:13px!important;white-space:nowrap } }
+@media(max-width:760px) { .topbar .search { flex:1 1 160px!important } }
+.ambient .a2 { width:640px;height:640px;right:-220px;top:6%;background:#c9d4c9;opacity:.8;animation-delay:-7s }
+.ambient .a3 { width:520px;height:520px;left:32%;top:52%;background:#d5ddd2;opacity:.75;animation-delay:-13s }
+.ambient .a4 { width:420px;height:420px;right:8%;bottom:-200px;background:#a9cbb8;opacity:.7;animation-delay:-4s }
+.card .big { font-size:46px;font-weight:800;letter-spacing:-.03em }
+.card .big em { font-style:normal;color:#008060 }
+.pricecard .btn { margin-top:auto;text-align:center }
+.demo .row { display:flex;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(20,20,20,.09);opacity:.35;transform:translateX(-8px);transition:.55s cubic-bezier(.2,.8,.2,1) }
+.demo .row.on { opacity:1;transform:none }
+.demo .row b { font-family:"IBM Plex Mono",monospace }
+.demo .row.ok { color:#006e52;font-weight:900 }
+@media(max-width:640px) { .headright .btn { padding:10px 14px } }
+.adslot .adlab { display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5a5a5a;margin-bottom:8px }
+.adslot .adbox { min-height:120px;display:grid;place-items:center;color:#6a6a6a;font-size:13px;font-weight:700;background:rgba(255,255,255,.55);border-radius:8px;padding:16px }
+@media(max-width:640px) { .adslot .adbox { min-height:100px } }
+.big .g { color:var(--green-bright) }
+.vhead .sp { margin-left:auto;display:flex;gap:8px;flex-wrap:wrap }
+.modal .box { max-width:560px;width:100%;max-height:88vh;overflow:auto }
+.askpanel .msgs { display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;font-size:14px;line-height:1.5 }
+.askpanel .m { background:#eef5f2;border:1px solid #cfe3da;border-radius:10px;padding:10px 12px }
+.askpanel .m.me { background:#101412;color:#fff;border-color:#101412;align-self:flex-end }
+.rftool .rfgrid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px }
+@media(max-width:640px) { .rftool .rfgrid { grid-template-columns:1fr } }
+@media(max-width:760px) { .topbar .search { grid-column:1/-1;order:5 } }
+.dinsight .pill { background:#e6f4ee;color:#00573f }
+.lockbar .btn-green { color:#fff }
+.planswitch .btn { min-height:44px }
+.searchwrap .search { margin-left:0;max-width:none;width:100% }
+@media(max-width:760px) { .searchwrap .search { width:100% } }
+
+/* state+descendant combos the minifier also ate */
+.leakrow.on .sw { background:#008060; }
+.leakrow.on .sw::after { left:23px; }
+.blackbox .v { font-size:58px; font-weight:800; letter-spacing:-.035em; }
+.blackbox .v em { font-style:normal; color:#35c48d; }
+.prow .st { display:block; font-size:11.5px; color:var(--grey,#4d4d4d); margin-top:6px; white-space:nowrap; }
+.sitehead.open .headctl { display:flex; padding:10px 0 4px; border-top:1px solid rgba(20,20,20,.09); }
+/* approved hero v12 letter-spacing (v9 mobile patch loosened it) */
+.hero h1 { letter-spacing:-.035em; }
+@media (max-width:860px) { .hero h1 { letter-spacing:-.035em; } }
+/* subpage hero = approved v22 subpages h1 64px max, not home 108px.
+   Home hero is the one containing the drain card. */
+.hero:not(:has(.drain)) h1 { font-size:clamp(38px,6vw,64px); letter-spacing:-.03em; line-height:1.02; }
+.hero:not(:has(.drain)) .lead { max-width:720px; margin:18px auto 0; font-size:18px; line-height:1.55; color:#333; text-align:center; }
+@media (max-width:760px) {
+  .hero:not(:has(.drain)) h1 { font-size:clamp(32px,10vw,44px); }
+  .hero:not(:has(.drain)) .lead { font-size:16px; }
+}
+/* mobile header = approved hero v12: logo/Sign in/Start free/burger.
+   Locale selects were stacking in header crushing Sign in (390 proof);
+   they remain available in footer. */
+@media (max-width:860px) {
+  .sitehead .locale { display:none !important; }
+  .sitehead .headleft { display:flex; align-items:center; min-width:0; }
+  .sitehead .logo img { max-height:28px; width:auto; max-width:34vw; object-fit:contain; }
+  footer .locale, .footgrid .locale { display:flex !important; }
+}
+/* pricing pill stretched full card width */
+.pricecard .pill, .pricecard .best { align-self:flex-start; width:auto; }
+.demo .row { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+/* dashboard sidebar rows truncated (dashboard-1440 probe) */
+.nav .lbl, .side .nav span { min-width:0; }
+
+/* dashboard sidebar rows truncated (dashboard-1440 probe) */
+.nav .lbl, .side .nav span { min-width:0; }
+
+
+/* DESIGN RESTORE v10 fix2: hero gradient panel was a later patch, approved
+   hero v12 = ambient sage blobs over body, no hard-edged mint rectangle. */
+.hero { background: transparent; }
+/* subpage CTA/headline must not sit faded waiting on home entrance delays */
+.hero:not(:has(.drain)) h1, .hero:not(:has(.drain)) .lead,
+.hero:not(:has(.drain)) .cta a, .hero:not(:has(.drain)) .ctanote {
+  animation: none !important; opacity: 1 !important; transform: none !important;
+}
+}
+
+/* DESIGN RESTORE v10 fix3: dashboard sidebar long labels wrap, not truncate */
+.nav .navtext { min-width:0; overflow-wrap:anywhere; line-height:1.25; }
+.nav small { flex:none; }

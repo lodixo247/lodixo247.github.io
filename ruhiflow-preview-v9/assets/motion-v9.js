@@ -21,8 +21,10 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 8% 0px' });
     reveals.forEach(function (el) { io.observe(el); });
+    /* v10 reveal failsafe: content never stays hidden if IO misses */
+    setTimeout(function () { reveals.forEach(function (el) { el.classList.add('in'); }); }, 3500);
   }
 
   function countTo(el, target, dur, fmt) {

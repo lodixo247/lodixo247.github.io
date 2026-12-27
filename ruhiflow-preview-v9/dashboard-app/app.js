@@ -12,13 +12,13 @@ const F=(n,l,v,t='number',step='any')=>({n,l,v,t,step});
 /* Sample-store input values per paid tool (automatic data model — no manual form). */
 const SAMPLE_INPUTS={
 'profit-analytics':[F('rev','Order revenue $',84),F('cogs','Product + shipping cost $',31.20),F('feePct','Card fee %',2.9),F('feeFix','Card fee fixed $',0.30),F('ad','Ad spend share $',15.56),F('orders','Orders this month',642),F('aov','Average order value $',84),F('repeat','Repeat buyer %',28)],
-'margin-guard':[F('price','Product price $',84),F('cost','Total cost before discount $',49.50),F('disc','Discount code %',30),F('floor','Margin floor %',25)],
+'seo-speed-bulk-optimizer':[F('products','Products in catalog',312),F('missing','Products missing meta',86),F('images','Oversized images',412),F('load','Product page load (seconds)',3.8)],
 'review-collection':[F('name','Customer name','Alex','text'),F('product','Product','Ceramic mug set','text'),F('days','Days after delivery',3),F('sent','Requests sent this month',412),F('got','Reviews received',96)],
 'shipping-tracking':[F('order','Order number','1042','text'),F('carrier','Carrier','Generic courier A','text'),F('days','Days in transit',2),F('eta','Promised days',4)],
-'daily-profit-leak-digest':[F('leak','Margin leaks stopped $',312),F('waste','Ad waste found $',86),F('rto','COD returns (RTO)',7),F('rtoCost','Cost per return $',6.5),F('profit','True profit yesterday $',1108)],
-'accounting-tax-sync':[F('sales','Gross sales $',53928),F('refunds','Refunds $',1240),F('fees','Shopify + card fees $',1618),F('taxPct','Tax collected %',8)],
+'popups-push-targeting':[F('visitors','Visitors / month',12000),F('showRate','Visitors targeted %',18),F('clickRate','Popup click rate %',4.5),F('convRate','Click-to-order %',6),F('aov','Average order $',84),F('pushSubs','Push subscribers',1240)],
+'invoice-suite-tax-sync':[F('sales','Gross sales $',53928),F('refunds','Refunds $',1240),F('fees','Shopify + card fees $',1618),F('taxPct','Tax collected %',8)],
 'chargeback-fraud-score':[F('amount','Order amount $',129),F('addr','Billing/shipping match?','no','select'),F('velocity','Orders from this card today',2),F('country','IP country = card country?','yes','select')],
-'whatsapp-recovery':[F('name','Customer name','Alex','text'),F('item','Cart item','Ceramic mug set','text'),F('value','Cart value $',56),F('sent','Messages sent this month',1240),F('recovered','Orders recovered',27)],
+'email-flow-audit-templates':[F('flows','Flows audited',6),F('issues','Issues found',14),F('openRate','Open rate %',28),F('clickRate','Click rate %',3.2)],
 'upsell-bundle-discount-aov':[F('base','Basket now $',42),F('add','Add-on price $',39.70),F('cost','Add-on cost $',14),F('take','Take rate %',22),F('orders','Orders / month',642)],
 'cod-fake-order-risk-rto-predictor':[F('phone','Phone digits valid?','yes','select'),F('addrLen','Address length (characters)',42),F('past','Past COD orders delivered',3),F('pastRto','Past returns (RTO)',0),F('amount','Order amount $',84)],
 'product-hunting-estimate':[F('trend','Search trend growth % / month',38),F('ads','Competitors running ads',14),F('price','Selling price $',34),F('cost','Landed cost $',11),F('reviews','Top competitor reviews',820)],
@@ -53,10 +53,10 @@ const AUTO={
  pipe:['Order paid webhook','product cost (COGS)+fee+shipping+ad share matched','True profit written per order','Margin anomaly alert if drop >5pts'],
  log:[['09:42','Order #1042 profit computed $34.50 (41% margin)','auto'],['09:15','Ad spend sample Meta $38.20 / Google $12.40','auto'],['08:30','Margin anomaly: Linen shirt 35.7% vs 41.1% avg — alert sent','+$664.55/mo if fixed'],['Yesterday','3 SKUs missing product cost (COGS) flagged, profit shown as estimate','needs product cost (COGS)']],
  exc:[['Linen shirt margin 35.7% — reprice to $60.71?','Approve reprice'],['3 products missing product cost (COGS)','Import costs']],setup:['Connect Shopify (orders, products, inventory)','product cost (COGS) sync from cost-per-item or CSV once','Connect Meta/Google ad accounts']},
-'margin-guard':{src:[['Shopify discounts','14 active codes · sample'],['Product prices + product cost (COGS)','312 SKUs'],['Checkout events','sample']],
- pipe:['Customer applies code','Margin computed vs floor','Below floor = code capped/blocked','Seller alerted with $ saved'],
- log:[['10:02','FLASH30 capped to 21.4% at checkout — margin kept 25%','saved $7.22/order'],['09:31','VIP20 allowed, margin 26.3%','auto'],['Yesterday','CLEARANCE40 blocked on 6 orders','saved $112']],
- exc:[['STUDENT25 breaks floor on 2 SKUs — cap or exempt?','Cap it']],setup:['Connect Shopify discounts','Set margin floor once (25%)']},
+'seo-speed-bulk-optimizer':{src:[['Shopify products','312 SKUs · sample'],['Product images','weight + alt text'],['Theme speed signals','sample']],
+ pipe:['Catalog scanned','Missing meta + oversized images flagged','Bulk fixes drafted','Seller approves before publish'],
+ log:[['10:02','86 products missing meta — bulk drafts ready','approve to publish'],['09:31','412 oversized images queued for compression','auto'],['Yesterday','Weekly re-scan: 4 new products flagged','auto']],
+ exc:[['Publish 86 bulk meta drafts?','Review drafts']],setup:['Connect Shopify products','Approve bulk-fix rules once']},
 'review-collection':{src:[['Shopify fulfillments','delivered events'],['Customer contacts','opted-in only'],['Review widget','product pages · sample widget']],
  pipe:['Order delivered','Wait 3 days','Photo review request sent','Reminder day 7, coupon on photo'],
  log:[['09:00','38 requests sent automatically (sample)','auto'],['08:12','6 photo reviews published to widgets','auto'],['Yesterday','96 reviews this month, 4.6★ avg · 41 photo reviews','auto']],
@@ -65,11 +65,11 @@ const AUTO={
  pipe:['Label created','Tracking page live','Status change = customer alert','Delay > promise = apology + alert'],
  log:[['09:40','Order #1042 out for delivery — WhatsApp sent','auto'],['09:05','3 delayed orders flagged, customers messaged','auto'],['Yesterday','60 delayed orders messaged proactively; est. 36 tickets avoided','saved ~$108']],
  exc:[['Order #1037 returned — reship or refund?','Decide']],setup:['Connect courier account once','Tracking page branding once']},
-'daily-profit-leak-digest':{src:[['All paid tools','leak events'],['Profit analytics','true profit'],['WhatsApp','seller number']],
- pipe:['Every morning 9:00','Leaks+waste+RTO summed','One WhatsApp digest','Top action ranked by $'],
- log:[['09:00','Digest sent 9:00: yesterday profit $1,108, leaks stopped $312, surfaced $443.50','auto'],['Yesterday','Ad waste $86 flagged, paused after approval','saved $86']],
- exc:[['Pause ad set ROAS 1.2?','Pause it']],setup:['Seller WhatsApp number once','Digest time once']},
-'accounting-tax-sync':{src:[['Shopify orders + refunds','daily'],['Payment payouts','actual fees'],['Tax settings','store country auto']],
+'popups-push-targeting':{src:[['Storefront visits','intent signals · sample'],['Cart value','live threshold'],['Web-push subscribers','opted-in only']],
+ pipe:['Visitor intent detected','Targeting rule matched','Margin-checked popup/push shown','Clicks + orders tracked'],
+ log:[['09:00','Exit-intent popup: 38 clicks yesterday (sample)','auto'],['Yesterday','Push opt-ins +24 subscribers','auto']],
+ exc:[['Widen exit-intent to all visitors?','Keep targeted']],setup:['Storefront snippet via connector','Set frequency caps once']},
+'invoice-suite-tax-sync':{src:[['Shopify orders + refunds','daily'],['Payment payouts','actual fees'],['Tax settings','store country auto']],
  pipe:['Day closes','Journal built per payout','Tax split by region','Export to QuickBooks/Xero/CSV (sample)'],
  log:[['00:10','Yesterday journal synced, $0.00 unreconciled','auto'],['Yesterday','Tax collected $3,902.81 (8% inclusive) split by region','auto']],
  exc:[['Review tax set-aside $3,902.81','Review']],setup:['Connect accounting once','Tax regions auto from store country']},
@@ -77,14 +77,14 @@ const AUTO={
  pipe:['Order created','Risk scored 0-100','High = fulfillment hold + verify','Seller approves release'],
  log:[['09:51','Order #1040 flagged risk 56 (address mismatch) — verify first','protected $129'],['09:20','5 of 6 sample orders auto-cleared low risk','auto']],
  exc:[['Order #1040 risk 56 — verify or release?','Decide']],setup:['Set hold threshold once (70)']},
-'whatsapp-recovery':{src:[['Shopify checkouts','abandoned inferred'],['Customer phone','opted-in'],['WhatsApp API','delivery/read/reply']],
- pipe:['Checkout abandoned 1h','Email flow audit + templates sent','Reply YES = COD confirmed','24h second touch, then stop'],
- log:[['09:35','27 recovered this month, +$1,512 revenue','auto'],['09:10','COD confirm sent to 12 orders, 9 confirmed','auto'],['Yesterday','Browse flow paused — rate under 0.5%','auto']],
- exc:[['3 customers replied asking discount','Reply']],setup:['WhatsApp Business number once','Message templates approved once']},
+'email-flow-audit-templates':{src:[['Your email flows','welcome/cart/post-purchase/winback'],['Open + click rates','from your sender'],['Templates','profit-aware copy']],
+ pipe:['Flows audited','Issues ranked by impact','Templates delivered','You paste into your own sender'],
+ log:[['09:35','Cart flow audit: 3 issues, template updated','sample'],['09:10','Welcome flow open rate 28% — subject lines refreshed','sample'],['Yesterday','Winback template added','auto']],
+ exc:[['Approve new cart-flow template?','Review']],setup:['Share flow stats or connect sender','No sending service included']},
 'upsell-bundle-discount-aov':{src:[['Shopify products','margin per SKU'],['Cart events','live'],['Order history','bought-together pairs']],
  pipe:['Cart opens','Best margin-safe add-on chosen','Offer shown in drawer','Take rate A/B tested automatically'],
  log:[['09:44','Gift wrap attach 18%, +$520/mo profit run rate','auto'],['Yesterday','Bundle B beat A by 9% — B now default','auto']],
- exc:[['New bundle margin 19% under floor','Skip it']],setup:['Pick offer slots once','Margin floor shared with SEO + speed bulk optimizer']},
+ exc:[['New bundle margin 19% under floor','Skip it']],setup:['Pick offer slots once','Margin floor shared with Profit analytics margin guard']},
 'cod-fake-order-risk-rto-predictor':{src:[['Shopify COD orders','live'],['Customer history','past delivered/RTO'],['Address + phone','validity signals'],['Courier outcomes','delivered/returned sync']],
  pipe:['COD order created','Fake/RTO risk scored','High = WhatsApp/call confirm first','Courier booked only after confirm'],
  log:[['09:48','2 fake orders held before courier','saved $13 courier + stock'],['09:22','18 COD auto-confirmed on WhatsApp','auto'],['Yesterday','RTO rate 6.1% vs 11% before guard','saved ~$210/mo']],
@@ -178,9 +178,9 @@ const LIMITS={
 'product-options-customizer':'Platform limit: live preview options need a storefront widget/theme extension. This preview does not add a widget to a live product page.',
 'review-collection':'Platform limit: the photo-review widget needs a storefront widget/theme extension; requests need an email/WhatsApp connector. Nothing is sent in this preview.',
 'multichannel-sync':'Platform limit: every connected sales channel needs its own connector, permissions and (where required) platform review. No channel is connected in this preview.',
-'whatsapp-recovery':'Platform limit: sending needs a WhatsApp Business connector with approved templates and opted-in numbers. Nothing is sent in this preview.',
+'email-flow-audit-templates':'Scope limit: audit + templates only — no email sending service is included or purchased for you. You send from your own sender. Nothing is sent in this preview.',
 'ads-analytics-attribution-product-feed':'Platform limit: spend/feed data needs Meta/Google ad-account connectors (OAuth). No ad account is connected in this preview.',
-'accounting-tax-sync':'Platform limit: journal sync needs an accounting connector (QuickBooks/Xero/CSV export). Nothing is synced in this preview.',
+'invoice-suite-tax-sync':'Platform limit: journal sync needs an accounting connector (QuickBooks/Xero/CSV export). Nothing is synced in this preview.',
 'shipping-tracking':'Platform limit: live tracking needs courier connectors. Generic courier names are used in this sample; no courier is connected.',
 'returns-exchange':'Platform limit: return labels need a courier connector; the portal needs a storefront page. Nothing is issued in this preview.',
 'helpdesk-loyalty-referral':'Platform limit: inbox/points need email/WhatsApp connectors and a points ledger. Nothing is connected in this preview.',
@@ -190,13 +190,13 @@ const LIMITS={
 'dropshipping-import':'Platform limit: importing needs a supplier connector/feed; supplier prices can change without notice. Nothing is imported in this preview.',
 'print-on-demand-sync':'Platform limit: fulfillment needs a print-on-demand provider connector. No order is forwarded in this preview.',
 'automation-workflow':'Platform limit: actions run on Shopify events delivered to the connector; delayed webhooks can delay a run. Nothing executes in this preview.',
-'margin-guard':'Platform limit: blocking/capping a code at checkout needs a Shopify discount/checkout function through the connector; without it the guard can only alert. Nothing is blocked in this preview.',
+'seo-speed-bulk-optimizer':'Platform limit: bulk SEO/image fixes write through the Shopify connector with your approval. Rankings are never guaranteed. Nothing is changed in this preview.',
 'profit-analytics':'Data limit: true profit needs product cost (COGS), shipping, fees and ad spend connected; missing product cost (COGS) is flagged, never invented. Sample store shown.',
 'chargeback-fraud-score':'Data limit: scoring uses gateway signals (AVS, velocity, country). It is a heuristic, never a guarantee; holds are review-first.',
 'cod-fake-order-risk-rto-predictor':'Data limit: RTO chance is an estimate from phone/address/history signals; a low score never guarantees delivery.',
 'product-hunting-estimate':'Estimate only: trend/ad/review signals cannot guarantee sales. Competitor sales are never exact.',
-'daily-profit-leak-digest':'Delivery limit: the digest needs your WhatsApp/email connected. The 9:00 am digest covers yesterday, not a full current day.',
-'upsell-bundle-discount-aov':'Platform limit: offers need a cart/checkout extension; every offer must pass the margin-guard floor. Nothing is shown on a live store in this preview.',
+'popups-push-targeting':'Platform limit: popups/push need a storefront snippet/extension through the connector and opted-in subscribers. Nothing is shown on a live store in this preview.',
+'upsell-bundle-discount-aov':'Platform limit: offers need a cart/checkout extension; every offer must pass the seo-speed-bulk-optimizer floor. Nothing is shown on a live store in this preview.',
 'inventory-forecasting-restock':'Data limit: forecast assumes recent daily sales hold; promotions/seasonality move the real date. PO drafts need your approval.'};
 function sampleTag(t){return `<span class="pill dark">${esc(t||'Sample preview · not connected')}</span>`}
 function planSwitcher(){return `<div class="planswitch" role="group" aria-label="Plan preview switcher">
@@ -284,17 +284,17 @@ function freeView(f){
  <div class="rfactions"><button class="btn btn-green" data-go="#/billing">See plans</button></div></section>`;
 }
 const ORDERS=[['1042','Alex M.','Ceramic mug set',84,'COD','Out for delivery'],['1041','Sarah K.','Linen shirt',56,'Paid','Delivered'],['1040','David H.','Desk lamp',129,'Paid','Shipped'],['1039','Emma S.','Gift wrap + mug',48,'COD','Confirmed'],['1038','James C.','Wall clock',74,'Paid','Delivered'],['1037','Olivia J.','Ceramic vase',62,'COD','Returned']];
-const EXCEPTIONS=[['SEO + speed bulk optimizer','STUDENT25 breaks floor on 2 SKUs — cap or exempt?','Cap it','#/tool/margin-guard'],
+const EXCEPTIONS=[['Profit analytics · margin guard','STUDENT25 breaks floor on 2 SKUs — cap or exempt?','Cap it','#/tool/profit-analytics'],
 ['Chargeback & fraud','Order #1040 risk 56 — verify address before release','Verify','#/tool/chargeback-fraud-score'],
 ['Inventory','Desk lamp 5.8 days cover — PO draft 101 units','Approve PO','#/tool/inventory-forecasting-restock'],
 ['Profit analytics','Linen shirt margin 35.7% vs 41.1% store average','Reprice','#/tool/profit-analytics'],
 ['Shipping','Order #1037 returned — reship or refund?','Decide','#/tool/shipping-tracking'],
 ['Ads','Campaign under break-even 3 days — pause?','Pause it','#/tool/ads-analytics-attribution-product-feed']];
 const ACTIVITY=[['09:42','Profit analytics','Order #1042 true profit $34.50 computed (sample)','auto'],
-['09:35','Email flow audit + templates','27 recovered this month, +$1,512 sample revenue','auto'],
+['09:35','WhatsApp recovery','27 recovered this month, +$1,512 sample revenue','auto'],
 ['09:15','Ads analytics','Spend synced in sample: ROAS 5.40×, POAS 2.22×','auto'],
 ['09:00','Daily digest','Yesterday: profit $1,108 · leaks stopped $312 · surfaced $443.50','auto'],
-['08:40','SEO + speed bulk optimizer','FLASH30 capped to 21.4% — saved $7.22/order (sample)','auto'],
+['08:40','Profit analytics · margin guard','FLASH30 capped to 21.4% — saved $7.22/order (sample)','auto'],
 ['Yesterday','Accounting','Journal balanced, $0.00 unreconciled, tax $3,902.81 (sample)','auto']];
 const STATIC={
 orders:()=>`<div class="vhead"><div><h2>Orders</h2><p>642 orders this month · sample order book #1037–#1042 shown. COD orders get risk-checked before courier. AOV $84.00.</p></div>
@@ -384,8 +384,8 @@ store:()=>`<div class="vhead"><div><h2>Store connection</h2><p>You connect Shopi
  <p class="rfnote">Premium multi-store switcher is a preview design; no second store is connected.</p></section></div>`,
 notifications:()=>`<div class="vhead"><div><h2>Notifications</h2><p>One daily digest, not spam. Inbox, channels and quiet hours — sample preview.</p></div><div class="sp">${sampleTag()}</div></div>
  <section class="panel glass"><h3>Inbox (sample)</h3>
- ${[['09:00','Digest: yesterday profit $1,108, leaks stopped $312'],['08:40','SEO + speed bulk optimizer capped FLASH30 at 21.4%'],['Yesterday','Desk lamp stock 5.8 days — PO draft ready']].map(n=>`<div class="rfrow"><span><b>${n[0]}</b> · ${n[1]}</span><span class="pill dark">sample</span></div>`).join('')}</section>
- <section class="panel glass"><h3>Alert preferences</h3>${[['Popups + push targeting','Every morning 9:00, covers yesterday'],['SEO + speed bulk optimizer blocks','When a code is stopped'],['COD risk flags','High-risk orders only'],['Stock warnings','Before you run out'],['Weekly summary','Monday morning']].map((n,i)=>`
+ ${[['09:00','Digest: yesterday profit $1,108, leaks stopped $312'],['08:40','Margin guard capped FLASH30 at 21.4%'],['Yesterday','Desk lamp stock 5.8 days — PO draft ready']].map(n=>`<div class="rfrow"><span><b>${n[0]}</b> · ${n[1]}</span><span class="pill dark">sample</span></div>`).join('')}</section>
+ <section class="panel glass"><h3>Alert preferences</h3>${[['Daily digest','Every morning 9:00, covers yesterday'],['Margin guard blocks','When a code is stopped'],['COD risk flags','High-risk orders only'],['Stock warnings','Before you run out'],['Weekly summary','Monday morning']].map((n,i)=>`
  <label class="toggle"><input type="checkbox" data-notif ${i<4?'checked':''}><span>${n[0]}<small>${n[1]}</small></span></label>`).join('')}
  <div class="fgrid" style="margin-top:14px">
  <label>Channel<select id="notifChannel"><option>WhatsApp + email</option><option>WhatsApp only</option><option>Email only</option><option>Dashboard only</option></select></label>
@@ -395,7 +395,7 @@ notifications:()=>`<div class="vhead"><div><h2>Notifications</h2><p>One daily di
 settings:()=>`<div class="vhead"><div><h2>Settings</h2><p>Account, security, language and guard defaults. Sample preview — nothing is saved live.</p></div><div class="sp">${sampleTag()}</div></div>
  <section class="panel glass"><form id="setForm"><div class="fgrid">
  <label>Your name<input name="name" autocomplete="name" placeholder="Your name"></label>
- <label>Language<select name="lang"><option>English</option><option>Deutsch</option><option>Français</option><option>Español</option><option>Italiano</option></select></label>
+ <label>Language<select name="lang"><option>English</option><option>Deutsch (at launch)</option><option>Français (at launch)</option><option>Español (at launch)</option><option>Italiano (at launch)</option></select></label>
  <label>Default margin floor %<input name="floor" type="number" value="25" min="0" max="100" required></label>
  <label>Store country<select name="country">${COUNTRIES.map(c=>`<option>${c}</option>`).join('')}</select></label>
  <label>Timezone<select name="tz"><option>America/New_York</option><option>America/Chicago</option><option>America/Los_Angeles</option><option>Europe/London</option><option>Europe/Berlin</option><option>Asia/Dhaka</option></select></label>
@@ -419,7 +419,7 @@ help:()=>`<div class="vhead"><div><h2>Help</h2><p>Answers first, humans when you
  <div class="sp"><button class="btn btn-green" id="askBtn2">Ask Ruhi</button></div></div>
  <section class="panel glass">${[['How do I connect Shopify?','Store connection page → enter your store URL → approve on Shopify through the connector. We never see your password. Live automation needs the Shopify app-connector route (unlisted/public app, review and protected-data approval where Shopify requires it). RuhiFlow is sold website-only; no Shopify App Store listing is claimed. Until connected, this is a sample preview with 0 live sources.'],
  ['What happens after the 14-day trial?','54 Shopify tools are included free with any paid plan. During your 14-day trial everything is open. If you do not pick a plan, dashboard access pauses — no card was taken, so nothing is charged.'],
- ['Why was a discount blocked?','SEO + speed bulk optimizer stopped a code that would drop margin under your floor. Sample: SAVE30 leaves 15.8% margin vs a 25% floor; biggest safe discount is 21.4%. Blocking at checkout needs the Shopify discount/checkout function through the connector.'],
+ ['Why was a discount blocked?','The margin guard inside Profit analytics stopped a code that would drop margin under your floor. Sample: SAVE30 leaves 15.8% margin vs a 25% floor; biggest safe discount is 21.4%. Blocking at checkout needs the Shopify discount/checkout function through the connector.'],
  ['Can I cancel anytime?','Yes — Cancel subscription is in Billing & plan. Full refund within 7 days of your first payment; after that, cancelling stops future billing.'],
  ['Is email marketing included?','No. Email marketing is postponed on the roadmap and is not included or billed today. Email flow audit + templates is included as shown per plan.'],
  ['What are the platform limits?','Checkout, cart drawer, subscriptions, POS, backup, widgets and each sales channel need their connector/extension and Shopify permissions. Every paid tool page states its honest limit; nothing runs live from this preview.']].map(f=>`
@@ -547,7 +547,7 @@ function openModal(html){$s('#modalBox').innerHTML=html+'<div class="rfactions">
 $s('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('on')});
 function openAsk(){$s('#askPanel').classList.add('on');$s('#askInput').focus()}
 function syncNav(kind,slug){
- const core={'profit-analytics':'Profit analytics','margin-guard':'SEO + speed bulk optimizer','whatsapp-recovery':'Email flow audit + templates','review-collection':'Review collection','shipping-tracking':'Shipping & tracking','upsell-bundle-discount-aov':'Upsell & bundle'};
+ const core={'profit-analytics':'Profit analytics','seo-speed-bulk-optimizer':'SEO + speed bulk optimizer','email-flow-audit-templates':'Email flow audit + templates','review-collection':'Review collection','shipping-tracking':'Shipping & tracking','upsell-bundle-discount-aov':'Upsell & bundle'};
  $$s('#nav .nav').forEach(b=>{
   let on=false;
   if(kind==='overview'||kind===''||!kind)on=b.dataset.tool==='Overview';
