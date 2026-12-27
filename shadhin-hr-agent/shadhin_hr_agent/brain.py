@@ -216,7 +216,7 @@ class Brain:
         if not api_key:
             return None
         base = os.environ.get("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
-        model = os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile")
+        model = os.environ.get("LLM_MODEL", "llama-3.1-8b-instant")
         history = session.setdefault("history", [])
         messages = [{"role": "system", "content": SYSTEM_PROMPT}] + history[-20:] + \
                    [{"role": "user", "content": user_text}]
@@ -523,10 +523,20 @@ class Brain:
     def chat(self, message: str, session_id: str = "default") -> dict:
         session = self.sessions.setdefault(session_id, {})
         lang = detect_language(message)
-        reply = self._llm_chat(session, message)
-        engine = "llm"
-        if reply is None:
-            reply = self._offline(session, message, lang)
-            engine = "offline-expert"
+        # HYBRID (quota-safe): offline expert answers first — exact data
+        # queries cost ZERO Groq tokens, so Ask Ruhi's quota stays untouched.
+        # Groq is called only when the parser cannot answer, or for writing
+        # work (letter/email/report) where a template is not enough.
+        reply = self._offline(session, message, lang)
+        engine = "offline-expert"
+        needs_brain = (
+            "bujhlam na" in reply
+            or "[Main body]" in reply
+            or "template" in reply.lower()
+        )
+        if needs_brain:
+            llm_reply = self._llm_chat(session, message)
+            if llm_reply:
+                reply, engine = llm_reply, "llm"
         return {"reply": reply, "language": lang, "engine": engine,
                 "pending_confirmation": bool(session.get("pending"))}
