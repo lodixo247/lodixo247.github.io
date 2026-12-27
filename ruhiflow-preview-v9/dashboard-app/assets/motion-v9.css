@@ -472,3 +472,118 @@ footer .logo img, .footgrid .logo img, .footbrand .logo img {
 @media (prefers-reduced-motion: reduce) {
   .hero:has(.drain) .fxorbit .ring, .hero:has(.drain) .fxchip, .hero:has(.drain) .fxdrip i { animation: none !important; }
 }
+
+/* ============================================================
+   v12 HEADER CENTER (2026-12-27, Papa screenshot) — NO SHORTCUT
+   Nav pill truly centered: grid 1fr auto 1fr, logo left,
+   Sign in / Start free right. Locale yields by width so it can
+   never push the nav off-center; full selectors live in footer.
+   >=1320 both compact, 1000-1319 language only,
+   861-999 + mobile footer only. Logo never shrinks.
+   ============================================================ */
+@media (min-width: 861px) {
+  .sitehead {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center; column-gap: 16px !important;
+  }
+  .sitehead .headleft { justify-self: start; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .sitehead nav {
+    justify-self: center; min-width: 0; margin: 0 !important;
+    display: flex; gap: 2px; padding: 4px;
+    background: rgba(255,255,255,.55); border: 1px solid rgba(20,20,20,.08); border-radius: 999px;
+  }
+  .sitehead nav a { white-space: nowrap; }
+  .sitehead .headright, .sitehead .headactions { justify-self: end; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .sitehead .menubtn { display: none !important; }
+  .sitehead .locale { display: flex; gap: 2px; flex: none; }
+  .sitehead .locale select { font-size: 12px !important; padding: 7px 16px 7px 6px !important; min-height: 40px; }
+  .sitehead .locale select[data-lang] { max-width: 80px !important; }
+  .sitehead .locale select[data-country] { max-width: 116px !important; }
+}
+@media (min-width: 861px) and (max-width: 1319px) {
+  .sitehead .locale select[data-country] { display: none !important; }
+  .sitehead nav a { padding-left: 11px !important; padding-right: 11px !important; font-size: 13.5px; }
+}
+@media (min-width: 861px) and (max-width: 999px) {
+  .sitehead .locale, .sitehead .headctl { display: none !important; }
+}
+@media (max-width: 860px) {
+  .sitehead { display: flex !important; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sitehead .headleft { display: flex; align-items: center; min-width: 0; margin-right: auto; }
+  .sitehead .locale, .sitehead .headctl { display: none !important; }
+  .sitehead nav { display: none; }
+  .sitehead.open nav {
+    display: flex !important; flex-direction: column; order: 3; width: 100%;
+    background: transparent; border: 0; border-top: 1px solid rgba(20,20,20,.09);
+    border-radius: 0; padding: 6px 0 2px; gap: 0;
+  }
+  .sitehead.open nav a { padding: 13px 6px; font-size: 15.5px; border-bottom: 1px solid rgba(20,20,20,.06); border-radius: 0; }
+  .sitehead .headright, .sitehead .headactions { display: flex !important; align-items: center; gap: 6px; flex-wrap: nowrap; margin-left: auto; }
+  .sitehead .signin { display: inline-flex !important; align-items: center; min-height: 44px; padding: 9px 4px !important; font-size: 13px; white-space: nowrap; }
+  .sitehead .headright .btn, .sitehead .headactions .btn { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 13px !important; font-size: 13.5px; }
+  .sitehead .menubtn { display: grid !important; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; }
+}
+@media (max-width: 400px) {
+  .sitehead .signin { font-size: 12.5px; padding: 9px 2px !important; }
+  .sitehead .headright .btn, .sitehead .headactions .btn { padding: 10px 10px !important; font-size: 13px; }
+  .sitehead .logo img, header.sitehead .logo img { height: 26px !important; max-height: 26px !important; }
+}
+/* footer locale selectors: always available, every page */
+footer .locale, .footgrid .locale { display: flex !important; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+footer .locale select, .footgrid .locale select {
+  appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; font-weight: 700;
+  min-height: 44px; padding: 10px 30px 10px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(20,20,20,.16); background-color: rgba(255,255,255,.78); color: #141414;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%230a0a0a' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-position: calc(100% - 12px) 55%; background-repeat: no-repeat; max-width: 100%;
+}
+footer .locale select[data-lang], .footgrid .locale select[data-lang] { max-width: 170px; }
+footer .locale select[data-country], .footgrid .locale select[data-country] { max-width: 230px; }
+
+/* v12 header fix2: home tablet inline CSS sets nav order:3, which
+   reorders grid auto-placement (nav landed in right column).
+   Pin columns explicitly. Sign-in: beat page-local hide rules. */
+@media (min-width: 861px) {
+  .sitehead .headleft { grid-column: 1 !important; grid-row: 1 !important; order: 0 !important; }
+  .sitehead nav { grid-column: 2 !important; grid-row: 1 !important; order: 0 !important; }
+  .sitehead .headright { grid-column: 3 !important; grid-row: 1 !important; order: 0 !important; }
+}
+@media (max-width: 860px) {
+  header.sitehead .headright .signin, header.sitehead .headactions .signin {
+    display: inline-flex !important; align-items: center; min-height: 44px;
+    padding: 9px 4px !important; font-size: 13px; white-space: nowrap;
+  }
+  .sitehead .headleft { order: 1 !important; }
+  .sitehead .headright { order: 2 !important; }
+  .sitehead.open nav { order: 3 !important; }
+}
+@media (max-width: 400px) {
+  header.sitehead .headright .signin, header.sitehead .headactions .signin { font-size: 12.5px; padding: 9px 2px !important; }
+}
+/* v12 header fix3: home headctl padding made locale overlap nav by 5px at 1024 */
+@media (min-width: 861px) and (max-width: 1099px) {
+  .sitehead .locale, .sitehead .headctl { display: none !important; }
+}
+
+/* v12 Best Value badge (Papa 2026-12-27): Standard card, centered on
+   top edge, never clipped — card overflow visible, grid room above. */
+.pricegrid { margin-top: 46px !important; }
+.pricecard.best { position: relative !important; overflow: visible !important; }
+.pricecard .bestvalue {
+  position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+  z-index: 3; white-space: nowrap; pointer-events: none;
+  font-size: 12.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+  color: #fff; background: linear-gradient(135deg, #00a36c, #008060 55%, #006e52);
+  padding: 9px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,.92);
+  box-shadow: 0 12px 28px rgba(0,128,96,.42), inset 0 1px 0 rgba(255,255,255,.35);
+}
+@media (max-width: 640px) {
+  .pricegrid { margin-top: 42px !important; }
+  .pricecard .bestvalue { font-size: 11.5px; padding: 8px 15px; }
+}
+
+/* v12 dashboard sidebar: long tool labels wrap inside the button,
+   small right label never clipped (SEO/email rows were cut off) */
+.navrow .nav { white-space: normal !important; text-align: left; }
+.navrow .nav small { flex: none; margin-left: auto; }
