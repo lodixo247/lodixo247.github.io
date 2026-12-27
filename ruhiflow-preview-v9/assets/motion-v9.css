@@ -415,3 +415,68 @@ html.rf-js .reveal.on { opacity: 1 !important; transform: translateY(0) !importa
 /* DESIGN RESTORE v10 fix3: dashboard sidebar long labels wrap, not truncate */
 .nav .navtext { min-width:0; overflow-wrap:anywhere; line-height:1.25; }
 .nav small { flex:none; }
+
+/* ============================================================
+   FINAL INTEGRATION v11 (2026-12-27) — header logo + hero restore.
+   Root cause: .sitehead grid 1fr auto 1fr made left column equal to
+   right column (~188-314px), so flex headleft crushed logo img
+   (140->30px home @1180, 72px tool @1180); dead .sitehead.logo
+   selectors + width:min(140px,36vw)!important inline rules.
+   Fix: columns sized by content, logo never shrinks, locale shrinks
+   first at 1180-1439. Pricing/FAQ/ads/Ask Ruhi layers untouched.
+   ============================================================ */
+.sitehead .logo { flex: none !important; padding: 0 !important; }
+.sitehead .logo img, header.sitehead .logo img {
+  height: 34px !important; width: auto !important;
+  max-height: 34px !important; max-width: none !important;
+  flex: none !important; display: block; object-fit: contain;
+}
+.sitehead .headleft { min-width: 0; }
+.sitehead .headright, .sitehead .headactions { flex: none !important; }
+@media (min-width: 861px) {
+  .sitehead {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    align-items: center; column-gap: 18px !important;
+  }
+  .sitehead .headleft { justify-self: start; display: flex; align-items: center; gap: 14px; }
+  .sitehead nav { justify-self: center; min-width: 0; margin: 0 !important; }
+  .sitehead .headright, .sitehead .headactions { justify-self: end; }
+}
+@media (min-width: 861px) and (max-width: 1439px) {
+  .sitehead { column-gap: 12px !important; padding-left: 14px !important; padding-right: 14px !important; }
+  .sitehead .headleft { gap: 10px; }
+  .sitehead .locale { gap: 2px !important; flex: none; }
+  .sitehead .locale select { font-size: 12px !important; padding: 7px 16px 7px 6px !important; min-height: 40px; }
+  .sitehead .locale select[data-lang] { max-width: 78px !important; }
+  .sitehead .locale select[data-country] { max-width: 112px !important; }
+  .sitehead nav a { padding-left: 10px !important; padding-right: 10px !important; font-size: 13.5px; }
+}
+@media (min-width: 861px) and (max-width: 1249px) {
+  /* home nav has 6 items incl. Dashboard: country select yields first,
+     it stays available in footer + wider screens. Logo never yields. */
+  .sitehead .locale select[data-country] { display: none !important; }
+}
+@media (max-width: 860px) {
+  .sitehead .logo img, header.sitehead .logo img {
+    height: 28px !important; max-height: 28px !important; width: auto !important; max-width: none !important;
+  }
+}
+/* dashboard logos: sidebar lockup + mobile topbar, never crushed */
+aside .logo img, .sidebar .logo img { height: 34px !important; width: auto !important; max-width: none !important; max-height: 34px !important; flex: none !important; object-fit: contain; }
+.topbar .moblogo { height: 28px !important; width: auto !important; max-width: none !important; flex: none !important; object-fit: contain; }
+footer .logo img, .footgrid .logo img, .footbrand .logo img {
+  height: 32px !important; width: auto !important; max-height: 32px !important; max-width: none !important; object-fit: contain;
+}
+/* approved hero v12 restore: full dashed orbit rings (v8 inline had
+   shrunk them to inset:6% 22% ellipse) + ambient field, no mint panel */
+.hero:has(.drain) { background: transparent !important; }
+.hero:has(.drain) .fxorbit { left: 50%; top: 46%; width: min(880px, 92vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hero:has(.drain) .fxorbit .ring { inset: 0 !important; border: 1.5px dashed rgba(0,128,96,.35) !important; }
+.hero:has(.drain) .fxorbit .ring2 { inset: 9% !important; border-color: rgba(10,10,10,.14) !important; }
+@media (max-width: 760px) {
+  .hero:has(.drain) .fxorbit { width: 135vw; top: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero:has(.drain) .fxorbit .ring, .hero:has(.drain) .fxchip, .hero:has(.drain) .fxdrip i { animation: none !important; }
+}
