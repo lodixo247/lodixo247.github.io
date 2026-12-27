@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Watch Atelier — Time, Restored</title>
+<meta name="description" content="A watch repair atelier concept where time itself is the interface: live ticking hero, restoration slider, service-stage dial and a live estimate ticket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0d0b;        /* 60 field */
+  --ink2:#171511;
+  --paper:#ece5d8;      /* 30 structure/text */
+  --paper-dim:#c9c0ab;
+  --brass:#d9ae5f;      /* 10 accent */
+  --brass-deep:#8a6a2f;
+  --line:#3a352b;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Archivo",Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font-family:var(--sans);cursor:pointer}
+::selection{background:var(--brass);color:var(--ink)}
+
+/* ---------- side index navigation ---------- */
+.index{position:fixed;left:0;top:0;height:100dvh;width:92px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;padding:26px 0;z-index:50;background:var(--ink)}
+.index .mark{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-weight:900;
+  letter-spacing:.34em;font-size:15px;margin:0 auto;color:var(--paper)}
+.index nav{display:flex;flex-direction:column;gap:4px}
+.index a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 4px;color:var(--paper-dim);
+  text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;position:relative;transition:color .3s}
+.index a b{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:0;color:var(--paper-dim);transition:color .3s,transform .45s cubic-bezier(.22,1,.36,1)}
+.index a::after{content:"";position:absolute;right:-1px;top:50%;width:2px;height:0;background:var(--brass);transform:translateY(-50%);transition:height .45s cubic-bezier(.22,1,.36,1)}
+.index a.on{color:var(--brass)}
+.index a.on b{color:var(--brass);transform:scale(1.28)}
+.index a.on::after{height:72%}
+.index .clock{margin:0 auto;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.12em;color:var(--brass);
+  writing-mode:vertical-rl;transform:rotate(180deg)}
+main{margin-left:92px}
+section{position:relative;padding:clamp(70px,10vh,120px) clamp(22px,6vw,84px);border-bottom:1px solid var(--line)}
+h1,h2{font-family:var(--serif);font-weight:900;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(44px,7.2vw,96px);margin-bottom:22px}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--brass)}
+.lede{max-width:560px;color:var(--paper-dim);font-size:clamp(16px,1.6vw,19px)}
+.secnum{font-family:var(--serif);font-style:italic;color:var(--brass);font-size:clamp(18px,2vw,24px);margin-bottom:14px}
+
+/* reveal: clip + travel, never stuck hidden without JS */
+.js .rv{clip-path:inset(0 0 100% 0);transform:translateY(46px);transition:clip-path 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.js .rv.in{clip-path:inset(0 0 0 0);transform:none}
+
+/* ---------- 01 hero ---------- */
+.hero{min-height:100dvh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,4vw,64px);padding-top:44px}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:clamp(28px,5vh,56px)}
+.masthead .name{font-family:var(--serif);font-weight:900;font-size:clamp(20px,2.4vw,30px);letter-spacing:.22em}
+.masthead .est{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-dim)}
+.hero h1{font-size:clamp(58px,8.6vw,128px)}
+.hero .lede{margin:26px 0 34px}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--brass);color:var(--ink);border:none;
+  padding:17px 30px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s}
+.cta:hover{transform:translateY(-3px);background:var(--paper)}
+.cta .arr{display:inline-block;transition:transform .35s}
+.cta:hover .arr{transform:translateX(6px)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(24px,4vw,56px);margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--line);padding-top:24px;flex-wrap:wrap}
+.hero-stats div b{font-family:var(--serif);font-size:clamp(34px,4vw,52px);font-weight:700;color:var(--paper);font-variant-numeric:tabular-nums}
+.hero-stats div b span{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit}
+.hero-stats div>span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim);margin-top:2px}
+.dialwrap{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto}
+.gearring{position:absolute;inset:-4.5%;width:109%;height:109%;animation:gear 60s linear infinite;pointer-events:none}
+@keyframes gear{to{transform:rotate(360deg)}}
+.dialphoto{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:1px solid var(--brass-deep)}
+.dialphoto img{width:100%;height:100%;object-fit:cover;object-position:44% 46%;transform:scale(1.22)}
+.secondhand{position:absolute;left:50%;top:50%;width:3px;height:42%;background:var(--brass);
+  transform-origin:50% 100%;translate:-50% -100%;border-radius:2px;z-index:3;box-shadow:0 0 14px rgba(0,0,0,.65)}
+.secondhand::after{content:"";position:absolute;left:50%;bottom:-16%;width:3px;height:16%;background:var(--brass);translate:-50% 0}
+.pivot{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:var(--brass);
+  translate:-50% -50%;z-index:4;border:3px solid var(--ink)}
+.dialcap{position:absolute;left:50%;bottom:-44px;translate:-50% 0;white-space:nowrap;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--paper-dim)}
+.dialcap b{color:var(--brass);font-variant-numeric:tabular-nums}
+
+/* ---------- 02 before / after ---------- */
+.ba{position:relative;margin-top:44px;height:min(72vh,640px);overflow:hidden;touch-action:none;user-select:none;border:1px solid var(--line)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;pointer-events:none}
+.ba .before{filter:sepia(.85) saturate(.35) brightness(.62) contrast(.92)}
+.ba .afterwrap{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .after{filter:saturate(1.18) contrast(1.06) brightness(1.04)}
+.ba .tag{position:absolute;top:22px;z-index:5;background:var(--ink);color:var(--paper);padding:9px 18px;
+  font-size:13px;font-weight:700;letter-spacing:.3em;border:1px solid var(--line)}
+.ba .tag.b{left:22px}
+.ba .tag.a{right:22px;color:var(--brass);border-color:var(--brass-deep)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--brass);z-index:6;translate:-50% 0;cursor:ew-resize}
+.ba .knob{position:absolute;top:50%;left:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;
+  background:var(--brass);color:var(--ink);display:grid;place-items:center;font-size:22px;font-weight:700;
+  box-shadow:0 10px 34px rgba(0,0,0,.55);transition:transform .3s}
+.ba:active .knob{transform:scale(1.12)}
+.ba-read{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;flex-wrap:wrap;gap:10px}
+.ba-read .pct{font-family:var(--serif);font-size:clamp(30px,4vw,46px);font-weight:700;color:var(--brass);font-variant-numeric:tabular-nums}
+.ba-read p{color:var(--paper-dim);max-width:480px}
+
+/* ---------- 03 service dial ---------- */
+.dialgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:20px}
+.wheelwrap{position:relative;width:min(520px,100%);aspect-ratio:1;margin:0 auto}
+.wheel{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line);background:var(--ink2);--rot:0deg;
+  transition:transform 1.05s cubic-bezier(.22,1,.36,1)}
+.wheel::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px dashed var(--line)}
+.wheel .hub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:34%;aspect-ratio:1;border-radius:50%;
+  overflow:hidden;border:2px solid var(--brass)}
+.wheel .hub img{width:100%;height:100%;object-fit:cover;transform:rotate(calc(-1*var(--rot)));transition:transform 1.05s cubic-bezier(.22,1,.36,1)}
+.wheel .spoke{position:absolute;left:50%;top:50%;width:1px;height:44%;background:var(--line);transform-origin:50% 0}
+.stagebtn{position:absolute;width:96px;height:96px;border-radius:50%;translate:-50% -50%;z-index:5;
+  background:var(--ink);border:1px solid var(--line);color:var(--paper-dim);font-size:9.5px;font-weight:700;
+  letter-spacing:.05em;transform:rotate(calc(-1*var(--rot,0deg)));text-transform:uppercase;line-height:1.35;padding:8px;
+  transition:background .4s,color .4s,border-color .4s,transform 1.05s cubic-bezier(.22,1,.36,1)}
+.stagebtn b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:0}
+.stagebtn:hover{border-color:var(--brass);color:var(--paper)}
+.stagebtn.on{background:var(--brass);color:var(--ink);border-color:var(--brass);transform:rotate(calc(-1*var(--rot,0deg))) scale(1.12)}
+.stagepanel .stageno{font-family:var(--serif);font-style:italic;font-size:clamp(64px,8vw,110px);color:var(--brass);line-height:1}
+.stagepanel h3{font-family:var(--serif);font-size:clamp(34px,4.4vw,56px);font-weight:700;margin:8px 0 14px}
+.stagepanel p{color:var(--paper-dim);max-width:480px;min-height:104px}
+.stagepanel .meta{display:flex;gap:34px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px;flex-wrap:wrap}
+.stagepanel .meta b{font-family:var(--serif);font-size:28px;color:var(--paper)}
+.stagepanel .meta span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
+.stagebar{height:3px;background:var(--line);margin-top:30px;position:relative}
+.stagebar i{position:absolute;left:0;top:0;height:100%;background:var(--brass);width:20%;transition:width 1s cubic-bezier(.22,1,.36,1)}
+
+/* ---------- 04 configure ---------- */
+.config{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);margin-top:36px;align-items:start}
+.svc{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:transparent;color:var(--paper);
+  border:none;border-bottom:1px solid var(--line);padding:20px 6px;transition:background .3s,padding-left .35s}
+.svc:hover{background:var(--ink2);padding-left:16px}
+.svc .box{flex:0 0 30px;width:30px;height:30px;border:1px solid var(--paper-dim);display:grid;place-items:center;
+  font-size:17px;color:var(--ink);transition:background .3s,border-color .3s,transform .3s}
+.svc.on .box{background:var(--brass);border-color:var(--brass);transform:rotate(-6deg) scale(1.08)}
+.svc .t{flex:1}
+.svc .t b{font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);font-weight:700;display:block;line-height:1.2}
+.svc .t span{color:var(--paper-dim);font-size:14px}
+.svc .p{font-family:var(--serif);font-size:clamp(20px,2.4vw,27px);color:var(--brass);font-variant-numeric:tabular-nums}
+.swatches{display:flex;gap:14px;margin:30px 0 8px;flex-wrap:wrap}
+.swatch{width:76px;text-align:center;background:none;border:none;color:var(--paper-dim);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase}
+.swatch i{display:block;width:64px;height:64px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--line);
+  transition:border-color .3s,transform .35s cubic-bezier(.22,1,.36,1)}
+.swatch:hover i{transform:translateY(-4px)}
+.swatch.on{color:var(--brass)}
+.swatch.on i{border-color:var(--brass);transform:scale(1.1)}
+.ticket{background:var(--paper);color:var(--ink);padding:30px 30px 26px;position:sticky;top:28px;
+  box-shadow:14px 14px 0 var(--brass-deep)}
+.ticket h3{font-family:var(--serif);font-size:28px;font-weight:900;letter-spacing:.06em}
+.ticket .sub{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5c5546;margin-bottom:18px}
+.ticket .photo{height:210px;overflow:hidden;margin-bottom:18px}
+.ticket .photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.ticket:hover .photo img{transform:scale(1.07)}
+.ticket ul{list-style:none;border-top:1px dashed #a99e86}
+.ticket li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #a99e86;font-size:15px}
+.ticket li.empty{color:#5c5546;font-style:italic}
+.ticket .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.ticket .total span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5c5546}
+.ticket .total b{font-family:var(--serif);font-size:46px;font-weight:900;font-variant-numeric:tabular-nums}
+.ticket .note{font-size:13px;color:#5c5546;margin-top:8px}
+
+/* ---------- 05 book ---------- */
+.bookgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);margin-top:36px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{background:transparent;border:1px solid var(--line);color:var(--paper);padding:14px 4px;text-align:center;
+  transition:background .3s,color .3s,transform .3s}
+.day span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
+.day b{font-family:var(--serif);font-size:26px}
+.day:hover{border-color:var(--brass);transform:translateY(-3px)}
+.day.on{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.day.on span{color:var(--ink)}
+.slots{display:flex;gap:12px;margin:26px 0;flex-wrap:wrap}
+.slot{background:transparent;border:1px solid var(--line);color:var(--paper);padding:13px 24px;font-size:15px;
+  font-variant-numeric:tabular-nums;transition:background .3s,color .3s,transform .3s}
+.slot:hover{border-color:var(--brass);transform:translateY(-2px)}
+.slot.on{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:9px}
+.field input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--paper-dim);color:var(--paper);
+  font-family:var(--serif);font-size:26px;padding:8px 2px;outline:none;transition:border-color .3s}
+.field input:focus{border-color:var(--brass)}
+.finale{position:relative;border:1px solid var(--line);background:var(--ink2);padding:34px;overflow:hidden}
+.finale img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.finale .inner{position:relative;z-index:2}
+.finale h3{font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);font-weight:900;line-height:1.05}
+.finale p{color:var(--paper);margin:14px 0 24px;max-width:420px}
+.stamp{position:absolute;right:22px;top:22px;z-index:3;border:3px solid var(--brass);color:var(--brass);
+  font-family:var(--serif);font-weight:900;font-size:clamp(20px,2.6vw,30px);letter-spacing:.18em;padding:10px 20px;
+  transform:rotate(-11deg) scale(2.4);opacity:0;pointer-events:none;background:rgba(14,13,11,.72)}
+.stamp.hit{animation:slam .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-11deg) scale(2.4)}60%{opacity:1;transform:rotate(-11deg) scale(.94)}100%{opacity:1;transform:rotate(-11deg) scale(1)}}
+.bookmsg{margin-top:18px;color:var(--brass);font-size:15px;min-height:24px}
+.faq{margin-top:64px;border-top:1px solid var(--line)}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:none;
+  border-bottom:1px solid var(--line);color:var(--paper);text-align:left;padding:24px 4px;
+  font-family:var(--serif);font-size:clamp(21px,2.6vw,29px);font-weight:700}
+.faq button i{font-style:normal;color:var(--brass);font-size:30px;transition:transform .45s cubic-bezier(.22,1,.36,1);flex:0 0 auto}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.22,1,.36,1)}
+.faq .a p{color:var(--paper-dim);max-width:720px;padding:4px 4px 26px}
+.faq .item.open button i{transform:rotate(45deg)}
+footer{padding:54px clamp(22px,6vw,84px) 64px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer .big{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5vw,64px);line-height:1}
+footer p{color:var(--paper-dim);max-width:460px;font-size:15px}
+footer .concept{color:var(--brass);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+
+@media (max-width:900px){
+  .index{width:100%;height:64px;flex-direction:row;align-items:center;padding:0 14px;border-right:none;border-bottom:1px solid var(--line)}
+  .index .mark{writing-mode:horizontal-tb;transform:none;margin:0;font-size:13px;letter-spacing:.24em}
+  .index nav{flex-direction:row;gap:0;margin-left:auto}
+  .index a{padding:8px 9px;font-size:0}
+  .index a b{font-size:19px}
+  .index a::after{right:auto;left:50%;top:auto;bottom:-1px;width:0;height:2px;transform:translateX(-50%);transition:width .45s}
+  .index a.on::after{width:80%;height:2px}
+  .index .clock{display:none}
+  main{margin-left:0;padding-top:64px}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:36px}
+  .dialwrap{width:min(420px,88vw);margin:26px auto 54px}
+  .dialgrid,.config,.bookgrid{grid-template-columns:1fr}
+  .ticket{position:static}
+  .ba{height:58vh}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .stagebtn{width:78px;height:78px;font-size:10px}
+  .stagepanel p{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .js .rv{clip-path:none;transform:none}
+  .stamp{opacity:0}
+  .stamp.hit{opacity:1;transform:rotate(-11deg)}
+}
+</style>
+</head>
+<body>
+
+<header class="index">
+  <div class="mark">MERIDIAN</div>
+  <nav aria-label="Sections">
+    <a href="#s1" data-spy="s1" class="on"><b>01</b>Time</a>
+    <a href="#s2" data-spy="s2"><b>02</b>Restore</a>
+    <a href="#s3" data-spy="s3"><b>03</b>Service</a>
+    <a href="#s4" data-spy="s4"><b>04</b>Estimate</a>
+    <a href="#s5" data-spy="s5"><b>05</b>Book</a>
+  </nav>
+  <div class="clock" id="sideClock">00:00:00</div>
+</header>
+
+<main>
+<!-- 01 HERO -->
+<section class="hero" id="s1">
+  <div>
+    <div class="masthead"><span class="name">MERIDIAN</span><span class="est">Watch Atelier · Est. concept</span></div>
+    <h1 class="rv">Time,<br><em>restored.</em></h1>
+    <p class="lede rv">Your grandfather's watch stopped years ago. Ours ticks on this page, right now — because at Meridian, time itself is the interface. Watch the second hand. Then bring us the watch that lost it.</p>
+    <a class="cta rv" href="#s4">Build my estimate <span class="arr">→</span></a>
+    <div class="hero-stats">
+      <div><b data-count="212">0</b><span>Parts in a full service</span></div>
+      <div><b data-count="5">0</b><span>Stages, dial to door</span></div>
+      <div><b><span data-count="14">0</span>d</b><span>Typical bench time</span></div>
+    </div>
+  </div>
+  <div class="dialwrap" aria-label="Macro photograph of a watch dial with a live ticking second hand">
+    <svg class="gearring" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#8a6a2f" stroke-width="1.4" id="gearTeeth"></g></svg>
+    <div class="dialphoto"><img src="https://images.unsplash.com/photo-1526045431048-f857369baa09?q=80&w=1200&auto=format&fit=crop" alt="Macro photograph of a black diver watch dial and steel bracelet"></div>
+    <div class="secondhand" id="secondHand"></div>
+    <div class="pivot"></div>
+    <p class="dialcap">Live bench time <b id="heroClock">--:--:--</b></p>
+  </div>
+</section>
+
+<!-- 02 BEFORE / AFTER -->
+<section id="s2">
+  <p class="secnum">02 — The restoration</p>
+  <h2 class="rv">Drag the years <em>off it.</em></h2>
+  <p class="lede rv">One watch, two lives. Pull the brass line and watch decades of dullness come off the case — the same reveal our bench does with cloth, compound and patience.</p>
+  <div class="ba" id="ba" role="slider" aria-label="Before and after restoration comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+    <img class="before" src="https://images.unsplash.com/photo-1622434641406-a158123450f9?q=80&w=1600&auto=format&fit=crop" alt="Watch before restoration, dull and aged">
+    <div class="afterwrap" id="afterWrap">
+      <img class="after" src="https://images.unsplash.com/photo-1622434641406-a158123450f9?q=80&w=1600&auto=format&fit=crop" alt="The same watch after restoration, bright and polished">
+    </div>
+    <span class="tag b">BEFORE</span>
+    <span class="tag a">AFTER</span>
+    <div class="handle" id="baHandle"><div class="knob">⇔</div></div>
+  </div>
+  <div class="ba-read">
+    <p>Case refinished, crystal polished, movement regulated. The watch on the right is the watch on the left — nothing replaced that didn't need replacing.</p>
+    <span class="pct"><span id="baPct">50</span>% restored</span>
+  </div>
+</section>
+
+<!-- 03 SERVICE DIAL -->
+<section id="s3">
+  <p class="secnum">03 — The bench</p>
+  <h2 class="rv">Turn the <em>service dial.</em></h2>
+  <p class="lede rv">Every repair travels the same five stations. Turn the dial — click a station — and follow your watch around the bench.</p>
+  <div class="dialgrid">
+    <div class="wheelwrap">
+      <div class="wheel" id="wheel">
+        <div id="stageBtns"></div>
+        <div class="hub"><img id="hubImg" src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=700&auto=format&fit=crop" alt="Watch held in hand at intake"></div>
+      </div>
+    </div>
+    <div class="stagepanel">
+      <div class="stageno" id="stageNo">01</div>
+      <h3 id="stageTitle">Intake</h3>
+      <p id="stageText"></p>
+      <div class="meta">
+        <div><b id="stageDays">Day 1</b><span>On the bench</span></div>
+        <div><b id="stageCheck">Photographed</b><span>Recorded</span></div>
+      </div>
+      <div class="stagebar"><i id="stageBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CONFIGURE -->
+<section id="s4">
+  <p class="secnum">04 — The estimate</p>
+  <h2 class="rv">Configure <em>your service.</em></h2>
+  <p class="lede rv">Tick what your watch needs, choose a strap, and the ticket writes itself. No phone call, no mystery number at the end.</p>
+  <div class="config">
+    <div>
+      <div id="svcList"></div>
+      <div class="swatches" id="swatches" role="group" aria-label="Strap choice"></div>
+      <p style="color:var(--paper-dim);font-size:14px">Strap shown on the ticket: <b id="strapName" style="color:var(--brass)">Steel bracelet</b></p>
+    </div>
+    <aside class="ticket" aria-live="polite">
+      <h3>MERIDIAN</h3>
+      <p class="sub">Service estimate ticket</p>
+      <div class="photo"><img id="ticketImg" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=900&auto=format&fit=crop" alt="Watch with steel bracelet"></div>
+      <ul id="ticketLines"></ul>
+      <div class="total"><span>Estimate</span><b>$<span id="totalNum">0</span></b></div>
+      <p class="note">Concept pricing for illustration. Final quote confirmed after diagnosis — before any work begins.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 05 BOOK -->
+<section id="s5">
+  <p class="secnum">05 — The appointment</p>
+  <h2 class="rv">Give it a <em>date.</em></h2>
+  <p class="lede rv">Pick a day, pick an hour, leave your name. The bench stamp does the rest.</p>
+  <div class="bookgrid">
+    <div>
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+      <div class="field">
+        <label for="custName">Your name</label>
+        <input id="custName" type="text" placeholder="e.g. Daniel Reyes" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="watchDesc">The watch</label>
+        <input id="watchDesc" type="text" placeholder="e.g. Grandfather's 1968 dress watch">
+      </div>
+    </div>
+    <div class="finale">
+      <img class="bg" src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?q=80&w=1200&auto=format&fit=crop" alt="">
+      <div class="inner">
+        <h3>Your bench slot,<br><em style="color:var(--brass)">held in brass.</em></h3>
+        <p id="finaleText">Choose a day and hour, and this card becomes your appointment — estimate attached, no surprises.</p>
+        <button class="cta" id="bookBtn" type="button">Stamp my appointment <span class="arr">→</span></button>
+        <p class="bookmsg" id="bookMsg" aria-live="polite"></p>
+      </div>
+      <div class="stamp" id="stamp">BENCH HELD</div>
+    </div>
+  </div>
+
+  <div class="faq" id="faq">
+    <div class="item"><button type="button">How long does a full service take?<i>+</i></button>
+      <div class="a"><p>Typically around fourteen days on the bench, depending on parts. You get a date at intake — and if a part has to be sourced, we tell you before the clock starts, not after.</p></div></div>
+    <div class="item"><button type="button">Will you replace original parts?<i>+</i></button>
+      <div class="a"><p>Only with your written say-so. Original dials, hands and cases carry the watch's history; our first job is to keep them, our second is to make them run.</p></div></div>
+    <div class="item"><button type="button">What if the estimate changes after diagnosis?<i>+</i></button>
+      <div class="a"><p>Then nothing happens until you approve the new number. Diagnosis is photographed and itemised, so you see exactly what we see inside the case.</p></div></div>
+    <div class="item"><button type="button">Can I mail my watch in?<i>+</i></button>
+      <div class="a"><p>Yes — insured, tracked, and photographed the moment it lands on the bench, so its condition is never a matter of opinion.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <p class="big">MERIDIAN</p>
+    <p class="concept" style="margin-top:14px">A Lodixo design concept</p>
+  </div>
+  <p>Meridian Watch Atelier is a concept website created by Lodixo to show what a watch repair studio's site could feel like. Prices, timings and services are illustrative — no real bookings are taken here.</p>
+</footer>
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* gear ring teeth */
+(function(){
+  const g = $('#gearTeeth'); let d='';
+  for(let i=0;i<60;i++){ const a=i/60*Math.PI*2, r1=i%5===0?88:93, r2=98;
+    d+=`M${100+Math.cos(a)*r1} ${100+Math.sin(a)*r1} L${100+Math.cos(a)*r2} ${100+Math.sin(a)*r2} `; }
+  g.innerHTML = `<path d="${d}"/><circle cx="100" cy="100" r="86"/>`;
+})();
+
+/* live ticking second hand + clocks */
+const hand = $('#secondHand');
+function tick(){
+  const now = new Date(), s = now.getSeconds() + (reduced?0:now.getMilliseconds()/1000);
+  hand.style.transform = `rotate(${s*6}deg)`;
+  const t = now.toTimeString().slice(0,8);
+  $('#heroClock').textContent = t; $('#sideClock').textContent = t;
+}
+tick(); setInterval(tick, reduced?1000:50);
+
+/* counters */
+function countUp(el){
+  const target = +el.dataset.count; if(reduced){ el.textContent = target; return; }
+  const t0 = performance.now(), dur = 1600;
+  (function step(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*e); if(p<1) requestAnimationFrame(step); })(t0);
+}
+
+/* reveals + scrollspy */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('in');
+    e.target.querySelectorAll?.('[data-count]').forEach(countUp); io.unobserve(e.target); }
+}), {threshold:.25});
+$$('.rv').forEach(el => io.observe(el));
+setTimeout(()=> $$('.rv').forEach(el=>el.classList.add('in')), 3500); /* never stuck hidden */
+$$('.hero [data-count]').forEach(countUp);
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) $$('.index a').forEach(a => a.classList.toggle('on', a.dataset.spy===e.target.id));
+}), {rootMargin:'-42% 0px -50% 0px'});
+$$('main section').forEach(s => spy.observe(s));
+
+/* hero photo parallax drift on scroll */
+if(!reduced){
+  const img = $('.dialphoto img'); let ticking=false;
+  addEventListener('scroll', ()=>{ if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{ const y = Math.min(scrollY, innerHeight);
+      img.style.transform = `scale(1.22) translateY(${y*0.045}px)`; ticking=false; }); }, {passive:true});
+}
+
+/* 02 before/after drag */
+const ba = $('#ba'), afterWrap = $('#afterWrap'), handle = $('#baHandle');
+function setBA(pct){
+  pct = Math.max(2, Math.min(98, pct));
+  afterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  handle.style.left = pct + '%';
+  $('#baPct').textContent = Math.round(pct);
+  ba.setAttribute('aria-valuenow', Math.round(pct));
+}
+let dragging = false;
+const baMove = e => { const r = ba.getBoundingClientRect();
+  setBA((e.clientX - r.left)/r.width*100); };
+ba.addEventListener('pointerdown', e => { dragging=true; ba.setPointerCapture(e.pointerId); baMove(e); });
+ba.addEventListener('pointermove', e => { if(dragging) baMove(e); });
+ba.addEventListener('pointerup', ()=> dragging=false);
+ba.addEventListener('keydown', e => { const cur = +ba.getAttribute('aria-valuenow');
+  if(e.key==='ArrowLeft') setBA(cur-4); if(e.key==='ArrowRight') setBA(cur+4); });
+setBA(50);
+/* invite wiggle when it first arrives */
+new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting && !reduced){ o.disconnect();
+  let t0=performance.now(); (function w(t){ const p=(t-t0)/1400;
+    if(p<1 && !dragging){ setBA(50 + Math.sin(p*Math.PI*2)*16*(1-p)); requestAnimationFrame(w);} })(t0);
+}},{threshold:.4}).observe(ba);
+
+/* 03 service dial */
+const STAGES = [
+  {n:'01',t:'Intake',img:'photo-1524592094714-0f0654e20314',alt:'Watch held in hand at intake',days:'Day 1',check:'Photographed',
+   p:'Your watch is photographed from every angle the moment it arrives — case, dial, strap, every scratch already there. From here on, its condition is a record, not a memory.'},
+  {n:'02',t:'Diagnosis',img:'photo-1434056886845-dac89ffe9b56',alt:'Watch dial under examination',days:'Day 2–3',check:'Itemised quote',
+   p:'On the timing machine first: rate, amplitude, beat error. Then the case opens. You receive the itemised quote with photographs of exactly what we found — before a single screw turns.'},
+  {n:'03',t:'Disassembly',img:'photo-1614164185128-e4ec99c436d7',alt:'Skeleton movement exposed',days:'Day 4–8',check:'212 parts cleaned',
+   p:'The movement comes apart to its last wheel — over two hundred parts, each cleaned, inspected under magnification, and replaced only where wear demands it and you have approved it.'},
+  {n:'04',t:'Regulation',img:'photo-1547996160-81dfa63595aa',alt:'Watch resting after regulation',days:'Day 9–12',check:'Timed in 5 positions',
+   p:'Reassembled, oiled at jewel points finer than a hair, then regulated across five positions and left running on the bench — because a watch that only keeps time lying flat keeps no time at all.'},
+  {n:'05',t:'Return',img:'photo-1509048191080-d2984bad6ae5',alt:'Pocket watch returned, ticking',days:'Day 14',check:'Sealed & insured',
+   p:'Pressure-tested, sealed, and returned insured with its bench report: what was done, what was kept original, and the rate it left with. Then it ticks — like the one at the top of this page.'}
+];
+const wheel = $('#wheel'), btnWrap = $('#stageBtns');
+STAGES.forEach((s,i)=>{
+  const a = (-90 + i*72) * Math.PI/180;
+  const b = document.createElement('button');
+  b.type='button'; b.className='stagebtn' + (i===0?' on':'');
+  b.style.left = (50 + Math.cos(a)*50) + '%'; b.style.top = (50 + Math.sin(a)*50) + '%';
+  b.innerHTML = `<b>${s.n}</b>${s.t}`; b.setAttribute('aria-label','Stage '+s.n+' '+s.t);
+  b.addEventListener('click', ()=> setStage(i));
+  btnWrap.appendChild(b);
+  const spoke = document.createElement('div'); spoke.className='spoke';
+  spoke.style.transform = `rotate(${i*72}deg)`; wheel.appendChild(spoke);
+});
+let stageIdx = 0, wheelRot = 0;
+function setStage(i){
+  /* rotate the shortest way so the chosen station travels to the top */
+  let delta = ((stageIdx - i) * 72) % 360;
+  if(delta > 180) delta -= 360; if(delta < -180) delta += 360;
+  wheelRot += delta; stageIdx = i;
+  wheel.style.transform = `rotate(${wheelRot}deg)`; wheel.style.setProperty('--rot', wheelRot+'deg');
+  $$('.stagebtn').forEach((b,j)=> b.classList.toggle('on', j===i));
+  const s = STAGES[i];
+  $('#stageNo').textContent = s.n; $('#stageTitle').textContent = s.t;
+  $('#stageText').textContent = s.p; $('#stageDays').textContent = s.days;
+  $('#stageCheck').textContent = s.check;
+  $('#stageBar').style.width = ((i+1)/5*100) + '%';
+  const hub = $('#hubImg');
+  hub.src = `https://images.unsplash.com/${s.img}?q=80&w=700&auto=format&fit=crop`;
+  hub.alt = s.alt;
+  if(!reduced) $('#stageTitle').animate(
+    [{transform:'translateY(26px)',clipPath:'inset(0 0 100% 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],
+    {duration:650, easing:'cubic-bezier(.22,1,.36,1)'});
+}
+setStage(0);
+
+/* 04 configure */
+const SERVICES = [
+  {t:'Full movement service', d:'Strip, clean, oil, regulate — the whole bench journey', p:289},
+  {t:'Case & bracelet refinish', d:'Dents softened, brushed grain restored by hand', p:120},
+  {t:'Crystal replacement', d:'Sapphire or acrylic, matched to the original profile', p:95},
+  {t:'Water-resistance reseal', d:'New gaskets, pressure test, certificate in the report', p:65},
+  {t:'Dial & hands conservation', d:'Stabilise, never repaint — patina stays yours', p:140}
+];
+const STRAPS = [
+  {n:'Steel bracelet', c:'#b9bcc0', p:0,   img:'photo-1523170335258-f5ed11844a49', alt:'Watch with steel bracelet'},
+  {n:'Brown leather',  c:'#7a4a28', p:85,  img:'photo-1524805444758-089113d48a6d', alt:'Chronograph on brown leather strap'},
+  {n:'Gold mesh',      c:'#d9ae5f', p:160, img:'photo-1451290337906-ac938fc89bce', alt:'Watch on gold mesh strap'},
+  {n:'Navy calf',      c:'#22355c', p:85,  img:'photo-1619134778706-7015533a6150', alt:'Blue dial watch on navy strap'}
+];
+const chosen = new Set([0]); let strapIdx = 0, shownTotal = 0;
+let selDay = null, selSlot = null;
+const fmtFull = d => d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const svcList = $('#svcList');
+SERVICES.forEach((s,i)=>{
+  const b = document.createElement('button'); b.type='button';
+  b.className = 'svc' + (chosen.has(i)?' on':''); b.setAttribute('aria-pressed', chosen.has(i));
+  b.innerHTML = `<span class="box">${chosen.has(i)?'✓':''}</span>
+    <span class="t"><b>${s.t}</b><span>${s.d}</span></span><span class="p">$${s.p}</span>`;
+  b.addEventListener('click', ()=>{
+    chosen.has(i) ? chosen.delete(i) : chosen.add(i);
+    b.classList.toggle('on', chosen.has(i));
+    b.setAttribute('aria-pressed', chosen.has(i));
+    b.querySelector('.box').textContent = chosen.has(i) ? '✓' : '';
+    renderTicket();
+  });
+  svcList.appendChild(b);
+});
+const swWrap = $('#swatches');
+STRAPS.forEach((s,i)=>{
+  const b = document.createElement('button'); b.type='button';
+  b.className = 'swatch' + (i===0?' on':'');
+  b.innerHTML = `<i style="background:${s.c}"></i>${s.n.split(' ')[0]}`;
+  b.setAttribute('aria-label','Strap: '+s.n+(s.p?` plus $${s.p}`:' included'));
+  b.addEventListener('click', ()=>{
+    strapIdx = i;
+    $$('.swatch').forEach((x,j)=> x.classList.toggle('on', j===i));
+    $('#strapName').textContent = s.n;
+    const img = $('#ticketImg');
+    img.src = `https://images.unsplash.com/${s.img}?q=80&w=900&auto=format&fit=crop`;
+    img.alt = s.alt;
+    renderTicket();
+  });
+  swWrap.appendChild(b);
+});
+function renderTicket(){
+  const lines = [...chosen].sort().map(i => SERVICES[i]);
+  const strap = STRAPS[strapIdx];
+  let html = lines.map(s=>`<li><span>${s.t}</span><b>$${s.p}</b></li>`).join('');
+  if(strap.p) html += `<li><span>${strap.n} strap</span><b>$${strap.p}</b></li>`;
+  if(!html) html = '<li class="empty">Tick a service — the ticket writes itself.</li>';
+  $('#ticketLines').innerHTML = html;
+  const total = lines.reduce((a,s)=>a+s.p,0) + strap.p;
+  const from = shownTotal, t0 = performance.now();
+  if(reduced){ shownTotal = total; $('#totalNum').textContent = total; }
+  else (function step(t){ const p = Math.min(1,(t-t0)/650), e = 1-Math.pow(1-p,3);
+    shownTotal = Math.round(from + (total-from)*e);
+    $('#totalNum').textContent = shownTotal;
+    if(p<1) requestAnimationFrame(step); })(t0);
+  updateFinale();
+}
+renderTicket();
+
+/* 05 booking */
+const daysWrap = $('#days'), slotsWrap = $('#slots');
+const fmtDay = d => d.toLocaleDateString('en-GB',{weekday:'short'});
+for(let i=1;i<=14;i++){
+  const d = new Date(); d.setDate(d.getDate()+i);
+  if(d.getDay()===0) continue; /* bench rests Sundays */
+  const b = document.createElement('button'); b.type='button'; b.className='day';
+  b.innerHTML = `<span>${fmtDay(d)}</span><b>${d.getDate()}</b>`;
+  b.setAttribute('aria-label', fmtFull(d));
+  b.addEventListener('click', ()=>{ selDay = d;
+    $$('.day').forEach(x=>x.classList.toggle('on', x===b)); updateFinale(); });
+  daysWrap.appendChild(b);
+}
+['09:30','11:00','14:00','16:30'].forEach(t=>{
+  const b = document.createElement('button'); b.type='button'; b.className='slot'; b.textContent = t;
+  b.addEventListener('click', ()=>{ selSlot = t;
+    $$('.slot').forEach(x=>x.classList.toggle('on', x===b)); updateFinale(); });
+  slotsWrap.appendChild(b);
+});
+function updateFinale(){
+  const total = [...chosen].reduce((a,i)=>a+SERVICES[i].p,0) + STRAPS[strapIdx].p;
+  const when = selDay && selSlot ? `${fmtFull(selDay)} at ${selSlot}`
+             : selDay ? `${fmtFull(selDay)} — now pick an hour`
+             : 'Choose a day and hour';
+  $('#finaleText').textContent =
+    `${when}. Estimate attached: $${total} for ${chosen.size} service${chosen.size===1?'':'s'} on a ${STRAPS[strapIdx].n.toLowerCase()} strap. No surprises.`;
+}
+updateFinale();
+$('#bookBtn').addEventListener('click', ()=>{
+  const name = $('#custName').value.trim(), watch = $('#watchDesc').value.trim();
+  const msg = $('#bookMsg');
+  if(!selDay || !selSlot){ msg.textContent = 'Pick a day and an hour first — the bench needs both.'; return; }
+  if(!name){ msg.textContent = 'Add your name so the bench knows whose watch it is.'; $('#custName').focus(); return; }
+  const stamp = $('#stamp');
+  stamp.classList.remove('hit'); void stamp.offsetWidth; stamp.classList.add('hit');
+  msg.textContent = `Held, ${name.split(' ')[0]}: ${fmtFull(selDay)} at ${selSlot}${watch?` — bring ${watch}`:''}. (Concept demo — no real booking sent.)`;
+});
+
+/* FAQ */
+$$('.faq .item').forEach(item=>{
+  const btn = item.querySelector('button'), a = item.querySelector('.a');
+  btn.addEventListener('click', ()=>{
+    const open = item.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
+  });
+});
+</script>
+</body>
+</html>
