@@ -1,0 +1,21 @@
+# RuhiFlow v37 production routing (LiteSpeed/Apache). Merge with live
+# .htaccess on deploy — never overwrite blindly; backup first.
+RewriteEngine On
+# API: /api/<route> -> api/index.php?route=<route> (backend public/api)
+RewriteRule ^api/(.+)$ api/index.php?route=$1 [QSA,L]
+RewriteRule ^api/?$ api/index.php [QSA,L]
+# Mailer links
+RewriteRule ^verify-email/?$ verify.html [QSA,L]
+RewriteRule ^reset-password/?$ reset.html [QSA,L]
+# Whop webhook alias (if configured as /webhooks/whop)
+RewriteRule ^webhooks/whop/?$ api/index.php?route=billing/whop-webhook [QSA,L]
+ErrorDocument 404 /404.html
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+<FilesMatch "\.(env|sql|log|md)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
