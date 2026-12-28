@@ -1,0 +1,54 @@
+/* NO SHORTCUT PLEASE - real free-tool UI, Papa 2026-12-26 */
+.rftool{max-width:920px;margin:32px auto 0;padding:28px;text-align:left}
+.rftool .rfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rftool label{display:grid;gap:7px;font-weight:750;font-size:14px;margin:0}
+.rftool .wide{grid-column:1/-1}
+.rftool input,.rftool textarea,.rftool select{padding:13px 14px;border:1px solid rgba(20,20,20,.18);border-radius:10px;font:inherit;background:#fff;width:100%;min-height:48px}
+.rftool textarea{min-height:118px;resize:vertical;line-height:1.55}
+.rftool input[type=color]{padding:5px;height:48px}
+.rftool input[type=file]{padding:11px}
+.rftool .rfactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rftool .rfactions button{border:0;cursor:pointer;font:inherit;padding:13px 20px;border-radius:999px;background:#008060;color:#fff;font-weight:800;font-size:15px;min-height:48px}
+.rftool .rfactions button.secondary{background:#0a0a0a}
+.rftool .rfactions button.ghost{background:rgba(255,255,255,.78);color:#0a0a0a;border:1px solid rgba(20,20,20,.18)}
+.rftool .rfout{margin-top:20px;background:#0a0a0a;color:#fff;border-radius:14px;padding:24px;overflow-wrap:anywhere}
+.rftool .rfout:empty{display:none}
+.rftool .rfout h3{margin:0 0 12px;font-size:22px;color:#fff}
+.rftool .rfout p,.rftool .rfout li{color:#e8e8e2;line-height:1.65}
+.rftool .rfout .big{font-size:clamp(34px,6vw,54px);font-weight:850;letter-spacing:-.035em;line-height:1.05;color:#35c48d}
+.rftool .rfrows{display:grid;gap:8px;margin-top:14px}
+.rftool .rfrow{display:flex;justify-content:space-between;gap:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+.rftool .rfrow b{text-align:right}
+.rftool pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:16px;color:#fff;line-height:1.6;font-size:13.5px;max-height:520px;overflow:auto}
+.rftool canvas.rfcanvas{display:block;max-width:100%;height:auto;margin:16px auto;background:#fff;border-radius:10px}
+.rftool .rfpreview{margin-top:18px;border:1px dashed rgba(20,20,20,.25);border-radius:14px;padding:18px;background:rgba(255,255,255,.55);overflow:hidden}
+.rftool .rfpreview:empty{display:none}
+.rftool .rfnote{font-size:13.5px;color:#4d4d4d;line-height:1.65;margin:14px 0 0}
+.rftool table{width:100%;border-collapse:collapse;background:#fff;color:#141414;border-radius:10px;overflow:hidden}
+.rftool .rfout table{background:rgba(255,255,255,.09);color:#fff}
+.rftool .rfout th,.rftool .rfout td{color:#fff;border-bottom:1px solid rgba(255,255,255,.2)}
+.rftool .rfout th{background:rgba(255,255,255,.12)}
+.rftool th,.rftool td{padding:11px 12px;border-bottom:1px solid rgba(20,20,20,.1);text-align:left}
+.rftool .pass{color:#35c48d;font-weight:850}.rftool .warn{color:#ffd166;font-weight:850}.rftool .fail{color:#ff8a8a;font-weight:850}
+@media(max-width:640px){.rftool{padding:20px 16px}.rftool .rfgrid{grid-template-columns:1fr}.rftool .rfactions button{flex:1 1 100%}.rftool .rfrow{display:grid;gap:2px}.rftool .rfrow b{text-align:left}}
+
+:focus-visible{outline:2px solid #008060!important;outline-offset:2px}
+.rftool .rfexample{display:inline-flex;flex-wrap:wrap;max-width:100%;box-sizing:border-box;margin:16px 0 0;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.rftool .rfexample.is-example{background:#fff3cd;color:#664d03;border:1px solid #e6c65c}
+.rftool .rfexample.is-yours{background:#e6f4ea;color:#0b5136;border:1px solid #95bf47}
+.rftool [data-rf-file-out]{overflow-wrap:anywhere}
+@media print{header,footer,.adslot,.hero,.crumbs,.mobilepanel,.rfactions,.rfgrid,.rfnote,.sec:not(#tool){display:none!important}body{background:#fff}.rftool{box-shadow:none;border:0}.rfout{white-space:pre-wrap}}
+
+.rftool th{white-space:nowrap}
+
+/* Phone header: later inline footer-locale rules re-showed the header locale
+   selects at <=480px, cramming logo + language + country + Start free into
+   one row (overlap seen in proof-diff/tool-before-*.png). Header locale
+   stays hidden on small screens; footer locale remains available. */
+@media(max-width:1020px){.sitehead .locale{display:none!important}}
+.rftool .rfout{overflow-x:auto}
+
+.adrail{position:fixed;top:120px;width:160px;min-height:600px;z-index:5;display:none;align-items:center;justify-content:center;text-align:center;border:1px dashed rgba(0,0,0,.18);border-radius:16px;background:rgba(255,255,255,.55);color:#5b6b60;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.adrail-left{left:16px}.adrail-right{right:16px}
+@media(min-width:1500px){.adrail{display:flex}}
+@media print{.adrail{display:none!important}}
