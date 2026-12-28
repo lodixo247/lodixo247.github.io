@@ -22,7 +22,7 @@ var css=[
 '#rfAskBtn:focus-visible{outline:3px solid #0e6b3a;outline-offset:3px}',
 '#rfAskPanel{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147482000;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 112px));display:none;flex-direction:column;background:#fff;color:#14201a;border-radius:20px;box-shadow:0 24px 60px rgba(10,40,22,.35);overflow:hidden;font-family:Manrope,system-ui,-apple-system,sans-serif;border:1px solid rgba(14,107,58,.18)}',
 '#rfAskPanel.rf-open{display:flex}',
-'#rfAskPanel .rf-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0a0a0a;color:#fff}',
+'#rfAskPanel .rf-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0a0a0a;color:#fff}',
 '#rfAskPanel .rf-hava{position:relative;flex:0 0 auto}',
 '#rfAskPanel .rf-hava img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(255,255,255,.7)}',
 '#rfAskPanel .rf-hava .rf-dot{position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #0a4d29}',
@@ -30,7 +30,7 @@ var css=[
 '#rfAskPanel .rf-sub{font-size:12.5px;opacity:.92;line-height:1.25}',
 '#rfAskPanel .rf-sample{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:4px 8px;border-radius:999px;text-align:center}',
 '#rfAskClose{flex:0 0 auto;width:36px;height:36px;min-height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer;line-height:1}',
-'#rfAskMsgs{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#eef4ee;min-height:180px}',
+'#rfAskMsgs{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#eef4ee;min-height:0;flex:1 1 auto}',
 '#rfAskMsgs .rf-row{display:flex;gap:8px;align-items:flex-end}',
 '#rfAskMsgs .rf-row.me{justify-content:flex-end}',
 '#rfAskMsgs .rf-ava{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto}',
@@ -42,15 +42,15 @@ var css=[
 '#rfAskMsgs .rf-typing i{width:7px;height:7px;border-radius:50%;background:#008060;opacity:.35;animation:rfBlink 1s infinite}',
 '#rfAskMsgs .rf-typing i:nth-child(2){animation-delay:.18s}#rfAskMsgs .rf-typing i:nth-child(3){animation-delay:.36s}',
 '@keyframes rfBlink{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}',
-'#rfAskChips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;background:#eef4ee}',
+'#rfAskChips{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;background:#eef4ee}',
 '#rfAskChips button{border:1.5px solid rgba(0,128,96,.55);color:#006e52;background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;font-family:inherit}',
 '#rfAskChips button:hover{background:rgba(0,128,96,.10)}',
-'#rfAskForm{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(14,107,58,.14);background:#fff}',
+'#rfAskForm{flex:0 0 auto;display:flex;gap:8px;padding:12px;border-top:1px solid rgba(14,107,58,.14);background:#fff}',
 '#rfAskInput{flex:1;min-width:0;border:1.5px solid rgba(20,32,26,.22);border-radius:999px;padding:11px 14px;font-size:14px;font-family:inherit;color:#14201a;background:#fff}',
 '#rfAskInput:focus{outline:2px solid #008060;outline-offset:1px}',
 '#rfAskSend{flex:0 0 auto;border:0;border-radius:999px;background:#008060;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;cursor:pointer;min-height:44px;font-family:inherit}',
-'#rfAskNote{padding:0 14px 10px;font-size:11px;color:#5a6b60;background:#fff;text-align:center;line-height:1.4}',
-'@media(max-width:480px){#rfAskBtn{right:12px;padding:7px 15px 7px 8px;font-size:14px}#rfAskPanel{right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));max-height:min(520px,calc(100dvh - 96px))}}',
+'#rfAskNote{flex:0 0 auto;padding:0 14px 10px;font-size:11px;color:#5a6b60;background:#fff;text-align:center;line-height:1.4}',
+'@media(max-width:480px){#rfAskBtn{right:12px;padding:7px 15px 7px 8px;font-size:14px}#rfAskPanel{right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));max-height:min(520px,calc(100dvh - 96px))}#rfAskPanel .rf-head{gap:8px;padding:10px 12px}#rfAskPanel .rf-name{white-space:normal;font-size:14px}#rfAskPanel .rf-sample{font-size:9.5px;padding:3px 6px}#rfAskInput{font-size:16px}}',
 '@media(prefers-reduced-motion:reduce){#rfAskMsgs .rf-typing i{animation:none}}'
 ].join('\n');
 var style=document.createElement('style');style.id='rf-ask-ruhi-css';style.textContent=css;document.head.appendChild(style);
@@ -118,7 +118,7 @@ function answerPart(q){
     return 'I will not claim RuhiFlow is better than another named app \u2014 that depends on your store. RuhiFlow is one dashboard of 28 deep Shopify tools (profit and margin guard, reviews, shipping, upsells and more) from $29/mo, instead of renting each job as a separate app. Compare the tool list on the Core tools page against what you pay for today, then use the 14-day trial on your own numbers.';
   if(has('stupid','useless','shut up','idiot','hate you','rubbish'))
     return 'I am sorry this is frustrating. I am an AI assistant in preview, answering from published RuhiFlow facts only. Tell me the exact thing you need \u2014 plans, trial, free tools or connecting your store \u2014 or email hello@ruhiflow.com for a human.';
-  if(has('price','pricing','cost','plan','basic','standard','premium','per month','monthly','annual','discount'))
+  if(has('price','pricing','cost','plan','basic','standard','premium','per month','monthly','annual','discount','dam koto','koto taka','দাম কত','কত টাকা','package er dam'))
     return 'Three plans, monthly billing:\n• Basic — $29/mo, 7 deep tools, 300 orders/mo, 1 team seat, email support.\n• Standard — $49/mo, 14 deep tools, 1,000 orders/mo, 3 seats, chat + onboarding.\n• Premium — $99/mo, all 28 deep tools, 3,000 orders/mo, unlimited seats, priority support + account manager.\nAnnual billing saves 20% (Basic $278.40/yr, Standard $470.40/yr, Premium $950.40/yr). Every plan starts with a 14-day free trial, no card needed. Full detail is on the Pricing page.';
   if(has('trial','free trial','card'))
     return 'Yes — every plan has a 14-day free trial and no card is needed to start. You can cancel anytime.';
@@ -128,6 +128,8 @@ function answerPart(q){
     return 'The paid set is 28 deep Shopify tools in one dashboard. Basic (7) covers profit analytics with margin guard, SEO + speed bulk optimizer, review collection, shipping & tracking, popups + push, invoice suite and chargeback/fraud score. Standard (14) adds email flow audit, upsell/bundle/discount, COD risk + RTO, product hunting, ads analytics, inventory forecasting and cart drawer. Premium (28) adds subscriptions, affiliate, multichannel sync, returns, helpdesk + loyalty, POD, dropshipping, automation, wholesale, backup, checkout, booking and POS.';
   if(has('connect','password','install','app store','shopify account','access'))
     return 'You do not install anything from the Shopify App Store and we never ask for your password. RuhiFlow runs on our website; you connect your store from your own Shopify account. In this preview the dashboard shows sample data until a store is connected.';
+  if(has('ai chat','chat limit','chat cap','ai limit','requests per day','requests/day','daily ai','chat unlimited','unlimited chat')||(has('unlimited')&&has('chat',' ai ','ruhi')))
+    return 'AI chat is capped, never unlimited: rule-based answers first, with a shared free-tier limit of about 100 AI requests per day across the store, plus a per-person rate limit. When the cap is hit I keep answering from published RuhiFlow facts, and the 111 free tools keep working.';
   if(has('order limit','orders/mo','overage','extra orders','team seat','seats','whatsapp'))
     return 'Order limits: Basic 300, Standard 1,000, Premium 3,000 orders/mo, with capped overage so there is no surprise bill. Team seats: 1 / 3 / unlimited. WhatsApp sends: 300 / 2,000 / 10,000 per month by plan.';
   if(has('email marketing','email flow','newsletter'))
