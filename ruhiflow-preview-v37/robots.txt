@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /signin.html
+Disallow: /signup.html
+Sitemap: https://ruhiflow.com/sitemap.xml
+Disallow: /forgot.html
+Disallow: /reset.html
+Disallow: /verify.html
