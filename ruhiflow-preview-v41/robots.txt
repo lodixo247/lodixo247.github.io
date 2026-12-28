@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /signin.html
+Disallow: /signup.html
+Disallow: /forgot.html
+Disallow: /reset.html
+Disallow: /verify.html
+
+# AI answer engines may read and cite the public pages above.
+# The same private paths stay disallowed for every crawler.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /signin.html
+Disallow: /signup.html
+Disallow: /forgot.html
+Disallow: /reset.html
+Disallow: /verify.html
+
+Sitemap: https://ruhiflow.com/sitemap.xml

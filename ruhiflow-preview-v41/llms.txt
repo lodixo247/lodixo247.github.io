@@ -1,0 +1,37 @@
+# RuhiFlow
+
+> RuhiFlow is a website-based tool suite for Shopify sellers: 28 deep paid dashboard tools that watch each order for profit leaks (discounts, shipping, fees, returns), plus 111 free seller tools that run in the browser with no account. Nothing is installed from the Shopify App Store; the store connects from the RuhiFlow website through Shopify's own approval screen, and RuhiFlow never asks for a Shopify password.
+
+## Key facts
+
+- Paid plans: Basic $29/month (7 deep tools, 300 orders/month), Standard $49/month (14 deep tools, 1,000 orders/month), Premium $99/month (all 28 deep tools, 3,000 orders/month).
+- Annual billing saves 20%: Basic $23.20/month, Standard $39.20/month, Premium $79.20/month, billed once a year.
+- Every paid plan starts with a 14-day free trial. No card is needed to start the trial.
+- Extra orders above a plan limit are charged per order with a hard monthly cap, so there is no uncapped surprise bill.
+- The 54 free Shopify tools also open inside the paid dashboard. Etsy, eBay, Amazon and general free tools stay on the website.
+- Email marketing is not included yet; it is on the roadmap. Email flow audit and templates are included from Standard.
+- Cancelling stops future billing; the store and its data stay the seller's.
+
+## Free tools (111, no account)
+
+- 54 free Shopify tools: https://ruhiflow.com/free-shopify.html
+- 16 free Etsy tools: https://ruhiflow.com/free-etsy.html
+- 11 free eBay tools: https://ruhiflow.com/free-ebay.html
+- 12 free Amazon tools: https://ruhiflow.com/free-amazon.html
+- 18 free general seller tools: https://ruhiflow.com/free-general.html
+- All free tools index: https://ruhiflow.com/free-tools.html
+
+## Pages
+
+- Home: https://ruhiflow.com/
+- Pricing: https://ruhiflow.com/pricing.html
+- Core tools: https://ruhiflow.com/core-tools.html
+- How it works: https://ruhiflow.com/how-it-works.html
+- Guides: https://ruhiflow.com/guides.html
+- FAQ: https://ruhiflow.com/faq.html
+- About: https://ruhiflow.com/about.html
+- Contact: https://ruhiflow.com/contact.html
+
+## Contact
+
+- Email: hello@ruhiflow.com
