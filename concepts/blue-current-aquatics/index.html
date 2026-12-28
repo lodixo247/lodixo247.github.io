@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Current Aquatics — Aquarium & Aquascape Studio</title>
+<meta name="description" content="Concept website for an aquarium and aquascape studio. Build your tank, check fish compatibility, balance water chemistry.">
+<link rel="preconnect" href="https://images.unsplash.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Outfit:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#04222b;color:#eaf7f5;font-family:Outfit,system-ui,sans-serif;overflow-x:hidden}
+:root{--deep:#04222b;--teal:#0a3d4a;--glass:rgba(10,61,74,.78);--foam:#eaf7f5;--mut:#c4e6e1;--coral:#ff7a59;--sand:#ffd166;--line:rgba(191,227,222,.32)}
+h1,h2{font-family:Fraunces,serif;line-height:.92;letter-spacing:-.02em}h2{font-size:clamp(2.6rem,7vw,5.2rem);margin-bottom:14px}h2 em{color:var(--sand)}
+p.lead{color:var(--mut);font-size:clamp(1.05rem,2vw,1.3rem);max-width:62ch;line-height:1.55}
+section{padding:clamp(70px,10vw,130px) clamp(20px,6vw,84px);position:relative;max-width:1440px;margin:auto}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);padding:clamp(20px,3vw,36px)}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--foam);padding:11px 18px;border-radius:999px;font-weight:700;transition:.35s}
+.chip[aria-pressed="true"],.chip.on{background:var(--coral);border-color:var(--coral);color:#1a0d08}
+input[type=range]{width:100%;accent-color:var(--coral);height:36px}
+label{font-weight:700;display:block;margin:18px 0 4px}.mono{font-family:"Space Mono",monospace}
+#bubbles{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}.bub{position:absolute;bottom:-40px;border:1.5px solid rgba(234,247,245,.55);border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),transparent 45%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(28px)}}
+#cursor{opacity:0;position:fixed;width:54px;height:54px;border:2px solid rgba(255,209,102,.9);border-radius:50%;pointer-events:none;z-index:50;transform:translate(-50%,-50%);transition:width .25s,height .25s;display:none}
+@media(pointer:fine){#cursor{display:block}}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px);background:linear-gradient(#04222bee,#04222b00)}
+.logo{font-family:Fraunces,serif;font-weight:900;font-size:1.35rem}.logo span{color:var(--sand)}
+nav a{color:var(--foam);text-decoration:none;font-weight:700;margin-left:20px}@media(max-width:700px){nav .links{display:none}}
+#dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
+#dots a{width:12px;height:12px;border-radius:50%;border:2px solid var(--foam);display:block}#dots a.act{background:var(--coral);border-color:var(--coral)}
+#depth{position:fixed;left:14px;bottom:16px;z-index:20;background:var(--glass);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-family:"Space Mono",monospace;font-size:.82rem}
+.hero{min-height:100svh;max-width:none;padding:0;display:flex;align-items:flex-end;overflow:hidden;position:relative}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,34,43,.25),rgba(4,34,43,.05) 40%,rgba(4,34,43,.92))}
+.caustics{position:absolute;inset:0;z-index:1;opacity:.14;background:repeating-radial-gradient(ellipse at 20% 10%,transparent 0 38px,rgba(255,255,255,.16) 40px 42px,transparent 46px);background-size:340px 220px;animation:caus 7s ease-in-out infinite alternate}
+@keyframes caus{from{background-position:0 0}to{background-position:90px 50px}}
+.hero-in{position:relative;z-index:2;padding:120px clamp(20px,6vw,84px) 54px;max-width:1100px}
+.hero h1{font-size:clamp(3.4rem,11vw,9.5rem)}.hero h1 em{color:var(--sand)}
+.hero p{font-size:clamp(1.1rem,2.4vw,1.45rem);color:#fff;max-width:58ch;margin:20px 0;line-height:1.5;text-shadow:0 2px 18px #000}
+.cta{display:inline-block;background:var(--coral);color:#1a0d08;font-weight:800;padding:16px 28px;border-radius:999px;text-decoration:none}
+.lightbox{margin-top:26px;max-width:520px}.lightbox output{font-family:"Space Mono",monospace;color:var(--sand);font-weight:700}
+.wave{display:block;width:100%;height:54px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.big-num{font-family:Fraunces,serif;font-size:clamp(3rem,7vw,5.4rem);color:var(--sand);line-height:1}
+.tank{border:3px solid var(--mut);border-radius:10px 10px 22px 22px;height:300px;position:relative;overflow:hidden;background:rgba(255,255,255,.04)}
+.tank .water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(64,196,205,.55),rgba(10,90,110,.88));transition:height .8s cubic-bezier(.2,.9,.25,1)}
+.tank .water:before{content:"";position:absolute;top:-8px;left:-10%;width:120%;height:16px;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.8),transparent 70%);animation:slosh 2.6s ease-in-out infinite alternate}
+@keyframes slosh{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.tank figcaption{position:absolute;inset:auto 14px 12px;z-index:2;font-family:"Space Mono",monospace;font-size:.85rem}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.spec div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px}.spec b{display:block;font-size:1.35rem;color:var(--sand)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:26px 0}
+.fish{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--teal);color:var(--foam);text-align:left;padding:0;transition:transform .35s,border-color .35s}
+.fish img{width:100%;height:130px;object-fit:cover;display:block}.fish div{padding:12px}.fish small{color:var(--mut)}
+.fish[aria-pressed="true"]{border-color:var(--coral);transform:translateY(-8px)}
+.meter{height:20px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--sand);border-radius:999px;transition:width .8s cubic-bezier(.2,.9,.25,1)}
+.warn{margin-top:14px;color:#ffd9cf;line-height:1.6}
+.style-photo{width:100%;height:min(56vh,520px);object-fit:cover;border-radius:24px;display:block;transition:opacity .35s}
+.plants{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.plants span{border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.ringwrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--coral) calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.ring div{width:148px;height:148px;border-radius:50%;background:var(--deep);display:grid;place-items:center;text-align:center}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:26px 0}
+.plan{text-align:left;background:var(--glass);color:var(--foam);border:2px solid var(--line);border-radius:22px;padding:22px}.plan[aria-pressed="true"]{border-color:var(--sand)}
+.plan b{font-family:Fraunces,serif;font-size:1.6rem;display:block}.plan .price{color:var(--sand);font-size:1.8rem;font-weight:800}
+.stampcard{position:relative;overflow:hidden}.stamp{position:absolute;right:18px;top:18px;border:3px solid var(--coral);color:var(--coral);padding:6px 14px;border-radius:8px;font-weight:800;transform:rotate(8deg) scale(2.4);opacity:0;transition:.45s cubic-bezier(.2,1.4,.4,1)}
+.stamp.hit{transform:rotate(-7deg) scale(1);opacity:1}
+.board{width:100%;border-collapse:collapse}.board td,.board th{padding:15px 10px;border-bottom:1px solid var(--line);text-align:left}
+.reserve{background:transparent;border:1px solid var(--sand);color:var(--sand);padding:8px 16px;border-radius:999px;font-weight:700}.reserve.on{background:var(--sand);color:#231a02}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{font-family:Fraunces,serif;font-size:1.45rem;cursor:pointer}details p{color:var(--mut);line-height:1.65;margin-top:10px;max-width:70ch}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:30px}.counters div{text-align:center;padding:24px 10px}.counters b{font-family:Fraunces,serif;font-size:2.6rem;color:var(--sand);display:block}
+.reveal{transform:translateY(36px);transition:transform .9s cubic-bezier(.2,.9,.25,1)}.reveal.in{transform:none}
+footer{padding:60px clamp(20px,6vw,84px);border-top:1px solid var(--line);color:var(--mut);line-height:1.7}
+@media(max-width:560px){#dots{right:6px;gap:9px}#dots a{width:9px;height:9px}.board td,.board th{padding:12px 6px;font-size:.92rem}.board th:nth-child(3),.board td:nth-child(3){display:none}.board{table-layout:fixed}.board td:nth-child(1){width:29%}.board td:nth-child(2){width:25%}.board td:nth-child(4){width:25%}.board td:nth-child(5){width:21%}.reserve{padding:7px 9px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{transform:none}#bubbles,#cursor{display:none}}
+</style></head><body>
+<div id="bubbles" aria-hidden="true"></div><div id="cursor" aria-hidden="true"></div>
+<nav><div class="logo">Blue <span>Current</span> Aquatics</div><div class="links"><a href="#builder">Build a tank</a><a href="#fish">Fish</a><a href="#styles">Aquascapes</a><a href="#care">Care plans</a></div></nav>
+<div id="dots"><a href="#top" aria-label="Top"></a><a href="#builder" aria-label="Tank builder"></a><a href="#fish" aria-label="Fish checker"></a><a href="#styles" aria-label="Styles"></a><a href="#water" aria-label="Water"></a><a href="#care" aria-label="Care"></a><a href="#board" aria-label="Arrivals"></a></div>
+<div id="depth">DEPTH 0.0 m</div>
+<header class="hero" id="top">
+<img class="bg" id="heroImg" src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=1800&q=82&auto=format&fit=crop" alt="Sunlight falling through blue water over a coral reef">
+<div class="caustics" aria-hidden="true"></div>
+<div class="hero-in"><h1>Balance a<br><em>living current.</em></h1>
+<p>Anyone can sell you glass and water. We design the current inside it — light, flow, plants and fish in balance, so the tank stays clear long after the first week.</p>
+<a class="cta" href="#builder">Start building ↓</a>
+<div class="glass lightbox"><label for="light">Reef light — drag from dawn to full noon</label>
+<input type="range" id="light" min="0" max="100" value="55"><output id="lightOut">55% · 10,000K daylight</output></div>
+</div></header>
+<svg class="wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path id="wavePath" fill="#0a3d4a" d="M0,30 Q180,0 360,30 T720,30 T1080,30 T1440,30 V54 H0 Z"/></svg>
+<section id="builder"><h2 class="reveal">How much water<br>can your room <em>hold?</em></h2>
+<p class="lead">Drag the size. We size the heater, filter and light to match — no guessing, no undersized filter quietly failing in month two.</p>
+<div class="grid2" style="margin-top:30px">
+<div class="glass"><label for="gal">Tank size — <span class="mono" id="galOut">40 gallons</span></label>
+<input type="range" id="gal" min="10" max="180" step="5" value="40">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+<button class="chip type on" data-mult="1" aria-pressed="true">Freshwater planted</button>
+<button class="chip type" data-mult="1.65" aria-pressed="false">Saltwater reef</button></div>
+<div class="spec"><div>Heater<b id="heater">150 W</b></div><div>Filter flow<b id="filter">320 gph</b></div>
+<div>Light<b id="led">72 W LED</b></div><div>Weekly water change<b id="change">8 gal</b></div></div></div>
+<div><figure class="tank"><div class="water" id="waterFill" style="height:32%"></div><figcaption id="tankCap">40 gal · 36 × 18 × 16 in</figcaption></figure>
+<p style="margin-top:18px">Complete setup estimate</p><div class="big-num" id="price">$0</div>
+<p class="lead" style="font-size:1rem">Tank, stand, filtration, light, substrate and first plants. Livestock added only after the cycle proves stable.</p></div>
+</div></section>
+<section id="fish" style="background:#07303c;max-width:none"><div style="max-width:1280px;margin:auto">
+<h2 class="reveal">Will they<br><em>get along?</em></h2>
+<p class="lead">Pick any three. The checker reads temperament, water type and adult size — the three reasons most community tanks fail.</p>
+<div class="cards" id="fishCards"></div>
+<div class="glass"><strong id="verdict">Pick three fish to see the verdict.</strong>
+<div class="meter" style="margin-top:14px"><i id="meterFill"></i></div><div class="warn" id="warnings"></div></div>
+</div></section>
+<section id="styles"><h2 class="reveal">Three ways to<br>plant a <em>landscape.</em></h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:24px 0" id="styleBtns">
+<button class="chip on" data-s="iwagumi" aria-pressed="true">Iwagumi stone</button>
+<button class="chip" data-s="dutch" aria-pressed="false">Dutch garden</button>
+<button class="chip" data-s="nature" aria-pressed="false">Nature reef</button></div>
+<img class="style-photo" id="styleImg" src="https://images.unsplash.com/photo-1520301255226-bf5f144451c1?w=1600&q=82&auto=format&fit=crop" alt="Planted aquarium with green plants and an orange fish">
+<h3 id="styleName" style="font-family:Fraunces,serif;font-size:2rem;margin-top:22px">Iwagumi — stone, carpet, silence</h3>
+<p class="lead" id="styleDesc">A few stones, one carpet plant, open water above. The hardest style to keep honest — and the calmest to live with.</p>
+<div class="plants" id="plants"></div></section>
+<section id="water" style="background:#07303c;max-width:none"><div style="max-width:1280px;margin:auto">
+<h2 class="reveal">Clear water is<br><em>chemistry.</em></h2>
+<p class="lead">Move the dials to where your test kit reads today. The ring scores the balance — and tells you the first fix, not a shopping list.</p>
+<div class="grid2" style="margin-top:28px"><div class="glass">
+<label for="ph">pH — <span class="mono" id="phOut">7.0</span></label><input type="range" id="ph" min="5.5" max="8.5" step="0.1" value="7">
+<label for="amm">Ammonia (ppm) — <span class="mono" id="ammOut">0</span></label><input type="range" id="amm" min="0" max="2" step="0.25" value="0">
+<label for="nit">Nitrate (ppm) — <span class="mono" id="nitOut">10</span></label><input type="range" id="nit" min="0" max="80" step="5" value="10"></div>
+<div class="ringwrap"><div class="ring" id="ring" style="--p:100"><div><span><b class="big-num" id="score" style="font-size:3rem">100</b><br>water health</span></div></div>
+<p class="lead" id="fix">Balanced. Keep the weekly change and test again in seven days.</p></div></div>
+<div class="counters">
+<div class="glass"><b data-count="14">0</b>days to cycle a planted tank</div>
+<div class="glass"><b data-count="20">0</b>percent weekly water change</div>
+<div class="glass"><b data-count="3">0</b>tests before first fish</div>
+<div class="glass"><b data-count="48">0</b>hours quarantine, minimum</div></div>
+</div></section>
+<section id="care"><h2 class="reveal">We keep the<br>current <em>running.</em></h2>
+<p class="lead">Choose a rhythm. Your service card stamps itself — bring it in, or we come to the tank.</p>
+<div class="plans" id="plans">
+<button class="plan" data-name="Monthly Reset" data-price="$89 / visit" aria-pressed="false"><b>Monthly Reset</b><span class="price">$89</span><p>Water change, glass, filter rinse, full test panel.</p></button>
+<button class="plan" data-name="Biweekly Balance" data-price="$149 / month" aria-pressed="true"><b>Biweekly Balance</b><span class="price">$149</span><p>Everything in Reset, twice monthly, plant trimming included.</p></button>
+<button class="plan" data-name="Reef Concierge" data-price="$249 / month" aria-pressed="false"><b>Reef Concierge</b><span class="price">$249</span><p>Weekly visits, dosing, coral health checks, priority callouts.</p></button></div>
+<label for="visitDate">First visit date</label><input type="date" id="visitDate" style="padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--teal);color:var(--foam);font:inherit">
+<div class="glass stampcard" style="margin-top:22px"><div class="stamp" id="stamp">BOOKED</div>
+<h3 style="font-family:Fraunces,serif;font-size:1.9rem" id="cardName">Biweekly Balance</h3>
+<p class="lead" id="cardLine">$149 / month · first visit to be chosen</p></div></section>
+<section id="board" style="background:#07303c;max-width:none"><div style="max-width:1280px;margin:auto">
+<h2 class="reveal">This week's<br><em>arrivals board.</em></h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0" id="boardBtns">
+<button class="chip on" data-f="all" aria-pressed="true">Everything</button>
+<button class="chip" data-f="fresh" aria-pressed="false">Freshwater</button>
+<button class="chip" data-f="salt" aria-pressed="false">Saltwater</button></div>
+<div class="glass" style="overflow-x:auto"><table class="board"><thead><tr><th>Livestock</th><th>Type</th><th>Care level</th><th>Status</th><th></th></tr></thead><tbody id="boardBody"></tbody></table></div>
+<p class="lead" style="margin-top:16px;font-size:1rem">Reserved fish are held 48 hours after quarantine clears. We will always ask about your tank before a fish leaves with you.</p>
+</div></section>
+<section id="faq"><h2 class="reveal">Before the<br>first <em>fill.</em></h2>
+<details><summary>How long before fish can go in?</summary><p>A planted freshwater tank usually cycles in about two weeks; a reef takes longer. We test ammonia, nitrite and nitrate with you — fish go in when the numbers say so, not when the calendar does.</p></details>
+<details><summary>Can you maintain a tank you didn't build?</summary><p>Yes. The first visit is a full water panel and equipment check, then we agree a rhythm that fits the tank you already have.</p></details>
+<details><summary>What if a fish gets sick?</summary><p>Bring a water sample first — most illness starts as chemistry. We will help you set up a quarantine tank and talk through treatment before anything goes into the display.</p></details>
+<details><summary>Do you move aquariums?</summary><p>We drain, pack livestock in oxygenated bags, move the glass dry, and refill with your original water where possible so the biology survives the trip.</p></details>
+</section>
+<footer><strong style="color:var(--foam)">Blue Current Aquatics</strong> — a concept website created by Lodixo to show what an aquarium studio site can do. Prices, plans and arrivals shown are illustrative examples, not live offers. Photography via Unsplash.<br>Message “WEBSITE” to start yours · fiverr.com/lodixo</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){const B=$('#bubbles');for(let i=0;i<26;i++){const b=document.createElement('i');b.className='bub';const s=5+Math.random()*22;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:-${Math.random()*16}s;opacity:${.35+Math.random()*.5}`;B.appendChild(b)}}
+addEventListener('pointermove',e=>{const c=$('#cursor');c.style.opacity=1;c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c.style.width=c.style.height=(e.target.closest&&e.target.closest('button,a,input,summary')?78:54)+'px'});
+const secs=['top','builder','fish','styles','water','care','board'];
+addEventListener('scroll',()=>{const p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);$('#depth').textContent='DEPTH '+(p*18).toFixed(1)+' m';
+$('#wavePath').setAttribute('d',`M0,${30+Math.sin(scrollY/90)*10} Q180,${Math.sin(scrollY/70)*14} 360,30 T720,30 T1080,30 T1440,30 V54 H0 Z`);
+let cur=0;secs.forEach((id,i)=>{if(document.getElementById(id).getBoundingClientRect().top<innerHeight/2)cur=i});
+$$('#dots a').forEach((a,i)=>a.classList.toggle('act',i===cur))},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll&&e.target.querySelectorAll('[data-count]').forEach(n=>{let t=+n.dataset.count,v=0;const iv=setInterval(()=>{v+=Math.max(1,t/24);if(v>=t){v=t;clearInterval(iv)}n.textContent=Math.round(v)},40)})}}),{threshold:.3});
+$$('.reveal,.counters').forEach(el=>io.observe(el));
+$('#light').addEventListener('input',e=>{const v=+e.target.value;$('#heroImg').style.filter=`brightness(${.55+v/100}) saturate(${.8+v/130}) hue-rotate(${v<35?-14:0}deg)`;
+$('#lightOut').textContent=v+'% · '+(v<30?'6,500K dawn':v<70?'10,000K daylight':'14,000K reef noon')});
+let mult=1,shownPrice=null;
+function tank(){const g=+$('#gal').value;$('#galOut').textContent=g+' gallons';
+$('#heater').textContent=Math.round(g*3.7/10)*10+' W';$('#filter').textContent=g*8+' gph';$('#led').textContent=Math.round(g*1.8)+' W LED';$('#change').textContent=Math.round(g*.2)+' gal';
+$('#waterFill').style.height=(18+g/180*76)+'%';
+const dims=g<=20?'24 × 12 × 16 in':g<=55?'36 × 18 × 16 in':g<=100?'48 × 18 × 21 in':'72 × 18 × 22 in';
+$('#tankCap').textContent=g+' gal · '+dims;
+const target=Math.round((420+g*16)*mult/10)*10;if(shownPrice===null)shownPrice=target;const from=shownPrice,t0=performance.now();
+(function step(t){const k=Math.min(1,(t-t0)/650);shownPrice=Math.round(from+(target-from)*k);$('#price').textContent='$'+shownPrice.toLocaleString();if(k<1)requestAnimationFrame(step)})(t0)}
+$('#gal').addEventListener('input',tank);
+$$('.type').forEach(b=>b.onclick=()=>{$$('.type').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');mult=+b.dataset.mult;tank()});tank();
+const FISH=[
+{name:'Clownfish',type:'salt',temp:'peaceful',img:'1535591273668-578e31182c4f',note:'Saltwater · hardy'},
+{name:'Betta',type:'fresh',temp:'territorial',img:'1534043464124-3be32fe000c9',note:'Freshwater · solo male'},
+{name:'Goldfish',type:'fresh',temp:'peaceful',img:'1522069169874-c58ec4b76be5',note:'Freshwater · cool water'},
+{name:'Yellow Tang',type:'salt',temp:'active',img:'1571752726703-5e7d1f6a986d',note:'Saltwater · needs 100 gal+'},
+{name:'Anthias',type:'salt',temp:'peaceful',img:'1524704654690-b56c05c78a00',note:'Saltwater · schooling'},
+{name:'Clown & Anemone',type:'salt',temp:'territorial',img:'1544552866-d3ed42536cfd',note:'Saltwater · bonded pair'}];
+let picked=new Set();
+$('#fishCards').innerHTML=FISH.map((f,i)=>`<button class="fish" data-i="${i}" aria-pressed="false"><img src="https://images.unsplash.com/photo-${f.img}?w=640&q=80&auto=format&fit=crop" alt="${f.name}"><div><strong>${f.name}</strong><br><small>${f.note}</small></div></button>`).join('');
+$$('.fish').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;
+if(picked.has(i))picked.delete(i);else{if(picked.size>=3){const first=[...picked][0];picked.delete(first);$$('.fish')[first].setAttribute('aria-pressed','false')}picked.add(i)}
+c.setAttribute('aria-pressed',picked.has(i));verdict()});
+function verdict(){const sel=[...picked].map(i=>FISH[i]);
+if(sel.length<3){$('#verdict').textContent=sel.length+' of 3 picked — keep going.';$('#meterFill').style.width=(sel.length*18)+'%';$('#warnings').textContent='';return}
+let score=100;const w=[];const types=new Set(sel.map(f=>f.type));
+if(types.size>1){score-=55;w.push('⚠ Freshwater and saltwater fish can never share a tank — different water entirely.')}
+if(sel.filter(f=>f.temp==='territorial').length>1){score-=30;w.push('⚠ Two territorial fish will fight over the same corner. Give one of them its own tank.')}
+if(sel.some(f=>f.name==='Betta')){score-=18;w.push('⚠ A male betta guards his space — tankmates need to be small, calm and fin-safe.')}
+if(sel.some(f=>f.name==='Yellow Tang')){score-=8;w.push('Note: a yellow tang needs a long tank, 100 gallons or more, to swim properly.')}
+score=Math.max(5,score);$('#meterFill').style.width=score+'%';$('#meterFill').style.background=score>75?'#7be0a3':score>45?'var(--sand)':'var(--coral)';
+$('#verdict').textContent=score>75?'A peaceful community. These three can share water.':score>45?'Possible — with the right tank and hiding places.':'This mix will not work. Change one fish.';
+$('#warnings').innerHTML=w.join('<br>')||'No conflicts found. Add plants and hiding spots and they will settle fast.'}
+const STYLES={
+iwagumi:{img:'1520301255226-bf5f144451c1',alt:'Planted aquarium with green plants and an orange fish',name:'Iwagumi — stone, carpet, silence',desc:'A few stones, one carpet plant, open water above. The hardest style to keep honest — and the calmest to live with.',plants:['Monte Carlo carpet','Seiryu stone','Amano shrimp','CO₂ injection','Weekly trim']},
+dutch:{img:'1546026423-cc4642628d2b',alt:'Colourful coral and plant aquarium in blue water',name:'Dutch — a garden under glass',desc:'Rows of colour and leaf shape, no stone or wood. Plants do all the architecture; trimming is the craft.',plants:['Rotala rows','Ludwigia red','Alternanthera','Iron dosing','Street layout']},
+nature:{img:'1583212292454-1fe6229603b7',alt:'Sunlight over a coral reef',name:'Nature reef — a slice of ocean',desc:'Live rock, coral and current. The most equipment, the most life, and the tank guests walk straight to.',plants:['Live rock','Soft corals','Wave pumps','Protein skimmer','Refugium']}};
+$$('#styleBtns .chip').forEach(b=>b.onclick=()=>{$$('#styleBtns .chip').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');
+const s=STYLES[b.dataset.s];const img=$('#styleImg');img.style.opacity=.25;setTimeout(()=>{img.src=`https://images.unsplash.com/photo-${s.img}?w=1600&q=82&auto=format&fit=crop`;img.alt=s.alt;img.onload=()=>img.style.opacity=1;setTimeout(()=>img.style.opacity=1,700)},220);
+$('#styleName').textContent=s.name;$('#styleDesc').textContent=s.desc;$('#plants').innerHTML=s.plants.map(p=>`<span>${p}</span>`).join('')});
+$('#plants').innerHTML=STYLES.iwagumi.plants.map(p=>`<span>${p}</span>`).join('');
+function chem(){const ph=+$('#ph').value,amm=+$('#amm').value,nit=+$('#nit').value;
+$('#phOut').textContent=ph.toFixed(1);$('#ammOut').textContent=amm;$('#nitOut').textContent=nit;
+let s=100-Math.abs(ph-7)*22-amm*45-Math.max(0,nit-20)*.7;s=Math.max(4,Math.min(100,Math.round(s)));
+$('#score').textContent=s;$('#ring').style.setProperty('--p',s);
+$('#fix').textContent=amm>0?'Ammonia present: stop feeding, change 30% of the water today, and retest tomorrow. The filter colony needs time.':
+nit>40?'Nitrate is climbing: a 30% water change and fewer feedings will bring it down within a week.':
+Math.abs(ph-7)>0.8?'pH is drifting from neutral: check your source water and buffering before adding anything new.':
+'Balanced. Keep the weekly change and test again in seven days.'}
+['ph','amm','nit'].forEach(id=>$('#'+id).addEventListener('input',chem));chem();
+let plan={name:'Biweekly Balance',price:'$149 / month'};
+function card(){$('#cardName').textContent=plan.name;const d=$('#visitDate').value;
+$('#cardLine').textContent=plan.price+(d?' · first visit '+new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):' · first visit to be chosen');
+const st=$('#stamp');st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit')}
+$$('#plans .plan').forEach(b=>b.onclick=()=>{$$('#plans .plan').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');plan={name:b.dataset.name,price:b.dataset.price};card()});
+$('#visitDate').addEventListener('change',card);setTimeout(card,600);
+const BOARD=[['Clownfish pair','salt','Easy','Quarantine cleared'],['Betta — halfmoon','fresh','Easy','In store'],['Yellow tang','salt','Moderate','Quarantine cleared'],['Goldfish — fancy','fresh','Easy','In store'],['Anthias group of five','salt','Moderate','Arriving Friday'],['Amano shrimp ×10','fresh','Easy','In store']];
+function board(f='all'){$('#boardBody').innerHTML=BOARD.filter(r=>f==='all'||r[1]===f).map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]==='salt'?'Saltwater':'Freshwater'}</td><td>${r[2]}</td><td>${r[3]}</td><td><button class="reserve">Reserve</button></td></tr>`).join('');
+$$('.reserve').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.textContent=b.classList.contains('on')?'Reserved ✓':'Reserve'})}
+$$('#boardBtns .chip').forEach(b=>b.onclick=()=>{$$('#boardBtns .chip').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');board(b.dataset.f)});board();
+</script></body></html>

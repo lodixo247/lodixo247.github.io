@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Powderline Rentals — Ski &amp; Snowboard Rental Lodge Shop</title>
+<meta name="description" content="Powderline Rentals concept: check mountain conditions, fit your gear, pick a package and reserve a pickup time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ice:#eef6fb;--ice2:#dceef7;--navy:#07182e;--navy2:#0d2a4a;--ink:#10273f;--muted:#3d5a73;--orange:#e85d04;--orange-d:#b84803;--line:#b9d4e6;--green:#177245;--blue:#1458a6;--cond:'Barlow Condensed',Arial Narrow,sans-serif;--body:'Barlow',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--ice);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1,h2,h3{font-family:var(--cond);text-transform:uppercase;line-height:.92}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:88px 0;scroll-margin-top:76px}
+h2{font-size:clamp(44px,7.5vw,84px);font-weight:800;color:var(--navy)}h2 .acc{color:var(--orange-d)}
+.lede{max-width:620px;color:var(--muted);font-size:19px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;background:var(--orange);color:#fff;font-family:var(--cond);font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:14px 28px;border:0;border-radius:4px;min-height:52px;transition:transform .18s,background .18s}
+.btn:hover{background:var(--orange-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}.btn.ghost:hover{background:rgba(255,255,255,.14)}
+#cable{position:fixed;top:0;left:0;height:5px;width:0;background:var(--orange);z-index:90}
+.condbar{background:var(--navy);color:#fff;font-family:var(--cond);letter-spacing:.05em}
+.condbar .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding-top:9px;padding-bottom:9px;font-size:17px;text-transform:uppercase}
+.condbar b{color:#ffb27a}.condbar .dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;display:inline-block;margin-right:7px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}.condbar .spacer{flex:1}
+.condbar button{background:none;border:1px solid #5b7d9c;color:#fff;border-radius:3px;padding:3px 12px;font-family:var(--cond);text-transform:uppercase;font-size:16px;min-height:32px}
+nav.main{background:var(--navy);color:#fff;border-top:1px solid #1d3d5f;position:sticky;top:0;z-index:80}
+nav.main .wrap{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--cond);font-weight:800;font-size:32px;text-transform:uppercase;text-decoration:none;line-height:1}.logo span{color:#ff8a3d}
+nav.main .links{display:flex;gap:24px;margin-left:auto;font-family:var(--cond);font-size:19px;text-transform:uppercase;letter-spacing:.06em}
+nav.main .links a{text-decoration:none;padding:6px 2px}nav.main .links a:hover{color:#ffb27a}
+@media(max-width:820px){nav.main .links{display:none}nav.main .btn{margin-left:auto;padding:10px 14px;font-size:17px;white-space:nowrap}.logo{font-size:26px}nav.main .wrap{gap:14px}}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:112%;object-fit:cover;object-position:center 38%}
+.hero .scrim{position:absolute;inset:0;background:rgba(4,18,36,.6)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .inner{position:relative;z-index:2;padding:84px 20px 0}
+.hero h1{font-size:clamp(64px,12.5vw,168px);font-weight:800}.hero h1 .acc{color:#ff8a3d}
+.hero h1 .w{display:inline-block;animation:waterfall .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes waterfall{from{transform:translateY(64px)}to{transform:none}}
+.hero p.sub{text-shadow:0 2px 14px rgba(0,0,0,.6);font-size:clamp(18px,2.4vw,23px);max-width:560px;margin:22px 0 30px;color:#e8f3fa}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:56px}
+.dials{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(7,24,46,.9);border-top:3px solid var(--orange)}
+.dial{padding:22px 20px 26px;border-right:1px solid #24486c}.dial:last-child{border-right:0}
+.dial .num{font-family:var(--cond);font-weight:800;font-size:clamp(40px,5.6vw,66px);line-height:1}
+.dial .num small{font-size:.45em;color:#ffb27a}
+.dial .lab{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;color:#a9c8de;font-size:16px;margin-top:4px}
+.dial .bar{height:6px;background:#24486c;margin-top:12px;border-radius:3px;overflow:hidden}
+.dial .bar i{display:block;height:100%;width:0;background:var(--orange);transition:width 1.1s cubic-bezier(.16,1,.3,1)}
+@media(max-width:700px){.dials{grid-template-columns:1fr 1fr}.dial:nth-child(2){border-right:0}.hero .inner{padding-top:56px}}
+.ticker{background:var(--orange);color:#fff;overflow:hidden;padding:10px 0;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:19px;white-space:nowrap}
+.ticker .track{display:inline-block;animation:tick 26s linear infinite}.ticker span{margin:0 26px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.rv{transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.js .rv.pre{transform:translateY(36px)}.js .rv.pre.in{transform:none}
+.fit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;margin-top:44px;align-items:start}
+@media(max-width:880px){.fit-grid,.split,.wx-grid,.trail-view,.lodge{grid-template-columns:1fr!important}.pkg-grid{grid-template-columns:1fr!important}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px;box-shadow:0 14px 34px rgba(7,24,46,.08)}
+.ctl{margin-bottom:28px}.ctl label{display:flex;justify-content:space-between;font-family:var(--cond);font-size:21px;font-weight:700;text-transform:uppercase;color:var(--navy)}
+.ctl label output{color:var(--orange-d)}input[type=range]{width:100%;height:44px;accent-color:var(--orange);cursor:pointer}
+.seg{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.seg button{flex:1;min-height:52px;border:2px solid var(--line);background:var(--ice);border-radius:6px;font-family:var(--cond);font-size:20px;font-weight:700;text-transform:uppercase;color:var(--navy)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.readout{background:var(--navy);color:#fff;border-radius:10px;padding:30px}
+.readout .big{font-family:var(--cond);font-weight:800;font-size:clamp(72px,10vw,118px);line-height:.95}
+.readout .big small{font-size:.34em;color:#ffb27a}
+.ski-scale{margin-top:24px}.ski-scale .trackbar{position:relative;height:14px;background:var(--navy2);border-radius:7px;border:1px solid #24486c}
+.ski-scale .fill{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-radius:7px;transition:width .6s cubic-bezier(.16,1,.3,1)}
+.ski-scale .ticks{display:flex;justify-content:space-between;color:#a9c8de;font-family:var(--cond);font-size:15px;margin-top:6px}
+.readout .rows{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.readout .cell{background:var(--navy2);border:1px solid #24486c;border-radius:8px;padding:14px 16px}
+.readout .cell .v{font-family:var(--cond);font-weight:800;font-size:38px;line-height:1}
+.readout .cell .k{font-family:var(--cond);text-transform:uppercase;color:#a9c8de;font-size:15px;margin-top:3px}
+.readout .note{color:#c6dcee;font-size:15px;margin-top:16px}
+.pkgs{background:var(--navy);color:#fff}.pkgs h2{color:#fff}.pkgs .lede{color:#bcd6e9}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.pkg{background:var(--navy2);border:2px solid #24486c;border-radius:12px;overflow:hidden;text-align:left;color:#fff;padding:0;transition:transform .25s,border-color .25s;width:100%}
+.pkg:hover{transform:translateY(-6px)}.pkg[aria-pressed=true]{border-color:var(--orange)}
+.pkg .ph{display:block;height:210px;overflow:hidden}.pkg .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pkg:hover .ph img{transform:scale(1.07)}.pkg .bd{display:block;padding:22px}
+.pkg h3{font-size:36px;font-weight:800}.pkg .price{font-family:var(--cond);font-size:26px;color:#ffb27a;font-weight:700;margin:4px 0 8px}
+.pkg p{color:#c6dcee;font-size:16px}.pkg .pick{margin-top:16px;font-family:var(--cond);text-transform:uppercase;font-weight:700}
+.pkg[aria-pressed=true] .pick{color:#ff8a3d}
+.addons{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.addon{display:flex;align-items:center;gap:10px;background:var(--navy2);border:2px solid #24486c;border-radius:999px;padding:10px 18px 10px 12px;cursor:pointer;min-height:52px;font-weight:600}
+.addon input{width:22px;height:22px;accent-color:var(--orange)}.addon b{color:#ffb27a}
+.ticket{margin-top:34px;background:#fff;color:var(--ink);border-radius:12px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:2px dashed var(--orange)}
+.ticket h3{font-size:34px;color:var(--navy)}.ticket ul{list-style:none;margin-top:8px;color:var(--muted)}
+.ticket .total{font-family:var(--cond);font-weight:800;font-size:clamp(52px,7vw,76px);color:var(--navy);line-height:1;text-align:right}
+.ticket .total small{display:block;font-size:16px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+@media(max-width:640px){.ticket{grid-template-columns:1fr}.ticket .total{text-align:left}}
+.trail-tabs{display:flex;gap:12px;margin:40px 0 26px;flex-wrap:wrap}
+.trail-tabs button{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 22px;border-radius:999px;border:2px solid var(--line);background:#fff;font-family:var(--cond);font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy)}
+.trail-tabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sym{width:20px;height:20px;flex:none}.sym.c{border-radius:50%;background:var(--green)}.sym.s{background:var(--blue)}
+.sym.d{background:#111;transform:rotate(45deg);width:16px;height:16px}
+.trail-view{display:grid;grid-template-columns:1.15fr .85fr;border-radius:14px;overflow:hidden;background:var(--navy);color:#fff}
+.trail-view .ph{position:relative;min-height:380px;overflow:hidden}
+.trail-view .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trail-view .ph img.swap{animation:cutcurve .55s cubic-bezier(.16,1,.3,1)}
+@keyframes cutcurve{from{transform:translateX(70px) scale(1.04)}to{transform:none}}
+.trail-view .bd{padding:34px}.trail-view h3{font-size:clamp(40px,5vw,58px);font-weight:800}
+.trail-view p{color:#c6dcee;margin:12px 0 20px}
+.trail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.trail-stats .v{font-family:var(--cond);font-weight:800;font-size:34px;line-height:1}
+.trail-stats .k{font-family:var(--cond);text-transform:uppercase;color:#a9c8de;font-size:14px}
+#elev{width:100%;height:auto;background:var(--navy2);border:1px solid #24486c;border-radius:8px}
+#elev path.line{fill:none;stroke:#ff8a3d;stroke-width:4;stroke-linecap:round}
+#elev path.area{fill:rgba(232,93,4,.22)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:44px;align-items:start}
+.days{display:flex;align-items:center;gap:18px}
+.days button{width:56px;height:56px;border-radius:50%;border:2px solid var(--navy);background:#fff;font-size:28px;font-weight:700;color:var(--navy)}
+.days button:hover{background:var(--navy);color:#fff}
+.days .n{font-family:var(--cond);font-weight:800;font-size:84px;line-height:1;color:var(--navy);min-width:110px;text-align:center}
+.days .n small{display:block;font-size:16px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.savebar{height:26px;background:var(--ice2);border-radius:13px;overflow:hidden;margin:22px 0 10px;border:1px solid var(--line)}
+.savebar i{display:block;height:100%;width:0;background:var(--green);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.calc-lines{list-style:none;margin-top:16px}
+.calc-lines li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600}
+.calc-lines li.total{font-family:var(--cond);font-size:30px;text-transform:uppercase;color:var(--navy);border-bottom:0}
+.calc-lines .save{color:var(--green)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.slots button{min-height:58px;border:2px solid var(--line);background:var(--ice);border-radius:8px;font-family:var(--cond);font-size:22px;font-weight:700;color:var(--navy)}
+.slots button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
+.slots button:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.stamp-zone{overflow:hidden;margin-top:26px;border:2px dashed var(--line);border-radius:12px;padding:26px;min-height:150px;position:relative;background:var(--ice)}
+.stamp-zone p{color:var(--muted);max-width:62%}
+.stamp{position:absolute;right:18px;top:50%;transform:translateY(-50%) rotate(-9deg) scale(2.4);opacity:0;border:4px solid var(--green);color:var(--green);font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:26px;padding:8px 18px;border-radius:6px;pointer-events:none}
+.stamp.on{animation:slam .45s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes slam{to{transform:translateY(-50%) rotate(-9deg) scale(1);opacity:1}}
+.res-line{font-family:var(--cond);font-size:28px;font-weight:700;text-transform:uppercase;color:var(--navy)!important;line-height:1.15}
+.weather{background:var(--navy);color:#fff}.weather h2{color:#fff}.weather .lede{color:#bcd6e9}
+.wx-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;margin-top:44px;align-items:center}
+.wx-photo{border-radius:14px;overflow:hidden;position:relative}
+.wx-photo img{width:100%;height:420px;object-fit:cover;transition:filter .5s}
+.wx-clock{position:absolute;left:18px;bottom:14px;font-family:var(--cond);font-weight:800;font-size:64px;line-height:1;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.wx-read{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wx-read .cell{background:var(--navy2);border:1px solid #24486c;border-radius:10px;padding:20px}
+.wx-read .v{font-family:var(--cond);font-weight:800;font-size:44px;line-height:1}
+.wx-read .k{font-family:var(--cond);text-transform:uppercase;color:#a9c8de;font-size:15px;margin-top:4px}
+.wx-tip{grid-column:1/-1;background:var(--orange);border-radius:10px;padding:18px 22px;font-weight:600;font-size:18px}
+.lodge{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;margin-top:44px;background:#fff;border:1px solid var(--line)}
+.lodge img{width:100%;height:100%;min-height:340px;object-fit:cover}.lodge .bd{padding:38px}
+.lodge h3{font-size:44px;color:var(--navy);font-weight:800}.lodge p{color:var(--muted);margin:12px 0}
+.lodge ul{list-style:none}.lodge li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.lodge li span{color:var(--orange-d);font-family:var(--cond);text-transform:uppercase}
+.faq{max-width:820px;margin:64px auto 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.faq summary{cursor:pointer;padding:20px 24px;font-family:var(--cond);font-size:25px;font-weight:700;text-transform:uppercase;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:32px;color:var(--orange-d);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 24px 22px;color:var(--muted)}
+.cta-final{background:var(--orange);color:#fff;text-align:center;padding:84px 0}
+.cta-final h2{color:#fff;font-size:clamp(52px,9vw,110px)}
+.cta-final p{font-size:20px;margin:16px auto 30px;max-width:560px}
+.cta-final .btn{background:var(--navy)}
+footer{background:var(--navy);color:#a9c8de;padding:44px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer .logo{color:#fff;font-size:26px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.ticker .track{animation:none}}
+</style></head>
+<body>
+<div id="cable" aria-hidden="true"></div>
+<div class="condbar" role="region" aria-label="Sample mountain conditions"><div class="wrap">
+<span><span class="dot"></span>Sample conditions</span><span>Summit <b id="cb-temp">18°F</b></span>
+<span>New snow <b id="cb-snow">6 in</b></span><span>Lifts <b id="cb-lifts">9 of 11</b></span>
+<span>Wind <b id="cb-wind">14 mph</b></span><span class="spacer"></span>
+<button id="cb-refresh" type="button">Refresh sample</button></div></div>
+<nav class="main" aria-label="Main"><div class="wrap">
+<a class="logo" href="#top">Powder<span>line</span></a>
+<div class="links"><a href="#fit">Gear fit</a><a href="#packages">Packages</a><a href="#trails">Trails</a><a href="#days">Day prices</a><a href="#pickup">Pickup</a><a href="#faq">FAQ</a></div>
+<a class="btn" href="#pickup">Reserve gear</a></div></nav>
+
+<header class="hero" id="top">
+<div class="bg"><img id="hero-img" src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?q=80&w=1800&auto=format&fit=crop" alt="Skier in a blue jacket carving down a groomed slope under a clear sky"></div>
+<div class="scrim"></div><canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap inner">
+<h1><span class="w">Gear</span> <span class="w" style="animation-delay:.09s">fitted</span><br><span class="w" style="animation-delay:.18s">before</span> <span class="w acc" style="animation-delay:.27s">first lift.</span></h1>
+<p class="sub">Check the mountain, dial in your size, and have skis or a board waiting at the counter — no rental-line guesswork, no wrong-length skis.</p>
+<div class="ctas"><a class="btn" href="#fit">Fit my gear</a><a class="btn ghost" href="#trails">See the trails</a></div>
+</div>
+<div class="dials">
+<div class="dial"><div class="num"><span data-count="18">0</span><small>°F</small></div><div class="lab">Summit temp</div><div class="bar"><i data-w="42"></i></div></div>
+<div class="dial"><div class="num"><span data-count="14">0</span><small> mph</small></div><div class="lab">Ridge wind</div><div class="bar"><i data-w="46"></i></div></div>
+<div class="dial"><div class="num"><span data-count="64">0</span><small> in</small></div><div class="lab">Base depth</div><div class="bar"><i data-w="71"></i></div></div>
+<div class="dial"><div class="num"><span data-count="6">0</span><small> in</small></div><div class="lab">New snow, 24h</div><div class="bar"><i data-w="60"></i></div></div>
+</div></header>
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker-track"></div></div>
+
+<section id="fit"><div class="wrap">
+<h2 class="rv">Your size. <span class="acc">Dialed in.</span></h2>
+<p class="lede rv">Slide to your height and weight, pick how you ride, and watch the recommended ski length and binding setting move with you.</p>
+<div class="fit-grid">
+<div class="panel rv">
+<div class="ctl"><label for="height">Height <output id="height-out">5′10″</output></label><input type="range" id="height" min="54" max="78" value="70"></div>
+<div class="ctl"><label for="weight">Weight <output id="weight-out">175 lb</output></label><input type="range" id="weight" min="90" max="280" value="175" step="5"></div>
+<div class="ctl" style="margin-bottom:0"><label id="skill-lab">How you ride</label>
+<div class="seg" role="group" aria-labelledby="skill-lab">
+<button type="button" data-skill="0" aria-pressed="false">Learning</button>
+<button type="button" data-skill="1" aria-pressed="true">Cruising</button>
+<button type="button" data-skill="2" aria-pressed="false">Charging</button></div></div>
+</div>
+<div class="readout rv" aria-live="polite">
+<div class="big"><span id="ski-len">172</span><small> cm ski</small></div>
+<div class="ski-scale" aria-hidden="true"><div class="trackbar"><div class="fill" id="ski-fill" style="width:58%"></div></div>
+<div class="ticks"><span>130</span><span>150</span><span>170</span><span>190</span></div></div>
+<div class="rows">
+<div class="cell"><div class="v" id="din">6.5</div><div class="k">Binding setting (DIN-style)</div></div>
+<div class="cell"><div class="v" id="fit-price">$42</div><div class="k">Ski package / day</div></div></div>
+<p class="note" id="fit-note"></p>
+</div></div></div></section>
+
+<section id="packages" class="pkgs"><div class="wrap">
+<h2 class="rv">Pick a package. <span style="color:#ff8a3d">Build your ticket.</span></h2>
+<p class="lede rv">Tap a package, add what you need, and the rental ticket below keeps the total honest as you go.</p>
+<div class="pkg-grid">
+<button type="button" class="pkg rv" data-pkg="Ski package" data-price="42" aria-pressed="true">
+<span class="ph"><img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?q=80&w=1000&auto=format&fit=crop" alt="Skier catching air off a jump above the peaks"></span>
+<span class="bd"><h3>Ski package</h3><div class="price">$42 / day</div><p>All-mountain skis, boots and poles, fitted to the size you dialed in above.</p><div class="pick">On your ticket ✓</div></span></button>
+<button type="button" class="pkg rv" data-pkg="Snowboard package" data-price="44" aria-pressed="false">
+<span class="ph"><img src="https://images.unsplash.com/photo-1522056615691-da7b8106c665?q=80&w=1000&auto=format&fit=crop" alt="Snowboarder carrying a board on their shoulder in front of snowy peaks"></span>
+<span class="bd"><h3>Snowboard package</h3><div class="price">$44 / day</div><p>Directional twin board with step-in bindings and soft-flex boots.</p><div class="pick">Add to ticket</div></span></button>
+<button type="button" class="pkg rv" data-pkg="Kids package" data-price="26" aria-pressed="false">
+<span class="ph"><img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?q=80&w=1000&auto=format&fit=crop" alt="Family skiing together down a wide gentle slope"></span>
+<span class="bd"><h3>Kids package</h3><div class="price">$26 / day</div><p>Short, light skis or board, boots and a helmet sized for young riders.</p><div class="pick">Add to ticket</div></span></button>
+</div>
+<div class="addons rv" role="group" aria-label="Add-ons">
+<label class="addon"><input type="checkbox" data-addon="Helmet" data-price="9"> Helmet <b>+$9</b></label>
+<label class="addon"><input type="checkbox" data-addon="Goggles" data-price="7"> Goggles <b>+$7</b></label>
+<label class="addon"><input type="checkbox" data-addon="Jacket and pants" data-price="18"> Jacket &amp; pants <b>+$18</b></label>
+<label class="addon"><input type="checkbox" data-addon="Damage cover" data-price="6"> Damage cover <b>+$6</b></label>
+</div>
+<div class="ticket rv" aria-live="polite"><div><h3>Your rental ticket</h3><ul id="ticket-lines"></ul></div>
+<div class="total"><span id="ticket-total">$42</span><small>per day</small></div></div>
+</div></section>
+
+<section id="trails"><div class="wrap">
+<h2 class="rv">Know the run <span class="acc">before you drop in.</span></h2>
+<p class="lede rv">Tap a difficulty. The photo, the numbers and the elevation profile change together — pick the run that matches your legs, not your ego.</p>
+<div class="trail-tabs rv" role="group" aria-label="Trail difficulty">
+<button type="button" data-trail="green" aria-pressed="true"><span class="sym c"></span>Green · Easy</button>
+<button type="button" data-trail="blue" aria-pressed="false"><span class="sym s"></span>Blue · Intermediate</button>
+<button type="button" data-trail="black" aria-pressed="false"><span class="sym d"></span>Black · Expert</button></div>
+<div class="trail-view rv">
+<div class="ph"><img id="trail-img" src="https://images.unsplash.com/photo-1491002052546-bf38f186af56?q=80&w=1400&auto=format&fit=crop" alt="Gentle snow-covered forest slope in soft fog"></div>
+<div class="bd"><h3 id="trail-name">Meadowline</h3><p id="trail-desc"></p>
+<div class="trail-stats">
+<div><div class="v" id="trail-vert"></div><div class="k">Vertical</div></div>
+<div><div class="v" id="trail-len"></div><div class="k">Length</div></div>
+<div><div class="v" id="trail-grade"></div><div class="k">Max grade</div></div></div>
+<svg id="elev" viewBox="0 0 400 130" role="img" aria-label="Elevation profile of the selected trail"><path class="area" id="elev-area" d=""></path><path class="line" id="elev-line" d=""></path></svg>
+<p style="margin:14px 0 0;font-size:15px" id="trail-gear"></p>
+</div></div></div></section>
+
+<section id="days" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<h2 class="rv">More days. <span class="acc">Less per day.</span></h2>
+<p class="lede rv">Multi-day rentals discount automatically. Add days and watch the savings bar fill.</p>
+<div class="split">
+<div class="panel rv" style="box-shadow:none">
+<div class="days"><button type="button" id="day-minus" aria-label="Remove a day">−</button>
+<div class="n"><span id="day-n">3</span><small>days</small></div>
+<button type="button" id="day-plus" aria-label="Add a day">+</button></div>
+<div class="savebar" aria-hidden="true"><i id="save-fill"></i></div>
+<p id="save-note" style="font-weight:600;color:var(--green)" aria-live="polite"></p>
+<ul class="calc-lines">
+<li><span id="calc-base-lab"></span><span id="calc-base"></span></li>
+<li class="save"><span>Multi-day saving</span><span id="calc-save"></span></li>
+<li class="total"><span>Total</span><span id="calc-total"></span></li></ul>
+</div>
+<div class="rv" id="pickup">
+<h3 style="font-size:44px;color:var(--navy);font-weight:800">Reserve a pickup time</h3>
+<p style="color:var(--muted);margin-top:8px">Gear is fitted and racked before you arrive. Pick a slot and your reservation gets stamped.</p>
+<div class="slots" role="group" aria-label="Pickup time slots">
+<button type="button" data-slot="7:30 AM" aria-pressed="false">7:30 AM</button>
+<button type="button" data-slot="8:00 AM" aria-pressed="false">8:00 AM</button>
+<button type="button" data-slot="8:30 AM" aria-pressed="false" disabled>8:30 AM</button>
+<button type="button" data-slot="9:00 AM" aria-pressed="false">9:00 AM</button>
+<button type="button" data-slot="9:30 AM" aria-pressed="false">9:30 AM</button>
+<button type="button" data-slot="10:00 AM" aria-pressed="false">10:00 AM</button></div>
+<div class="stamp-zone" aria-live="polite"><p id="res-text">No slot picked yet — choose a time above and this becomes your reservation.</p>
+<div class="stamp" id="stamp">Reserved</div></div>
+</div></div></div></section>
+
+<section class="weather" id="weather"><div class="wrap">
+<h2 class="rv">Scrub the ski day.</h2>
+<p class="lede rv">Drag through the hours. Temperature, wind and the right layer call change with the clock.</p>
+<div class="wx-grid">
+<div class="wx-photo rv"><img id="wx-img" src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?q=80&w=1400&auto=format&fit=crop" alt="Sun low over a snowy ridge with pine trees"><div class="wx-clock" id="wx-clock">9 AM</div></div>
+<div class="rv"><div class="wx-read">
+<div class="cell"><div class="v" id="wx-temp"></div><div class="k">Temperature</div></div>
+<div class="cell"><div class="v" id="wx-wind"></div><div class="k">Wind</div></div>
+<div class="cell"><div class="v" id="wx-snow"></div><div class="k">Snow surface</div></div>
+<div class="cell"><div class="v" id="wx-lift"></div><div class="k">Lifts spinning</div></div>
+<div class="wx-tip" id="wx-tip"></div></div>
+<label for="wx-range" style="display:block;margin-top:22px;font-family:var(--cond);font-size:20px;text-transform:uppercase">Time of day</label>
+<input type="range" id="wx-range" min="6" max="18" value="9" aria-valuetext="9 AM">
+</div></div></div></section>
+
+<section id="lodge"><div class="wrap">
+<h2 class="rv">The lodge counter, <span class="acc">without the line.</span></h2>
+<div class="lodge rv">
+<img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?q=80&w=1200&auto=format&fit=crop" alt="Small wooden cabin in deep snow among frosted trees">
+<div class="bd"><h3>How pickup works</h3>
+<p>Reserve online, walk in, clip in. This is concept copy for a design sample — a real shop would swap in its own hours and policies.</p>
+<ul><li>Reserve your slot <span>Step 1</span></li><li>Boots fitted at the bench <span>Step 2</span></li>
+<li>Bindings checked by a tech <span>Step 3</span></li><li>Swap sizes free, same day <span>Anytime</span></li>
+<li>Return by close, no late lecture <span>Step 4</span></li></ul></div></div>
+
+<div class="faq" id="faq"><h2 class="rv" style="text-align:center;margin-bottom:30px">Before you ask</h2>
+<details class="rv"><summary>What if the size feels wrong?</summary><div class="a">Swap free the same day. Shorter for control, longer for speed — the fit builder gets you close, the mountain tells you the rest.</div></details>
+<details class="rv"><summary>Do I need a helmet?</summary><div class="a">We strongly recommend one for every rider, and kids packages include it. Helmets are cleaned and inspected between rentals.</div></details>
+<details class="rv"><summary>Can I change my pickup time?</summary><div class="a">Yes — pick a new slot above and the reservation restamps. In a live shop this would update your booking instantly.</div></details>
+<details class="rv"><summary>What does damage cover do?</summary><div class="a">It covers accidental gear damage during normal riding, so a hidden rock does not become a repair bill.</div></details>
+</div></div></section>
+
+<div class="cta-final"><div class="wrap">
+<h2 class="rv">First lift is waiting.</h2>
+<p class="rv">Fit your gear, pick your run, stamp your pickup — then go ride.</p>
+<a class="btn rv" href="#fit">Start with gear fit</a></div></div>
+
+<footer><div class="wrap">
+<span class="logo">Powder<span>line</span></span>
+<span>Powderline Rentals is a Lodixo design concept. Sample conditions, prices and trails are illustrative — not a real shop, and no real bookings are taken here.</span>
+<span>Photos: Unsplash</span></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(()=>{const items=['Lifts spinning 9 of 11','New snow 6 in overnight','Gear fitted before first lift','Free same-day size swaps','Kids helmet included','Multi-day savings automatic'];
+const half=items.map(t=>`<span>${t} ✦</span>`).join('');$('#ticker-track').innerHTML=half+half;})();
+function count(el,to){if(reduced){el.textContent=to;return}const t0=performance.now();
+const step=t=>{const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+$$('[data-count]').forEach(el=>count(el,+el.dataset.count));
+requestAnimationFrame(()=>$$('.dial .bar i').forEach(b=>b.style.width=b.dataset.w+'%'));
+(()=>{const c=$('#snow'),x=c.getContext('2d');let W,H,flakes=[];
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+flakes=Array.from({length:reduced?0:130},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,s:.35+Math.random()*1.1,ph:Math.random()*6.28}))}
+size();addEventListener('resize',size);
+(function loop(t){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';
+for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/900+f.ph)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill()}if(!reduced)requestAnimationFrame(loop)})(0);})();
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+$('#cable').style.width=(h?y/h*100:0)+'%';
+if(!reduced&&y<900)$('#hero-img').style.transform=`translateY(${y*.22}px)`;},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>{el.classList.add('pre');io.observe(el)});
+$('#cb-refresh').addEventListener('click',()=>{const r=(a,b)=>Math.round(a+Math.random()*(b-a));
+$('#cb-temp').textContent=r(8,30)+'°F';$('#cb-snow').textContent=r(0,10)+' in';
+$('#cb-lifts').textContent=r(7,11)+' of 11';$('#cb-wind').textContent=r(4,26)+' mph';});
+let skill=1;
+const notes=['Shorter and softer for easy turns and confident stops while you learn.',
+'Chin-to-nose length for controlled turns on groomed runs. A tech confirms every setting at the counter before you ride.',
+'Longer and stiffer for speed and edge hold when the mountain gets steep.'];
+function fit(){const h=+$('#height').value,w=+$('#weight').value;
+$('#height-out').textContent=Math.floor(h/12)+'′'+(h%12)+'″';$('#weight-out').textContent=w+' lb';
+const len=Math.max(130,Math.min(188,Math.round(h*2.54+[-14,-6,2][skill]+(w-175)/28)));
+const din=Math.max(2,Math.min(11,w/26+skill*.9-1.2));
+$('#ski-len').textContent=len;$('#din').textContent=din.toFixed(1);
+$('#ski-fill').style.width=Math.max(4,Math.min(100,(len-130)/60*100))+'%';
+$('#fit-price').textContent='$'+[38,42,48][skill];$('#fit-note').textContent=notes[skill];}
+['height','weight'].forEach(id=>$('#'+id).addEventListener('input',fit));
+$$('[data-skill]').forEach(b=>b.addEventListener('click',()=>{
+$$('[data-skill]').forEach(o=>o.setAttribute('aria-pressed',o===b));skill=+b.dataset.skill;fit();}));
+fit();
+let pkg={name:'Ski package',price:42},days=3;
+function ticket(){const lines=[pkg.name+' — $'+pkg.price+'/day'];let total=pkg.price;
+$$('[data-addon]:checked').forEach(a=>{lines.push(a.dataset.addon+' — $'+a.dataset.price+'/day');total+=+a.dataset.price});
+$('#ticket-lines').innerHTML=lines.map(l=>`<li>${l}</li>`).join('');
+$('#ticket-total').textContent='$'+total;calc(total);}
+function calc(perDay){if(perDay===undefined)perDay=+$('#ticket-total').textContent.slice(1);
+const disc=days>=6?.25:days>=4?.2:days>=2?.15:0,base=perDay*days,save=Math.round(base*disc);
+$('#day-n').textContent=days;
+$('#calc-base-lab').textContent=`Ticket × ${days} day${days>1?'s':''} ($${perDay}/day)`;
+$('#calc-base').textContent='$'+base;$('#calc-save').textContent='−$'+save;
+$('#calc-total').textContent='$'+(base-save);$('#save-fill').style.width=(disc/.25*100)+'%';
+$('#save-note').textContent=disc?`You save $${save} (${disc*100}% multi-day discount).`:'Add a second day to unlock 15% off.';}
+$$('.pkg').forEach(b=>b.addEventListener('click',()=>{
+$$('.pkg').forEach(o=>{o.setAttribute('aria-pressed',o===b);
+o.querySelector('.pick').textContent=o===b?'On your ticket ✓':'Add to ticket'});
+pkg={name:b.dataset.pkg,price:+b.dataset.price};ticket();}));
+$$('[data-addon]').forEach(a=>a.addEventListener('change',ticket));
+$('#day-plus').addEventListener('click',()=>{days=Math.min(10,days+1);calc()});
+$('#day-minus').addEventListener('click',()=>{days=Math.max(1,days-1);calc()});
+ticket();
+const trails={
+green:{name:'Meadowline',desc:'Wide, forgiving turns through the pines. Room to practice stopping, turning and smiling at the same time.',vert:'620 ft',len:'1.4 mi',grade:'14%',gear:'Suggested: shorter skis from the fit builder, soft-flex boots.',img:'https://images.unsplash.com/photo-1491002052546-bf38f186af56?q=80&w=1400&auto=format&fit=crop',alt:'Gentle snow-covered forest slope in soft fog',pts:[18,30,42,55,66,78,90,102]},
+blue:{name:'Ridgeline Cruise',desc:'Rolling groomed pitch with views the whole way down. The run most riders lap all morning.',vert:'1,480 ft',len:'2.1 mi',grade:'28%',gear:'Suggested: all-mountain skis at chin-to-nose length, or the board package.',img:'https://images.unsplash.com/photo-1418985991508-e47386d96a71?q=80&w=1400&auto=format&fit=crop',alt:'Open snowfield rolling toward a bright mountain peak',pts:[14,26,34,52,60,82,94,110]},
+black:{name:'Powder Chute',desc:'Steep, narrow and honest. Drop in only when your turns are quicker than your nerves.',vert:'1,920 ft',len:'1.1 mi',grade:'46%',gear:'Suggested: longer, stiffer skis and a helmet — charging setup from the fit builder.',img:'https://images.unsplash.com/photo-1565992441121-4367c2967103?q=80&w=1400&auto=format&fit=crop',alt:'Skier airborne off a steep snowy lip against blue sky',pts:[10,38,44,74,80,104,112,120]}};
+function drawElev(pts){const xs=pts.map((_,i)=>i/(pts.length-1)*384+8);
+const line=pts.map((y,i)=>(i?'L':'M')+xs[i].toFixed(0)+' '+y).join(' ');
+const L=$('#elev-line');L.setAttribute('d',line);
+$('#elev-area').setAttribute('d',line+' L392 126 L8 126 Z');
+if(!reduced){const len=L.getTotalLength();L.style.strokeDasharray=len;L.style.strokeDashoffset=len;
+L.getBoundingClientRect();L.style.transition='stroke-dashoffset .9s cubic-bezier(.16,1,.3,1)';L.style.strokeDashoffset='0';}}
+function setTrail(k){const t=trails[k],img=$('#trail-img');
+img.src=t.img;img.alt=t.alt;img.classList.remove('swap');void img.offsetWidth;img.classList.add('swap');
+$('#trail-name').textContent=t.name;$('#trail-desc').textContent=t.desc;
+$('#trail-vert').textContent=t.vert;$('#trail-len').textContent=t.len;$('#trail-grade').textContent=t.grade;
+$('#trail-gear').textContent=t.gear;drawElev(t.pts);}
+$$('[data-trail]').forEach(b=>b.addEventListener('click',()=>{
+$$('[data-trail]').forEach(o=>o.setAttribute('aria-pressed',o===b));setTrail(b.dataset.trail);}));
+setTrail('green');
+$$('[data-slot]').forEach(b=>b.addEventListener('click',()=>{
+$$('[data-slot]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+const t=$('#res-text');t.className='res-line';
+t.textContent=`${pkg.name} · ${days} day${days>1?'s':''} · pickup ${b.dataset.slot}`;
+const s=$('#stamp');s.classList.remove('on');void s.offsetWidth;s.classList.add('on');}));
+const wx={6:[12,18,'Fresh corduroy','4 / 11','Full base layer and balaclava. First chairs, empty groomers — the best hour of the day.',.72],
+7:[15,15,'Fresh corduroy','7 / 11','Insulated jacket, warm gloves. Lifts are opening — head for the blue runs.',.82],
+8:[18,12,'Packed powder','9 / 11','Mid layer plus shell. Groomers are fresh and the light is perfect.',.92],
+9:[21,9,'Packed','9 / 11','Mid layer plus shell. Groomers are at their best — first runs on the blue runs.',1],
+10:[24,8,'Packed','11 / 11','Shell with vents open. Every lift spinning — explore the whole mountain.',1.05],
+11:[27,10,'Softening','11 / 11','Lighter gloves. South-facing runs soften first — follow the sun.',1.08],
+12:[30,12,'Soft','11 / 11','Lunch on the deck weather. Snow is playful and forgiving for learners.',1.1],
+13:[32,14,'Soft','11 / 11','Warmest hour. Green runs get slushy — move higher for better snow.',1.1],
+14:[31,16,'Chopped','10 / 11','Wind picks up on the ridge. Tree runs stay sheltered and soft.',1.04],
+15:[28,15,'Chopped','10 / 11','Afternoon light goes golden. Last laps on your favourite run.',.98],
+16:[25,13,'Firming','8 / 11','Surface firms as shadows lengthen. Sharper edges earn their keep.',.9],
+17:[21,11,'Firm','5 / 11','Final chairs. Add a layer for the ride down into the cold valley air.',.8],
+18:[17,9,'Firm','2 / 11','Lifts closing. Return gear, warm drink, stories already getting taller.',.7]};
+function setWx(h){const d=wx[h];if(!d)return;const label=(h>12?h-12:h)+' '+(h>=12?'PM':'AM');
+$('#wx-clock').textContent=label;$('#wx-range').setAttribute('aria-valuetext',label);
+$('#wx-temp').textContent=d[0]+'°F';$('#wx-wind').textContent=d[1]+' mph';
+$('#wx-snow').textContent=d[2];$('#wx-lift').textContent=d[3];$('#wx-tip').textContent=d[4];
+$('#wx-img').style.filter=`brightness(${d[5]})`;}
+$('#wx-range').addEventListener('input',e=>setWx(+e.target.value));setWx(9);
+</script></body></html>

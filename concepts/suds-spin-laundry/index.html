@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suds &amp; Spin Laundry — Wash, Fold &amp; Pickup</title>
+<meta name="description" content="A bright laundromat concept with a live machine board: see free washers, build your cycle, estimate a wash-and-fold bag and book a pickup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --foam:#f2f8f6; --paper:#ffffff; --aqua:#dff2ec; --aqua2:#bfe6da;
+  --ink:#07332f; --teal:#0b5a52; --teal2:#0e7568;
+  --coral:#e63e1e; --coral-soft:#ffe3da; --sun:#f5b301; --sun-soft:#fff0c2;
+  --green:#0e7a3d; --green-soft:#d8f3e2; --amber:#9a6200; --amber-soft:#ffedbe;
+  --line:#cfe3dc; --muted:#3d5c57;
+  --rail:104px; --radius:22px;
+  --shadow:0 18px 44px rgba(7,51,47,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--foam);color:var(--ink);overflow-x:hidden;line-height:1.5}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--ink);color:#fff;z-index:60;display:flex;flex-direction:column;align-items:center;padding:20px 10px;gap:8px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;text-align:center}
+.logo-drum{width:52px;height:52px;border-radius:50%;border:5px solid #fff;position:relative;background:var(--teal);overflow:hidden;flex:none}
+.logo-drum i{position:absolute;inset:6px;border-radius:50%;border:3px dashed var(--aqua2);animation:spin 7s linear infinite}
+.logo-drum b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--sun)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo span{font-weight:900;font-size:13px;line-height:1.15;letter-spacing:.02em}
+.logo small{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--aqua2)}
+.rail nav{display:flex;flex-direction:column;gap:4px;margin-top:26px;width:100%}
+.rail nav a{color:#cfe8e0;text-decoration:none;font-size:12.5px;font-weight:700;padding:11px 8px;border-radius:12px;text-align:center;transition:background .25s,color .25s,transform .25s}
+.rail nav a:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateX(3px)}
+.rail nav a.active{background:var(--coral);color:#fff}
+.rail-foot{margin-top:auto;text-align:center}
+.rail-clock{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700}
+.rail-foot small{display:block;font-size:10px;color:var(--aqua2);letter-spacing:.14em;margin-top:2px}
+.open-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee07a;margin-right:5px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.6}}
+.scroll-drum{width:44px;height:44px;margin:14px auto 0;border-radius:50%;border:3px solid var(--aqua2);position:relative}
+.scroll-drum i{position:absolute;left:50%;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--sun)}
+main{margin-left:var(--rail)}
+section{padding:clamp(64px,9vw,118px) clamp(20px,5vw,72px);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-weight:900;line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(40px,6.4vw,76px);max-width:12ch}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:56ch;margin-top:18px;font-weight:500}
+.accent{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#fff;border:none;font-weight:800;font-size:16px;padding:16px 28px;border-radius:999px;text-decoration:none;transition:transform .25s,background .25s;box-shadow:0 12px 26px rgba(230,62,30,.32)}
+.btn:hover{transform:translateY(-3px);background:#c93315}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:none;border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.rv{transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.js .rv{opacity:0;transform:translateY(44px)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+.hero{padding:0;min-height:100svh;display:flex;flex-direction:column;background:var(--ink)}
+.hero-stage{position:relative;flex:1;display:flex;align-items:flex-end;overflow:hidden;min-height:640px}
+.hero-photo{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:rgba(4,38,34,.42)}
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-55vh) translateX(18px)}100%{transform:translateY(-112vh) translateX(-12px)}}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:1180px;margin:0 auto;padding:clamp(96px,12vh,140px) clamp(20px,5vw,72px) 44px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:end}
+.hero h1{color:#fff;font-size:clamp(52px,8.4vw,108px)}
+.hero h1 .accent{color:var(--sun)}
+.hero-sub{color:#e6f4ef;font-size:clamp(17px,2vw,21px);font-weight:600;max-width:34ch;margin:22px 0 30px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.board{background:var(--paper);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.board-head h2{font-size:21px;letter-spacing:0}
+.live-pill{display:inline-flex;align-items:center;gap:7px;background:var(--green-soft);color:var(--green);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px}
+.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini{background:var(--foam);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;transition:border-color .3s,background .3s}
+.mini .drum{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;border:4px solid var(--teal);position:relative;background:#fff;overflow:hidden}
+.mini .drum i{position:absolute;inset:4px;border-radius:50%;border:3px dashed var(--aqua2)}
+.mini.running .drum i{animation:spin 2.6s linear infinite}
+.mini.done .drum{border-color:var(--green)}
+.mini .no{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px}
+.mini .st{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--teal)}
+.mini.done .st{color:var(--green)}
+.mini.free .st{color:var(--coral)}
+.board-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-weight:800;font-size:15px}
+.board-foot .free-count{color:var(--coral);font-family:'IBM Plex Mono',monospace;font-size:20px}
+.ticker{background:var(--coral);color:#fff;overflow:hidden;padding:13px 0;position:relative;z-index:4}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-weight:800;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{padding:0 26px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.pick{background:var(--paper)}
+.floor{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.machine{border:3px solid var(--line);background:var(--foam);border-radius:20px;padding:20px 14px 16px;text-align:center;transition:transform .3s,border-color .3s,background .3s;position:relative;color:var(--ink)}
+.machine:hover{transform:translateY(-5px)}
+.machine .drum{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:7px solid var(--teal);background:#fff;position:relative;overflow:hidden}
+.machine .drum i{position:absolute;inset:7px;border-radius:50%;border:4px dashed var(--aqua2)}
+.machine .drum b{position:absolute;left:18%;bottom:8%;width:64%;height:34%;border-radius:50% 50% 40% 40%;background:var(--aqua)}
+.machine.running .drum i{animation:spin 3s linear infinite}
+.machine.running .drum b{animation:slosh 1.8s ease-in-out infinite alternate}
+@keyframes slosh{from{transform:rotate(-9deg) translateY(2px)}to{transform:rotate(9deg) translateY(-3px)}}
+.machine .no{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px}
+.machine .cap{color:var(--muted);font-weight:600;font-size:13.5px}
+.machine .status{display:inline-block;margin-top:10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
+.machine.free{border-color:var(--green);background:#f4fdf7}
+.machine.free .status{background:var(--green);color:#fff}
+.machine.free .drum{border-color:var(--green)}
+.machine.reserved{border-color:var(--coral);background:#fff7f4;transform:translateY(-5px) scale(1.02)}
+.machine.reserved .status{background:var(--coral);color:#fff}
+.machine:disabled{cursor:default}
+.pick-note{margin-top:26px;font-weight:700;font-size:17px;min-height:28px}
+.pick-note .accent{font-family:'IBM Plex Mono',monospace}
+.cycle{background:var(--ink);color:#fff;overflow:hidden}
+.cycle .lede{color:#bcdcd2}
+.cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);margin-top:52px;align-items:center}
+.opt-group{margin-bottom:30px}
+.opt-group h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua2);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:transparent;color:#fff;border:2px solid #2c6b61;border-radius:999px;padding:13px 22px;font-weight:800;font-size:16px;transition:all .25s}
+.chip:hover{border-color:#fff;transform:translateY(-2px)}
+.chip.on{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.chip small{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;opacity:.75}
+.drum-stage{text-align:center;position:relative}
+.big-drum{width:min(380px,78vw);aspect-ratio:1;margin:0 auto;border-radius:50%;border:14px solid #fff;position:relative;overflow:hidden;background:#0a4540;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.big-drum img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.big-drum .ring{position:absolute;inset:16px;border-radius:50%;border:5px dashed rgba(255,255,255,.65);animation:spin var(--drum-speed,9s) linear infinite}
+.big-drum .water{position:absolute;left:-10%;right:-10%;bottom:-6%;height:var(--water,38%);background:rgba(64,190,170,.55);border-radius:45% 55% 0 0;transition:height .9s cubic-bezier(.16,1,.3,1);animation:slosh 2.4s ease-in-out infinite alternate}
+.big-drum .readout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.readout .price{font-size:clamp(52px,7vw,76px);font-weight:900;line-height:1}
+.readout .mins{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:17px;margin-top:8px;background:rgba(4,38,34,.72);padding:6px 16px;border-radius:999px}
+.cycle-summary{margin-top:26px;font-size:18px;font-weight:700;min-height:54px}
+.cycle-summary span{color:var(--sun)}
+.bag{background:var(--aqua)}
+.bag-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);margin-top:52px;align-items:center}
+.bag-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.bag-photo img{width:100%;height:520px;object-fit:cover}
+.bag-photo figcaption{position:absolute;left:16px;bottom:16px;background:var(--paper);border-radius:14px;padding:12px 18px;font-weight:800}
+.bag-photo figcaption span{color:var(--coral);font-family:'IBM Plex Mono',monospace}
+.bag-visual{display:flex;align-items:flex-end;gap:28px;margin:8px 0 30px}
+.laundry-bag{width:170px;height:230px;border:5px solid var(--ink);border-radius:18px 18px 34px 34px;position:relative;overflow:hidden;background:var(--paper);flex:none}
+.laundry-bag::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:74px;height:22px;border:5px solid var(--ink);border-bottom:none;border-radius:40px 40px 0 0;z-index:3}
+.bag-fill{position:absolute;left:0;right:0;bottom:0;height:35%;transition:height .7s cubic-bezier(.16,1,.3,1)}
+.bag-fill i{position:absolute;left:0;right:0;height:34px;border-top:3px solid rgba(7,51,47,.25)}
+.bag-fill i:nth-child(1){bottom:0;background:#7fc8bc}
+.bag-fill i:nth-child(2){bottom:32px;background:#ffd166}
+.bag-fill i:nth-child(3){bottom:64px;background:#ff8f70}
+.bag-fill i:nth-child(4){bottom:96px;background:#a8d8ea}
+.bag-fill i:nth-child(5){bottom:128px;background:#f4a9c0}
+.bag-fill i:nth-child(6){bottom:160px;background:#b8e0a8}
+.bag-fill i:nth-child(7){bottom:192px;background:#ffe3da}
+.bag-readout .lbs{font-size:clamp(56px,7vw,84px);font-weight:900;line-height:1}
+.bag-readout .lbs small{font-size:.35em;color:var(--teal)}
+.bag-readout .est{font-size:20px;font-weight:800;margin-top:10px}
+.bag-readout .est span{color:var(--coral);font-family:'IBM Plex Mono',monospace}
+.bag-readout .turn{color:var(--muted);font-weight:600;margin-top:6px}
+input[type=range]{width:100%;height:14px;border-radius:999px;background:var(--paper);border:2px solid var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--coral);border:5px solid #fff;box-shadow:0 6px 16px rgba(7,51,47,.35)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--coral);border:5px solid #fff}
+.range-labels{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;margin-top:10px;color:var(--teal)}
+.pickup{background:var(--paper)}
+.pickup-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,64px);margin-top:52px;align-items:start}
+.day-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.day{flex:1;min-width:86px;border:3px solid var(--line);background:var(--foam);border-radius:16px;padding:14px 6px;text-align:center;font-weight:800;transition:all .25s;color:var(--ink)}
+.day small{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);font-weight:600}
+.day.on{border-color:var(--coral);background:var(--coral-soft);transform:translateY(-4px)}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 28px}
+.slot{border:3px solid var(--line);background:var(--foam);border-radius:14px;padding:15px 6px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;transition:all .25s;color:var(--ink)}
+.slot:hover:not(:disabled){border-color:var(--teal);transform:translateY(-2px)}
+.slot.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.slot:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.ticket{background:var(--sun-soft);border:3px dashed var(--amber);border-radius:20px;padding:28px;position:relative;transform:rotate(-1.2deg);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ticket h3{font-size:26px;font-weight:900}
+.ticket .rows{margin:18px 0;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600}
+.ticket .rows div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:2px dotted #d9b84a}
+.ticket .rows b{text-align:right}
+.qr{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;width:118px;margin-top:6px}
+.qr i{aspect-ratio:1;background:transparent;border-radius:2px}
+.qr i.f{background:var(--ink)}
+.stamp{position:absolute;right:22px;bottom:30px;border:4px solid var(--coral);color:var(--coral);font-weight:900;font-size:19px;letter-spacing:.08em;padding:6px 14px;border-radius:10px;transform:rotate(11deg) scale(2.4);opacity:0;pointer-events:none}
+.ticket.stamped{transform:rotate(0)}
+.ticket.stamped .stamp{animation:slam .45s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(11deg) scale(2.4)}60%{opacity:1;transform:rotate(11deg) scale(.92)}100%{opacity:1;transform:rotate(11deg) scale(1)}}
+.stains{background:var(--foam)}
+.stain-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:44px 0 30px}
+.stab{border:3px solid var(--ink);background:var(--paper);border-radius:999px;padding:13px 26px;font-weight:800;font-size:16px;transition:all .25s;color:var(--ink)}
+.stab:hover{transform:translateY(-3px)}
+.stab.on{background:var(--ink);color:#fff}
+.stain-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,4vw,56px);align-items:center;background:var(--paper);border-radius:var(--radius);padding:clamp(22px,4vw,44px);box-shadow:var(--shadow)}
+.stain-panel img{border-radius:16px;height:360px;width:100%;object-fit:cover}
+.stain-panel h3{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.05}
+.stain-panel .verdict{display:inline-block;margin:14px 0 20px;background:var(--green-soft);color:var(--green);font-weight:800;padding:7px 16px;border-radius:999px}
+.steps{list-style:none;counter-reset:step}
+.steps li{counter-increment:step;display:flex;gap:16px;padding:13px 0;border-top:2px solid var(--line);font-weight:600;font-size:16.5px;opacity:1}
+.js .steps li{animation:stepIn .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes stepIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+.steps li::before{content:counter(step);flex:none;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pricing{background:var(--ink);color:#fff}
+.pricing .lede{color:#bcdcd2}
+.toggle{display:inline-flex;background:#0a4540;border-radius:999px;padding:6px;margin:40px 0 34px;gap:6px}
+.toggle button{border:none;background:transparent;color:#bcdcd2;font-weight:800;font-size:16px;padding:13px 28px;border-radius:999px;transition:all .3s}
+.toggle button.on{background:var(--sun);color:var(--ink)}
+.price-board{background:#0a4540;border-radius:var(--radius);padding:clamp(10px,3vw,30px)}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 14px;border-bottom:2px solid #14554c;transition:background .25s,padding-left .25s;border-radius:12px}
+.price-row:last-child{border-bottom:none}
+.price-row:hover{background:#0e5a50;padding-left:24px}
+.price-row .what{font-weight:800;font-size:clamp(17px,2.4vw,22px)}
+.price-row .what small{display:block;color:#9fc9bd;font-weight:600;font-size:14px;margin-top:2px}
+.price-row .amt{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(22px,3.4vw,34px);color:var(--sun);white-space:nowrap}
+.price-row.flip .amt{animation:flip .5s cubic-bezier(.16,1,.3,1)}
+@keyframes flip{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+.visit{background:var(--paper)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);margin-top:52px;align-items:start}
+.visit-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.visit-photo img{height:460px;width:100%;object-fit:cover}
+.hours{margin-top:26px;border:3px solid var(--line);border-radius:18px;padding:8px 24px}
+.hours div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:2px solid var(--line);font-weight:700}
+.hours div:last-child{border-bottom:none}
+.hours .mono{color:var(--teal)}
+.faq-item{border-top:3px solid var(--line)}
+.faq-item:last-child{border-bottom:3px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;text-align:left;font-weight:800;font-size:19px;padding:22px 44px 22px 0;position:relative;color:var(--ink)}
+.faq-q::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:30px;color:var(--coral);transition:transform .35s}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.faq-a p{padding:0 0 24px;color:var(--muted);font-weight:500;font-size:16.5px;max-width:58ch}
+footer{background:var(--ink);color:#cfe8e0;padding:56px clamp(20px,5vw,72px) 110px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .brand{font-size:30px;font-weight:900;color:#fff}
+footer p{max-width:52ch;margin-top:10px;font-weight:500}
+footer a{color:var(--sun);font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,140%);background:var(--ink);color:#fff;font-weight:800;padding:16px 28px;border-radius:999px;z-index:90;transition:transform .5s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;align-items:start;padding-top:64px}
+  .cycle-grid,.bag-grid,.pickup-grid,.stain-panel,.visit-grid{grid-template-columns:1fr}
+  .floor{grid-template-columns:repeat(3,1fr)}
+  .bag-photo img{height:340px}
+}
+@media(max-width:680px){
+  :root{--rail:0px}
+  main{margin-left:0}
+  .rail{top:auto;left:0;right:0;bottom:0;width:auto;height:74px;flex-direction:row;padding:8px 10px;gap:4px}
+  .logo{flex-direction:row;gap:8px}
+  .logo-drum{width:40px;height:40px;border-width:4px}
+  .logo span,.logo small,.rail-foot{display:none}
+  .rail nav{flex-direction:row;margin:0;overflow-x:auto;scrollbar-width:none}
+  .rail nav::-webkit-scrollbar{display:none}
+  .rail nav a{white-space:nowrap;padding:12px 13px;font-size:13px}
+  .floor{grid-template-columns:repeat(2,1fr)}
+  .board-grid{grid-template-columns:repeat(4,1fr)}
+  .hero-stage{min-height:0}
+  .bag-visual{gap:18px}
+  .laundry-bag{width:130px;height:190px}
+  section{padding-bottom:84px}
+  .time-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+<header class="rail">
+  <a class="logo" href="#top" aria-label="Suds and Spin Laundry home">
+    <span class="logo-drum" aria-hidden="true"><i></i><b></b></span>
+    <span>Suds<br>&amp; Spin</span>
+    <small>LAUNDRY</small>
+  </a>
+  <nav id="railNav" aria-label="Sections">
+    <a href="#machines">Machines</a><a href="#cycle">Cycle</a><a href="#bag">Bag</a>
+    <a href="#pickup">Pickup</a><a href="#stains">Stains</a><a href="#pricing">Prices</a><a href="#visit">Visit</a>
+  </nav>
+  <div class="rail-foot">
+    <div class="rail-clock" id="railClock">--:--</div>
+    <small><span class="open-dot"></span>OPEN NOW</small>
+    <div class="scroll-drum" id="scrollDrum" aria-hidden="true"><i></i></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-label="Suds and Spin Laundry">
+    <div class="hero-stage">
+      <img class="hero-photo" id="heroPhoto" src="https://images.pexels.com/photos/3639870/pexels-photo-3639870.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Rows of front-load washers and folding tables inside a bright laundromat">
+      <div class="hero-shade"></div>
+      <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div>
+          <h1 class="rv">Know before<br>you <span class="accent">go.</span></h1>
+          <p class="hero-sub rv d1">See which washers are free right now, reserve one from the couch, or hand us the whole bag. No more circling the floor with wet socks.</p>
+          <div class="hero-ctas rv d2">
+            <a class="btn" href="#machines">Pick a machine</a>
+            <a class="btn ghost" href="#bag">Wash &amp; fold instead</a>
+          </div>
+        </div>
+        <div class="board rv d1" aria-label="Live machine board">
+          <div class="board-head"><h2>The floor, right now</h2><span class="live-pill"><span class="open-dot"></span>LIVE BOARD</span></div>
+          <div class="board-grid" id="boardGrid"></div>
+          <div class="board-foot"><span>Free washers</span><span class="free-count" id="freeCount">–</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+      <span>OPEN 6 AM – 11 PM EVERY DAY</span><span>•</span><span>WASH &amp; FOLD BY THE POUND</span><span>•</span>
+      <span>PICKUP &amp; DELIVERY IN THE NEIGHBORHOOD</span><span>•</span><span>HUGE 60 LB MACHINES FOR COMFORTERS</span><span>•</span>
+      <span>CARD, COIN OR APP — YOUR CALL</span><span>•</span>
+    </div></div>
+  </section>
+
+  <section class="pick" id="machines"><div class="wrap">
+    <h2 class="rv">Tap a free drum.<br>It&rsquo;s <span class="accent">yours.</span></h2>
+    <p class="lede rv d1">Green means free. Tap one and we hold it for ten minutes while you grab the basket — the countdown starts the second you tap.</p>
+    <div class="floor" id="floor"></div>
+    <p class="pick-note" id="pickNote" role="status">No machine held yet — the green ones are waiting.</p>
+  </div></section>
+
+  <section class="cycle" id="cycle"><div class="wrap">
+    <h2 class="rv">Build your<br>cycle.</h2>
+    <p class="lede rv d1">Load, temperature, extras. The drum, the price and the clock all move together — what you see is what the machine charges.</p>
+    <div class="cycle-grid">
+      <div class="rv">
+        <div class="opt-group"><h3>Load size</h3><div class="chips" data-group="load">
+          <button class="chip" data-price="4.50" data-mins="28" data-water="30" data-speed="11s">Single <small>20 lb · $4.50</small></button>
+          <button class="chip on" data-price="6.75" data-mins="32" data-water="44" data-speed="8s">Double <small>35 lb · $6.75</small></button>
+          <button class="chip" data-price="9.50" data-mins="38" data-water="58" data-speed="6s">Mega <small>60 lb · $9.50</small></button>
+        </div></div>
+        <div class="opt-group"><h3>Water</h3><div class="chips" data-group="temp">
+          <button class="chip" data-price="0" data-mins="0">Cold <small>colors &amp; delicates</small></button>
+          <button class="chip on" data-price="0.50" data-mins="2">Warm <small>everyday loads</small></button>
+          <button class="chip" data-price="1.00" data-mins="4">Hot <small>towels &amp; bedding</small></button>
+        </div></div>
+        <div class="opt-group"><h3>Extras — tap any</h3><div class="chips" data-group="extras">
+          <button class="chip" data-price="1.25" data-mins="6">Extra rinse <small>+$1.25 · 6 min</small></button>
+          <button class="chip" data-price="1.75" data-mins="8">Heavy soil <small>+$1.75 · 8 min</small></button>
+          <button class="chip" data-price="0.75" data-mins="0">Detergent <small>+$0.75</small></button>
+          <button class="chip" data-price="0.75" data-mins="0">Softener <small>+$0.75</small></button>
+        </div></div>
+      </div>
+      <div class="drum-stage rv d1">
+        <div class="big-drum" id="bigDrum">
+          <img src="https://images.pexels.com/photos/17367256/pexels-photo-17367256.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A row of front-load washer doors">
+          <div class="water" id="drumWater"></div><div class="ring"></div>
+          <div class="readout"><div class="price" id="cyclePrice">$7.25</div><div class="mins" id="cycleMins">34 minutes</div></div>
+        </div>
+        <p class="cycle-summary" id="cycleSummary"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="bag" id="bag"><div class="wrap">
+    <h2 class="rv">Or hand us<br>the <span class="accent">whole bag.</span></h2>
+    <p class="lede rv d1">Wash, dry, fold, back in a neat stack. Drag the weight — a full hamper is about 15 pounds, a week for two is closer to 25.</p>
+    <div class="bag-grid">
+      <figure class="bag-photo rv">
+        <img src="https://images.pexels.com/photos/2927523/pexels-photo-2927523.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Folding clean laundry at a table with washers behind">
+        <figcaption>Folded same day · <span>$1.60 / lb</span></figcaption>
+      </figure>
+      <div class="rv d1">
+        <div class="bag-visual">
+          <div class="laundry-bag" aria-hidden="true"><div class="bag-fill" id="bagFill"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="bag-readout">
+            <div class="lbs"><span id="bagLbs">15</span><small> lb</small></div>
+            <div class="est">Estimated <span id="bagPrice">$24.00</span></div>
+            <div class="turn" id="bagTurn">Back to you tomorrow by 6 PM.</div>
+          </div>
+        </div>
+        <label for="bagRange" style="font-weight:800;display:block;margin-bottom:12px">How heavy is the bag?</label>
+        <input type="range" id="bagRange" min="5" max="45" step="1" value="15" aria-label="Bag weight in pounds">
+        <div class="range-labels"><span>5 lb · a gym bag</span><span>45 lb · the whole closet</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="pickup" id="pickup"><div class="wrap">
+    <h2 class="rv">We come<br>to <span class="accent">you.</span></h2>
+    <p class="lede rv d1">Pick a day and a window. Your laundry ticket prints itself — show it at the door and the bag is ours.</p>
+    <div class="pickup-grid">
+      <div class="rv">
+        <div class="day-row" id="dayRow"></div>
+        <div class="time-grid" id="timeGrid"></div>
+        <button class="btn" id="bookBtn">Print my ticket</button>
+      </div>
+      <div class="ticket rv d1" id="ticket" aria-live="polite">
+        <h3>Suds &amp; Spin</h3>
+        <div class="mono" style="font-weight:700;color:var(--amber)">PICKUP TICKET · <span id="ticketNo">SS-0000</span></div>
+        <div class="stamp">BOOKED</div>
+        <div class="rows">
+          <div><span>Day</span><b id="tDay">—</b></div>
+          <div><span>Window</span><b id="tTime">—</b></div>
+          <div><span>Bag</span><b id="tBag">15 lb wash &amp; fold</b></div>
+          <div><span>Estimate</span><b id="tPrice">$24.00</b></div>
+          <div><span>Back by</span><b id="tBack">Next day, 6 PM</b></div>
+        </div>
+        <div class="qr" id="qr" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="stains" id="stains"><div class="wrap">
+    <h2 class="rv">Stain happens.<br>Here&rsquo;s the <span class="accent">fix.</span></h2>
+    <p class="lede rv d1">Tap the culprit. These are the exact steps our attendants use at the sink — bring the garment in and we will run them for you.</p>
+    <div class="stain-tabs" id="stainTabs" role="tablist"></div>
+    <div class="stain-panel rv" id="stainPanel"></div>
+  </div></section>
+
+  <section class="pricing" id="pricing"><div class="wrap">
+    <h2 class="rv">Prices on<br>the wall.</h2>
+    <p class="lede rv d1">No mystery quarters. Flip between doing it yourself and handing it over — the board updates like the one above our counter.</p>
+    <div class="toggle rv" role="group" aria-label="Pricing mode">
+      <button id="togSelf" class="on">Do it yourself</button><button id="togFull">Wash &amp; fold</button>
+    </div>
+    <div class="price-board rv" id="priceBoard"></div>
+  </div></section>
+
+  <section class="visit" id="visit"><div class="wrap">
+    <h2 class="rv">Come spin<br>with us.</h2>
+    <div class="visit-grid">
+      <div class="rv">
+        <figure class="visit-photo"><img src="https://images.pexels.com/photos/4700423/pexels-photo-4700423.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A bright aisle of washers on both sides of a laundromat"></figure>
+        <div class="hours">
+          <div><span>Monday – Friday</span><span class="mono">6 AM – 11 PM</span></div>
+          <div><span>Saturday – Sunday</span><span class="mono">7 AM – 11 PM</span></div>
+          <div><span>Last wash starts</span><span class="mono">9:45 PM</span></div>
+          <div><span>Attendant on site</span><span class="mono">All open hours</span></div>
+        </div>
+      </div>
+      <div class="rv d1" id="faq"></div>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div>
+      <div class="brand">Suds &amp; Spin Laundry</div>
+      <p>A concept website by <a href="https://fiverr.com/lodixo">Lodixo</a> — the shop, prices and machine board are a design demonstration, not a real business. Photos: Pexels.</p>
+    </div>
+    <div><p><strong style="color:#fff">Want a site like this for your shop?</strong><br>Message “WEBSITE” — <a href="https://fiverr.com/lodixo">fiverr.com/lodixo</a></p></div>
+  </div></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money=n=>'$'+n.toFixed(2);
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400);}
+(function(){const box=$('#bubbles');const n=reduced?0:26;
+  for(let i=0;i<n;i++){const b=document.createElement('span');b.className='bubble';
+    const s=10+Math.random()*44;b.style.width=b.style.height=s+'px';
+    b.style.left=Math.random()*100+'%';b.style.animationDuration=(9+Math.random()*11)+'s';
+    b.style.animationDelay=(-Math.random()*14)+'s';box.appendChild(b);}})();
+(function(){const t=$('#tickerTrack');t.innerHTML+=t.innerHTML;})();
+function tickClock(){const d=new Date();let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0');
+  const ap=h>=12?'PM':'AM';h=h%12||12;$('#railClock').textContent=h+':'+m+' '+ap;}
+tickClock();setInterval(tickClock,20000);
+const CAPS=['20 lb','20 lb','35 lb','35 lb','35 lb','60 lb','20 lb','35 lb','35 lb','60 lb','20 lb','35 lb'];
+const machines=CAPS.map((cap,i)=>{const r=[0,14,0,7,22,0,3,18,0,11,26,0][i];
+  return {no:i+1,cap,state:r===0?'free':'running',left:r*60+((i*17)%50),hold:0};});
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const boardGrid=$('#boardGrid'), floor=$('#floor');
+machines.slice(0,8).forEach(m=>{
+  const d=document.createElement('div');d.className='mini';d.id='mini'+m.no;
+  d.innerHTML='<div class="drum"><i></i></div><div class="no">W'+m.no+'</div><div class="st"></div>';
+  boardGrid.appendChild(d);
+});
+machines.forEach(m=>{
+  const b=document.createElement('button');b.className='machine';b.id='mach'+m.no;
+  b.innerHTML='<div class="drum"><i></i><b></b></div><div class="no">WASHER '+m.no+'</div><div class="cap">'+m.cap+' load</div><span class="status"></span>';
+  b.addEventListener('click',()=>reserve(m));floor.appendChild(b);
+});
+function paint(){
+  let free=0;
+  machines.forEach(m=>{
+    if(m.state==='free')free++;
+    const st=m.state==='free'?'FREE':m.state==='reserved'?'HELD '+fmt(m.hold):fmt(m.left)+' LEFT';
+    const el=$('#mach'+m.no);
+    el.className='machine '+(m.state==='running'?'running':m.state);
+    el.querySelector('.status').textContent=st;
+    el.disabled=m.state!=='free';
+    el.setAttribute('aria-label','Washer '+m.no+', '+m.cap+', '+st.toLowerCase());
+    const mini=$('#mini'+m.no);
+    if(mini){mini.className='mini '+(m.state==='running'?'running':m.state==='free'?'free':'done');
+      mini.querySelector('.st').textContent=m.state==='free'?'FREE':m.state==='reserved'?'HELD':fmt(m.left);}
+  });
+  $('#freeCount').textContent=free+' of 12';
+}
+function reserve(m){
+  machines.forEach(x=>{if(x.state==='reserved'){x.state='free';x.hold=0;}});
+  m.state='reserved';m.hold=600;paint();
+  $('#pickNote').innerHTML='Washer <span class="accent">W'+m.no+'</span> is held for you — <span class="accent" id="holdClock">10:00</span> to get here. We will keep the drum empty.';
+  toast('Washer W'+m.no+' held for 10 minutes');
+}
+setInterval(()=>{
+  machines.forEach(m=>{
+    if(m.state==='running'){m.left--;if(m.left<=0){m.state='free';m.left=0;toast('Washer W'+m.no+' just freed up');}}
+    if(m.state==='reserved'){m.hold--;const hc=$('#holdClock');if(hc)hc.textContent=fmt(Math.max(m.hold,0));
+      if(m.hold<=0){m.state='free';$('#pickNote').textContent='The hold on W'+m.no+' expired — tap any green drum to hold another.';}}
+  });
+  paint();
+},1000);
+paint();
+function cycleCalc(){
+  let price=0,mins=0;const names=[];
+  $$('.chips').forEach(g=>{
+    g.querySelectorAll('.chip.on').forEach(c=>{
+      price+=+c.dataset.price;mins+=+c.dataset.mins;
+      names.push(c.firstChild.textContent.trim());
+      if(g.dataset.group==='load'){
+        $('#drumWater').style.height=c.dataset.water+'%';
+        document.documentElement.style.setProperty('--drum-speed',c.dataset.speed);
+      }
+    });
+  });
+  $('#cyclePrice').textContent=money(price);
+  $('#cycleMins').textContent=mins+' minutes';
+  $('#cycleSummary').innerHTML='Your cycle: <span>'+names.join(' · ')+'</span> — done in '+mins+' minutes for '+money(price)+'.';
+}
+$$('.chips').forEach(g=>{
+  const single=g.dataset.group!=='extras';
+  g.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    if(single)g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.toggle('on');
+    if(single)c.classList.add('on');
+    cycleCalc();
+  }));
+});
+cycleCalc();
+const bagRange=$('#bagRange');
+function bagCalc(){
+  const lbs=+bagRange.value, price=Math.max(lbs*1.6,12);
+  $('#bagLbs').textContent=lbs;
+  $('#bagPrice').textContent=money(price);
+  $('#bagFill').style.height=(14+(lbs-5)/40*82)+'%';
+  $('#bagTurn').textContent=lbs<=20?'Back to you tomorrow by 6 PM.':lbs<=32?'Back in two days, folded by type.':'Big load — back in two days, hangers included.';
+  $('#tBag').textContent=lbs+' lb wash & fold';
+  $('#tPrice').textContent=money(price);
+}
+bagRange.addEventListener('input',bagCalc);bagCalc();
+const days=['Today','Tomorrow','Thu','Fri','Sat','Sun'];
+const dayNames={Today:'Today',Tomorrow:'Tomorrow',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+const slots=['7–9 AM','9–11 AM','11 AM–1 PM','1–3 PM','3–5 PM','5–7 PM','7–9 PM','8–10 PM','9–11 PM'];
+let selDay='Tomorrow',selSlot='5–7 PM';
+const now=new Date();
+days.forEach((d,i)=>{
+  const dt=new Date(now);dt.setDate(now.getDate()+i);
+  const b=document.createElement('button');b.className='day'+(d===selDay?' on':'');
+  b.innerHTML=d+'<small>'+dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small>';
+  b.addEventListener('click',()=>{selDay=d;$$('.day').forEach(x=>x.classList.remove('on'));b.classList.add('on');paintSlots();syncTicket();});
+  $('#dayRow').appendChild(b);
+});
+function paintSlots(){
+  const grid=$('#timeGrid');grid.innerHTML='';
+  slots.forEach((s,i)=>{
+    const b=document.createElement('button');b.className='slot';b.textContent=s;
+    const full=(selDay==='Today'&&i<3)||(selDay==='Sat'&&i===4);
+    if(full){b.disabled=true;b.textContent=s+' · full';}
+    if(s===selSlot&&!full)b.classList.add('on');
+    b.addEventListener('click',()=>{selSlot=s;$$('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');syncTicket();});
+    grid.appendChild(b);
+  });
+}
+function syncTicket(){
+  $('#tDay').textContent=dayNames[selDay];
+  $('#tTime').textContent=selSlot;
+  $('#tBack').textContent=selDay==='Today'?'Tomorrow, 6 PM':'Day after pickup, 6 PM';
+  $('#ticket').classList.remove('stamped');
+}
+paintSlots();syncTicket();
+(function(){const qr=$('#qr');let seed=42;
+  const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  for(let i=0;i<81;i++){const c=document.createElement('i');
+    const x=i%9,y=Math.floor(i/9);
+    const corner=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);
+    if(corner?(x%2===0||y%2===0):rnd()>.52)c.className='f';
+    qr.appendChild(c);}})();
+$('#bookBtn').addEventListener('click',()=>{
+  $('#ticketNo').textContent='SS-'+(1000+Math.floor(Math.random()*9000));
+  const t=$('#ticket');t.classList.remove('stamped');void t.offsetWidth;t.classList.add('stamped');
+  toast('Pickup booked — '+dayNames[selDay]+', '+selSlot);
+  t.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+});
+const STAINS=[
+ {name:'Coffee',img:'https://images.pexels.com/photos/4440574/pexels-photo-4440574.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'A neat stack of folded clothes',verdict:'Very fixable — act before it dries',
+  steps:['Blot, never rub. Rubbing pushes coffee deeper into the weave.','Flush from the back of the fabric with cold water for one minute.','Work in a drop of detergent and let it sit ten minutes.','Wash warm. Check before drying — heat sets what is left.']},
+ {name:'Red wine',img:'https://images.pexels.com/photos/4049148/pexels-photo-4049148.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'A tall stack of folded colorful clothes',verdict:'Fixable tonight, stubborn tomorrow',
+  steps:['Cover the spot with table salt. It pulls wine out as it dries.','Wait fifteen minutes, shake the salt off outside.','Rinse cold from the back until the water runs clear.','Wash with an oxygen booster. Air-dry and inspect.']},
+ {name:'Grass',img:'https://images.pexels.com/photos/4109759/pexels-photo-4109759.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Folded blue jeans',verdict:'Denim forgives, white cotton needs help',
+  steps:['Brush off dried mud first — water turns it to paint.','Dab with a mix of detergent and a splash of white vinegar.','Let it sit twenty minutes, then scrub gently with a soft brush.','Wash at the warmest temperature the label allows.']},
+ {name:'Grease',img:'https://images.pexels.com/photos/8774371/pexels-photo-8774371.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Loading clothes into a large washer',verdict:'Dish soap is the secret weapon',
+  steps:['Scrape off the excess with a dull knife.','Rub in clear dish soap — it is built to cut grease.','Wait ten minutes. Do not add water yet.','Wash hot if the fabric allows, then air-dry to check.']},
+ {name:'Ink',img:'https://images.pexels.com/photos/4440576/pexels-photo-4440576.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Holding a stack of folded shirts',verdict:'Slow and patient wins',
+  steps:['Put a clean cloth under the stain to catch the bleed.','Dab with rubbing alcohol on a cotton ball — small dabs, fresh spots.','Rinse cold and repeat until the cloth comes away clean.','Wash normally. Never dry until the ink is gone.']},
+ {name:'Sweat yellowing',img:'https://images.pexels.com/photos/10344208/pexels-photo-10344208.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'A row of large commercial dryers',verdict:'A soak brings whites back',
+  steps:['Soak in warm water with oxygen booster for two hours.','For collars, scrub with a paste of booster and water.','Wash hot with detergent, skip the fabric softener.','Dry in sunlight when you can — it brightens naturally.']}
+];
+const tabs=$('#stainTabs'),panel=$('#stainPanel');
+function showStain(i){
+  const s=STAINS[i];
+  $$('.stab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  panel.innerHTML='<img src="'+s.img+'" alt="'+s.alt+'"><div><h3>'+s.name+'</h3>'+
+    '<span class="verdict">'+s.verdict+'</span><ol class="steps">'+
+    s.steps.map((st,j)=>'<li style="animation-delay:'+(j*0.13)+'s">'+st+'</li>').join('')+'</ol></div>';
+}
+STAINS.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='stab';b.textContent=s.name;b.setAttribute('role','tab');
+  b.addEventListener('click',()=>showStain(i));tabs.appendChild(b);
+});
+showStain(0);
+const PRICES={
+ self:[['Single washer · 20 lb','Everyday loads, 28 minutes','$4.50'],
+       ['Double washer · 35 lb','A week of clothes in one drum','$6.75'],
+       ['Mega washer · 60 lb','Comforters, rugs, sleeping bags','$9.50'],
+       ['Dryer · 10 minutes','Big dryers, honest heat','$0.75'],
+       ['Detergent & softener','Single-load packs at the counter','$0.75']],
+ full:[['Wash & fold · per pound','Washed, dried, folded, stacked','$1.60'],
+       ['Comforter · any size','Washed and fully dried','$18.00'],
+       ['Pickup & delivery','Within the neighborhood, per trip','$4.95'],
+       ['Hang-dry items','On hangers, never shrunk','$2.50'],
+       ['Same-day rush','Drop by 10 AM, back by 8 PM','+50%']]
+};
+function paintPrices(mode){
+  const board=$('#priceBoard');board.innerHTML='';
+  PRICES[mode].forEach((r,i)=>{
+    const d=document.createElement('div');d.className='price-row flip';
+    d.innerHTML='<div class="what">'+r[0]+'<small>'+r[1]+'</small></div><div class="amt" style="animation-delay:'+(i*0.07)+'s">'+r[2]+'</div>';
+    board.appendChild(d);
+  });
+  $('#togSelf').classList.toggle('on',mode==='self');
+  $('#togFull').classList.toggle('on',mode==='full');
+}
+$('#togSelf').addEventListener('click',()=>paintPrices('self'));
+$('#togFull').addEventListener('click',()=>paintPrices('full'));
+paintPrices('self');
+const FAQ=[
+ ['Can I really reserve a washer from home?','Yes — tap any green drum on the board above and we hold it for ten minutes. If you are running late, tap again when the hold expires; the board is the same one our attendant sees.'],
+ ['What if my load is bigger than one machine?','Our 60 lb mega washers swallow a king comforter plus sheets. For a full family week, two double washers side by side finish faster than one overloaded drum.'],
+ ['How does wash & fold pricing work?','By the pound, weighed at drop-off in front of you, with a $12 minimum. Comforters and hang-dry pieces are flat-rate so there are no surprises on the ticket.'],
+ ['Do I need quarters?','No. Every machine takes card and app payment, and the change machine still works if quarters are your style.'],
+ ['What happens if something is left in a pocket?','We check pockets before washing and keep found items at the counter for 30 days. The ticket number on your bag is how we match items back to you.']
+];
+const faqBox=$('#faq');
+FAQ.forEach(([q,a])=>{
+  const item=document.createElement('div');item.className='faq-item';
+  item.innerHTML='<button class="faq-q" aria-expanded="false">'+q+'</button><div class="faq-a"><p>'+a+'</p></div>';
+  const btn=item.querySelector('.faq-q'),ans=item.querySelector('.faq-a');
+  btn.addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    $$('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0';x.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+    if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';btn.setAttribute('aria-expanded','true');}
+  });
+  faqBox.appendChild(item);
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
+$$('.rv').forEach(el=>io.observe(el));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)$$('#railNav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-40% 0px -55% 0px'});
+['machines','cycle','bag','pickup','stains','pricing','visit'].forEach(id=>spy.observe(document.getElementById(id)));
+let ticking=false;
+addEventListener('scroll',()=>{
+  if(ticking||reduced)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const y=scrollY;
+    $('#heroPhoto').style.transform='translateY('+(y*0.22)+'px)';
+    const max=document.documentElement.scrollHeight-innerHeight;
+    $('#scrollDrum').style.transform='rotate('+(max>0?y/max*720:0)+'deg)';
+    ticking=false;
+  });
+},{passive:true});
+</script>
+</body>
+</html>
