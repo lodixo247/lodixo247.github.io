@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canopy &amp; Co. Tree Care — Canopy Checker concept</title>
+<meta name="description" content="Check your tree, estimate the climb, book a canopy visit. A Lodixo concept website for tree care.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://images.pexels.com"><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#123524;--forest2:#1c4d34;--cream:#f6f0df;--paper:#fffaf0;--amber:#e8a020;--amberd:#7a4d00;--ink:#17251c;--mut:#43544a;--line:#d8cdb2;--red:#b3402a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Zilla Slab",serif;line-height:.98;margin:0;letter-spacing:-.01em}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{width:min(1240px,92vw);margin:auto}
+.top{position:sticky;top:0;z-index:50;background:var(--forest);color:var(--cream);border-bottom:4px solid var(--amber)}
+.topin{display:flex;align-items:center;gap:22px;padding:13px 0}
+.logo{font-family:"Zilla Slab";font-weight:700;font-size:26px;line-height:1}.logo b{color:var(--amber)}
+.logo small{display:block;font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.22em;font-weight:400;margin-top:3px}
+nav{margin-left:auto;display:flex;gap:20px;font-weight:600;font-size:14px}nav a{text-decoration:none;opacity:.92}nav a:hover{color:var(--amber)}
+.call{background:var(--amber);color:#241a00;border:0;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;white-space:nowrap}
+/* hero checker */
+.hero{position:relative;background:var(--forest);color:var(--cream);overflow:hidden}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.heroshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,35,22,.88) 0%,rgba(10,35,22,.66) 48%,rgba(10,35,22,.18) 100%)}
+.leaf{position:absolute;width:14px;height:9px;background:var(--amber);border-radius:14px 2px 14px 2px;opacity:.75;animation:drift linear infinite;pointer-events:none;z-index:2}
+@keyframes drift{0%{transform:translate(0,-30px) rotate(0)}50%{transform:translate(46px,46vh) rotate(210deg)}100%{transform:translate(-20px,96vh) rotate(420deg)}}
+.heroin{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:72px 0 84px;align-items:center}
+.hero h1{font-size:clamp(54px,7.4vw,104px)}
+.hero h1 em{color:var(--amber);font-style:normal}
+.lede{font-size:clamp(17px,1.6vw,21px);max-width:34em;color:#e9e2cb}
+.herostats{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.herostats div b{font-family:"Zilla Slab";font-size:36px;color:var(--amber);display:block;line-height:1}
+.herostats>div>span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d8d0b8}
+.checker{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.38);border-top:8px solid var(--amber)}
+.checker h2{font-size:34px}.checker p{color:var(--mut);margin:8px 0 16px}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sign{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px;text-align:left;font-weight:700;transition:.25s}
+.sign small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.sign[aria-pressed="true"]{background:var(--forest);color:var(--cream);border-color:var(--forest);transform:translateY(-2px)}
+.sign[aria-pressed="true"] small{color:#d8d0b8}
+.meter{margin-top:20px}.meterlab{display:flex;justify-content:space-between;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.track{height:18px;background:#e7dec6;border-radius:99px;overflow:hidden;margin:8px 0;position:relative}
+.fill{height:100%;width:8%;background:repeating-linear-gradient(45deg,var(--amber) 0 14px,#d18d12 14px 28px);border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.verdict{font-family:"Zilla Slab";font-size:25px;line-height:1.15;min-height:58px}
+.rec{color:var(--mut);min-height:48px;margin:4px 0 14px}
+.btn{display:inline-block;background:var(--forest);color:var(--cream);border:0;border-radius:999px;padding:14px 24px;font-weight:800;text-decoration:none;transition:.25s}
+.btn:hover{background:var(--forest2);transform:translateY(-2px)}
+.btn.amber{background:var(--amber);color:#241a00}
+.marquee{background:var(--amber);color:#241a00;overflow:hidden;padding:11px 0;font-family:"IBM Plex Mono";font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:92px 0}
+.sec h2{font-size:clamp(42px,5.6vw,76px);max-width:12em}
+.sec .intro{font-size:18px;color:var(--mut);max-width:42em}
+/* estimator */
+.est{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.estphoto{border-radius:24px;overflow:hidden;position:relative;min-height:560px}
+.estphoto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.heighttag{position:absolute;left:18px;bottom:18px;background:var(--forest);color:var(--cream);border-radius:14px;padding:12px 16px;font-family:"IBM Plex Mono";z-index:2}
+.heighttag b{color:var(--amber);font-size:24px}
+.ruler{position:absolute;right:16px;top:16px;bottom:16px;width:8px;background:rgba(246,240,223,.35);border-radius:99px;z-index:2}
+.ruler i{position:absolute;left:0;right:0;bottom:0;background:var(--amber);border-radius:99px;transition:height .5s}
+.slider{margin:24px 0}.slider label{display:flex;justify-content:space-between;font-weight:800}
+.slider label output{font-family:"IBM Plex Mono";color:var(--amberd)}
+input[type=range]{width:100%;accent-color:var(--forest);height:34px}
+.price{background:var(--forest);color:var(--cream);border-radius:20px;padding:24px;margin-top:8px}
+.price .amt{font-family:"Zilla Slab";font-size:clamp(40px,4.6vw,62px);color:var(--amber);line-height:1}
+.price p{color:#d8d0b8;margin:8px 0 0;font-size:14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#241a00}
+/* services rows */
+.rows{border-top:3px solid var(--forest);margin-top:44px}
+.row{border-bottom:1px solid var(--line)}
+.rowhead{width:100%;background:none;border:0;display:grid;grid-template-columns:70px 1fr auto 44px;gap:16px;align-items:center;text-align:left;padding:24px 4px}
+.rowhead .num{font-family:"IBM Plex Mono";color:var(--amberd);font-weight:600}
+.rowhead h3{font-size:clamp(26px,3.4vw,42px)}
+.rowhead .from{font-family:"IBM Plex Mono";font-size:13px;color:var(--mut)}
+.rowhead .plus{width:40px;height:40px;border:2px solid var(--forest);border-radius:50%;display:grid;place-items:center;font-size:24px;transition:.4s}
+.row.open .plus{transform:rotate(45deg);background:var(--amber)}
+.rowbody{max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.2,.8,.2,1)}
+.rowin{display:grid;grid-template-columns:1fr 380px;gap:36px;padding:4px 4px 34px 86px}
+.rowin img{border-radius:18px;height:240px;width:100%;object-fit:cover}
+.rowin ul{padding-left:18px;color:var(--mut)}
+/* before after */
+.ba-sec{background:var(--forest);color:var(--cream)}
+.ba-sec .intro{color:#d8d0b8}
+.ba{position:relative;border-radius:24px;overflow:hidden;margin-top:40px;aspect-ratio:16/8;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{filter:grayscale(.85) sepia(.45) brightness(.72) contrast(1.05)}
+.ba .afterwrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
+.ba input{position:absolute;inset:auto 0 18px 0;width:92%;margin:auto;left:0;right:0;accent-color:var(--amber);height:36px;z-index:5}
+.balab{position:absolute;top:18px;z-index:4;background:var(--forest);color:var(--cream);padding:7px 14px;border-radius:999px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.12em}
+.balab.l{left:18px}.balab.r{right:18px;background:var(--amber);color:#241a00}
+.baline{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:4px;background:var(--amber);z-index:3;transform:translateX(-2px)}
+/* storm */
+.storm{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:24px;overflow:hidden;background:var(--ink);color:var(--cream)}
+.storm img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.stormin{padding:44px}.stormin h2{font-size:clamp(38px,4.6vw,60px)}
+.status{display:flex;align-items:center;gap:12px;font-family:"IBM Plex Mono";margin:22px 0}
+.dot{width:14px;height:14px;border-radius:50%;background:#57d977;box-shadow:0 0 0 0 rgba(87,217,119,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.clock{font-family:"Zilla Slab";font-size:52px;color:var(--amber);line-height:1}
+.stormin p{color:#cfd6c9}
+/* area + booking */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.area img{border-radius:24px;height:460px;width:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.chip{border:2px solid var(--forest);background:transparent;border-radius:999px;padding:9px 16px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+.areanote{background:#fff;border:2px dashed var(--amber);border-radius:16px;padding:18px;min-height:84px}
+.book{background:var(--paper);border-radius:24px;padding:40px;border:2px solid var(--line)}
+.days,.times{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 24px}
+.days button,.times button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px 15px;font-weight:700}
+.days button[aria-pressed="true"],.times button[aria-pressed="true"]{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.stampcard{margin-top:26px;border:3px solid var(--forest);border-radius:18px;padding:24px;position:relative;overflow:hidden;background:repeating-linear-gradient(-45deg,#fff 0 18px,#fffaf0 18px 36px)}
+.stamp{position:absolute;right:14px;top:14px;border:3px solid var(--red);color:var(--red);font-family:"IBM Plex Mono";font-weight:600;letter-spacing:.14em;padding:6px 12px;border-radius:8px;transform:rotate(8deg) scale(2.4);opacity:0}
+.stampcard.done .stamp{animation:stamp .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{to{transform:rotate(-7deg) scale(1);opacity:1}}
+.stampcard h3{font-size:32px;padding-right:140px}.stampcard p{color:var(--mut)}
+/* faq footer */
+.faq{max-width:860px}.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{font-family:"Zilla Slab";font-size:25px;font-weight:600;padding:16px 0;cursor:pointer}
+.faq p{color:var(--mut)}
+footer{background:var(--forest);color:var(--cream);padding:64px 0 110px}
+footer h2{font-size:clamp(40px,5vw,68px)}footer p{color:#d8d0b8;max-width:44em}
+.footgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:36px;border-top:1px solid #355743;padding-top:24px;font-size:14px}
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.mobilebar{display:none}
+.cursor{position:fixed;width:34px;height:34px;border:2px solid var(--amber);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:difference}
+@media(max-width:900px){
+ nav{display:none}.heroin,.est,.area,.storm{grid-template-columns:1fr}
+ .heroin{padding:48px 0 64px}.rowin{grid-template-columns:1fr;padding-left:4px}
+ .rowhead{grid-template-columns:44px 1fr 40px}.rowhead .from{display:none}
+ .ba{aspect-ratio:4/5}.estphoto{min-height:380px}section{padding:64px 0}
+ .mobilebar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}
+ .mobilebar a{text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:15px;background:var(--forest);color:var(--cream);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+ .mobilebar a:last-child{background:var(--amber);color:#241a00}
+ .cursor{display:none}.signs{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.js .reveal{opacity:1;transform:none}.leaf{display:none}}
+</style></head>
+<body>
+<header class="top"><div class="wrap topin">
+<div class="logo">Canopy <b>&amp;</b> Co.<small>TREE CARE · CONCEPT</small></div>
+<nav><a href="#checker">Canopy Checker</a><a href="#estimate">Estimate</a><a href="#services">Services</a><a href="#storm">Storm</a><a href="#book">Book a visit</a></nav>
+<a class="call" href="#book">Book a visit</a></div></header>
+
+<div class="hero" id="checker">
+<img class="heroimg" src="https://images.pexels.com/photos/2902892/pexels-photo-2902892.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Arborist in red climbing a tree on ropes">
+<div class="heroshade"></div><div id="leaves"></div>
+<div class="wrap heroin">
+<div>
+<h1>Is your tree <em>asking</em> for help?</h1>
+<p class="lede">Most tree trouble whispers before it falls. Run the Canopy Checker, see how urgent it really is, then price the climb before anyone leaves the ground.</p>
+<div class="herostats">
+<div><b><span class="count" data-to="60">0</span>s</b><span>to a first verdict</span></div>
+<div><b><span class="count" data-to="4">0</span></b><span>signs to check</span></div>
+<div><b>1</b><span>visit, plain advice</span></div>
+</div></div>
+
+<div class="checker" aria-label="Canopy Checker">
+<h2>Canopy Checker</h2>
+<p>Tap every sign you can see from the ground. No ladder. No guessing.</p>
+<div class="signs">
+<button class="sign" data-w="2" aria-pressed="false">Dead limbs<small>Bare branches in the crown</small></button>
+<button class="sign" data-w="3" aria-pressed="false">New lean<small>Trunk tilting toward a target</small></button>
+<button class="sign" data-w="2" aria-pressed="false">Fungus at the base<small>Mushrooms or conks on roots</small></button>
+<button class="sign" data-w="3" aria-pressed="false">Cracks or splits<small>Open seams in trunk or forks</small></button>
+</div>
+<div class="meter"><div class="meterlab"><span>Urgency</span><span id="score">0 / 10</span></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<div class="verdict" id="verdict">Nothing ticked yet.</div>
+<p class="rec" id="rec">Pick a sign above and the meter will tell you whether this is watch, book, or act now.</p>
+<a class="btn amber" href="#estimate">Price the climb →</a></div>
+</div></div></div>
+
+<div class="marquee" aria-hidden="true"><div>PRUNING ✦ REMOVAL ✦ STUMP GRINDING ✦ STORM RESPONSE ✦ CROWN REDUCTION ✦ HEALTH CHECKS ✦ PRUNING ✦ REMOVAL ✦ STUMP GRINDING ✦ STORM RESPONSE ✦ CROWN REDUCTION ✦ HEALTH CHECKS ✦&nbsp;</div></div>
+
+<section class="sec" id="estimate"><div class="wrap est">
+<div class="estphoto reveal">
+<img src="https://images.pexels.com/photos/6218318/pexels-photo-6218318.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Arborist high on a trunk against a blue sky">
+<div class="ruler"><i id="rulerfill" style="height:45%"></i></div>
+<div class="heighttag">CLIMB HEIGHT<br><b id="heighttag">40 ft</b></div></div>
+<div class="reveal">
+<h2>Price the climb before we climb.</h2>
+<p class="intro">Height, access and tree count move the number most. Slide them honestly — the range updates as you go.</p>
+<div class="slider"><label>Tree height <output id="hout">40 ft</output></label>
+<input type="range" id="height" min="15" max="90" value="40" step="5" aria-label="Tree height in feet"></div>
+<div class="slider"><label>Number of trees <output id="tout">1 tree</output></label>
+<input type="range" id="trees" min="1" max="6" value="1" step="1" aria-label="Number of trees"></div>
+<label style="font-weight:800">Access for crew and chipper</label>
+<div class="seg" id="access">
+<button data-m="1" aria-pressed="true">Open yard</button>
+<button data-m="1.25" aria-pressed="false">Tight gate</button>
+<button data-m="1.5" aria-pressed="false">Over roof / wires</button></div>
+<div class="price"><div class="mono" style="letter-spacing:.12em;font-size:12px">CONCEPT ESTIMATE RANGE</div>
+<div class="amt" id="price">$0 – $0</div>
+<p>Illustrative concept pricing only. A real quote follows an on-site look at species, decay, targets and rigging.</p></div>
+</div></div></section>
+
+<section class="sec" id="services" style="padding-top:20px"><div class="wrap">
+<h2 class="reveal">Work we do in the crown.</h2>
+<p class="intro reveal">Open a row. Every job starts with the same question: can this tree be kept safely?</p>
+<div class="rows" id="rows"></div>
+</div></section>
+
+<section class="sec ba-sec"><div class="wrap">
+<h2 class="reveal">Drag the season back.</h2>
+<p class="intro reveal">One oak, two moods. Slide to see what a lifted, cleaned crown does to the light underneath.</p>
+<div class="ba reveal" id="ba">
+<img class="before" src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1600&q=80&auto=format&fit=crop" alt="Large oak tree before crown work, shown in a dull treated tone">
+<div class="afterwrap"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1600&q=80&auto=format&fit=crop" alt="Same oak tree after crown work, in full colour"></div>
+<div class="baline"></div><span class="balab l">BEFORE</span><span class="balab r">AFTER</span>
+<input type="range" id="barange" min="2" max="98" value="50" aria-label="Before and after comparison slider">
+</div>
+<p class="mono" style="font-size:12px;color:#b9c4ae">Concept visual: same photograph, filter-treated for the before side.</p>
+</div></section>
+
+<section class="sec" id="storm"><div class="wrap">
+<div class="storm reveal">
+<img src="https://images.pexels.com/photos/5351109/pexels-photo-5351109.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fallen storm tree across a park path">
+<div class="stormin">
+<h2>Storm down? Start here.</h2>
+<div class="status"><span class="dot"></span><span id="stormstatus">CREW STATUS: ON CALL</span></div>
+<div class="clock" id="clock">--:--</div>
+<p class="mono" style="font-size:12px;letter-spacing:.1em">LOCAL TIME · CONCEPT STATUS BOARD</p>
+<p>If a tree is on a roof, a car, or a line: keep people clear, do not touch anything touching a wire, and call your utility first for line contact. Then book the make-safe visit.</p>
+<button class="btn amber" id="stormbtn">Check make-safe steps</button>
+<p id="stormsteps" style="min-height:72px"></p>
+</div></div></div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap area">
+<div class="reveal">
+<h2>Where the ropes travel.</h2>
+<p class="intro">Pick a neighbourhood to see how a visit is routed. Concept service area — a real crew would list its own towns here.</p>
+<div class="chips" id="chips"></div>
+<div class="areanote" id="areanote"><b>Choose an area.</b><br><span style="color:var(--mut)">Routing notes, typical visit windows and chipper access reminders will appear here.</span></div>
+</div>
+<img class="reveal" src="https://images.unsplash.com/photo-1560749003-f4b1e17e2dff?w=1200&q=80&auto=format&fit=crop" alt="Houses with mature trees in their yards at dusk">
+</div></section>
+
+<section class="sec" id="book" style="padding-top:20px"><div class="wrap">
+<div class="book reveal">
+<h2>Book the canopy visit.</h2>
+<p class="intro">Pick a day and a window. Your visit card stamps itself — that is the moment the tree stops being a worry and becomes a plan.</p>
+<h3 style="font-size:24px;margin-top:26px">Day</h3>
+<div class="days" id="days"></div>
+<h3 style="font-size:24px">Window</h3>
+<div class="times" id="times">
+<button aria-pressed="false">8–10 am</button><button aria-pressed="false">10 am–12 pm</button>
+<button aria-pressed="false">1–3 pm</button><button aria-pressed="false">3–5 pm</button></div>
+<div class="stampcard" id="stampcard">
+<div class="stamp">VISIT SET</div>
+<h3 id="cardtitle">Your visit card</h3>
+<p id="cardbody">Choose a day and a window above. Checker verdict and estimate travel with the card.</p>
+<p class="mono" id="cardmeta" style="font-size:13px"></p>
+</div></div></div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap faq">
+<h2 class="reveal">Asked from the ground.</h2>
+<details><summary>Can a leaning tree be saved?</summary><p>Sometimes. A long-standing lean with healthy roots is different from a new lean after rain or wind. The checker flags urgency; only an on-site look at roots, soil and targets can call it.</p></details>
+<details><summary>Do you top trees?</summary><p>No. Topping invites decay and weak regrowth. Crown reduction, thinning and deadwood removal keep structure and shape — that is the work shown in the rows above.</p></details>
+<details><summary>What happens to the wood?</summary><p>Brush is chipped, logs can stay as firewood rounds or leave with the crew. Stump grinding is priced by diameter and access, after the tree is down.</p></details>
+<details><summary>Is the estimate on this page a quote?</summary><p>No — it is a concept range to start the conversation. Species, decay, rigging points and what sits underneath change real pricing, which is why the visit comes first.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<h2>Look up. Then call up.</h2>
+<p>Canopy &amp; Co. Tree Care is a Lodixo concept website — the business, prices, status board and service area are illustrative, built to show how a tree-care site can check, price and book before the first rope is thrown. Photography: Pexels and Unsplash.</p>
+<div class="footgrid"><span>Canopy &amp; Co. Tree Care · Concept</span><span class="mono">CHECKER → ESTIMATE → VISIT</span><a href="#checker">Back to the checker ↑</a></div>
+</div></footer>
+
+<div class="mobilebar"><a href="#checker">Check my tree</a><a href="#book">Book a visit</a></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* leaves */
+const lv=$('#leaves');for(let i=0;i<16;i++){const l=document.createElement('i');l.className='leaf';l.style.left=(Math.random()*96)+'%';l.style.top='-20px';l.style.animationDuration=(9+Math.random()*10)+'s';l.style.animationDelay=(-Math.random()*12)+'s';l.style.transform='scale('+(0.6+Math.random())+')';lv.appendChild(l)}
+/* checker */
+let verdictText='Not checked yet';
+function checker(){
+ let score=0;$$('.sign[aria-pressed="true"]').forEach(b=>score+=+b.dataset.w);
+ $('#score').textContent=score+' / 10';
+ $('#fill').style.width=Math.max(8,score*10)+'%';
+ const v=$('#verdict'),r=$('#rec');
+ if(score===0){verdictText='Nothing ticked yet.';r.textContent='Pick a sign above and the meter will tell you whether this is watch, book, or act now.'}
+ else if(score<=2){verdictText='Watch it, seasonally.';r.textContent='One mild sign. Photograph it now, compare after the next storm, and book a health check if it changes.'}
+ else if(score<=5){verdictText='Book a canopy visit.';r.textContent='Signs are stacking up. A climber should inspect the crown and root flare within the next few weeks.'}
+ else if(score<=7){verdictText='Book it this week.';r.textContent='This pattern fails in wind. Keep people and cars out from under the crown until it is inspected.'}
+ else{verdictText='Act now. Keep clear.';r.textContent='High-risk pattern. Stay out from under the tree, and treat the visit as urgent — especially before forecast wind.'}
+ v.textContent=verdictText;updateCard();
+}
+$$('.sign').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');checker()});
+/* estimator */
+let accessM=1,priceText='';
+function money(n){return '$'+Math.round(n/10)*10 .toLocaleString ? '$'+(Math.round(n/10)*10).toLocaleString() : n}
+function estimate(animate=true){
+ const h=+$('#height').value,t=+$('#trees').value;
+ $('#hout').textContent=h+' ft';$('#heighttag').textContent=h+' ft';
+ $('#tout').textContent=t+(t===1?' tree':' trees');
+ $('#rulerfill').style.height=((h-15)/75*100)+'%';
+ const base=(260+h*11)*accessM,total=base+(t-1)*base*.62,lo=total*.85,hi=total*1.25;
+ priceText=money(lo)+' – '+money(hi);
+ const el=$('#price');
+ if(!animate){el.textContent=priceText;updateCard();return}
+ const from=parseInt(el.dataset.v||0),to=lo,t0=performance.now();
+ (function tick(now){const p=Math.min(1,(now-t0)/650),e=1-Math.pow(1-p,3);
+  el.textContent=money(from+(to-from)*e)+' – '+money(hi*e+ (parseInt(el.dataset.h||hi))*(1-e));
+  if(p<1)requestAnimationFrame(tick);else{el.textContent=priceText;el.dataset.v=lo;el.dataset.h=hi;updateCard()}})(t0);
+}
+$('#height').oninput=()=>estimate();$('#trees').oninput=()=>estimate();
+$$('#access button').forEach(b=>b.onclick=()=>{$$('#access button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');accessM=+b.dataset.m;estimate()});
+/* services */
+const services=[
+['01','Pruning & crown care','from $290 concept','Deadwood out, structure kept. Cuts at the branch collar, never topped.',['Crown thinning and reduction','Deadwood and crossing limbs','Clearance over roofs and walks'],'https://images.pexels.com/photos/30387769/pexels-photo-30387769.jpeg?auto=compress&cs=tinysrgb&w=900','Worker pruning branches with a chainsaw'],
+['02','Tree removal','from $640 concept','Section by section, rigged down — nothing free-falls over a roof, fence or garden.',['Climbing or crane-assisted sections','Rigging over targets','Brush chipped, logs your call'],'https://images.pexels.com/photos/31127615/pexels-photo-31127615.jpeg?auto=compress&cs=tinysrgb&w=900','Arborist sectioning a trunk with sawdust flying'],
+['03','Health & risk checks','from $140 concept','Roots, trunk, crown, targets — a plain-language verdict: keep, treat, or remove.',['Root flare and fungus inspection','Lean and crack assessment','Written next-step plan'],'https://images.pexels.com/photos/34674271/pexels-photo-34674271.jpeg?auto=compress&cs=tinysrgb&w=900','Arborist climbing inside a tree crown'],
+['04','Stump grinding','from $120 concept','Ground below grade so the lawn, bed or next planting can take the space back.',['Grind 6–10 in below grade','Roots chased on request','Chips left as mulch or hauled'],'https://images.pexels.com/photos/4206123/pexels-photo-4206123.jpeg?auto=compress&cs=tinysrgb&w=900','Chainsaw resting on a freshly cut stump'],
+['05','Storm make-safe','from $380 concept','Hung limbs and split forks made safe first; full cleanup quoted once the danger is down.',['Hazard limbs removed','Roof and driveway cleared','Insurance photos on request'],'https://images.pexels.com/photos/7812847/pexels-photo-7812847.jpeg?auto=compress&cs=tinysrgb&w=900','Crew with crane truck clearing storm timber']];
+$('#rows').innerHTML=services.map(s=>`<div class="row"><button class="rowhead" aria-expanded="false"><span class="num">${s[0]}</span><h3>${s[1]}</h3><span class="from">${s[2]}</span><span class="plus">+</span></button><div class="rowbody"><div class="rowin"><div><p style="color:var(--mut);font-size:17px">${s[3]}</p><ul>${s[4].map(x=>'<li>'+x+'</li>').join('')}</ul><a class="btn" href="#book">Book this work</a></div><img src="${s[5]}" alt="${s[6]}" loading="lazy"></div></div></div>`).join('');
+$$('.row').forEach(row=>{const head=row.querySelector('.rowhead'),body=row.querySelector('.rowbody');
+ head.onclick=()=>{const open=row.classList.contains('open');
+  $$('.row').forEach(r=>{r.classList.remove('open');r.querySelector('.rowbody').style.maxHeight=0;r.querySelector('.rowhead').setAttribute('aria-expanded','false')});
+  if(!open){row.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';head.setAttribute('aria-expanded','true')}}});
+/* before after */
+const ba=$('#ba');$('#barange').oninput=e=>ba.style.setProperty('--cut',e.target.value+'%');
+/* storm */
+function clock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+clock();setInterval(clock,20000);
+const steps=['Step 1 — People and pets clear of the fall zone.','Step 2 — Anything touching a wire: utility first, hands off.','Step 3 — Photograph from a safe distance for insurance.','Step 4 — Book the make-safe visit; hazard first, cleanup second.'];
+let si=0;$('#stormbtn').onclick=()=>{$('#stormsteps').textContent=steps[si%steps.length];$('#stormstatus').textContent='CREW STATUS: MAKE-SAFE QUEUE OPEN';si++};
+/* area */
+const areas={'North Hills':'North Hills route — visits cluster Tue/Thu. Steep lots: tell us about gate width for the chipper.','Riverbend':'Riverbend route — soft ground after rain. Mats protect lawns; stump work may wait for a dry day.','Old Town':'Old Town route — big heritage oaks, tight targets. Rigging plans drawn before the first cut.','Lakeside':'Lakeside route — wind off the water finds weak forks first. Book checks before storm season.','Garden District':'Garden District route — beds and fences everywhere. Every limb rigged, nothing dropped.'};
+$('#chips').innerHTML=Object.keys(areas).map(a=>`<button class="chip" aria-pressed="false">${a}</button>`).join('');
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');$('#areanote').innerHTML='<b>'+c.textContent+'</b><br><span style="color:var(--mut)">'+areas[c.textContent]+'</span>'});
+/* booking */
+const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let selDay='',selTime='';
+for(let i=1;i<=6;i++){const d=new Date();d.setDate(d.getDate()+i);
+ const b=document.createElement('button');b.setAttribute('aria-pressed','false');
+ b.textContent=dayNames[d.getDay()]+' '+mon[d.getMonth()]+' '+d.getDate();
+ b.onclick=()=>{$$('#days button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selDay=b.textContent;updateCard(true)};
+ $('#days').appendChild(b)}
+$$('#times button').forEach(b=>b.onclick=()=>{$$('#times button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selTime=b.textContent;updateCard(true)});
+function updateCard(stamp){
+ const card=$('#stampcard');
+ if(selDay&&selTime){$('#cardtitle').textContent=selDay+' · '+selTime;
+  $('#cardbody').textContent='Canopy visit set. Checker verdict: '+verdictText+' We confirm by text before arrival — concept card, no real booking is sent.';
+  $('#cardmeta').textContent='ESTIMATE RANGE '+priceText+' · BRING: PHOTOS OF THE TREE FROM TWO SIDES';
+  if(stamp){card.classList.remove('done');void card.offsetWidth;card.classList.add('done')}}
+ else{$('#cardmeta').textContent='CHECKER: '+verdictText.toUpperCase()+' · ESTIMATE '+priceText}
+}
+/* counters + reveal centred */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ e.target.querySelectorAll?.('.count').forEach(c=>{const to=+c.dataset.to,t0=performance.now();
+  (function tick(n){const p=Math.min(1,(n-t0)/1100);c.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(tick)})(t0)});
+ io.unobserve(e.target)}}),{threshold:.35});
+$$('.reveal,.herostats').forEach(el=>io.observe(el));
+estimate(false);checker();
+/* cursor ring */
+const cur=$('#cursor');addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+$$('a,button,input,summary').forEach(el=>{el.addEventListener('pointerenter',()=>{cur.style.width='58px';cur.style.height='58px'});el.addEventListener('pointerleave',()=>{cur.style.width='34px';cur.style.height='34px'})});
+</script></body></html>

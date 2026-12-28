@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hachi Counter — Eight Seats. Twelve Courses. (Concept)</title>
+<meta name="description" content="Hachi Counter is a Lodixo concept website for an eight-seat sushi omakase counter: twelve courses, two seatings, sake pairing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#0b0a09;color:#f3ead9;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+:root{--bone:#f3ead9;--verm:#e23a1e;--mut:#cbbfa8;--line:#3a332b}
+a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+#rail{position:fixed;left:0;top:0;height:4px;background:var(--verm);width:0;z-index:99}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:rgba(11,10,9,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.04em}.logo b{color:var(--verm)}
+nav{display:flex;gap:20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}nav a{text-decoration:none}
+.reserveBtn{background:var(--verm);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:800}
+.hero{min-height:100svh;position:relative;display:grid;align-items:end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);transform:scale(1.08);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.16) translateX(-1.5%)}}
+.steam{position:absolute;width:120px;height:340px;border-radius:50%;background:rgba(255,255,255,.16);filter:blur(38px);animation:steam 6s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(80px) scaleX(1);opacity:0}35%{opacity:.75}100%{transform:translateY(-260px) scaleX(1.7);opacity:0}}
+.vertical{position:absolute;right:18px;top:110px;writing-mode:vertical-rl;font-family:"Cormorant Garamond",serif;font-size:clamp(54px,9vw,118px);line-height:.9;letter-spacing:.08em}
+.heroCopy{position:relative;padding:104px 6vw 5vh;max-width:900px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(52px,8.5vw,118px);line-height:.9}
+h1 em{color:var(--verm)}
+.heroCopy p{font-size:clamp(18px,2.4vw,25px);line-height:1.55;max-width:620px;margin:24px 0;color:#fff}
+.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #ffffff88;padding:10px 14px;border-radius:999px;background:#0008;font-weight:700}
+.cta{display:inline-block;margin-top:26px;background:var(--verm);color:white;text-decoration:none;padding:17px 26px;border-radius:999px;font-weight:800;font-size:18px;transition:.25s}.cta:hover{transform:translateY(-3px)}
+section{padding:110px 6vw;position:relative}
+h2{font-family:"Cormorant Garamond",serif;font-size:clamp(52px,8vw,104px);line-height:.95;font-weight:600}
+.lede{color:var(--mut);font-size:20px;line-height:1.65;max-width:720px;margin:20px 0 42px}
+.courseWrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.courseImg{position:relative;overflow:hidden;border-radius:28px;min-height:560px;background:#1c1916;touch-action:pan-y}
+.courseImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s,transform .8s}
+.courseImg img.out{opacity:0;transform:scale(1.06) translateX(-24px)}
+.bigNum{font-family:"Cormorant Garamond",serif;font-size:clamp(110px,16vw,220px);line-height:.8;color:var(--verm)}
+.courseName{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,6vw,76px);line-height:1;margin:12px 0}
+.note{font-size:19px;line-height:1.65;color:var(--mut);min-height:96px}
+.sakeNote{border-left:4px solid var(--verm);padding:14px 18px;background:#171410;margin:18px 0;line-height:1.55}
+.progress{height:6px;background:#2b2620;border-radius:99px;overflow:hidden;margin:28px 0}.progress i{display:block;height:100%;background:var(--verm);width:8.33%;transition:width .6s}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.controls button,.toggle{border:1px solid var(--line);background:#171410;color:var(--bone);padding:14px 20px;border-radius:999px;font-weight:800}
+.controls button:hover,.toggle[aria-pressed=true]{background:var(--verm);color:#fff}
+.dots{display:flex;gap:7px;margin-top:20px;flex-wrap:wrap}.dot{width:34px;height:8px;border-radius:99px;border:0;background:#3a332b}.dot.on{background:var(--verm)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px}.stat{border-top:1px solid var(--line);padding-top:20px}.stat b{font-family:"Cormorant Garamond",serif;font-size:72px;display:block}.stat span{color:var(--mut)}
+.seats{background:#f3ead9;color:#14110e}.seats .lede{color:#4d4436}
+.seatStage{position:relative;border-radius:30px;overflow:hidden;min-height:520px}.seatStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.seatBar{position:absolute;left:5%;right:5%;bottom:12%;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.seat{aspect-ratio:.72;border-radius:18px 18px 8px 8px;border:2px solid #fff;background:#000a;color:#fff;font-weight:800;font-size:20px;transition:.25s}.seat:hover{transform:translateY(-8px)}.seat.sel{background:var(--verm);transform:translateY(-14px)}
+.seatTotal{position:absolute;top:24px;left:24px;background:#0b0a09;color:var(--bone);padding:20px 24px;border-radius:20px;font-size:20px}.seatTotal b{font-size:42px;color:#ff6a4d}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.time{border:2px solid #14110e;background:transparent;padding:30px;border-radius:24px;text-align:left}.time b{font-family:"Cormorant Garamond",serif;font-size:64px;display:block}.time.sel{background:#14110e;color:var(--bone)}
+.chef{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}.chef img{width:100%;height:680px;object-fit:cover;border-radius:28px}
+.chef p{font-size:20px;line-height:1.75;color:var(--mut);margin:20px 0}
+.reserve{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:#171410}
+form{display:grid;gap:16px}label{font-weight:700}input,select,textarea{width:100%;margin-top:7px;padding:16px;border-radius:14px;border:1px solid var(--line);background:#0b0a09;color:var(--bone);font-size:17px}
+.submit{background:var(--verm);color:#fff;border:0;padding:18px;border-radius:999px;font-weight:800;font-size:18px}
+.ticket{background:var(--bone);color:#14110e;border-radius:24px;padding:34px;position:relative;overflow:hidden;min-height:420px}
+.ticket h3{font-family:"Cormorant Garamond",serif;font-size:56px}.ticket p{font-size:19px;line-height:1.7;margin:12px 0}
+.stamp{position:absolute;right:22px;bottom:26px;border:5px solid var(--verm);color:var(--verm);padding:10px 16px;font-weight:900;letter-spacing:.14em;transform:rotate(-10deg) scale(2.4);opacity:0}
+.stamp.hit{animation:stamp .45s forwards}@keyframes stamp{to{transform:rotate(-10deg) scale(1);opacity:1}}
+.faq button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--bone);padding:26px 0;font-family:"Cormorant Garamond",serif;font-size:38px;display:flex;justify-content:space-between}
+.faq .ans{display:none;color:var(--mut);font-size:18px;line-height:1.7;padding:0 0 26px;max-width:800px}.faq .open+.ans{display:block}
+footer{padding:70px 6vw;border-top:1px solid var(--line);color:var(--mut);line-height:1.7}
+.reveal{opacity:1;transform:none}.js .reveal{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s}.js .reveal.in{opacity:1;transform:none}
+#cursor{position:fixed;width:54px;height:54px;border:2px solid var(--verm);border-radius:50%;pointer-events:none;z-index:90;transform:translate(-50%,-50%);transition:width .2s,height .2s;display:none}
+@media(pointer:fine){#cursor{display:block}}
+@media(max-width:800px){nav{display:none}.heroCopy{padding:92px 20px 34px;max-width:88%}h1{font-size:56px}.vertical{opacity:.55}.courseWrap,.chef,.reserve{grid-template-columns:1fr}.courseImg{min-height:380px}.stats{grid-template-columns:1fr 1fr}.seatBar{gap:5px;left:3%;right:3%}.seat{font-size:15px;border-radius:10px}.times{grid-template-columns:1fr}.vertical{font-size:58px;top:96px}section{padding:76px 20px}.chef img{height:480px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
+</style></head><body>
+<div id="rail"></div><div id="cursor"></div>
+<header><div class="logo">Hachi<b>.</b></div><nav><a href="#courses">Courses</a><a href="#seats">Seats</a><a href="#chef">Chef</a><a href="#faq">FAQ</a></nav><button class="reserveBtn" onclick="document.querySelector('#reserve').scrollIntoView({behavior:'smooth'})">Reserve</button></header>
+
+<div class="hero">
+<img class="bg" src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=1800&auto=format&fit=crop" alt="Salmon sushi rolls on a dark counter">
+<div class="steam" style="left:18%;bottom:8%"></div><div class="steam" style="left:52%;bottom:4%;animation-delay:2s"></div><div class="steam" style="left:78%;bottom:10%;animation-delay:4s"></div>
+<div class="vertical">HACHI</div>
+<div class="heroCopy"><h1>Eight seats.<br><em>Twelve</em> courses.<br>No menu.</h1>
+<p>One chef, one counter, and the fish that arrived this morning. You do not choose the courses at Hachi — you surrender to them, one piece at a time.</p>
+<div class="pills"><span class="pill">8 counter seats</span><span class="pill">12 courses</span><span class="pill">2 seatings nightly</span><span class="pill">Concept price $145 / guest</span></div>
+<a class="cta" href="#courses">Begin course one ↓</a></div></div>
+
+<section id="courses"><h2 class="reveal">The night,<br>course by course.</h2>
+<p class="lede reveal">Drag the photograph, tap through, or use your arrow keys. The counter moves in one direction only — lean fish first, richness last, tamago to close.</p>
+<div class="courseWrap">
+<div class="courseImg" id="courseImg" aria-label="Course photograph. Drag to change course."><img id="cImg" src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?q=80&w=1400&auto=format&fit=crop" alt="Nigiri arranged in a line on black slate"></div>
+<div><div class="bigNum" id="cNum">01</div><div class="courseName" id="cName">Chutoro</div>
+<p class="note" id="cNote"></p><div class="sakeNote" id="sakeNote" hidden></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next course →</button>
+<button class="toggle" id="sakeToggle" aria-pressed="false">Sake pairing: off</button></div>
+<div class="dots" id="dots"></div><p style="margin-top:16px;color:var(--mut)" id="cCount">Course 1 of 12</p></div></div>
+<div class="stats">
+<div class="stat"><b data-count="8">0</b><span>seats at the counter</span></div>
+<div class="stat"><b data-count="12">0</b><span>courses, chef's choice</span></div>
+<div class="stat"><b data-count="2">0</b><span>seatings every night</span></div>
+<div class="stat"><b data-count="90">0</b><span>minutes, first bite to last</span></div></div>
+</section>
+
+<section class="seats" id="seats"><h2 class="reveal">Pick your seat<br>at the counter.</h2>
+<p class="lede reveal">Seats 4 and 5 sit directly in front of the chef's hands. Tap the stools you want — the concept total updates as you choose.</p>
+<div class="seatStage"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1600&auto=format&fit=crop" alt="Dark wooden counter with stools">
+<div class="seatTotal"><span id="seatLabel">No seats chosen</span><br><b id="seatTotal">$0</b> <span>concept total</span></div>
+<div class="seatBar" id="seatBar"></div></div>
+<div class="times">
+<button class="time sel" data-time="5:30 PM"><b>5:30 PM</b>First seating · doors 5:15 · finished by 7:00</button>
+<button class="time" data-time="8:00 PM"><b>8:00 PM</b>Second seating · doors 7:45 · finished by 9:30</button></div>
+</section>
+
+<section class="chef" id="chef"><img class="reveal" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=1200&auto=format&fit=crop" alt="Chef finishing a plate with tweezers under copper lamps">
+<div><h2 class="reveal">The chef decides.<br>That is the deal.</h2>
+<p class="reveal">Omakase means “I leave it to you.” At Hachi there is no printed menu to hide behind — the chef reads the morning's fish, the rice, and the room, then builds twelve courses in front of eight people.</p>
+<p class="reveal">Rice is seasoned warm and served within seconds of shaping. Wasabi is grated, never squeezed from a tube. If a piece should be eaten with your hands, the chef will tell you. Soy sauce is already brushed on — trust the brush.</p>
+<p class="reveal"><strong style="color:var(--bone)">Allergies?</strong> Tell us when you reserve, at least 48 hours ahead, and the sequence bends around you. Same-night surprises cannot.</p>
+<img class="reveal" style="height:300px;margin-top:26px" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=1400&auto=format&fit=crop" alt="Whole fish and shellfish resting on crushed ice"></div></section>
+
+<section class="reserve" id="reserve"><div><h2 class="reveal">Reserve<br>the counter.</h2>
+<p class="lede reveal">Choose seats above, pick a seating, then leave your details. This concept form stamps your ticket on screen — no payment is taken.</p>
+<form id="form"><label>Your name<input required id="fName" placeholder="Alex Rivera" autocomplete="name"></label>
+<label>Email<input required type="email" id="fEmail" placeholder="alex@example.com" autocomplete="email"></label>
+<label>Date<input required type="date" id="fDate"></label>
+<label>Allergies or occasions<textarea id="fNotes" rows="3" placeholder="Shellfish allergy, anniversary, quiet corner…"></textarea></label>
+<button class="submit" type="submit">Stamp my reservation</button></form></div>
+<div class="ticket" id="ticket"><h3>Your ticket</h3><p id="tBody">Pick seats and a seating, then stamp the form. Your counter ticket appears here.</p><div class="stamp" id="stamp">RESERVED</div></div>
+</section>
+
+<section class="faq" id="faq"><h2 class="reveal">Before you sit down.</h2><div style="height:36px"></div>
+<button>What if I have an allergy?<span>+</span></button><div class="ans">Tell us at least 48 hours before your seating and the chef rebuilds the sequence around it. Raw fish, shellfish, soy and sesame run through the kitchen, so severe allergies need a conversation first — use the notes field when you reserve.</div>
+<button>Can I cancel or move my seats?<span>+</span></button><div class="ans">Concept policy: free cancellation up to 72 hours before your seating. Inside 72 hours the seats are charged in full unless we refill them from the waitlist, because eight seats cannot absorb a no-show.</div>
+<button>What does the concept price include?<span>+</span></button><div class="ans">$145 per guest covers the twelve courses. The optional sake pairing is $65 per guest. Prices on this page are concept prices for a design showcase, not a live offer.</div>
+<button>Can I choose my courses?<span>+</span></button><div class="ans">No — that is the whole point of omakase. You choose the seat and the seating; the chef chooses everything that lands in front of you.</div>
+</section>
+
+<footer><p><strong style="color:var(--bone)">Hachi Counter</strong> is a concept website created by Lodixo to show what an eight-seat omakase counter could look like online. It is not a real restaurant, takes no real bookings, and the prices shown are concept prices. Photography: Unsplash.</p>
+<p style="margin-top:14px">Eight seats · Twelve courses · Two seatings · Concept by Lodixo</p></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const U=id=>`https://images.unsplash.com/photo-${id}?q=80&w=1400&auto=format&fit=crop`;
+const P=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`;
+const courses=[
+["Chutoro","Medium-fatty tuna, brushed with nikiri. The handshake: rich enough to promise, lean enough to leave you hungry.","Pairing: a dry junmai, served cold, to cut the fat clean."],
+["Hirame","Fluke with a whisper of yuzu zest and sea salt. Almost transparent, gone in one breath.","Pairing: the same junmai — lean fish wants restraint."],
+["Sake nigiri","King salmon over warm rice, sesame at the edge. The course everyone photographs and nobody should.","Pairing: a soft nigori lifts the salmon's sweetness."],
+["Hamachi","Yellowtail with grated ginger. Firm, bright, a little wild.","Pairing: ginjo with a floral nose, small pour."],
+["Ikura","Salmon roe that pops like punctuation. Eat it in one bite or lose the sentence.","Pairing: sparkling sake — bubbles against the pop."],
+["Akami","Lean bluefin, deep red, iron and sea. The purist's course.","Pairing: back to dry junmai, slightly warmer now."],
+["Hotate","Hokkaido scallop, torched for two seconds. Sweet first, smoke after.","Pairing: junmai daiginjo, the quietest pour of the night."],
+["Uni","Sea urchin over rice, nothing else. The room goes silent for this one.","Pairing: no pour. Uni is the pairing."],
+["Otoro","Fatty tuna belly that dissolves before you decide to chew. The peak of the night.","Pairing: aged koshu, amber and nutty, against the fat."],
+["Anago","Sea eel, warm, lacquered, soft as custard. The descent begins.","Pairing: warm junmai, served at body temperature."],
+["Toro-taku maki","Chopped toro and pickled daikon in nori. Crunch, fat, acid — the encore.","Pairing: the last cold pour, whatever the chef trusts."],
+["Tamago","Sweet egg, layered like a cake, served warm. In Tokyo this is the chef's signature. Here, it is the full stop.","Pairing: roasted hojicha tea. The night exhales."]];
+const imgs=[U("1617196034796-73dfa7b1fd56"),U("1615361200141-f45040f367be"),U("1583623025817-d180a2221d0a"),U("1607301405390-d831c242f59b"),U("1580822184713-fc5400e7fe10"),U("1579871494447-9811cf80d66c"),U("1579584425555-c3ce17fd4351"),U("1611143669185-af224c5e3252"),P(2098085),P(2323398),U("1553621042-f6e147245754"),U("1615141982883-c7ad0e69fd62")];
+let cur=0,sake=false;
+const $=id=>document.getElementById(id),dots=$('dots');
+courses.forEach((c,i)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Course '+(i+1)+' '+c[0]);d.onclick=()=>show(i);dots.appendChild(d)});
+function show(i){cur=(i+courses.length)%courses.length;const img=$('cImg');img.classList.add('out');
+setTimeout(()=>{img.src=imgs[cur];img.alt=courses[cur][0]+' course photograph';img.onload=()=>img.classList.remove('out');setTimeout(()=>img.classList.remove('out'),350)},220);
+$('cNum').textContent=String(cur+1).padStart(2,'0');$('cName').textContent=courses[cur][0];$('cNote').textContent=courses[cur][1];
+$('sakeNote').textContent=courses[cur][2];$('sakeNote').hidden=!sake;
+$('bar').style.width=((cur+1)/12*100)+'%';$('cCount').textContent=`Course ${cur+1} of 12`;
+[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));}
+$('next').onclick=()=>show(cur+1);$('prev').onclick=()=>show(cur-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let dragX=null;const ci=$('courseImg');
+ci.addEventListener('pointerdown',e=>dragX=e.clientX);
+ci.addEventListener('pointerup',e=>{if(dragX===null)return;const dx=e.clientX-dragX;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));dragX=null});
+$('sakeToggle').onclick=()=>{sake=!sake;$('sakeToggle').setAttribute('aria-pressed',sake);$('sakeToggle').textContent='Sake pairing: '+(sake?'on (+$65 / guest)':'off');show(cur);updateTotal()};
+show(0);
+/* seats */
+const chosen=new Set();let seating='5:30 PM';
+for(let i=1;i<=8;i++){const b=document.createElement('button');b.className='seat';b.textContent=i;b.setAttribute('aria-label','Seat '+i);
+b.onclick=()=>{chosen.has(i)?chosen.delete(i):chosen.add(i);b.classList.toggle('sel');updateTotal()};$('seatBar').appendChild(b)}
+function updateTotal(){const n=chosen.size,total=n*(145+(sake?65:0));
+$('seatLabel').textContent=n?`Seats ${[...chosen].sort().join(', ')} · ${seating}`:'No seats chosen';
+$('seatTotal').textContent='$'+total.toLocaleString();}
+document.querySelectorAll('.time').forEach(t=>t.onclick=()=>{document.querySelectorAll('.time').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');seating=t.dataset.time;updateTotal()});
+/* faq */
+document.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>{const open=b.classList.contains('open');document.querySelectorAll('.faq button').forEach(x=>{x.classList.remove('open');x.querySelector('span').textContent='+'});if(!open){b.classList.add('open');b.querySelector('span').textContent='−'}});
+/* form ticket */
+$('form').addEventListener('submit',e=>{e.preventDefault();
+const n=chosen.size,total=n*(145+(sake?65:0));
+$('tBody').innerHTML=`<strong>${$('fName').value}</strong><br>${$('fDate').value} · ${seating} seating<br>Seats: ${n?[...chosen].sort().join(', '):'none chosen yet'} (${n} guest${n===1?'':'s'})<br>Sake pairing: ${sake?'yes':'no'}<br>Concept total: <strong>$${total.toLocaleString()}</strong><br><span style="color:#5a4f3d">Concept ticket only — no real booking or payment.</span>`;
+const s=$('stamp');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');
+$('ticket').scrollIntoView({behavior:'smooth',block:'center'});});
+/* reveals + counters + rail + cursor */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll?.('[data-count]')?.forEach(count)}},{threshold:.35}));
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>io2.observe(el));
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;let v=0;const t=setInterval(()=>{v+=Math.max(1,Math.round(end/24));if(v>=end){v=end;clearInterval(t)}el.textContent=v},40)}
+addEventListener('scroll',()=>{const h=document.documentElement;$('rail').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+addEventListener('pointermove',e=>{const c=$('cursor');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+document.querySelectorAll('button,a').forEach(el=>{el.addEventListener('pointerenter',()=>{$('cursor').style.width='84px';$('cursor').style.height='84px'});el.addEventListener('pointerleave',()=>{$('cursor').style.width='54px';$('cursor').style.height='54px'})});
+</script></body></html>

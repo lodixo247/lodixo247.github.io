@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Work Club — Pick your desk on the plan</title>
+<meta name="description" content="Atlas Work Club concept coworking site. Choose a desk on the floorplan, build a membership, book a tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Archivo,system-ui,sans-serif;background:#FAF6EF;color:#1C1A17;line-height:1.55;overflow-x:hidden}
+:root{--ink:#1C1A17;--paper:#FAF6EF;--terra:#B44A22;--terra2:#8F3717;--sand:#EADFCB;--line:#D8C9AE}
+img{display:block;max-width:100%;background:#EADFCB;color:transparent;font-size:0}a{color:inherit}button{font:inherit;cursor:pointer}
+.rail{position:fixed;left:0;top:0;bottom:0;width:92px;background:var(--ink);color:#FAF6EF;display:flex;flex-direction:column;align-items:center;padding:22px 0;z-index:50}
+.rail .mark{font-weight:900;font-size:26px;line-height:.9;text-align:center}.rail .mark em{font-family:Fraunces,serif;color:#E8875F}
+.rail nav{display:flex;flex-direction:column;gap:6px;margin-top:44px}
+.rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:14px 10px;border-radius:99px;opacity:.85}
+.rail nav a:hover,.rail nav a.on{background:#FAF6EF;color:var(--ink);opacity:1}
+.rail .foot{margin-top:auto;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.2em;opacity:.6}
+main{margin-left:92px}
+.topbar{display:none}
+section{padding:96px 6vw;position:relative}
+h1{font-size:clamp(52px,7.2vw,108px);line-height:.92;letter-spacing:-.03em;font-weight:900}
+h2{font-size:clamp(40px,5.4vw,76px);line-height:.95;letter-spacing:-.025em;font-weight:900;max-width:12ch}
+h2 em,h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:500;color:var(--terra)}
+.lede{font-size:19px;max-width:52ch;margin-top:20px;color:#3D382F}
+.btn{display:inline-block;background:var(--terra);color:#fff;border:0;padding:16px 28px;border-radius:99px;font-weight:700;text-decoration:none;transition:.25s}
+.btn:hover{background:var(--terra2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+/* HERO floorplan-first */
+.hero{padding-top:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.hero-photo{border-radius:28px;overflow:hidden;position:relative}
+.hero-photo img{width:100%;height:520px;object-fit:cover;animation:slowpan 18s ease-in-out infinite alternate}
+@keyframes slowpan{from{transform:scale(1.02) translateX(-1%)}to{transform:scale(1.1) translateX(1.5%)}}
+.hero-photo figcaption{position:absolute;left:18px;bottom:18px;background:#FAF6EF;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px}
+.stats{display:flex;gap:36px;margin-top:34px;flex-wrap:wrap}.stats b{font-size:38px;display:block;line-height:1}.stats span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5A5346}
+.plan-wrap{background:#fff;border:2px solid var(--ink);border-radius:28px;padding:26px;box-shadow:10px 10px 0 var(--sand)}
+.plan-wrap h3{font-size:22px}.plan-wrap p{color:#5A5346;font-size:15px;margin:6px 0 18px}
+.plan{position:relative;background:repeating-linear-gradient(0deg,#F3EBDB 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,#F3EBDB 0 1px,transparent 1px 36px);border:2px solid var(--ink);border-radius:18px;height:380px;overflow:hidden}
+.zone{position:absolute;border:2px dashed #B9A888;border-radius:12px;padding:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B604C}
+.desk{position:absolute;width:64px;height:44px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:900;font-size:13px;transition:.25s;z-index:2}
+.desk small{display:block;font-weight:500;font-size:10px;color:#5A5346}
+.desk:hover{transform:translateY(-3px) rotate(-1deg)}
+.desk.sel{background:var(--terra);color:#fff;transform:scale(1.12) rotate(-2deg);box-shadow:0 14px 28px rgba(180,74,34,.35)}
+.desk.sel small{color:#FFE3D6}
+.desk.taken{opacity:.35;text-decoration:line-through;pointer-events:none}
+.desk .dot{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#2E7D4F;border:2px solid #fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,125,79,.5)}100%{box-shadow:0 0 0 12px rgba(46,125,79,0)}}
+.plan-read{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;background:var(--ink);color:#FAF6EF;border-radius:16px;padding:18px 20px;flex-wrap:wrap}
+.plan-read b{font-size:30px}.plan-read .per{font-family:Fraunces,serif;font-style:italic;color:#E8875F}
+.ticker{background:var(--terra);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* builder */
+.builder{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:start}
+.ctl{margin-top:36px}.ctl label{font-weight:700;display:flex;justify-content:space-between;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:var(--terra);height:36px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}.seg button{border:2px solid var(--ink);background:#fff;padding:14px 20px;border-radius:99px;font-weight:700;transition:.2s}
+.seg button.on{background:var(--ink);color:#FAF6EF;transform:translateY(-2px)}
+.addons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.addons button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;font-weight:700;transition:.2s}
+.addons button small{display:block;color:#5A5346;font-weight:500}
+.addons button.on{border-color:var(--terra);background:#FBEDE5;transform:rotate(-.6deg)}
+.receipt{background:var(--ink);color:#FAF6EF;border-radius:28px;padding:34px;position:sticky;top:32px}
+.receipt .big{font-size:72px;font-weight:900;line-height:1}.receipt .big sup{font-size:28px}
+.receipt ul{list-style:none;padding:0;margin:22px 0;border-top:1px dashed #6B604C}
+.receipt li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #6B604C}
+.receipt .note{font-family:Fraunces,serif;font-style:italic;color:#E8875F}
+/* gallery */
+.tabs{display:flex;gap:10px;margin:34px 0;flex-wrap:wrap}.tabs button{border:2px solid var(--ink);background:transparent;padding:12px 24px;border-radius:99px;font-weight:700}
+.tabs button.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.35s}
+.card.hide{display:none}.card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.card img{height:260px;width:100%;object-fit:cover}.card div{padding:20px}.card h3{font-size:22px}.card p{color:#5A5346}
+/* day scrubber */
+.day{background:var(--ink);color:#FAF6EF;border-radius:36px;margin:0 3vw;padding:80px 6vw}
+.day h2 em{color:#E8875F}.day-stage{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;margin-top:40px;align-items:center}
+.day-stage img{width:100%;height:460px;object-fit:cover;border-radius:24px;transition:opacity .4s}
+.clock{font-size:clamp(64px,8vw,110px);font-weight:900;line-height:1}.day-cap{font-family:Fraunces,serif;font-style:italic;font-size:26px;color:#E8875F;margin:14px 0}
+.day input[type=range]{accent-color:#E8875F}
+/* amenities index */
+.index{margin-top:40px;border-top:2px solid var(--ink)}
+.index button{width:100%;display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:24px 6px;font-size:clamp(22px,3vw,34px);font-weight:900;transition:.25s}
+.index button:hover{padding-left:20px;color:var(--terra)}
+.index .num{font-family:Fraunces,serif;font-style:italic;color:var(--terra);font-size:22px}
+.index .detail{grid-column:2;font-size:16px;font-weight:400;color:#5A5346;display:none;max-width:60ch}
+.index button.open .detail{display:block}.index .plus{font-size:30px;transition:.3s}.index button.open .plus{transform:rotate(45deg)}
+/* tour */
+.tour{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.tour img.side{width:100%;height:560px;object-fit:cover;border-radius:28px}
+.pass{border:2px dashed var(--ink);border-radius:24px;padding:72px 30px 30px;background:#fff;position:relative;overflow:hidden;margin-top:26px}
+.stamp{position:absolute;right:18px;top:18px;border:3px solid var(--terra);color:var(--terra);font-weight:900;letter-spacing:.12em;padding:8px 14px;border-radius:8px;transform:rotate(8deg) scale(2);opacity:0;transition:.35s cubic-bezier(.2,1.6,.4,1)}
+.pass.done .stamp{transform:rotate(-8deg) scale(1);opacity:1}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}.faq summary{font-size:22px;font-weight:900;cursor:pointer}.faq p{color:#5A5346;margin-top:10px;max-width:65ch}
+footer{background:var(--ink);color:#FAF6EF;padding:70px 6vw}
+footer .huge{font-size:clamp(48px,8vw,110px);font-weight:900;line-height:.92}footer .huge em{font-family:Fraunces,serif;font-style:italic;color:#E8875F;font-weight:500}
+.reveal{transition:opacity .9s,transform .9s}.js .reveal{opacity:0;transform:translateY(36px)}.js .reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .rail{display:none}main{margin-left:0}
+ .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--ink);color:#FAF6EF;position:sticky;top:0;z-index:50;font-weight:900}
+ .topbar a{background:var(--terra);color:#fff;padding:10px 18px;border-radius:99px;text-decoration:none}
+ section{padding:64px 20px}.hero,.builder,.day-stage,.tour{grid-template-columns:1fr}
+ .hero-photo img{height:340px}.grid{grid-template-columns:1fr}.receipt{position:static}
+ .day{margin:0 12px;padding:56px 22px}.day-stage img{height:300px}.addons{grid-template-columns:1fr}
+ .desk{width:56px}.plan{height:360px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
+</style></head><body>
+<aside class="rail"><div class="mark">A<em>t</em>las</div>
+<nav><a href="#plan" class="on">The plan</a><a href="#build">Membership</a><a href="#rooms">Rooms</a><a href="#day">A day</a><a href="#tour">Tour</a></nav>
+<div class="foot">Work club — concept</div></aside>
+<div class="topbar"><span>Atlas Work Club</span><a href="#tour">Book a tour</a></div>
+<main>
+<section class="hero" id="plan">
+ <div>
+  <h1>Pick your desk <em>on the plan.</em></h1>
+  <p class="lede">No sales call to see where you would actually sit. Tap a desk on the floorplan — window light, quiet corner, or right in the buzz — and the day price follows your finger.</p>
+  <figure class="hero-photo" style="margin-top:34px">
+   <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1400&q=80&auto=format&fit=crop" alt="Members working at long shared desks in a bright coworking space">
+   <figcaption>Open floor, weekday morning</figcaption>
+  </figure>
+  <div class="stats">
+   <div><b data-count="48">48</b><span>Desks on plan</span></div>
+   <div><b data-count="9">9</b><span>Rooms to book</span></div>
+   <div><b data-count="24">24</b><span>Hour access*</span></div>
+  </div>
+ </div>
+ <div class="plan-wrap">
+  <h3>The floor, honestly drawn</h3>
+  <p>Green dot = free today. Grey = taken. Prices are concept prices for this design study.</p>
+  <div class="plan" id="planMap" role="group" aria-label="Interactive floorplan desk map">
+   <div class="zone" style="left:4%;top:4%;width:56%;height:52%">Open floor</div>
+   <div class="zone" style="right:4%;top:4%;width:32%;height:52%">Quiet library</div>
+   <div class="zone" style="left:4%;bottom:4%;width:42%;height:34%">Meeting rooms</div>
+   <div class="zone" style="right:4%;bottom:4%;width:50%;height:34%">Kitchen + social</div>
+  </div>
+  <div class="plan-read"><div><span id="deskName">Desk W2 — window row</span><br><span class="per" id="deskNote">morning light, plant neighbour</span></div>
+  <div><b id="deskPrice">$29</b> <span>/ day*</span></div></div>
+  <p style="margin-top:16px"><a class="btn" href="#build">Build membership around it</a></p>
+ </div>
+</section>
+<div class="ticker" aria-hidden="true"><div>Window desks &nbsp;·&nbsp; Quiet library &nbsp;·&nbsp; Phone booths &nbsp;·&nbsp; Bottomless coffee &nbsp;·&nbsp; Meeting rooms by the hour &nbsp;·&nbsp; Window desks &nbsp;·&nbsp; Quiet library &nbsp;·&nbsp; Phone booths &nbsp;·&nbsp; Bottomless coffee &nbsp;·&nbsp; Meeting rooms by the hour &nbsp;·&nbsp; </div></div>
+
+<section id="build" class="reveal">
+ <h2>Build the week <em>you actually work.</em></h2>
+ <p class="lede">Two days a week should not cost like five. Slide, tap, add — the monthly figure rebuilds itself in front of you.</p>
+ <div class="builder">
+  <div>
+   <div class="ctl"><label>Days per week <span id="daysOut">3 days</span></label>
+   <input type="range" id="days" min="1" max="5" step="1" value="3" aria-label="Days per week"></div>
+   <div class="ctl"><label>Desk type</label><div class="seg" id="deskType">
+    <button data-mult="1" data-name="Hot desk">Hot desk</button>
+    <button data-mult="1.45" data-name="Dedicated desk" class="on">Dedicated desk</button>
+    <button data-mult="2.3" data-name="Private office">Private office</button></div></div>
+   <div class="ctl"><label>Add-ons</label><div class="addons" id="addons">
+    <button data-price="25" data-name="Locker + mail">Locker + mail<small>+$25/mo concept</small></button>
+    <button data-price="40" data-name="Meeting credits">Meeting credits<small>+$40/mo concept</small></button>
+    <button data-price="30" data-name="Parking pass">Parking pass<small>+$30/mo concept</small></button>
+    <button data-price="20" data-name="Guest passes">Guest passes<small>+$20/mo concept</small></button>
+   </div></div>
+  </div>
+  <aside class="receipt" aria-live="polite">
+   <p class="note">your concept membership</p>
+   <div class="big"><sup>$</sup><span id="total">0</span></div><p>per month*</p>
+   <ul id="lines"></ul>
+   <a class="btn" href="#tour">See it in person first</a>
+   <p style="margin-top:16px;font-size:13px;opacity:.75">*Concept pricing shown to demonstrate the builder. A real club would publish its own rates here.</p>
+  </aside>
+ </div>
+</section>
+
+<section id="rooms" class="reveal">
+ <h2>Rooms for every <em>kind of hour.</em></h2>
+ <div class="tabs" id="tabs">
+  <button data-f="all" class="on">All rooms</button><button data-f="focus">Focus</button>
+  <button data-f="meeting">Meeting</button><button data-f="social">Social</button>
+ </div>
+ <div class="grid" id="roomGrid">
+  <article class="card" data-cat="focus"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&q=80&auto=format&fit=crop" alt="Laptop on a window desk with plants"><div><h3>Window row</h3><p>Heads-down desks facing the light. Library rules, no calls.</p></div></article>
+  <article class="card" data-cat="focus"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&q=80&auto=format&fit=crop" alt="Person focused at a laptop in soft light"><div><h3>Focus booths</h3><p>One person, one door, ninety quiet minutes at a time.</p></div></article>
+  <article class="card" data-cat="focus"><img src="https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=900&q=80&auto=format&fit=crop" alt="Glass-walled quiet room in the evening"><div><h3>Quiet library</h3><p>Glass, low lamps, and a strict whisper policy after six.</p></div></article>
+  <article class="card" data-cat="meeting"><img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?w=900&q=80&auto=format&fit=crop" alt="Boardroom table beside floor-to-ceiling windows"><div><h3>The boardroom</h3><p>Ten chairs, one long table, city doing the backdrop work.</p></div></article>
+  <article class="card" data-cat="meeting"><img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=900&q=80&auto=format&fit=crop" alt="Team around a table in a meeting room"><div><h3>Team room</h3><p>Whiteboard walls and space to argue kindly.</p></div></article>
+  <article class="card" data-cat="meeting"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80&auto=format&fit=crop" alt="Presenter talking to a seated group"><div><h3>All-hands corner</h3><p>Stand-ups, demos and the occasional brave pitch.</p></div></article>
+  <article class="card" data-cat="social"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80&auto=format&fit=crop" alt="Lounge chairs and sofas in a bright common area"><div><h3>The lounge</h3><p>Soft chairs for hard conversations and softer landings.</p></div></article>
+  <article class="card" data-cat="social"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=900&q=80&auto=format&fit=crop" alt="Cafe-style tables in the club kitchen"><div><h3>Kitchen tables</h3><p>Lunch, laptops closed, actual eye contact.</p></div></article>
+  <article class="card" data-cat="social"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80&auto=format&fit=crop" alt="Two colleagues celebrating at a desk"><div><h3>Wins wall</h3><p>Where shipped work gets its small, loud moment.</p></div></article>
+ </div>
+</section>
+
+<section class="day reveal" id="day">
+ <h2>One day, <em>hour by hour.</em></h2>
+ <p style="max-width:55ch;margin-top:16px;opacity:.85">Drag the clock. The club changes character five times a day — choose the hours that suit the way you work.</p>
+ <div class="day-stage">
+  <img id="dayImg" src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80&auto=format&fit=crop" alt="Coworking space at the selected hour">
+  <div><div class="clock" id="clock">8:00</div><p class="day-cap" id="dayCap">First coffee, window row claims itself.</p>
+  <input type="range" id="hour" min="0" max="4" step="1" value="0" aria-label="Hour of the day">
+  <p id="dayNote" style="opacity:.85">Quiet arrivals. The plan above is at its emptiest — best desks go first.</p></div>
+ </div>
+</section>
+
+<section class="reveal">
+ <h2>Everything included, <em>indexed.</em></h2>
+ <div class="index" id="amen">
+  <button><span class="num">01</span><span>Fibre internet + backup line<span class="detail">Two providers, automatic failover, wired ports at every dedicated desk.</span></span><span class="plus">+</span></button>
+  <button><span class="num">02</span><span>Coffee, tea and a real kitchen<span class="detail">Beans ground hourly, fridges labelled by shelf, Friday pastry run.</span></span><span class="plus">+</span></button>
+  <button><span class="num">03</span><span>Phone booths on every floor<span class="detail">Bookable in 30-minute slots from the same plan you used above.</span></span><span class="plus">+</span></button>
+  <button><span class="num">04</span><span>Mail handling + lockers<span class="detail">A business address that is not your apartment, parcels signed for.</span></span><span class="plus">+</span></button>
+  <button><span class="num">05</span><span>Bike room + showers<span class="detail">Ride in, rinse off, be at your desk before the kettle boils.</span></span><span class="plus">+</span></button>
+ </div>
+</section>
+
+<section id="tour" class="reveal">
+ <div class="tour">
+  <div>
+   <h2>Walk the plan <em>for real.</em></h2>
+   <p class="lede">Pick a day and a time. Your tour pass stamps itself — bring it on your phone, we will bring the coffee.</p>
+   <div class="ctl"><label>Tour day</label><div class="seg" id="tourDay">
+    <button class="on">Tuesday</button><button>Wednesday</button><button>Thursday</button><button>Friday</button></div></div>
+   <div class="ctl"><label>Tour time</label><div class="seg" id="tourTime">
+    <button>9:30 AM</button><button class="on">12:30 PM</button><button>5:30 PM</button></div></div>
+   <p style="margin-top:26px"><button class="btn" id="stampBtn">Stamp my tour pass</button></p>
+   <div class="pass" id="pass"><div class="stamp">TOUR BOOKED*</div>
+    <h3 style="font-size:26px">Atlas Work Club — tour pass</h3>
+    <p id="passText" style="margin-top:10px;color:#5A5346">Tuesday · 12:30 PM · Desk W2 on the plan</p>
+    <p style="margin-top:8px;font-size:13px;color:#5A5346">*Concept booking for this design study — no real reservation is made.</p>
+   </div>
+  </div>
+  <img class="side" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1100&q=80&auto=format&fit=crop" alt="Glass-walled corridor of private offices">
+ </div>
+</section>
+
+<section class="faq reveal">
+ <h2>Asked before <em>joining.</em></h2>
+ <details><summary>Can I really choose my exact desk?</summary><p>That is the whole idea of this concept: the floorplan is the shop. Dedicated desks stay yours; hot desks are picked on the plan each morning.</p></details>
+ <details><summary>What if I only come twice a week?</summary><p>The builder above prices the week you actually work. Fewer days, lower month — no paying for empty Tuesdays.</p></details>
+ <details><summary>Are the prices on this page real?</summary><p>No — Atlas Work Club is a Lodixo design concept. Every price is labelled concept so the interactions can be judged honestly.</p></details>
+ <details><summary>Can I bring a guest?</summary><p>Guest passes are an add-on in the builder, and meeting rooms can be booked by the hour for client sessions.</p></details>
+</section>
+</main>
+<footer>
+ <p class="huge">Your desk is<br><em>already on the plan.</em></p>
+ <p style="margin-top:26px;max-width:60ch;opacity:.85">Atlas Work Club is a concept website designed by Lodixo to show how a coworking space could sell desks by floorplan instead of by brochure. Photography: Unsplash. Prices marked * are concept prices, not an offer.</p>
+ <p style="margin-top:18px"><a class="btn" href="#plan">Back to the plan</a></p>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* floorplan desks */
+const desks=[
+ ['W1','window row',32,'8%', '14%'],['W2','window row',29,'24%','14%'],['W3','window row',29,'40%','14%'],
+ ['O1','open floor',24,'8%','36%'],['O2','open floor',24,'24%','36%'],['O3','open floor',22,'40%','36%'],
+ ['Q1','quiet library',27,'70%','14%'],['Q2','quiet library',27,'84%','14%'],['Q3','quiet library',25,'77%','36%'],
+ ['S1','social edge',19,'62%','74%'],['S2','social edge',19,'78%','74%']];
+const notes={'window row':'morning light, plant neighbour','open floor':'in the buzz, near coffee','quiet library':'whisper rules, deep focus','social edge':'lunch-table energy, half price focus'};
+const plan=$('#planMap');let chosenDesk='W2';
+desks.forEach(([id,zone,price,l,t],i)=>{
+ const b=document.createElement('button');b.className='desk'+(id==='W2'?' sel':'')+(id==='O3'?' taken':'');
+ b.style.left=l;b.style.top=t;b.innerHTML=id+'<small>$'+price+'/day</small>'+(id!=='O3'?'<span class="dot"></span>':'');
+ b.setAttribute('aria-label','Desk '+id+', '+zone+', $'+price+' per day');
+ b.onclick=()=>{$$('.desk').forEach(d=>d.classList.remove('sel'));b.classList.add('sel');chosenDesk=id;
+  $('#deskName').textContent='Desk '+id+' — '+zone;$('#deskNote').textContent=notes[zone];
+  animateNum($('#deskPrice'),price,'$');syncPass();};
+ plan.appendChild(b);});
+function animateNum(el,to,prefix=''){const from=parseInt(el.textContent.replace(/\D/g,''))||0;const t0=performance.now();
+ (function step(t){const p=Math.min(1,(t-t0)/450);el.textContent=prefix+Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(step)})(t0);}
+/* counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ e.target.querySelectorAll('[data-count]').forEach(c=>animateNum(c,+c.dataset.count));}}),{threshold:.35});
+$$('.reveal,.hero').forEach(el=>io.observe(el));
+/* membership builder */
+let mult=1.45,typeName='Dedicated desk';
+function build(){const days=+$('#days').value;$('#daysOut').textContent=days+(days===1?' day':' days');
+ const base=Math.round(days*4.33*26*mult);let total=base;
+ let lines='<li><span>'+typeName+' · '+days+'d/wk</span><b>$'+base+'</b></li>';
+ $$('#addons button.on').forEach(b=>{total+=+b.dataset.price;lines+='<li><span>'+b.dataset.name+'</span><b>$'+b.dataset.price+'</b></li>'});
+ $('#lines').innerHTML=lines;animateNum($('#total'),total);}
+$('#days').addEventListener('input',build);
+$$('#deskType button').forEach(b=>b.onclick=()=>{$$('#deskType button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mult=+b.dataset.mult;typeName=b.dataset.name;build();});
+$$('#addons button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');build();});
+build();
+/* gallery filter */
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('#roomGrid .card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f));});
+/* day scrubber */
+const dayData=[
+ ['8:00','First coffee, window row claims itself.','Quiet arrivals. The plan above is at its emptiest — best desks go first.','1497215728101-856f4ea42174'],
+ ['10:30','Heads down. The library earns its name.','Deep-work block: booths full, open floor humming at library volume.','1519389950473-47ba0277781c'],
+ ['13:00','Lunch tables, laptops closed.','Kitchen at full social setting. This is where collaborations start.','1522071820081-009f0129c71c'],
+ ['16:00','Meetings, demos, brave pitches.','Boardroom and all-hands corner take the afternoon shift.','1556761175-5973dc0f32e7'],
+ ['19:00','Golden hour, last ones standing.','Lamps on in the library. Tomorrow’s desks open on the plan at 8.','1541746972996-4e0b0f43e02a']];
+$('#hour').addEventListener('input',e=>{const d=dayData[+e.target.value];
+ $('#clock').textContent=d[0];$('#dayCap').textContent=d[1];$('#dayNote').textContent=d[2];
+ const img=$('#dayImg');img.style.opacity=0;setTimeout(()=>{img.src='https://images.unsplash.com/photo-'+d[3]+'?w=1200&q=80&auto=format&fit=crop';img.onload=()=>img.style.opacity=1;setTimeout(()=>img.style.opacity=1,600);},220);});
+/* amenities */
+$$('#amen button').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+/* tour */
+let tDay='Tuesday',tTime='12:30 PM';
+function syncPass(){$('#passText').textContent=tDay+' · '+tTime+' · Desk '+chosenDesk+' on the plan';}
+$$('#tourDay button').forEach(b=>b.onclick=()=>{$$('#tourDay button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tDay=b.textContent;$('#pass').classList.remove('done');syncPass();});
+$$('#tourTime button').forEach(b=>b.onclick=()=>{$$('#tourTime button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tTime=b.textContent;$('#pass').classList.remove('done');syncPass();});
+$('#stampBtn').onclick=()=>{$('#pass').classList.add('done');syncPass();};
+syncPass();
+</script></body></html>

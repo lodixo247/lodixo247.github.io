@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fairway Bay Golf Club — Indoor Golf, Live Bays</title>
+<meta name="description" content="Concept website for an indoor golf simulator club: live bay board, swing analyser, virtual courses, leagues and bay booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07120c;--panel:#0d1f14;--panel2:#122a1a;--ink:#f2f7ee;--mut:#b9cdb4;--lime:#b8e62e;--lime2:#d7ff4d;--line:#26452f;--amber:#ffb02e;--red:#ff6b5e}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.mono{font-family:"IBM Plex Mono",monospace}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:26px;padding:12px 5vw;background:rgba(7,18,12,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{font-family:"Barlow Condensed";font-size:26px;font-weight:700;text-transform:uppercase}.logo b{color:var(--lime)}
+nav .links{display:flex;gap:20px;margin-left:auto;font-weight:600;font-size:15px}nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--lime2)}
+.bookbtn{background:var(--lime);color:#0a1a0e;border:0;border-radius:999px;padding:10px 20px;font-weight:700}.bookbtn:hover{background:var(--lime2)}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:110px 5vw 44px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,14,8,.94) 0%,rgba(5,14,8,.72) 46%,rgba(5,14,8,.12) 78%),linear-gradient(0deg,rgba(5,14,8,.9),transparent 45%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;width:100%;align-items:end}
+.hero h1{font-size:clamp(64px,9.5vw,138px)} .hero h1 span{color:var(--lime);display:block}
+.hero p{max-width:520px;color:#e6f0df;font-size:19px;margin:18px 0 24px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}.cta a{padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.cta .p{background:var(--lime);color:#0a1a0e}.cta .s{border:2px solid #cfe3c6;color:#fff}
+.board{background:rgba(8,22,13,.94);border:1px solid #3a5f42;border-radius:20px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.board-head h2{font-size:30px}.live{display:flex;gap:8px;white-space:nowrap;flex:none;align-items:center;color:var(--lime2);font-weight:700;font-size:13px;letter-spacing:.12em}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lime);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,230,46,.55)}100%{box-shadow:0 0 0 12px rgba(184,230,46,0)}}
+.bay{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:9px;transition:transform .25s,border-color .25s}
+.bay:hover{transform:translateX(5px);border-color:var(--lime)} .bay.sel{border-color:var(--lime);background:var(--panel2)}
+.bay .no{font-family:"Barlow Condensed";font-size:28px;font-weight:700}.bay small{color:var(--mut);display:block}
+.pill{font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.pill.isopen{background:var(--lime);color:#0a1a0e}.busy{background:#3a2c10;color:var(--amber)}.soon{background:#123324;color:var(--lime2);border:1px solid var(--lime)}
+.board-note{color:var(--mut);font-size:14px;margin-top:13px}.board-note b{color:var(--lime2)}
+.marquee{background:var(--lime);color:#0a1a0e;overflow:hidden;padding:11px 0;font-family:"IBM Plex Mono";font-weight:600;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:96px 5vw}.wrap{max-width:1280px;margin:auto}
+h2.big{font-size:clamp(46px,6.5vw,84px);max-width:12ch}h2.big span{color:var(--lime)}
+.lead{color:var(--mut);font-size:19px;max-width:640px;margin:16px 0 38px}
+.reveal{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)} .js .reveal{opacity:0;transform:translateY(42px)} .js .reveal.in{opacity:1;transform:none}
+.analyser{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+.range{position:relative;border-radius:22px;overflow:hidden;min-height:480px;border:1px solid var(--line)}
+.range>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.range svg{position:absolute;inset:0;width:100%;height:100%}
+.flight{fill:none;stroke:var(--lime2);stroke-width:4;stroke-linecap:round;stroke-dasharray:7 9;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.ball{fill:#fff;stroke:#0a1a0e;stroke-width:2}
+.carry{position:absolute;left:20px;top:18px;background:rgba(7,18,12,.9);border:1px solid var(--lime);border-radius:16px;padding:12px 18px}
+.carry b{font-family:"Barlow Condensed";font-size:52px;color:var(--lime2);line-height:1}.carry small{display:block;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
+.controls h3{font-size:34px;margin-bottom:8px}.controls p{color:var(--mut);margin-bottom:22px}
+label.lab{display:flex;justify-content:space-between;font-weight:700;margin:20px 0 8px}label.lab output{color:var(--lime2);font-family:"IBM Plex Mono"}
+input[type=range]{width:100%;accent-color:var(--lime);height:34px}
+.launch{width:100%;margin-top:24px;background:var(--lime);border:0;border-radius:14px;padding:17px;font-weight:800;font-size:18px;color:#0a1a0e}.launch:hover{background:var(--lime2)}
+.readout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}.readout div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center}
+.readout b{font-family:"IBM Plex Mono";font-size:20px;color:var(--lime2);display:block}.readout small{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.course{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;color:var(--ink);padding:0;transition:transform .3s,border-color .3s}
+.course:hover{transform:translateY(-8px)}.course.sel{border-color:var(--lime);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.course img{height:190px;width:100%;object-fit:cover}.course div{padding:18px}.course h3{font-size:29px}.course p{color:var(--mut);font-size:15px}
+.course .meta{font-family:"IBM Plex Mono";color:var(--lime2);font-size:13px;margin-top:10px}
+.picked{margin-top:20px;background:var(--panel2);border:1px solid var(--lime);border-radius:16px;padding:18px 22px;font-size:18px}.picked b{color:var(--lime2)}
+.league{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px;margin:8px 0 26px}
+.toggle button{border:0;background:transparent;color:var(--mut);padding:10px 20px;border-radius:999px;font-weight:700}.toggle button.on{background:var(--lime);color:#0a1a0e}
+.row{display:grid;grid-template-columns:44px 1fr 74px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.row .pos{font-family:"Barlow Condensed";font-size:30px;color:var(--lime)}.row b{display:block}.bar{display:block;height:9px;background:#1c3524;border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row .pts{font-family:"IBM Plex Mono";text-align:right;color:var(--lime2);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.stat b{font-family:"Barlow Condensed";font-size:64px;color:var(--lime);line-height:1;display:block}.stat span{color:var(--mut)}
+.booking{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px}
+.days,.times{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 20px}
+.chip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:11px 17px;font-weight:700}.chip.on{background:var(--lime);color:#0a1a0e;border-color:var(--lime)}
+.stepper{display:flex;align-items:center;gap:18px;margin:10px 0 20px}.stepper button{width:46px;height:46px;border-radius:50%;border:1px solid var(--lime);background:transparent;color:var(--lime2);font-size:24px}
+.stepper b{font-family:"Barlow Condensed";font-size:40px;min-width:44px;text-align:center}
+.pass{position:relative;border-radius:22px;overflow:hidden;min-height:430px;border:1px solid var(--line)}
+.pass>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pass-in{position:absolute;inset:auto 18px 18px;background:rgba(7,18,12,.94);border:1px dashed var(--lime);border-radius:18px;padding:22px}
+.pass-in h3{font-size:34px}.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:14px 0;font-family:"IBM Plex Mono";font-size:15px}
+.pass-grid span{color:var(--mut)}.price{font-family:"Barlow Condensed";font-size:56px;color:var(--lime2);line-height:1}
+.stamp{position:absolute;right:22px;top:22px;transform:rotate(10deg) scale(2.4);opacity:0;border:4px solid var(--lime2);color:var(--lime2);font-family:"Barlow Condensed";font-weight:700;font-size:30px;padding:4px 16px;border-radius:10px;letter-spacing:.08em;background:rgba(7,18,12,.75);transition:.45s cubic-bezier(.2,1.4,.4,1)}
+.stamp.show{opacity:1;transform:rotate(-8deg) scale(1)}
+.food{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dish{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}.dish img{height:220px;width:100%;object-fit:cover}
+.dish div{padding:20px}.dish h3{font-size:30px}.dish p{color:var(--mut)}
+.dish footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.dish .pr{font-family:"IBM Plex Mono";color:var(--lime2);font-weight:600}
+.add{background:transparent;border:1px solid var(--lime);color:var(--lime2);border-radius:999px;padding:9px 16px;font-weight:700}.add:hover{background:var(--lime);color:#0a1a0e}
+.tabbar{margin-top:20px;display:flex;justify-content:space-between;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px 22px;font-size:18px}
+.tabbar b{color:var(--lime2);font-family:"IBM Plex Mono"}
+.faq{max-width:860px}.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;background:transparent;border:0;color:var(--ink);text-align:left;padding:22px 4px;font-family:"Barlow Condensed";font-size:29px;text-transform:uppercase;display:flex;justify-content:space-between;gap:16px}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .5s ease;color:var(--mut)} .qa.open .a{max-height:220px}.qa .a p{padding:0 4px 22px}
+.qa .plus{color:var(--lime);transition:transform .4s}.qa.open .plus{transform:rotate(45deg)}
+.final{position:relative;text-align:center;padding:130px 5vw}.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:rgba(5,14,8,.72)}.final div{position:relative;z-index:2}
+.final h2{font-size:clamp(58px,9vw,124px)}.final h2 span{color:var(--lime)}
+footer.site{padding:44px 5vw;border-top:1px solid var(--line);color:var(--mut);display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+:focus-visible{outline:3px solid var(--lime2);outline-offset:3px}.qa button:focus{background:transparent;color:var(--ink)}
+@media(max-width:900px){nav .links{display:none}.hero-in,.analyser,.league,.booking{grid-template-columns:1fr}.courses{grid-template-columns:1fr 1fr}.food{grid-template-columns:1fr}section{padding:70px 5vw}.range{min-height:380px}}
+@media(max-width:540px){.courses{grid-template-columns:1fr}.hero{padding-top:96px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:46px}.bay{grid-template-columns:52px 1fr auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style></head><body>
+<nav><div class="logo">Fairway<b>Bay</b></div><div class="links"><a href="#bays">Bays</a><a href="#swing">Swing lab</a><a href="#courses">Courses</a><a href="#league">League</a><a href="#food">Food &amp; drink</a></div><a href="#book"><button class="bookbtn">Book a bay</button></a></nav>
+
+<header class="hero" id="bays">
+<img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=1800&auto=format&fit=crop&q=80" alt="Golfer in a lime shirt finishing a full swing on a green fairway">
+<div class="hero-in">
+<div><h1>Rain outside.<span>First tee inside.</span></h1>
+<p>Six simulator bays, real ball flight, hot food to your tee — and a live board so you never guess whether a bay is free. Pick a bay, watch your shot fly, settle it on the leaderboard.</p>
+<div class="cta"><a class="p" href="#book">Book a bay tonight</a><a class="s" href="#swing">Test your swing</a></div></div>
+<div class="board" aria-label="Live bay availability board">
+<div class="board-head"><h2>Live bay board</h2><span class="live"><span class="dot"></span>LIVE · <span class="mono" id="clock">--:--</span></span></div>
+<div id="bayList"></div>
+<p class="board-note" id="bayNote">Tap a bay to hold it in the booking below. Concept board — times are illustrative.</p>
+</div></div></header>
+
+<div class="marquee" aria-hidden="true"><div id="ticker"></div></div>
+
+<section id="swing"><div class="wrap reveal">
+<h2 class="big">See the shot <span>before you pay</span></h2>
+<p class="lead">This is the same maths our launch monitors run in the bay. Set your club speed and launch angle, then send it — carry, apex and ball speed update as the ball flies.</p>
+<div class="analyser">
+<div class="range"><img src="https://images.pexels.com/photos/914682/pexels-photo-914682.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Sunlit virtual-style fairway with long shadows across the green">
+<svg viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><path class="flight" id="flightPath" d="M60,440 Q400,60 720,440"/><circle class="ball" id="ball" r="10" cx="60" cy="440"/></svg>
+<div class="carry"><small>Carry distance</small><b><span id="carryNum">0</span> yd</b></div></div>
+<div class="controls"><h3>Swing analyser</h3><p>Drag the sliders. The arc redraws live — then launch it and watch the counter run.</p>
+<label class="lab" for="speed">Club speed <output id="speedOut">102 mph</output></label>
+<input type="range" id="speed" min="70" max="125" value="102">
+<label class="lab" for="launch">Launch angle <output id="launchOut">13°</output></label>
+<input type="range" id="launch" min="6" max="24" value="13">
+<button class="launch" id="launchBtn">Launch it</button>
+<div class="readout"><div><b id="ballSpeed">—</b><small>Ball speed</small></div><div><b id="apex">—</b><small>Apex</small></div><div><b id="verdict">—</b><small>Verdict</small></div></div>
+</div></div></div></section>
+
+<section id="courses" style="background:#0a1a10"><div class="wrap reveal">
+<h2 class="big">Pick tonight's <span>course</span></h2>
+<p class="lead">Four of the layouts on the bay menu. Tap one and it loads into your booking — difficulty, par and the hole everyone talks about.</p>
+<div class="courses" id="courseGrid"></div>
+<div class="picked" id="picked">No course picked yet — tap a card above.</div>
+</div></section>
+
+<section id="league"><div class="wrap reveal"><div class="league">
+<div><h2 class="big">League night <span>gets loud</span></h2>
+<p class="lead">Weekly bay leagues for regulars, work crews and first-timers. Switch the table — the bars race to the new order. Sample table shown for this concept.</p>
+<div class="toggle" role="tablist"><button class="on" data-table="points">Season points</button><button data-table="long">Longest drive</button></div>
+<div class="stats">
+<div class="stat"><b><span data-count="6">0</span></b><span>simulator bays</span></div>
+<div class="stat"><b><span data-count="40">0</span>+</b><span>virtual courses</span></div>
+<div class="stat"><b><span data-count="8">0</span></b><span>players per bay</span></div>
+<div class="stat"><b><span data-count="7">0</span></b><span>nights a week</span></div>
+</div></div>
+<div id="boardRows"></div>
+</div></div></section>
+
+<section id="book" style="background:#0a1a10"><div class="wrap reveal">
+<h2 class="big">Book the bay. <span>Get the pass.</span></h2>
+<p class="lead">Choose a day, a start time and your crew size. The price builds as you tap — concept pricing, per bay, not per person.</p>
+<div class="booking">
+<div class="form">
+<h3 style="font-size:30px">Day</h3><div class="days" id="days"></div>
+<h3 style="font-size:30px">Start time</h3><div class="times" id="times"></div>
+<h3 style="font-size:30px">Players</h3>
+<div class="stepper"><button id="minus" aria-label="Fewer players">−</button><b id="players">4</b><button id="plus" aria-label="More players">+</button><span style="color:var(--mut)">up to 8 per bay</span></div>
+<h3 style="font-size:30px">Hours</h3>
+<div class="stepper"><button id="hMinus" aria-label="Fewer hours">−</button><b id="hours">2</b><button id="hPlus" aria-label="More hours">+</button><span style="color:var(--mut)">concept rate $45 / bay / hour</span></div>
+<button class="launch" id="stampBtn">Stamp my bay pass</button>
+</div>
+<div class="pass"><img src="https://images.pexels.com/photos/1325735/pexels-photo-1325735.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Inside a golf club room with clubs racked and two golfers talking">
+<div class="stamp" id="stamp">Bay held</div>
+<div class="pass-in"><h3>Fairway Bay pass</h3>
+<div class="pass-grid"><span>Bay</span><b id="pBay">Bay 2</b><span>Day</span><b id="pDay">Tonight</b><span>Start</span><b id="pTime">7:00 PM</b><span>Crew</span><b id="pCrew">4 players · 2 hrs</b><span>Course</span><b id="pCourse">Pick a course above</b></div>
+<div class="price" id="pPrice">$90</div><small style="color:var(--mut)">Concept price for this design demo — no payment taken.</small>
+</div></div></div></div></section>
+
+<section id="food"><div class="wrap reveal">
+<h2 class="big">Food lands <span>at the tee</span></h2>
+<p class="lead">Order from the bay screen and it arrives between holes. Add a few things and watch your bay tab build.</p>
+<div class="food">
+<article class="dish"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1000&auto=format&fit=crop&q=80" alt="Warm clubhouse bar with stools and shelves of bottles"><div><h3>Clubhouse bar</h3><p>Draft pours, zero-proof spritzes and the house lime cooler, delivered to your bay.</p><footer><span class="pr">$9</span><button class="add" data-name="House lime cooler" data-price="9">Add to tab</button></footer></div></article>
+<article class="dish"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&auto=format&fit=crop&q=80" alt="Plated dinner being served at a table with wine glasses"><div><h3>Bay supper</h3><p>Shareable plates built for one hand on the club, one hand on the fork.</p><footer><span class="pr">$16</span><button class="add" data-name="Bay supper plate" data-price="16">Add to tab</button></footer></div></article>
+<article class="dish"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1000&auto=format&fit=crop&q=80" alt="Bartender pouring a stirred drink over a large ice cube"><div><h3>19th-hole pour</h3><p>The slow one for after the last putt — stirred, never rushed.</p><footer><span class="pr">$13</span><button class="add" data-name="19th-hole pour" data-price="13">Add to tab</button></footer></div></article>
+</div>
+<div class="tabbar"><span id="tabList">Your bay tab is empty.</span><b id="tabTotal">$0</b></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap reveal">
+<h2 class="big">Before you <span>swing</span></h2><p class="lead">The questions every first crew asks.</p>
+<div class="faq" id="faq"></div></div></section>
+
+<div class="final"><img src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=1800&auto=format&fit=crop&q=80" alt="Golf ball resting on the lip of the hole at sunset">
+<div><h2>Your bay is <span>waiting</span></h2><p style="margin:16px auto 26px;max-width:520px;color:#e6f0df">Grab tonight's open bay before league night takes the board.</p>
+<a href="#book" style="background:var(--lime);color:#0a1a0e;padding:16px 30px;border-radius:999px;font-weight:800;text-decoration:none">Book a bay</a></div></div>
+
+<footer class="site"><span><b style="color:var(--ink)">Fairway Bay Golf Club</b> — concept website by Lodixo. Not a real venue; prices, league table and bay times are illustrative.</span><span>Photos: Unsplash &amp; Pexels</span></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Live bay board */
+let bays=[{n:1,st:'busy',mins:38,who:'League match'},{n:2,st:'open',mins:0,who:'Open now'},{n:3,st:'soon',mins:12,who:'Frees up soon'},{n:4,st:'busy',mins:54,who:'Work crew'},{n:5,st:'open',mins:0,who:'Open now'},{n:6,st:'soon',mins:6,who:'Frees up soon'}];
+let selBay=2;
+function renderBays(){$('#bayList').innerHTML=bays.map(b=>`<button class="bay ${b.n===selBay?'sel':''}" data-bay="${b.n}"><span class="no">0${b.n}</span><span><b>Bay ${b.n}</b><small>${b.who}${b.mins?` · ${b.mins} min left`:''}</small></span><span class="pill ${b.st==='open'?'isopen':b.st}">${b.st==='open'?'Open':b.st==='soon'?'Soon':'In play'}</span></button>`).join('');
+$$('.bay').forEach(el=>el.onclick=()=>{selBay=+el.dataset.bay;renderBays();updatePass();$('#bayNote').innerHTML=`<b>Bay ${selBay} selected.</b> It is loaded into your pass below — pick a time and stamp it.`;});}
+renderBays();
+setInterval(()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});},1000);
+setInterval(()=>{bays.forEach(b=>{if(b.mins>0){b.mins--;if(b.mins===0){b.st='open';b.who='Open now';}else if(b.mins<=15&&b.st==='busy'){b.st='soon';b.who='Frees up soon';}}});renderBays();},20000);
+/* Ticker */
+const tick='BAY 2 OPEN NOW ✦ LEAGUE NIGHT THURSDAY ✦ LONGEST DRIVE THIS WEEK 312 YD ✦ KITCHEN OPEN TILL CLOSE ✦ FIRST-TIMER BAYS WITH A COACH ✦ ';
+$('#ticker').textContent=tick.repeat(4);
+/* Swing analyser */
+const speed=$('#speed'),launch=$('#launch');
+function flight(){const v=+speed.value,a=+launch.value;$('#speedOut').textContent=v+' mph';$('#launchOut').textContent=a+'°';
+const carry=Math.round((v-55)*4.6*(1-Math.abs(a-13)*0.018));const apexY=440-Math.min(370,(a*16)+(v-70)*2.2);
+const endX=120+Math.min(620,carry*1.9);
+$('#flightPath').setAttribute('d',`M60,440 Q${(60+endX)/2},${apexY-90} ${endX},440`);
+return{carry,apex:Math.round((440-apexY)/3.4),ball:Math.round(v*1.48)};}
+speed.oninput=launch.oninput=()=>{flight();};
+flight();
+$('#launchBtn').onclick=()=>{const f=flight(),path=$('#flightPath'),ball=$('#ball'),len=path.getTotalLength(),t0=performance.now();
+$('#verdict').textContent='…';
+(function step(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3),pt=path.getPointAtLength(len*e);
+ball.setAttribute('cx',pt.x);ball.setAttribute('cy',pt.y);
+$('#carryNum').textContent=Math.round(f.carry*e);
+$('#ballSpeed').textContent=Math.round(f.ball*e)+' mph';$('#apex').textContent=Math.round(f.apex*Math.sin(Math.PI*Math.min(1,e*1.15)))+' ft';
+if(p<1)requestAnimationFrame(step);else{$('#verdict').textContent=f.carry>270?'Tour bomb':f.carry>230?'Fairway finder':f.carry>190?'In play':'Warm-up swing';}})(t0);};
+/* Courses */
+const courses=[
+{name:'Pine Hollow',img:'https://images.unsplash.com/photo-1592919505780-303950717480?w=900&auto=format&fit=crop&q=80',alt:'Golfer putting on a links-style green under big clouds',desc:'Links-style wind and bunkers that punish the brave line.',meta:'PAR 72 · HARD',hole:'the 14th, straight into the wind'},
+{name:'Aerial Links',img:'https://images.unsplash.com/photo-1500932334442-8761ee4810a7?w=900&auto=format&fit=crop&q=80',alt:'Aerial view of sculpted fairways, bunkers and long tree shadows',desc:'Sculpted fairways seen from above — a shot-shaper’s puzzle.',meta:'PAR 71 · MEDIUM',hole:'the island 9th'},
+{name:'Sunset Nine',img:'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=900&auto=format&fit=crop&q=80',alt:'Golf ball on the edge of the hole in golden light',desc:'Nine golden holes, perfect for a first crew or a date night.',meta:'PAR 36 · EASY',hole:'the lip-out 7th'},
+{name:'Club & Carry',img:'https://images.pexels.com/photos/9366508/pexels-photo-9366508.jpeg?auto=compress&cs=tinysrgb&w=900',alt:'Iron club head behind a teed golf ball on short grass',desc:'A practice range with targets, ladders and closest-to-pin games.',meta:'RANGE · ALL LEVELS',hole:'the 150-yard ladder'}];
+let selCourse='';
+$('#courseGrid').innerHTML=courses.map((c,i)=>`<button class="course" data-i="${i}"><img src="${c.img}" alt="${c.alt}"><div><h3>${c.name}</h3><p>${c.desc}</p><p class="meta">${c.meta}</p></div></button>`).join('');
+$$('.course').forEach(el=>el.onclick=()=>{$$('.course').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');const c=courses[+el.dataset.i];selCourse=c.name;
+$('#picked').innerHTML=`<b>${c.name}</b> loaded into your booking. Everyone talks about ${c.hole}.`;updatePass();});
+/* League */
+const tables={points:[['Fairway Regulars',482],['Slice of Life',451],['The Mulligans',398],['Bogey Nights',355],['Cart Path Only',301]],
+long:[['D. Okafor',312],['M. Reyes',298],['J. Whitfield',287],['S. Park',274],['T. Brennan',261]]};
+function renderTable(key){const rows=tables[key],max=rows[0][1];
+$('#boardRows').innerHTML=rows.map((r,i)=>`<div class="row"><span class="pos">${i+1}</span><span><b>${r[0]}</b><span class="bar"><i data-w="${Math.round(r[1]/max*100)}"></i></span></span><span class="pts">${r[1]}${key==='long'?' yd':' pts'}</span></div>`).join('');
+requestAnimationFrame(()=>setTimeout(()=>$$('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),60));}
+renderTable('points');
+$$('.toggle button').forEach(b=>b.onclick=()=>{$$('.toggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderTable(b.dataset.table);});
+/* Booking */
+const days=['Tonight','Tomorrow','Friday','Saturday','Sunday'],times=['5:00 PM','6:00 PM','7:00 PM','8:00 PM','9:00 PM'];
+let selDay='Tonight',selTime='7:00 PM',players=4,hours=2;
+function chips(id,arr,get,set){$(id).innerHTML=arr.map(v=>`<button class="chip ${v===get()?'on':''}" data-v="${v}">${v}</button>`).join('');
+$$(id+' .chip').forEach(c=>c.onclick=()=>{set(c.dataset.v);chips(id,arr,get,set);updatePass();});}
+chips('#days',days,()=>selDay,v=>selDay=v);chips('#times',times,()=>selTime,v=>selTime=v);
+function updatePass(){$('#players').textContent=players;$('#hours').textContent=hours;
+$('#pBay').textContent='Bay '+selBay;$('#pDay').textContent=selDay;$('#pTime').textContent=selTime;
+$('#pCrew').textContent=`${players} players · ${hours} hr${hours>1?'s':''}`;
+$('#pCourse').textContent=selCourse||'Pick a course above';$('#pPrice').textContent='$'+(45*hours);}
+$('#plus').onclick=()=>{players=Math.min(8,players+1);updatePass();};
+$('#minus').onclick=()=>{players=Math.max(1,players-1);updatePass();};
+$('#hPlus').onclick=()=>{hours=Math.min(4,hours+1);updatePass();};
+$('#hMinus').onclick=()=>{hours=Math.max(1,hours-1);updatePass();};
+$('#stampBtn').onclick=()=>{const s=$('#stamp');s.classList.remove('show');void s.offsetWidth;s.classList.add('show');
+s.textContent=`Bay ${selBay} held`;};
+updatePass();
+/* Food tab */
+let tab=[];
+$$('.add').forEach(b=>b.onclick=()=>{tab.push({n:b.dataset.name,p:+b.dataset.price});
+$('#tabList').textContent='On your tab: '+tab.map(t=>t.n).join(', ');
+$('#tabTotal').textContent='$'+tab.reduce((a,t)=>a+t.p,0);
+b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to tab',1200);});
+/* FAQ */
+const faqs=[['Do I need my own clubs?','No. Every bay includes a full set of house clubs, left and right handed. Bring your own if you love them — the launch monitor does not mind.'],
+['I have never played. Is this for me?','Yes — that is the point of the Sunset Nine and the target games. Book a first-timer bay and a coach sets you up in five minutes.'],
+['How many people fit in a bay?','Up to eight, with seating behind the tee. Two hours is comfortable for four players to finish eighteen virtual holes.'],
+['Can we eat and drink in the bay?','That is the whole design. Order from the bay screen and food lands at your tee between holes.']];
+$('#faq').innerHTML=faqs.map(f=>`<div class="qa"><button aria-expanded="false">${f[0]}<span class="plus">+</span></button><div class="a"><p>${f[1]}</p></div></div>`).join('');
+$$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,open=q.classList.contains('open');
+$$('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false');});
+if(!open){q.classList.add('open');b.setAttribute('aria-expanded','true');}});
+/* Reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now();
+(function tick(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);})(t0);});
+io.unobserve(e.target);}}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+</script></body></html>

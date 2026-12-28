@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sable Stone Spa — Build your ritual (concept)</title>
+<meta name="description" content="A Lodixo concept day spa website: map your tension, build your ritual, book your calm.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#F3EDE3;--stone2:#E4DCCB;--ink:#2E2A24;--mut:#5A5248;--clay:#7C3F24;--sage:#42543F;--card:#FFFDF8;--line:#CDBFA6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;overflow-x:clip}body{background:var(--stone);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(42px,7vw,76px);text-align:center}h2 em{font-style:italic;color:var(--clay)}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}.wide{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:110px 0}.lede{text-align:center;color:var(--mut);max-width:560px;margin:18px auto 0;font-size:19px}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--sage);width:0;z-index:60}
+nav{position:sticky;top:0;z-index:50;background:rgba(243,237,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navin{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;text-decoration:none}.logo span{color:var(--clay)}
+.navlinks{display:flex;gap:26px}.navlinks a{text-decoration:none;font-weight:500}.navlinks a:hover{color:var(--clay)}
+.btn{display:inline-block;background:var(--clay);color:#fff;border:0;border-radius:999px;padding:15px 30px;font-weight:600;text-decoration:none;transition:transform .25s,background .25s;min-height:50px}
+.btn:hover{transform:translateY(-2px);background:var(--sage)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+/* HERO */
+.hero{padding:64px 0 90px;text-align:center;position:relative}
+.hero h1{font-size:clamp(58px,11vw,124px)}.hero h1 em{font-style:italic;color:var(--sage)}
+.breathword{font-size:20px;letter-spacing:.35em;text-transform:uppercase;color:var(--clay);font-weight:600;min-height:32px;margin-top:10px}
+.heroimg{position:relative;max-width:760px;margin:44px auto 0;border-radius:380px 380px 28px 28px;overflow:hidden;box-shadow:0 30px 60px rgba(46,42,36,.25)}
+.heroimg img{width:100%;height:560px;object-fit:cover;animation:slowpan 18s ease-in-out infinite alternate}
+@keyframes slowpan{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.12) translateY(-14px)}}
+.ring{position:absolute;left:50%;top:46%;border:2px solid rgba(255,253,248,.85);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:breathe 8s ease-in-out infinite}
+.r1{width:190px;height:190px}.r2{width:290px;height:290px;animation-delay:.7s;opacity:.65}.r3{width:400px;height:400px;animation-delay:1.4s;opacity:.4}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(.82)}45%{transform:translate(-50%,-50%) scale(1.08)}55%{transform:translate(-50%,-50%) scale(1.08)}}
+.steam{position:absolute;bottom:12%;width:44px;height:150px;border-radius:50%;background:rgba(255,253,248,.5);filter:blur(18px);animation:steam 5s ease-in-out infinite;pointer-events:none}
+.s1{left:24%}.s2{left:50%;animation-delay:1.6s}.s3{left:72%;animation-delay:3s}
+@keyframes steam{0%{transform:translateY(30px) scaleX(1);opacity:0}35%{opacity:.8}100%{transform:translateY(-90px) translateX(18px) scaleX(1.7);opacity:0}}
+.herosub{color:var(--mut);font-size:20px;max-width:540px;margin:34px auto 26px}
+.counters{display:flex;justify-content:center;gap:clamp(24px,7vw,80px);margin-top:52px;flex-wrap:wrap}
+.counter b{font-family:"Cormorant Garamond",serif;font-size:52px;display:block;line-height:1;color:var(--sage)}
+.counter span{color:var(--mut);font-weight:500}
+/* reveal (JS-added only: no opacity trap) */
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv{opacity:0;transform:translateY(44px)}.js .rv.in{opacity:1;transform:none}
+/* TENSION MAP */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 18px 44px rgba(46,42,36,.10)}
+.mapgrid{display:grid;grid-template-columns:300px 1fr;gap:34px;margin-top:52px;align-items:start}
+.mapimg{border-radius:200px 200px 20px 20px;overflow:hidden}.mapimg img{height:520px;width:100%;object-fit:cover;transition:transform .8s}.mapimg:hover img{transform:scale(1.06)}
+.zones{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 24px}
+.zone{border:2px solid var(--sage);background:transparent;color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:600;min-height:48px;transition:.25s}
+.zone[aria-pressed="true"]{background:var(--sage);color:#fff;transform:translateY(-2px)}
+.steps{list-style:none;padding:0;display:grid;gap:12px}
+.steps li{background:var(--stone);border-left:5px solid var(--clay);border-radius:12px;padding:14px 18px;animation:stepin .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes stepin{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+.steps b{font-family:"Cormorant Garamond",serif;font-size:22px}
+.focusline{margin-top:18px;font-weight:600;color:var(--sage);font-size:19px}
+/* BUILDER */
+.builder{background:var(--ink);color:var(--stone);border-radius:36px;padding:clamp(28px,5vw,56px);margin-top:52px}
+.builder h3{font-size:34px;margin:26px 0 14px}.builder h3:first-child{margin-top:0}
+.seg{display:flex;gap:12px;flex-wrap:wrap}
+.seg button{flex:1;min-width:110px;padding:16px;border-radius:16px;border:2px solid #8A7F6C;background:transparent;color:var(--stone);font-weight:600;min-height:56px;transition:.25s}
+.seg button[aria-pressed="true"]{background:var(--stone);color:var(--ink);transform:translateY(-2px)}
+input[type=range]{width:100%;accent-color:#D9A05B;height:44px}
+.pressurelab{display:flex;justify-content:space-between;color:#E4DCCB;font-weight:500}
+#pressureWord{font-family:"Cormorant Garamond",serif;font-size:30px;color:#EFC98F}
+.enh{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.enh button{text-align:left;padding:16px 18px;border-radius:16px;border:2px solid #8A7F6C;background:transparent;color:var(--stone);min-height:64px;transition:.25s}
+.enh button[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.enh small{display:block;color:#E4DCCB}.enh button[aria-pressed="true"] small{color:#fff}
+.total{display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid #8A7F6C;margin-top:34px;padding-top:24px;flex-wrap:wrap}
+.total .price{font-family:"Cormorant Garamond",serif;font-size:72px;line-height:1;color:#EFC98F}
+.total p{color:#E4DCCB;max-width:420px}
+/* MENU accordion */
+.menu{margin-top:52px;border-top:1px solid var(--line)}
+.mrow{border-bottom:1px solid var(--line)}
+.mhead{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 6px;text-align:left;min-height:76px}
+.mhead b{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,4vw,38px);font-weight:600}
+.mhead .mp{font-weight:600;color:var(--clay);white-space:nowrap}.mhead .plus{font-size:30px;color:var(--sage);transition:transform .4s}
+.mrow.open .plus{transform:rotate(45deg)}
+.mbody{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1)}
+.mbodyin{display:grid;grid-template-columns:240px 1fr;gap:26px;padding:4px 6px 30px;align-items:center}
+.mbodyin img{height:180px;width:100%;object-fit:cover;border-radius:18px}
+.mbodyin p{color:var(--mut)}
+/* TIMETABLE */
+.days{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:46px 0 26px}
+.days button{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:11px 22px;font-weight:600;min-height:48px}
+.days button[aria-pressed="true"]{background:var(--ink);color:var(--stone)}
+.therapists{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s,box-shadow .3s}
+.tcard:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(46,42,36,.14)}
+.tcard h3{font-size:28px}.tcard p{color:var(--mut)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.slots button{border:2px solid var(--sage);background:transparent;border-radius:999px;padding:8px 15px;font-weight:600;min-height:44px}
+.slots button[aria-pressed="true"]{background:var(--clay);border-color:var(--clay);color:#fff}
+.slots button:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+#slotLine{text-align:center;font-weight:600;color:var(--sage);font-size:20px;margin-top:28px;min-height:32px}
+/* GIFT */
+.giftgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:52px;align-items:center}
+.flip{perspective:1200px}.flipin{position:relative;height:300px;transition:transform .9s cubic-bezier(.2,.8,.25,1);transform-style:preserve-3d}
+.flip.flipped .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;padding:30px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 48px rgba(46,42,36,.22)}
+.face.front{background:var(--sage);color:#fff}.face.back{background:var(--clay);color:#fff;transform:rotateY(180deg)}
+.face .amt{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1}
+.face .brand{font-family:"Cormorant Garamond",serif;font-size:26px}
+label{font-weight:600;display:block;margin:20px 0 8px}
+input[type=text],input[type=email],select{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);font:inherit;color:var(--ink);min-height:54px}
+.designs{display:flex;gap:10px}.designs button{flex:1;padding:13px;border-radius:14px;border:2px solid var(--ink);background:transparent;font-weight:600;min-height:50px}
+.designs button[aria-pressed="true"]{background:var(--ink);color:var(--stone)}
+/* BOOKING */
+.bookimg{border-radius:28px;overflow:hidden;margin:52px 0 0}.bookimg img{height:380px;width:100%;object-fit:cover}
+form.panel{margin-top:34px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#pass{display:none;margin-top:30px;background:var(--card);border:2px dashed var(--sage);border-radius:24px;padding:34px;text-align:center;position:relative;overflow:hidden}
+#pass.show{display:block;animation:stepin .6s}
+.stamp{display:inline-block;border:4px solid var(--clay);color:var(--clay);border-radius:14px;padding:8px 22px;font-weight:700;letter-spacing:.18em;transform:rotate(-6deg) scale(2.4);opacity:0}
+#pass.show .stamp{animation:stamp .55s .35s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{to{transform:rotate(-6deg) scale(1);opacity:1}}
+#pass h3{font-size:40px;margin:16px 0 8px}#pass p{color:var(--mut)}
+/* FAQ + footer */
+.faq{margin-top:48px}.faq .mhead b{font-size:25px;font-family:Jost,sans-serif;font-weight:600}
+.faq .mbodyin{display:block}.faq .mbodyin p{max-width:680px}
+footer{background:var(--ink);color:var(--stone);padding:70px 0 44px;text-align:center}
+footer .logo{color:var(--stone)}footer p{color:#E4DCCB;max-width:620px;margin:16px auto}
+.drift{overflow:hidden;padding:26px 0;border-block:1px solid var(--line)}
+.driftin{display:flex;gap:54px;width:max-content;animation:drift 36s linear infinite;font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:var(--sage);white-space:nowrap}
+@keyframes drift{to{transform:translateX(-50%)}}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+@media(max-width:760px){section{padding:76px 0}.navlinks{display:none}.logo{font-size:22px;white-space:nowrap}nav .btn{padding:11px 18px;white-space:nowrap}.mapgrid,.giftgrid,.mbodyin{grid-template-columns:1fr}.therapists{grid-template-columns:1fr}.enh,.fgrid{grid-template-columns:1fr}.heroimg img{height:430px}.mapimg img{height:360px}.panel{padding:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style></head><body>
+<div id="progress"></div>
+<nav><div class="navin"><a class="logo" href="#top">Sable <span>Stone</span> Spa</a>
+<div class="navlinks"><a href="#tension">Tension map</a><a href="#ritual">Ritual builder</a><a href="#menu">Treatments</a><a href="#gift">Gift cards</a></div>
+<a class="btn" href="#book">Book calm</a></div></nav>
+
+<header class="hero wrap" id="top">
+<h1>Breathe out.<br><em>We’ll do the rest.</em></h1>
+<div class="breathword" id="breathWord" aria-live="polite">Inhale</div>
+<div class="heroimg"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=80" alt="Warm oil poured into a therapist’s hands before a massage">
+<div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+<div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div></div>
+<p class="herosub">No menu anxiety. No guessing what your shoulders need. Map your tension, build your ritual, and walk in already exhaling.</p>
+<a class="btn" href="#tension">Start with my tension</a>
+<div class="counters">
+<div class="counter"><b data-count="6">6</b><span>tension zones to map</span></div>
+<div class="counter"><b data-count="90">90</b><span>minutes, your way</span></div>
+<div class="counter"><b data-count="3">3</b><span>breaths to begin</span></div>
+</div></header>
+
+<div class="drift" aria-hidden="true"><div class="driftin"><span>warm stone</span><span>slow hands</span><span>quiet rooms</span><span>deep breath</span><span>warm stone</span><span>slow hands</span><span>quiet rooms</span><span>deep breath</span></div></div>
+
+<section id="tension"><div class="wide">
+<h2 class="rv">Where is it <em>holding?</em></h2>
+<p class="lede rv">Tap every place that feels tight today. Your ritual steps build themselves below — that is the whole consultation.</p>
+<div class="mapgrid">
+<div class="mapimg rv"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80" alt="Therapist’s hands working slowly along a client’s back"></div>
+<div class="panel rv">
+<div class="zones" id="zones"></div>
+<ol class="steps" id="steps"></ol>
+<p class="focusline" id="focusLine">Choose a zone and watch your ritual take shape.</p>
+</div></div></div></section>
+
+<section id="ritual"><div class="wrap">
+<h2 class="rv">Build your <em>ritual.</em></h2>
+<p class="lede rv">Length, pressure, and the little extras. The price updates as you breathe — concept pricing, shown honestly.</p>
+<div class="builder rv">
+<h3>How long do you have?</h3>
+<div class="seg" id="durations">
+<button data-min="45" data-price="85" aria-pressed="false">45 min · $85</button>
+<button data-min="60" data-price="110" aria-pressed="true">60 min · $110</button>
+<button data-min="90" data-price="150" aria-pressed="false">90 min · $150</button></div>
+<h3>How firm should it feel? <span id="pressureWord">— medium, melting</span></h3>
+<input type="range" id="pressure" min="1" max="5" step="1" value="3" aria-label="Massage pressure from feather-light to deep">
+<div class="pressurelab"><span>Feather</span><span>Medium</span><span>Deep work</span></div>
+<h3>Add a little more calm</h3>
+<div class="enh" id="enhancements">
+<button data-name="Hot stones" data-min="15" data-price="25" aria-pressed="false">Hot stones<small>+15 min · +$25 concept price</small></button>
+<button data-name="Scalp ritual" data-min="10" data-price="20" aria-pressed="false">Scalp ritual<small>+10 min · +$20 concept price</small></button>
+<button data-name="Warm foot soak" data-min="12" data-price="18" aria-pressed="false">Warm foot soak<small>+12 min · +$18 concept price</small></button>
+<button data-name="Aromatherapy blend" data-min="0" data-price="12" aria-pressed="false">Aromatherapy blend<small>woven in · +$12 concept price</small></button></div>
+<div class="total"><div><div class="price" id="totalPrice">$110</div><p id="totalLine">60 minutes · medium pressure · no extras yet</p></div>
+<a class="btn" href="#book">Reserve this ritual</a></div>
+</div></div></section>
+
+<section id="menu"><div class="wrap">
+<h2 class="rv">Treatments, <em>quietly.</em></h2>
+<p class="lede rv">Open any row. Every price here is concept pricing for this design demonstration.</p>
+<div class="menu" id="menuList"></div>
+</div></section>
+
+<section id="times"><div class="wide">
+<h2 class="rv">Pick your <em>quiet hour.</em></h2>
+<p class="lede rv">Choose a day, then a therapist’s open time. Booked times are crossed out — no phone tag.</p>
+<div class="days" id="days"></div>
+<div class="therapists" id="therapists"></div>
+<p id="slotLine">No time chosen yet — your ritual above is saved as you go.</p>
+</div></section>
+
+<section id="gift"><div class="wide">
+<h2 class="rv">Give someone an <em>exhale.</em></h2>
+<p class="lede rv">Choose an amount and a design, write the note, and flip the card to see exactly what they receive.</p>
+<div class="giftgrid">
+<div class="rv">
+<label>Amount (concept)</label>
+<div class="seg" id="giftAmounts" style="--x:1">
+<button data-amt="75" aria-pressed="false" style="border-color:var(--ink);color:var(--ink)">$75</button>
+<button data-amt="120" aria-pressed="true" style="border-color:var(--ink);color:var(--ink)">$120</button>
+<button data-amt="200" aria-pressed="false" style="border-color:var(--ink);color:var(--ink)">$200</button></div>
+<label>Design</label>
+<div class="designs" id="giftDesigns">
+<button data-design="Sage calm" aria-pressed="true">Sage calm</button>
+<button data-design="Clay warmth" aria-pressed="false">Clay warmth</button></div>
+<label for="giftMsg">Your note</label>
+<input type="text" id="giftMsg" maxlength="60" value="For the shoulders that carry everything.">
+<p style="margin-top:20px"><button class="btn ghost" id="flipBtn" type="button">Flip the card</button></p>
+</div>
+<div class="flip rv" id="giftCard"><div class="flipin">
+<div class="face front" id="giftFront"><div class="brand">Sable Stone Spa</div><div><div class="amt" id="giftAmt">$120</div><p id="giftDesignLine">Sage calm · gift card concept</p></div></div>
+<div class="face back"><div class="brand">With love</div><p id="giftMsgOut" style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.25">For the shoulders that carry everything.</p><p>Redeemable toward any ritual · concept card</p></div>
+</div></div></div></div></section>
+
+<section id="book"><div class="wrap">
+<h2 class="rv">Reserve your <em>calm.</em></h2>
+<p class="lede rv">Your ritual and chosen hour travel with you. One short form, then your calm pass is stamped.</p>
+<div class="bookimg rv"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1400&q=80" alt="Warm basalt stones resting along a client’s back"></div>
+<form class="panel rv" id="bookForm">
+<div class="fgrid">
+<div><label for="bname">Your name</label><input type="text" id="bname" required autocomplete="name" placeholder="Jordan Ellis"></div>
+<div><label for="bemail">Email</label><input type="email" id="bemail" required autocomplete="email" placeholder="you@example.com"></div>
+</div>
+<label for="bnote">Anything your therapist should know? (optional)</label>
+<input type="text" id="bnote" placeholder="Quiet room, please. Left shoulder is the stubborn one.">
+<p id="bookSummary" style="margin:22px 0;font-weight:600;color:var(--sage)"></p>
+<button class="btn" type="submit" style="width:100%">Stamp my calm pass</button>
+<div id="pass" role="status"><span class="stamp">CALM RESERVED</span>
+<h3 id="passTitle">See you soon.</h3><p id="passLine"></p>
+<p style="margin-top:10px">Concept booking — no real reservation or payment was made.</p></div>
+</form></div></section>
+
+<section><div class="wrap">
+<h2 class="rv">Before you <em>arrive.</em></h2>
+<div class="menu faq" id="faqList"></div>
+</div></section>
+
+<footer><div class="wrap">
+<a class="logo" href="#top">Sable <span style="color:#EFC98F">Stone</span> Spa</a>
+<p>A Lodixo concept website for a day spa / massage business. Names, times and prices are concept content for design demonstration — no real bookings, reviews or results are claimed.</p>
+<p>Photography: Unsplash stock, verified before use.</p>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* progress + reveals (centred) + counters */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const end=+e.target.dataset.count;let n=0;const t=setInterval(()=>{n++;e.target.textContent=n;if(n>=end)clearInterval(t)},Math.max(24,700/end))}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+/* breathing word synced to 8s ring */
+const words=['Inhale','Hold','Exhale','Rest'];let wi=0;
+setInterval(()=>{wi=(wi+1)%4;$('#breathWord').textContent=words[wi]},2000);
+/* tension map */
+const ZONES=[['Neck','Warm towel wrap, then slow thumb work along the neck'],['Shoulders','Deep, unhurried shoulder release with warm oil'],['Lower back','Long forearm strokes and heat for the lower back'],['Jaw & temples','Feather-light jaw and temple circles to unclench'],['Hands & arms','Hand-by-hand kneading for keyboard-tired arms'],['Feet','Warm soak and firm foot work to ground you']];
+const chosen=new Set(['Shoulders']);
+$('#zones').innerHTML=ZONES.map(([z])=>`<button class="zone" data-zone="${z}" aria-pressed="${chosen.has(z)}">${z}</button>`).join('');
+function renderSteps(){
+ const list=ZONES.filter(([z])=>chosen.has(z));
+ $('#steps').innerHTML=list.length?list.map(([z,s],i)=>`<li><b>Step ${i+1} — ${z}.</b> ${s}.</li>`).join(''):'<li><b>Nothing chosen yet.</b> Tap a zone above and your first step appears here.</li>';
+ $('#focusLine').textContent=list.length?`${list.length} focus zone${list.length>1?'s':''} · about ${list.length*10} minutes of focused work inside your ritual.`:'Choose a zone and watch your ritual take shape.';
+ updateSummary();
+}
+$$('.zone').forEach(b=>b.onclick=()=>{const z=b.dataset.zone;chosen.has(z)?chosen.delete(z):chosen.add(z);b.setAttribute('aria-pressed',chosen.has(z));renderSteps()});
+/* ritual builder */
+let dur={min:60,price:110},pressure=3;const enh=new Set();
+const pWords={1:'feather-light, barely there',2:'gentle and gliding',3:'medium, melting',4:'firm and focused',5:'deep work, slow and strong'};
+function totals(){let m=dur.min,p=dur.price;enh.forEach(b=>{m+=+b.dataset.min;p+=+b.dataset.price});return{m,p}}
+function renderTotal(animate=true){
+ const{m,p}=totals(),el=$('#totalPrice'),from=parseInt(el.textContent.replace(/\D/g,''))||p;
+ if(animate&&from!==p){let cur=from;const step=Math.sign(p-from)*Math.max(1,Math.round(Math.abs(p-from)/14));const t=setInterval(()=>{cur+=step;if((step>0&&cur>=p)||(step<0&&cur<=p)){cur=p;clearInterval(t)}el.textContent='$'+cur},34)}else el.textContent='$'+p;
+ const names=[...enh].map(b=>b.dataset.name.toLowerCase());
+ $('#totalLine').textContent=`${m} minutes · ${pWords[pressure]} pressure${names.length?' · with '+names.join(', '):' · no extras yet'} · concept price`;
+ updateSummary();
+}
+$$('#durations button').forEach(b=>b.onclick=()=>{$$('#durations button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');dur={min:+b.dataset.min,price:+b.dataset.price};renderTotal()});
+$('#pressure').oninput=e=>{pressure=+e.target.value;$('#pressureWord').textContent='— '+pWords[pressure];renderTotal(false)};
+$$('#enhancements button').forEach(b=>b.onclick=()=>{enh.has(b)?enh.delete(b):enh.add(b);b.setAttribute('aria-pressed',enh.has(b));renderTotal()});
+/* treatment menu */
+const MENU=[
+['Sable Stone Ritual','60–90 min','$110+','https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80','Warm basalt stones, slow oil work, and the tension map you built above. Our signature, shaped around where you are holding.'],
+['Deep Tissue Reset','60 min','$120','https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80','Firm, focused work for desk shoulders and training legs. Pressure is checked in, never endured in silence.'],
+['Clay & Calm Facial','50 min','$95','https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80','A warm clay mask, gentle brush application, and scalp work while it sets. Skin leaves quiet; so do you.'],
+['Aromatherapy Drift','75 min','$125','https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80','Your chosen blend, woven through long gliding strokes in a dim, warm room. The nap is part of the treatment.'],
+['Towel, Tea & Twenty','20 min','$45','https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80','A short reset between meetings: warm towels, hand and shoulder work, and tea before you go back out.']];
+$('#menuList').innerHTML=MENU.map(([t,d,p,img,desc])=>`<div class="mrow"><button class="mhead" aria-expanded="false"><b>${t}</b><span class="mp">${d} · ${p} concept</span><span class="plus">+</span></button><div class="mbody"><div class="mbodyin"><img src="${img}" alt="${t} treatment photograph" loading="lazy"><p>${desc}</p></div></div></div>`).join('');
+function wireAccordion(root){$$(root+' .mrow').forEach(row=>{const head=row.querySelector('.mhead'),body=row.querySelector('.mbody');head.onclick=()=>{const open=row.classList.toggle('open');head.setAttribute('aria-expanded',open);body.style.maxHeight=open?body.scrollHeight+'px':'0'}})}
+wireAccordion('#menuList');
+/* timetable */
+const DAYS=['Today','Tomorrow','Saturday','Sunday'];
+const THERAPISTS=[['Deep-tissue specialist','Firm pressure, desk shoulders, training recovery.',['9:00 AM','11:30 AM','2:00 PM','4:30 PM']],
+['Stone & warmth specialist','Hot stones, slow rituals, first-time guests.',['10:00 AM','12:30 PM','3:00 PM','6:00 PM']],
+['Facial & scalp specialist','Clay facials, jaw tension, quiet rooms.',['9:30 AM','1:00 PM','3:30 PM','5:30 PM']]];
+let day='Tomorrow',slot=null;
+$('#days').innerHTML=DAYS.map(d=>`<button data-day="${d}" aria-pressed="${d===day}">${d}</button>`).join('');
+function renderTimes(){
+ $('#therapists').innerHTML=THERAPISTS.map(([name,desc,slots],ti)=>`<div class="tcard"><h3>${name}</h3><p>${desc}</p><div class="slots">${slots.map((s,si)=>{const booked=(ti+si+DAYS.indexOf(day))%4===0;const sel=slot&&slot.day===day&&slot.name===name&&slot.time===s;return `<button data-t="${ti}" data-time="${s}" ${booked?'disabled':''} aria-pressed="${!!sel}">${s}${booked?' · booked':''}</button>`}).join('')}</div></div>`).join('');
+ $$('#therapists .slots button:not(:disabled)').forEach(b=>b.onclick=()=>{slot={day,name:THERAPISTS[+b.dataset.t][0],time:b.dataset.time};renderTimes();updateSummary()});
+ $('#slotLine').textContent=slot?`Held for you: ${slot.day} at ${slot.time} with our ${slot.name.toLowerCase()}.`:'No time chosen yet — your ritual above is saved as you go.';
+}
+$$('#days button').forEach(b=>b.onclick=()=>{day=b.dataset.day;$$('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTimes()});
+/* gift card */
+$$('#giftAmounts button').forEach(b=>b.onclick=()=>{$$('#giftAmounts button').forEach(x=>{x.setAttribute('aria-pressed','false');x.style.background='transparent';x.style.color='var(--ink)'});b.setAttribute('aria-pressed','true');b.style.background='var(--ink)';b.style.color='var(--stone)';$('#giftAmt').textContent='$'+b.dataset.amt;$('#giftCard').classList.add('flipped');setTimeout(()=>$('#giftCard').classList.remove('flipped'),900)});
+$$('#giftDesigns button').forEach(b=>b.onclick=()=>{$$('#giftDesigns button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#giftDesignLine').textContent=b.dataset.design+' · gift card concept';$('#giftFront').style.background=b.dataset.design.startsWith('Clay')?'var(--clay)':'var(--sage)'});
+$('#giftMsg').oninput=e=>{$('#giftMsgOut').textContent=e.target.value||'For the shoulders that carry everything.'};
+$('#flipBtn').onclick=()=>$('#giftCard').classList.toggle('flipped');
+/* booking */
+function updateSummary(){
+ const{m,p}=totals();const zones=[...chosen].join(', ')||'no focus zones yet';
+ $('#bookSummary').textContent=`Your ritual: ${m} minutes · $${p} concept price · ${pWords[pressure]} pressure · focus: ${zones}${slot?` · ${slot.day} ${slot.time}`:' · pick a quiet hour above'}.`;
+}
+$('#bookForm').onsubmit=e=>{e.preventDefault();const name=$('#bname').value.trim()||'friend';const{m,p}=totals();
+ $('#passTitle').textContent=`See you soon, ${name.split(' ')[0]}.`;
+ $('#passLine').textContent=`${m}-minute ritual · $${p} concept price · focus on ${[...chosen].join(', ')||'full-body calm'}${slot?` · ${slot.day} at ${slot.time} with our ${slot.name.toLowerCase()}`:' · time to be confirmed'}. Arrive ten minutes early; the tea is on us.`;
+ const pass=$('#pass');pass.classList.remove('show');void pass.offsetWidth;pass.classList.add('show');pass.scrollIntoView({behavior:'smooth',block:'center'})};
+/* FAQ */
+const FAQ=[['What should I wear or bring?','Nothing special. Arrive as you are; robes, towels and a locker are waiting, and you undress only to your comfort level under the sheet.'],
+['How firm is “deep” pressure, really?','You set it on the slider above and can change your mind mid-ritual with one word. Firm should feel like relief, never like bracing.'],
+['Can I book for someone else?','Yes — the gift card above covers it, or book in their name and note it in the form. Concept site: no real payment is taken here.'],
+['What if I am running late?','Call ahead and we will protect as much of your ritual as the day allows. Arriving ten minutes early keeps the full exhale intact.']];
+$('#faqList').innerHTML=FAQ.map(([q,a])=>`<div class="mrow"><button class="mhead" aria-expanded="false"><b>${q}</b><span class="plus">+</span></button><div class="mbody"><div class="mbodyin"><p>${a}</p></div></div></div>`).join('');
+wireAccordion('#faqList');
+renderSteps();renderTotal(false);renderTimes();updateSummary();
+</script></body></html>
