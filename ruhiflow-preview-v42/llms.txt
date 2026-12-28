@@ -1,0 +1,151 @@
+# RuhiFlow
+
+> RuhiFlow is a website-based tool suite for Shopify sellers: 28 deep paid dashboard tools that watch each order for profit leaks (discounts, shipping, fees, returns), plus 111 free seller tools that run in the browser with no account. Nothing is installed from the Shopify App Store; the store connects from the RuhiFlow website through Shopify's own approval screen, and RuhiFlow never asks for a Shopify password.
+
+## Key facts
+
+- Paid plans: Basic $29/month (7 deep tools, 300 orders/month), Standard $49/month (14 deep tools, 1,000 orders/month), Premium $99/month (all 28 deep tools, 3,000 orders/month).
+- Annual billing saves 20%: Basic $23.20/month, Standard $39.20/month, Premium $79.20/month, billed once a year.
+- Every paid plan starts with a 14-day free trial. No card is needed to start the trial.
+- Extra orders above a plan limit are charged per order with a hard monthly cap, so there is no uncapped surprise bill.
+- The 54 free Shopify tools also open inside the paid dashboard. Etsy, eBay, Amazon and general free tools stay on the website.
+- Email marketing is not included yet; it is on the roadmap. Email flow audit and templates are included from Standard.
+- Cancelling stops future billing; the store and its data stay the seller's.
+
+## Free tools (111, no account)
+
+- 54 free Shopify tools: https://ruhiflow.com/free-shopify.html
+- 16 free Etsy tools: https://ruhiflow.com/free-etsy.html
+- 11 free eBay tools: https://ruhiflow.com/free-ebay.html
+- 12 free Amazon tools: https://ruhiflow.com/free-amazon.html
+- 18 free general seller tools: https://ruhiflow.com/free-general.html
+- All free tools index: https://ruhiflow.com/free-tools.html
+
+## Pages
+
+- Home: https://ruhiflow.com/
+- Pricing: https://ruhiflow.com/pricing.html
+- Core tools: https://ruhiflow.com/core-tools.html
+- How it works: https://ruhiflow.com/how-it-works.html
+- Guides: https://ruhiflow.com/guides.html
+- FAQ: https://ruhiflow.com/faq.html
+- About: https://ruhiflow.com/about.html
+- Contact: https://ruhiflow.com/contact.html
+
+## Contact
+
+- Email: hello@ruhiflow.com
+
+## All 111 free tool pages
+
+- Amazon ACOS + TACOS Calculator: https://ruhiflow.com/tools/amazon-acos-tacos-calculator.html
+- Amazon Backend Keyword Checker: https://ruhiflow.com/tools/amazon-backend-keyword-checker.html
+- Amazon Bullet Point Checker: https://ruhiflow.com/tools/amazon-bullet-point-checker.html
+- Amazon Bullet Point Generator: https://ruhiflow.com/tools/amazon-bullet-point-generator.html
+- Amazon FBA Calculator: https://ruhiflow.com/tools/amazon-fba-calculator.html
+- Amazon FBA Fee Calculator: https://ruhiflow.com/tools/amazon-fba-fee-calculator.html
+- Amazon FBA Storage + Aged Inventory Calculator: https://ruhiflow.com/tools/amazon-fba-storage-aged-fee-calculator.html
+- Amazon Image Resizer: https://ruhiflow.com/tools/amazon-image-resizer.html
+- Amazon Keyword Tool: https://ruhiflow.com/tools/amazon-keyword-tool.html
+- Amazon Profit Calculator: https://ruhiflow.com/tools/amazon-profit-calculator.html
+- Amazon Store Banner Maker: https://ruhiflow.com/tools/amazon-store-banner-maker.html
+- Amazon Title Checker: https://ruhiflow.com/tools/amazon-title-checker.html
+- Background Remover &amp; Clean Background: https://ruhiflow.com/tools/background-remover-clean-background.html
+- Barcode + SKU Generator: https://ruhiflow.com/tools/barcode-sku-generator.html
+- Break-Even Calculator: https://ruhiflow.com/tools/break-even-calculator.html
+- Creative Scene Maker: https://ruhiflow.com/tools/creative-scene-maker.html
+- eBay Description Template: https://ruhiflow.com/tools/ebay-description-template.html
+- eBay Fee Calculator: https://ruhiflow.com/tools/ebay-fee-calculator.html
+- eBay Image Resizer: https://ruhiflow.com/tools/ebay-image-resizer.html
+- eBay Keyword Tool: https://ruhiflow.com/tools/ebay-keyword-tool.html
+- eBay Profit Calculator: https://ruhiflow.com/tools/ebay-profit-calculator.html
+- eBay Promoted Listings Calculator: https://ruhiflow.com/tools/ebay-promoted-listings-calculator.html
+- eBay Sell-Through Rate Calculator: https://ruhiflow.com/tools/ebay-sell-through-calculator.html
+- eBay Shipping Calculator: https://ruhiflow.com/tools/ebay-shipping-calculator.html
+- eBay Store Banner Maker: https://ruhiflow.com/tools/ebay-store-banner-maker.html
+- eBay Title Checker: https://ruhiflow.com/tools/ebay-title-checker.html
+- eBay Title Generator: https://ruhiflow.com/tools/ebay-title-generator.html
+- Estimate / Quote Generator: https://ruhiflow.com/tools/estimate-generator.html
+- Etsy Ads ROAS + Budget Calculator: https://ruhiflow.com/tools/etsy-ads-roas-calculator.html
+- Etsy Description Generator: https://ruhiflow.com/tools/etsy-description-generator.html
+- Etsy Fee Calculator: https://ruhiflow.com/tools/etsy-fee-calculator.html
+- Etsy Image Resizer: https://ruhiflow.com/tools/etsy-image-resizer.html
+- Etsy Offsite Ads Calculator: https://ruhiflow.com/tools/etsy-offsite-ads-calculator.html
+- Etsy Pricing Calculator: https://ruhiflow.com/tools/etsy-pricing-calculator.html
+- Etsy Profit Calculator: https://ruhiflow.com/tools/etsy-profit-calculator.html
+- Etsy Sale Profit Calculator: https://ruhiflow.com/tools/etsy-sale-profit-calculator.html
+- Etsy Shipping Calculator: https://ruhiflow.com/tools/etsy-shipping-calculator.html
+- Etsy Shop Banner Maker: https://ruhiflow.com/tools/etsy-shop-banner-maker.html
+- Etsy Shop Name Generator: https://ruhiflow.com/tools/etsy-shop-name-generator.html
+- Etsy Star Seller Checker: https://ruhiflow.com/tools/etsy-star-seller-checker.html
+- Etsy Tag Checker: https://ruhiflow.com/tools/etsy-tag-checker.html
+- Etsy Tag Generator: https://ruhiflow.com/tools/etsy-tag-generator.html
+- Etsy Title Checker: https://ruhiflow.com/tools/etsy-title-checker.html
+- Etsy Title Generator: https://ruhiflow.com/tools/etsy-title-generator.html
+- Keyword Suggestion Tool: https://ruhiflow.com/tools/keyword-suggestion-tool.html
+- Listing Thumbnail Maker: https://ruhiflow.com/tools/listing-thumbnail-maker.html
+- Marketplace Fee Comparison Calculator: https://ruhiflow.com/tools/marketplace-fee-comparison-calculator.html
+- Markup Calculator: https://ruhiflow.com/tools/markup-calculator.html
+- Print-on-Demand Profit Calculator: https://ruhiflow.com/tools/print-on-demand-profit-calculator.html
+- Product Infographic Maker: https://ruhiflow.com/tools/product-infographic-maker.html
+- Product Photo Enhancer: https://ruhiflow.com/tools/product-photo-enhancer.html
+- Profit Margin Calculator: https://ruhiflow.com/tools/profit-margin-calculator.html
+- Receipt Maker: https://ruhiflow.com/tools/receipt-maker.html
+- ROI Calculator: https://ruhiflow.com/tools/roi-calculator.html
+- Sales Tax Nexus Checker (Basic): https://ruhiflow.com/tools/sales-tax-nexus-checker.html
+- Shopify A/B Test Calculator: https://ruhiflow.com/tools/shopify-a-b-test-calculator.html
+- Shopify Accessibility Checker: https://ruhiflow.com/tools/shopify-accessibility-checker.html
+- Shopify Announcement Bar: https://ruhiflow.com/tools/shopify-announcement-bar.html
+- Shopify AOV Calculator: https://ruhiflow.com/tools/shopify-aov-calculator.html
+- Shopify App Cost Audit: https://ruhiflow.com/tools/shopify-app-cost-audit.html
+- Shopify Banner Maker: https://ruhiflow.com/tools/shopify-banner-maker.html
+- Shopify Barcode Label Printer: https://ruhiflow.com/tools/shopify-barcode-label-printer.html
+- Shopify Break-Even ROAS Calculator: https://ruhiflow.com/tools/shopify-break-even-roas-calculator.html
+- Shopify Bundle Profit Simulator: https://ruhiflow.com/tools/shopify-bundle-profit-simulator.html
+- Shopify Business Name Generator: https://ruhiflow.com/tools/shopify-business-name-generator.html
+- Shopify CLV Calculator: https://ruhiflow.com/tools/shopify-clv-calculator.html
+- Shopify Conversion Rate Calculator: https://ruhiflow.com/tools/shopify-conversion-rate-calculator.html
+- Shopify Cookie Banner: https://ruhiflow.com/tools/shopify-cookie-banner.html
+- Shopify Countdown Timer: https://ruhiflow.com/tools/shopify-countdown-timer.html
+- Shopify Currency Converter: https://ruhiflow.com/tools/shopify-currency-converter.html
+- Shopify Discount Calculator: https://ruhiflow.com/tools/shopify-discount-calculator.html
+- Shopify Discount Code Generator: https://ruhiflow.com/tools/shopify-discount-code-generator.html
+- Shopify Discount Impact Calculator: https://ruhiflow.com/tools/shopify-discount-impact-calculator.html
+- Shopify FAQ Maker: https://ruhiflow.com/tools/shopify-faq-maker.html
+- Shopify Fee Calculator: https://ruhiflow.com/tools/shopify-fee-calculator.html
+- Shopify File Upload: https://ruhiflow.com/tools/shopify-file-upload.html
+- Shopify Free Shipping Threshold Calculator: https://ruhiflow.com/tools/shopify-free-shipping-threshold-calculator.html
+- Shopify Gift Card Maker: https://ruhiflow.com/tools/shopify-gift-card-maker.html
+- Shopify Gift Wrap: https://ruhiflow.com/tools/shopify-gift-wrap.html
+- Google Review Link + QR Generator: https://ruhiflow.com/tools/shopify-google-review-qr-generator.html
+- Shopify Image Optimizer: https://ruhiflow.com/tools/shopify-image-optimizer.html
+- Shopify Image Resizer: https://ruhiflow.com/tools/shopify-image-resizer.html
+- Shopify Invoice Generator: https://ruhiflow.com/tools/shopify-invoice-generator.html
+- Label + Thank-You Insert Maker: https://ruhiflow.com/tools/shopify-label-template-maker.html
+- Landed Cost + US Tariff Calculator: https://ruhiflow.com/tools/shopify-landed-cost-tariff-calculator.html
+- Shopify Logo Maker: https://ruhiflow.com/tools/shopify-logo-maker.html
+- Shopify Packing Slip Generator: https://ruhiflow.com/tools/shopify-packing-slip-generator.html
+- Shopify Photo Editor: https://ruhiflow.com/tools/shopify-photo-editor.html
+- Shopify Plan Comparison: https://ruhiflow.com/tools/shopify-plan-comparison.html
+- Shopify Policy Generator: https://ruhiflow.com/tools/shopify-policy-generator.html
+- Shopify Popup Maker: https://ruhiflow.com/tools/shopify-popup-maker.html
+- Shopify Preorder Button: https://ruhiflow.com/tools/shopify-preorder-button.html
+- Shopify Product Description Generator: https://ruhiflow.com/tools/shopify-product-description-generator.html
+- Shopify Profit Calculator: https://ruhiflow.com/tools/shopify-profit-calculator.html
+- Shopify QR Code Generator: https://ruhiflow.com/tools/shopify-qr-code-generator.html
+- Shopify Refund Policy Generator: https://ruhiflow.com/tools/shopify-refund-policy-generator.html
+- Reorder Point + Safety Stock Calculator: https://ruhiflow.com/tools/shopify-reorder-point-calculator.html
+- Product Schema (JSON-LD) Generator: https://ruhiflow.com/tools/shopify-schema-generator.html
+- Shopify SEO Checker: https://ruhiflow.com/tools/shopify-seo-checker.html
+- Shopify Shipping Calculator: https://ruhiflow.com/tools/shopify-shipping-calculator.html
+- Shopify Size Chart Maker: https://ruhiflow.com/tools/shopify-size-chart-maker.html
+- Shopify Speed Checker: https://ruhiflow.com/tools/shopify-speed-checker.html
+- Shopify Store Checker: https://ruhiflow.com/tools/shopify-store-checker.html
+- Shopify Store Name Generator: https://ruhiflow.com/tools/shopify-store-name-generator.html
+- Shopify Terms Generator: https://ruhiflow.com/tools/shopify-terms-generator.html
+- Shopify Trust Badges: https://ruhiflow.com/tools/shopify-trust-badges.html
+- Shopify UTM Builder: https://ruhiflow.com/tools/shopify-utm-builder.html
+- Wholesale Price Calculator: https://ruhiflow.com/tools/shopify-wholesale-price-calculator.html
+- Shopify Wishlist: https://ruhiflow.com/tools/shopify-wishlist.html
+- TikTok Shop Fee + Profit Calculator: https://ruhiflow.com/tools/tiktok-shop-fee-calculator.html
+- Walmart Marketplace + WFS Fee Calculator: https://ruhiflow.com/tools/walmart-marketplace-fee-calculator.html
