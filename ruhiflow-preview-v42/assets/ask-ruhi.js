@@ -142,6 +142,29 @@ function answerPart(q){
     return 'This chat is a preview sample — the live backend is not connected yet. Dashboard numbers you see in the preview are sample data, not your store. When connected, the dashboard works on your own store data.';
   if(has('etsy','ebay','amazon'))
     return 'The deep paid tools are for Shopify. Etsy, eBay, Amazon and general sellers get free tools on this website (16 Etsy, 11 eBay, 12 Amazon, 18 general) — those stay free here.';
+  if(has('margin guard','discount code block','floor'))return 'Margin guard watches discount codes against your margin floor. If a code would push an order under the floor you set, it flags or blocks it before the profit is gone — you choose the floor, RuhiFlow enforces it on every order.';
+  if(has('true profit','profit per order','net profit'))return 'True profit is what is left per order after product cost, shipping, payment fees, ad spend, discounts and refund allowance. Revenue is not profit — the dashboard removes every cost line by line so you see the real number.';
+  if(has('break-even','break even','breakeven'))return 'Break-even price is the lowest price where profit is exactly zero after all costs and fees. Price above it to earn; the free profit calculator shows your break-even for any product.';
+  if(has('margin vs markup','markup'))return 'Margin is profit divided by selling price; markup is profit divided by cost. A 50% markup is only a 33% margin — mixing them up is a common pricing leak. The free margin calculator converts both ways.';
+  if(has('cod','cash on delivery','rto','fake order'))return 'COD risk + RTO predictor scores cash-on-delivery orders for fake-order risk before you ship, so courier and return costs do not eat the order. WhatsApp confirmation before dispatch is part of the flow. It is in Standard and above.';
+  if(has('whatsapp recovery','abandoned cart','cart recovery'))return 'WhatsApp recovery messages abandoned checkouts and unconfirmed COD orders before they die. Sends per month: Basic 300, Standard 2,000, Premium 10,000. Note: WhatsApp marketing templates are blocked to US numbers by Meta, so this is a non-US feature.';
+  if(has('review','reviews'))return 'Review collection asks buyers for reviews after delivery and shows them where they help conversion. It is included from Basic.';
+  if(has('shipping','tracking'))return 'Shipping & tracking keeps delivery status visible to buyers and to you, so "where is my order" tickets and silent delivery failures drop. Included from Basic.';
+  if(has('upsell','bundle','cross-sell','aov','average order'))return 'Upsell, bundle & discount tools raise average order value with offers that still respect your margin floor — a bigger basket is only good if the margin survives. Standard and above.';
+  if(has('inventory','stock','reorder','forecast'))return 'Inventory forecasting estimates when stock runs out from your sales pace, so you reorder before a stockout and do not over-buy slow products. Standard and above.';
+  if(has('ads analytics','ad spend','roas','attribution'))return 'Ads analytics + attribution connects ad spend to real orders, so you judge ads by profit after costs, not clicks. Standard and above.';
+  if(has('seo','speed','bulk optimizer'))return 'SEO + speed bulk optimizer fixes titles, meta and image weight across products in bulk instead of one by one. Included from Basic.';
+  if(has('invoice','vat','tax invoice'))return 'The invoice suite generates order invoices from your dashboard. For tax/VAT rules in your country, confirm with your accountant — RuhiFlow does not give tax advice.';
+  if(has('fraud','chargeback'))return 'Chargeback/fraud score flags risky orders early so you can verify before shipping. Included from Basic.';
+  if(has('subscription','recurring'))return 'Subscriptions manage repeat orders and recurring billing for products buyers reorder. Premium.';
+  if(has('return','returns','exchange'))return 'Returns & exchange manages return requests in one place and shows profit after return costs, not before. Premium.';
+  if(has('helpdesk','loyalty','points'))return 'Helpdesk + loyalty keeps support tickets and repeat-buyer rewards in the same dashboard as profit. Premium.';
+  if(has('multi-store','multiple store','second store'))return 'Multi-store is on Premium: connect more than one Shopify store under one account. Basic and Standard are one store each.';
+  if(has('security','privacy','my data','data safe','gdpr'))return 'RuhiFlow never asks for your Shopify password — connection is approved inside your own Shopify account. Your store and its data stay yours; cancelling stops future billing. See the Privacy page for the full policy.';
+  if(has('how does it work','how it works','get started','start','sign up','signup','create account'))return 'Simple: start the 14-day free trial (no card), connect your Shopify store from your own account, add your product and shipping costs once, and the guards turn on for the next order. The free tools need no account at all.';
+  if(has('dashboard','digest'))return 'The dashboard shows true profit per order and a daily digest, with your 54 free Shopify tools inside it on paid plans. In this preview the numbers are sample data until a store is connected.';
+  if(has('which plan','best plan','recommend','right for me'))return 'Honest guide: Basic ($29) if you mainly need profit + margin guard on up to 300 orders/mo. Standard ($49) adds the revenue engines — upsell, COD risk, ads analytics, inventory — up to 1,000 orders. Premium ($99) is all 28 tools, multi-store, up to 3,000 orders. Start with the 14-day trial and judge on your own numbers.';
+  if(has('who is ruhiflow','what is ruhiflow','about ruhiflow','company'))return 'RuhiFlow is a profit-first tool suite for sellers: 28 deep paid Shopify tools in one website dashboard, plus 111 free tools for Shopify, Etsy, eBay, Amazon and general sellers. Nothing to install from the App Store.';
   if(has('hello','hi ','hey','salam'))
     return 'Hello! Ask me about plans and prices, the 111 free tools, the 28 deep Shopify tools, or the 14-day trial.';
   return 'I can answer honestly about RuhiFlow plans and prices ($29 / $49 / $99), the 111 free tools, the 28 deep Shopify tools, the 14-day no-card trial, connecting your store, and support. For anything else, email hello@ruhiflow.com and the team will help. I will not guess or invent an answer.';
@@ -158,8 +181,10 @@ function answer(q){
 }
 
 function ask(q){
-  q=(q||'').trim();if(!q||busy)return;
-  if(!started){started=true;chipsBox.style.display='none';chipsBox.innerHTML='';}
+  q=(q||'').trim();
+  if(chipsBox&&chipsBox.parentNode){chipsBox.parentNode.removeChild(chipsBox);chipsBox=null;} /* quick replies remove after send anything (Papa) */
+  if(!q||busy)return;
+  started=true;
   addMe(q);input.value='';busy=true;
   var typing=document.createElement('div');typing.className='rf-row ruhi';
   typing.innerHTML='<img class="rf-ava" src="'+AVATAR+'" alt="Ruhi"><div class="rf-bub rf-typing" aria-label="Ruhi is typing"><i></i><i></i><i></i></div>';
