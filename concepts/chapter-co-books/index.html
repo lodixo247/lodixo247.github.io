@@ -1,0 +1,393 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter &amp; Co. Books — Browse the shelves</title>
+<meta name="description" content="An independent bookstore concept: browse spine-first shelves, pick by mood, reserve for pickup.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,600&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6efe2;--paper2:#efe3cb;--ink:#211a12;--forest:#234433;--forest2:#173023;--burg:#7a2e2e;--ochre:#c98a2d;--line:#d8c8a6;--card:#fffaf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:.98;margin:0}
+a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+/* nav — library-card strip */
+header{position:sticky;top:0;z-index:60;background:var(--forest2);color:#f6efe2;display:flex;align-items:center;gap:18px;padding:12px clamp(16px,4vw,44px)}
+.logo{font-family:Fraunces,serif;font-weight:900;font-size:24px;white-space:nowrap}.logo em{color:#e9b95c;font-style:italic}
+nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}nav a{text-decoration:none;opacity:.92}nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.basketBtn{margin-left:8px;background:#e9b95c;color:#211a12;border:0;border-radius:999px;padding:10px 18px;font-weight:800;position:relative}
+.basketBtn b{display:inline-grid;place-items:center;background:var(--burg);color:#fff;border-radius:50%;width:24px;height:24px;margin-left:6px}
+.basketBtn.pop{animation:pop .5s ease}@keyframes pop{35%{transform:scale(1.12) rotate(-2deg)}}
+/* hero */
+.hero{position:relative;min-height:92svh;display:grid;align-items:end;overflow:hidden;background:var(--forest2)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowpan 22s ease-in-out infinite alternate}
+@keyframes slowpan{from{transform:scale(1.06) translateX(-1.2%)}to{transform:scale(1.14) translateX(1.2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,30,20,.18),rgba(18,30,20,.82) 78%)}
+#dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+.heroIn{position:relative;z-index:3;color:#fff8ea;padding:clamp(22px,5vw,64px);max-width:1100px}
+.hero h1{font-size:clamp(52px,10.5vw,132px);font-weight:900;letter-spacing:-.02em}
+.hero h1 em{color:#e9b95c}
+.hero p{font-size:clamp(18px,2.4vw,24px);max-width:640px;margin:18px 0 26px}
+.ctaRow{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:16px 28px;font-weight:800;text-decoration:none;background:#e9b95c;color:#211a12;transition:transform .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.ghost{background:transparent;color:#fff8ea;box-shadow:inset 0 0 0 2px #fff8ea}
+.heroCard{position:absolute;z-index:3;right:clamp(16px,4vw,48px);top:110px;width:230px;background:var(--card);color:var(--ink);border-radius:6px;padding:18px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.35);animation:cardfloat 5s ease-in-out infinite}
+@keyframes cardfloat{50%{transform:rotate(1deg) translateY(-10px)}}
+.heroCard h3{font-size:22px}.heroCard p{font-size:14px;margin:8px 0 0}.stampMini{border:2px solid var(--burg);color:var(--burg);display:inline-block;padding:2px 8px;border-radius:4px;transform:rotate(-4deg);font-weight:800;font-size:12px;letter-spacing:.08em;margin-top:12px}
+/* marquee */
+.marquee{background:var(--burg);color:#ffeecf;overflow:hidden;padding:13px 0;font-family:Fraunces,serif;font-weight:700;font-size:19px;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.marquee span{margin:0 22px}.marquee i{color:#e9b95c;font-style:normal}
+section{padding:clamp(56px,8vw,104px) clamp(16px,5vw,64px)}
+h2{font-size:clamp(40px,6.5vw,78px);font-weight:900;letter-spacing:-.015em;max-width:900px}
+h2 em{color:var(--forest);font-style:italic}
+.lede{font-size:19px;max-width:680px;margin:16px 0 0}
+/* mood */
+.moods{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.mood{border:2px solid var(--forest);background:transparent;color:var(--forest2);border-radius:999px;padding:15px 26px;font-weight:800;font-size:17px;transition:.3s}
+.mood:hover{transform:translateY(-3px)}
+.mood.on{background:var(--forest);color:#fff8ea;transform:rotate(-1.5deg) scale(1.04)}
+.moodNote{margin-top:20px;font-family:Fraunces,serif;font-size:clamp(21px,3vw,30px);font-style:italic;color:var(--burg);min-height:1.4em}
+/* shelves */
+.shelves{background:var(--forest2);color:#f6efe2;border-radius:0}
+.shelves h2 em{color:#e9b95c}.shelves .lede{color:#e7dcc2}
+.searchRow{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 8px;align-items:center}
+.searchRow input{flex:1;min-width:220px;padding:16px 20px;border-radius:999px;border:2px solid #49624f;background:#f6efe2;color:var(--ink);font-size:17px}
+.shelfBlock{margin-top:44px}
+.shelfHead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.shelfHead h3{font-size:clamp(28px,4vw,42px)}
+.shelfHead p{margin:0;color:#cdbd97}
+.slideBtns{margin-left:auto;display:flex;gap:8px}
+.slideBtns button{width:48px;height:48px;border-radius:50%;border:2px solid #e9b95c;background:transparent;color:#e9b95c;font-size:20px;font-weight:800;transition:.25s}
+.slideBtns button:hover{background:#e9b95c;color:#211a12}
+.shelfScroll{overflow-x:auto;scrollbar-width:none;padding:26px 4px 0;scroll-behavior:smooth}
+.shelfScroll::-webkit-scrollbar{display:none}
+.spines{display:flex;justify-content:center;align-items:flex-end;gap:6px;width:max-content;min-width:100%;padding:0 6px}
+.spine{border:0;border-radius:5px 5px 2px 2px;color:#fff8ea;padding:16px 0 14px;width:58px;flex:1 0 54px;max-width:104px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:inset -6px 0 10px rgba(0,0,0,.35),inset 4px 0 6px rgba(255,255,255,.14);transition:transform .45s cubic-bezier(.2,.9,.25,1.2),filter .3s;position:relative}
+.spine:hover,.spine:focus-visible{transform:translateY(-18px) rotate(-1.5deg);filter:brightness(1.12)}
+.spine.pulled{transform:translateY(-34px) rotate(-3deg);filter:brightness(1.18);z-index:2}
+.spine.dim{opacity:.28;filter:grayscale(.7)}
+.spine .t{white-space:nowrap;writing-mode:vertical-rl;font-family:Fraunces,serif;font-weight:700;font-size:16px;letter-spacing:.02em;max-height:230px;overflow:hidden}
+.spine .a{writing-mode:vertical-rl;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.spine::before,.spine::after{content:"";width:70%;border-top:2px solid rgba(255,248,234,.55)}
+.plank{height:22px;background:linear-gradient(180deg,#8a5a33,#5d3a1e);border-radius:3px;box-shadow:0 14px 24px rgba(0,0,0,.45);margin-top:0}
+.reshelving .spine,.spine.slideIn{animation:reshelf .8s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes reshelf{0%{transform:translateY(46px) rotate(4deg);opacity:.2}100%{transform:none;opacity:1}}
+.noHit{display:none;font-style:italic;font-family:Fraunces,serif;font-size:20px;color:#e9b95c;margin-top:14px}
+/* reading card */
+.readWrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+.readPhoto{border-radius:18px;overflow:hidden;transform:rotate(-1.6deg);box-shadow:0 30px 60px rgba(60,40,10,.28)}
+.readPhoto img{height:100%;min-height:420px;object-fit:cover;width:100%}
+.bookCard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(24px,4vw,42px);box-shadow:0 24px 50px rgba(60,40,10,.16);transform-origin:left center;position:relative}
+.bookCard.flip{animation:pageflip .85s cubic-bezier(.3,.7,.3,1)}
+@keyframes pageflip{0%{transform:perspective(1200px) rotateY(-72deg);opacity:.25}55%{transform:perspective(1200px) rotateY(7deg);opacity:1}100%{transform:none}}
+.bookCard h3{font-size:clamp(34px,5vw,56px)}
+.byline{font-family:Fraunces,serif;font-style:italic;font-size:21px;color:var(--burg);margin:10px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.meta span{border:1.5px solid var(--forest);color:var(--forest2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.bookCard p.desc{font-size:18px;max-width:56ch}
+.priceRow{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+.price{font-family:Fraunces,serif;font-size:40px;font-weight:900}
+.reserveBtn{background:var(--forest);color:#fff8ea;border:0;border-radius:999px;padding:16px 28px;font-weight:800}
+.reserveBtn:hover{background:var(--burg)}
+.shelfTag{position:absolute;top:-16px;right:26px;background:var(--ochre);color:#211a12;font-weight:800;padding:8px 16px;border-radius:4px;transform:rotate(3deg)}
+/* staff picks */
+.staff{background:var(--paper2)}
+.carousel{overflow:hidden;margin-top:38px;border-radius:18px}
+.track{display:flex;transition:transform .9s cubic-bezier(.65,0,.2,1)}
+.slide{flex:0 0 100%;display:grid;grid-template-columns:1.1fr .9fr;background:var(--card);min-height:380px}
+.slide img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.slideIn{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.slideIn h3{font-size:clamp(32px,4.6vw,52px)}
+.slideIn p{font-size:18px}
+.pickTag{align-self:flex-start;background:var(--burg);color:#ffeecf;font-weight:800;border-radius:999px;padding:7px 16px;margin-bottom:18px;transform:rotate(-2deg)}
+.carBtns{display:flex;gap:12px;align-items:center;margin-top:22px}
+.carBtns button{width:56px;height:56px;border-radius:50%;border:2px solid var(--forest);background:transparent;color:var(--forest2);font-size:22px;font-weight:800}
+.carBtns button:hover{background:var(--forest);color:#fff8ea}
+.dots{display:flex;gap:8px;margin-left:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#c3ad7d;display:block;transition:.3s}.dots i.on{background:var(--burg);transform:scale(1.35)}
+/* blind date */
+.blind{background:var(--burg);color:#ffeecf}
+.blind h2 em{color:#e9b95c}
+.blindGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:40px}
+.wrapped{background:#8f3d32;border:2px dashed #e9b95c;border-radius:12px;padding:28px;text-align:left;color:#ffeecf;transition:.35s;position:relative;overflow:hidden}
+.wrapped:hover{transform:translateY(-6px) rotate(-1deg)}
+.wrapped h3{font-size:28px;margin-bottom:10px}
+.wrapped .reveal{display:none;margin-top:16px;background:#fff8ea;color:var(--ink);border-radius:8px;padding:16px}
+.wrapped.open{background:var(--forest)}
+.wrapped.open .reveal{display:block;animation:pageflip .7s ease}
+.wrapped .clue{font-style:italic;font-family:Fraunces,serif;font-size:18px}
+/* events */
+.eventStrip{display:flex;gap:16px;overflow-x:auto;padding:34px 4px 18px;scrollbar-width:none}
+.eventStrip::-webkit-scrollbar{display:none}
+.day{flex:0 0 150px;border:2px solid var(--forest);background:var(--card);border-radius:14px;padding:20px 16px;text-align:left;transition:.3s;color:var(--ink)}
+.day:hover{transform:translateY(-6px)}
+.day.on{background:var(--forest);color:#fff8ea;transform:rotate(-1.5deg) translateY(-4px)}
+.day b{font-family:Fraunces,serif;font-size:40px;display:block;line-height:1}
+.day span{font-weight:700}
+.eventDetail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.eventDetail h3{font-size:clamp(28px,4vw,44px)}
+.eventDetail p{margin:8px 0 0;font-size:17px;max-width:60ch}
+.rsvp{background:var(--burg);color:#ffeecf;border:0;border-radius:999px;padding:15px 28px;font-weight:800}
+.rsvp.done{background:var(--forest)}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.visit img{width:100%;height:100%;min-height:440px;object-fit:cover}
+.visitIn{background:var(--forest);color:#f6efe2;padding:clamp(40px,6vw,80px)}
+.visitIn h2 em{color:#e9b95c}
+.hours{margin-top:30px;border-top:1px solid #49624f}
+.hours div{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #49624f;font-size:17px;transition:.25s}
+.hours div:hover{padding-left:12px;color:#e9b95c}
+footer{background:var(--forest2);color:#d9cba6;padding:44px clamp(16px,5vw,64px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;font-size:15px}
+footer .logo{color:#f6efe2}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,14,6,.55);z-index:80;opacity:0;pointer-events:none;transition:.35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--paper);z-index:90;transform:translateX(105%);transition:transform .55s cubic-bezier(.65,0,.2,1);padding:28px;overflow-y:auto;box-shadow:-24px 0 60px rgba(0,0,0,.3)}
+.drawer.on{transform:none}
+.drawer h3{font-size:36px}
+.closeX{float:right;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;font-size:19px;font-weight:800}
+.basketItem{display:flex;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px;animation:reshelf .5s ease both}
+.basketItem button{border:0;background:none;color:var(--burg);font-weight:800}
+.empty{font-family:Fraunces,serif;font-style:italic;font-size:20px;margin-top:22px}
+.slip{margin-top:28px;background:#fffdf4;border:2px dashed var(--ochre);border-radius:8px;padding:22px;position:relative}
+.slip label{font-weight:800;display:block;margin:14px 0 6px}
+.slip input,.slip select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.stampBtn{width:100%;margin-top:20px;background:var(--burg);color:#ffeecf;border:0;border-radius:999px;padding:16px;font-weight:800;font-size:17px}
+.bigStamp{position:absolute;right:14px;top:64px;border:4px solid var(--forest);color:var(--forest);font-family:Fraunces,serif;font-weight:900;font-size:26px;padding:6px 16px;border-radius:8px;transform:rotate(-12deg) scale(2.4);opacity:0;pointer-events:none}
+.bigStamp.hit{animation:stampin .55s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stampin{to{transform:rotate(-12deg) scale(1);opacity:.92}}
+.slipMsg{font-weight:700;color:var(--forest2);min-height:1.5em;margin-top:14px}
+.reveal{transition:transform .9s cubic-bezier(.2,.8,.25,1),opacity .9s}
+.js .reveal{transform:translateY(44px);opacity:.001}
+.js .reveal.in{transform:none;opacity:1}
+@media(max-width:860px){nav{display:none}.heroCard{display:none}.readWrap,.visit{grid-template-columns:1fr}.slide{grid-template-columns:1fr}.slide img{min-height:220px;max-height:260px}.spine{width:50px}.hero{min-height:86svh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.js .reveal{transform:none;opacity:1}}
+</style></head><body>
+<header><div class="logo">Chapter <em>&amp;</em> Co.</div>
+<nav><a href="#shelves">Shelves</a><a href="#staff">Staff picks</a><a href="#blind">Blind date</a><a href="#events">Events</a><a href="#visit">Visit</a></nav>
+<button class="basketBtn" id="basketBtn" aria-haspopup="dialog">Pickup basket <b id="basketCount">0</b></button></header>
+
+<div class="hero">
+<img class="bg" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2000&auto=format&fit=crop" alt="Floor-to-ceiling wooden shelves filled with books">
+<canvas id="dust" aria-hidden="true"></canvas>
+<aside class="heroCard"><h3>Today at the shop</h3><p>Staff picks re-shelved this morning. Coffee is on until close, and the reading chairs by the window are free.</p><span class="stampMini">OPEN TODAY</span></aside>
+<div class="heroIn"><h1>Browse the <em>shelves,</em><br>not a catalogue.</h1>
+<p>Run a finger along the spines. Pull one out. That is how books find people here — so that is how this site works, too.</p>
+<div class="ctaRow"><a class="btn" href="#shelves">Start browsing ↓</a><a class="btn ghost" href="#mood">Pick by mood</a></div></div></div>
+
+<div class="marquee" aria-label="New arrivals"><div id="mq"></div></div>
+
+<section id="mood"><h2>What kind of <em>day</em> is it?</h2>
+<p class="lede">Tell us the weather inside your head. We will re-shelve the shop around it — the same books, pulled forward for the day you are actually having.</p>
+<div class="moods" role="group" aria-label="Choose a mood">
+<button class="mood" data-mood="rainy">🌧 Rainy Sunday</button>
+<button class="mood" data-mood="sleep">🌙 Can't sleep</button>
+<button class="mood" data-mood="date">💌 First date</button>
+<button class="mood" data-mood="brave">⚔ Feeling brave</button>
+<button class="mood on" data-mood="all">Everything, please</button></div>
+<p class="moodNote" id="moodNote">Every shelf, exactly as we left it this morning.</p></section>
+
+<section class="shelves" id="shelves"><h2>Pull a spine. <em>Meet the book.</em></h2>
+<p class="lede">Three shelves, twenty-four classics, no star ratings and no “customers also bought”. Click a spine and it slides out into your hand below.</p>
+<div class="searchRow"><input id="search" type="search" placeholder="Search the shelves — try “Austen” or “sea”…" aria-label="Search books by title or author"></div>
+<p class="noHit" id="noHit">Nothing on the shelves matches that — try another name, or ask us at the counter.</p>
+<div id="shelfHost"></div></section>
+
+<section><div class="readWrap">
+<div class="readPhoto reveal"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1400&auto=format&fit=crop" alt="An open book beside a coffee and reading glasses"></div>
+<article class="bookCard" id="bookCard" aria-live="polite"><span class="shelfTag" id="shelfTag">Shelf 1 · Fiction</span>
+<h3 id="bkTitle">Pride and Prejudice</h3><p class="byline" id="bkBy">Jane Austen · 1813</p>
+<div class="meta" id="bkMeta"></div><p class="desc" id="bkDesc"></p>
+<div class="priceRow"><span class="price" id="bkPrice">$16</span><button class="reserveBtn" id="reserveBtn">Reserve for pickup</button></div>
+</article></div></section>
+
+<section class="staff" id="staff"><h2>This week's <em>staff picks</em></h2>
+<p class="lede">One book each, chosen because somebody here could not stop talking about it at the counter. No sponsored placements — just strong opinions.</p>
+<div class="carousel"><div class="track" id="track"></div></div>
+<div class="carBtns"><button id="prevPick" aria-label="Previous staff pick">←</button><button id="nextPick" aria-label="Next staff pick">→</button><div class="dots" id="dots"></div></div></section>
+
+<section class="blind" id="blind"><h2>A blind date <em>with a book</em></h2>
+<p class="lede" style="color:#f3ddba">Wrapped in brown paper, judged only by three honest clues. Tap one to unwrap it — if the reveal makes you smile, it goes in the basket.</p>
+<div class="blindGrid" id="blindGrid"></div></section>
+
+<section id="events"><h2>Evenings at <em>Chapter &amp; Co.</em></h2>
+<p class="lede">Book clubs, quiet reading nights and one very serious poetry open mic. Pick a day to see what is on, then save your chair.</p>
+<div class="eventStrip" id="eventStrip"></div>
+<div class="eventDetail"><div><h3 id="evTitle"></h3><p id="evDesc"></p></div><button class="rsvp" id="rsvpBtn">Save my chair</button></div></section>
+
+<section class="visit" id="visit">
+<img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1600&auto=format&fit=crop" alt="A long aisle of bookshelves lit by hanging bulbs">
+<div class="visitIn"><h2>Come and <em>wander in</em></h2>
+<p class="lede" style="color:#e7dcc2">Reserves wait behind the counter with your name on a paper slip. Browsers wait nowhere — take as long as you like.</p>
+<div class="hours">
+<div><span>Monday – Friday</span><b>9am – 8pm</b></div>
+<div><span>Saturday</span><b>9am – 9pm</b></div>
+<div><span>Sunday</span><b>11am – 5pm</b></div>
+<div><span>Reading chairs</span><b>Always free</b></div>
+<div><span>Gift wrapping</span><b>Brown paper, string</b></div></div></div></section>
+
+<footer><div><div class="logo">Chapter <em style="color:#e9b95c">&amp;</em> Co. Books</div><p>Spine-first browsing, mood shelves and paper pickup slips.</p></div>
+<p>Concept website designed by Lodixo — a design showcase, not a live shop.<br>Photography via Unsplash. Book titles are classic works; prices shown are illustrative.</p></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Pickup basket">
+<button class="closeX" id="closeDrawer" aria-label="Close basket">✕</button>
+<h3>Your pickup basket</h3><p>We pull these from the shelves and keep them behind the counter for two days.</p>
+<div id="basketItems"></div>
+<form class="slip" id="slipForm"><h3 style="font-size:26px">Pickup slip</h3><div class="bigStamp" id="bigStamp">RESERVED</div>
+<label for="slipName">Name for the slip</label><input id="slipName" required placeholder="e.g. Sam">
+<label for="slipWhen">Collecting</label><select id="slipWhen"><option>Today, before close</option><option>Tomorrow morning</option><option>Tomorrow evening</option><option>Saturday</option></select>
+<button class="stampBtn" type="submit">Stamp my slip</button><p class="slipMsg" id="slipMsg" aria-live="polite"></p></form></aside>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BOOKS=[
+["Pride and Prejudice","Jane Austen",1813,"Fiction",432,16,"#7a2e2e",280,["rainy","date"],"Wit, pride and a very slow burn — the comedy of manners that still out-argues everyone in the room."],
+["Jane Eyre","Charlotte Brontë",1847,"Fiction",500,17,"#234433",300,["rainy","brave"],"A governess, a brooding house and a heroine who refuses to be small. Gothic, furious and romantic in equal measure."],
+["Moby-Dick","Herman Melville",1851,"Adventure",635,19,"#1f3a4d",320,["brave","sleep"],"One captain, one white whale, and the whole ocean of obsession. Read it slowly; it rewards every page."],
+["Great Expectations","Charles Dickens",1861,"Fiction",505,16,"#8a5a1e",295,["rainy"],"Pip, Miss Havisham and a fortune with strings attached. Dickens at his most tender and most twisted."],
+["Emma","Jane Austen",1815,"Fiction",474,15,"#a35d2a",275,["date","rainy"],"A matchmaker who gets every match wrong, including her own. Austen's lightest, sharpest comedy."],
+["Frankenstein","Mary Shelley",1818,"Gothic",280,14,"#2b2b3a",260,["sleep","brave"],"The original science-fiction nightmare: a maker who abandons what he made, and what comes knocking after."],
+["Dracula","Bram Stoker",1897,"Gothic",418,15,"#4a1420",290,["sleep"],"Letters, diaries and a count who never appears in a mirror. Best read after dark, obviously."],
+["Alice's Adventures in Wonderland","Lewis Carroll",1865,"Fantasy",200,12,"#2e6b6b",240,["date","brave"],"Down the rabbit hole into logic turned upside down. Short, strange and endlessly quotable."],
+["The Odyssey","Homer",-700,"Epic",541,18,"#7a5a1e",310,["brave"],"Ten years to get home from Troy: monsters, gods, storms and the most patient dog in literature."],
+["Middlemarch","George Eliot",1871,"Fiction",880,21,"#5d3a5e",330,["rainy","sleep"],"A whole town, every heart in it examined. The great English novel of ordinary lives, taken seriously."],
+["Wuthering Heights","Emily Brontë",1847,"Gothic",342,15,"#3d3d2e",270,["rainy","sleep"],"Moors, ghosts and a love that behaves like weather. Nothing cosy survives this book."],
+["Sense and Sensibility","Jane Austen",1811,"Fiction",409,15,"#96502e",272,["date","rainy"],"Two sisters, one ruled by head and one by heart, both wrong in interesting ways."],
+["Treasure Island","Robert Louis Stevenson",1883,"Adventure",311,13,"#1e5a46",262,["brave","date"],"Maps, mutiny and Long John Silver. The adventure story every other adventure story copied."],
+["The Time Machine","H. G. Wells",1895,"Sci-fi",118,11,"#37505e",228,["sleep","brave"],"A Victorian inventor rides into the far future and finds humanity split in two. One sitting, long shadow."],
+["Heart of Darkness","Joseph Conrad",1899,"Fiction",96,11,"#2e4034",222,["sleep"],"A river journey into empire's darkest room. Short, dense and impossible to shake off."],
+["Dubliners","James Joyce",1914,"Stories",152,13,"#6b4a2a",236,["rainy","sleep"],"Fifteen Dublin lives, each ending on a small, devastating revelation. Perfect one-story-a-night reading."],
+["A Room with a View","E. M. Forster",1908,"Fiction",256,14,"#a3702a",252,["date","rainy"],"Florence, a borrowed view and a young woman learning to want what she wants. Pure sunlight."],
+["Persuasion","Jane Austen",1817,"Fiction",249,14,"#7a3d4d",250,["date"],"Second chances, eight years late. Austen's most grown-up love story, and her most quietly hopeful."],
+["The Scarlet Letter","Nathaniel Hawthorne",1850,"Fiction",238,13,"#6e1f1f",246,["brave","sleep"],"Hester Prynne wears her punishment in scarlet thread and out-dignifies the whole town."],
+["Little Women","Louisa May Alcott",1868,"Fiction",449,16,"#8a6d2e",288,["rainy","date"],"Four sisters, one attic, endless ambition. Jo March walked so every writer-heroine could run."],
+["Crime and Punishment","Fyodor Dostoevsky",1866,"Fiction",671,19,"#33272e",318,["sleep","brave"],"A murder, a conscience and a detective who already knows. The fever-dream of great novels."],
+["Anna Karenina","Leo Tolstoy",1878,"Fiction",864,22,"#5e2a3a",328,["rainy","date"],"Love, trains, farming and fate — Tolstoy holds an entire society in one hand and never drops it."],
+["Madame Bovary","Gustave Flaubert",1857,"Fiction",329,15,"#4d5e2a",264,["sleep"],"Emma Bovary wants a bigger life than her town allows. Every sentence polished like a blade."],
+["The Picture of Dorian Gray","Oscar Wilde",1890,"Gothic",254,14,"#24382e",254,["sleep","date"],"A portrait ages so its sitter doesn't have to. Wilde's only novel, and every line sparkles before it cuts."]
+].map((b,i)=>({id:i,title:b[0],author:b[1],year:b[2]<0?Math.abs(b[2])+" BC":b[2],genre:b[3],pages:b[4],price:b[5],color:b[6],h:b[7],moods:b[8],desc:b[9],shelf:Math.floor(i/8)+1}));
+const SHELVES=[["Shelf one","Fiction that argues back"],["Shelf two","Gothic, epics & other weather"],["Shelf three","Big hearts, long nights"]];
+const host=document.getElementById('shelfHost');let current=BOOKS[0],mood='all';
+function spineHTML(b){return `<button class="spine" data-id="${b.id}" style="background:${b.color};height:${b.h}px" aria-label="Pull out ${b.title} by ${b.author}"><span class="a">${b.author.split(' ').pop()}</span><span class="t">${b.title}</span></button>`}
+function renderShelves(list,animate){
+ host.innerHTML=SHELVES.map((s,si)=>{const items=list.filter(b=>b.shelf===si+1);
+  return `<div class="shelfBlock ${animate?'reshelving':''}"><div class="shelfHead"><h3>${s[0]}</h3><p>${s[1]}</p>
+  <div class="slideBtns"><button data-slide="-1" data-shelf="${si}" aria-label="Slide shelf ${si+1} left">←</button><button data-slide="1" data-shelf="${si}" aria-label="Slide shelf ${si+1} right">→</button></div></div>
+  <div class="shelfScroll" id="scroll${si}"><div class="spines">${items.map(spineHTML).join('')||'<p style="font-style:italic;padding:20px">Re-shelved elsewhere for this mood.</p>'}</div></div><div class="plank"></div></div>`}).join('');
+ host.querySelectorAll('.spine').forEach((el,i)=>{el.style.animationDelay=(i*45)+'ms';el.addEventListener('click',()=>pullBook(+el.dataset.id,el))});
+ host.querySelectorAll('[data-slide]').forEach(btn=>btn.addEventListener('click',()=>{
+   const row=document.querySelectorAll('.spines')[+btn.dataset.shelf];if(!row||row.children.length<2)return;
+   if(+btn.dataset.slide>0)row.appendChild(row.firstElementChild);else row.insertBefore(row.lastElementChild,row.firstElementChild);
+   row.parentElement.scrollTo({left:0,behavior:reduced?'auto':'smooth'});
+   [...row.children].forEach((el,i)=>{el.style.animationDelay=(i*40)+'ms';el.classList.remove('slideIn');void el.offsetWidth;el.classList.add('slideIn')})}));
+}
+function pullBook(id,el){
+ current=BOOKS[id];
+ document.querySelectorAll('.spine').forEach(s=>s.classList.toggle('pulled',+s.dataset.id===id));
+ const card=document.getElementById('bookCard');
+ document.getElementById('bkTitle').textContent=current.title;
+ document.getElementById('bkBy').textContent=`${current.author} · ${current.year}`;
+ document.getElementById('shelfTag').textContent=`Shelf ${current.shelf} · ${current.genre}`;
+ document.getElementById('bkDesc').textContent=current.desc;
+ document.getElementById('bkPrice').textContent='$'+current.price;
+ document.getElementById('bkMeta').innerHTML=`<span>${current.pages} pages</span><span>${current.genre}</span><span>${current.moods.length?'Good for: '+current.moods.join(', '):'A counter favourite'}</span>`;
+ card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
+ if(el&&innerWidth<860)card.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+}
+/* mood */
+const MOOD_NOTES={rainy:"Rainy Sunday: long novels, warm chairs, nowhere to be. These shelves lean into it.",sleep:"Can't sleep: gothic, feverish, one-more-chapter books. We accept no responsibility.",date:"First date: charming, quotable, safe to lend. Impress without trying too hard.",brave:"Feeling brave: oceans, monsters and journeys home. Spines out, chin up.",all:"Every shelf, exactly as we left it this morning."};
+document.querySelectorAll('.mood').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.mood').forEach(b=>b.classList.remove('on'));btn.classList.add('on');mood=btn.dataset.mood;
+ document.getElementById('moodNote').textContent=MOOD_NOTES[mood];
+ document.getElementById('search').value='';document.getElementById('noHit').style.display='none';
+ const list=mood==='all'?BOOKS:BOOKS.filter(b=>b.moods.includes(mood)).concat(BOOKS.filter(b=>!b.moods.includes(mood)).slice(0,4));
+ renderShelves(mood==='all'?BOOKS:list.map((b,i)=>({...b,shelf:(i%3)+1})),true);
+ document.getElementById('shelves').scrollIntoView({behavior:reduced?'auto':'smooth'});
+}));
+/* search */
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();let hits=0;
+ document.querySelectorAll('.spine').forEach(s=>{const b=BOOKS[+s.dataset.id];
+  const hit=!q||(b.title+' '+b.author+' '+b.genre).toLowerCase().includes(q);
+  s.classList.toggle('dim',!hit);if(hit)hits++});
+ document.getElementById('noHit').style.display=hits?'none':'block';
+});
+/* marquee */
+const arrivals=BOOKS.slice(0,10).map(b=>`<span>${b.title} <i>· ${b.author}</i></span>`).join('<span>✦</span>');
+document.getElementById('mq').innerHTML=`<span>Just re-shelved</span><span>✦</span>${arrivals}<span>✦</span><span>Just re-shelved</span><span>✦</span>${arrivals}`;
+/* staff picks */
+const PICKS=[
+ {img:"https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1400&auto=format&fit=crop",alt:"Old hardback books on dark wooden shelves",tag:"Mara's pick",title:"Middlemarch",by:"George Eliot",note:"“I finished it and immediately wanted to start again, slower. It is the book I press on anyone who says classics are homework.”",id:9},
+ {img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?q=80&w=1400&auto=format&fit=crop",alt:"An open book on grass scattered with autumn leaves",tag:"Jonah's pick",title:"The Odyssey",by:"Homer",note:"“Read one book of it aloud on a walk. It was made to be heard, and the sea air does half the work.”",id:8},
+ {img:"https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1400&auto=format&fit=crop",alt:"A tall stack of well-read paperbacks",tag:"Priya's pick",title:"Dubliners",by:"James Joyce",note:"“One story with morning coffee, all winter. The last page of ‘The Dead’ is the finest snow in literature.”",id:15}];
+const track=document.getElementById('track'),dots=document.getElementById('dots');let pick=0,pickTimer;
+track.innerHTML=PICKS.map(p=>`<article class="slide"><img src="${p.img}" alt="${p.alt}"><div class="slideIn"><span class="pickTag">${p.tag}</span><h3>${p.title}</h3><p class="byline">${p.by}</p><p>${p.note}</p><div><button class="reserveBtn" data-pick="${p.id}">Reserve this pick</button></div></div></article>`).join('');
+dots.innerHTML=PICKS.map(()=>'<i></i>').join('');
+function showPick(n){pick=(n+PICKS.length)%PICKS.length;track.style.transform=`translateX(-${pick*100}%)`;
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===pick))}
+function autoPick(){clearInterval(pickTimer);if(!reduced)pickTimer=setInterval(()=>showPick(pick+1),6000)}
+document.getElementById('nextPick').onclick=()=>{showPick(pick+1);autoPick()};
+document.getElementById('prevPick').onclick=()=>{showPick(pick-1);autoPick()};
+showPick(0);autoPick();
+/* blind date */
+const BLIND=[["For the romantic","A borrowed view · Florence light · a kiss nobody planned",16],
+["For the night owl","A portrait that ages · a wish made aloud · beauty with a bill attached",23],
+["For the adventurer","A treasure map · a one-legged cook · a parrot named Captain Flint",12]];
+document.getElementById('blindGrid').innerHTML=BLIND.map((b,i)=>`<button class="wrapped" data-blind="${i}" aria-expanded="false"><h3>${b[0]}</h3><p class="clue">${b[1]}</p><p>Tap to unwrap →</p><span class="reveal"><strong class="serif" style="font-size:24px">${BOOKS[b[2]].title}</strong><br>${BOOKS[b[2]].author} · $${BOOKS[b[2]].price}<br><em>Tap again to add it to your basket.</em></span></button>`).join('');
+document.querySelectorAll('.wrapped').forEach(el=>el.addEventListener('click',()=>{
+ const b=BLIND[+el.dataset.blind];
+ if(!el.classList.contains('open')){el.classList.add('open');el.setAttribute('aria-expanded','true')}
+ else addToBasket(BOOKS[b[2]]);
+}));
+/* events */
+const EVENTS=[["MON","12","Silent Reading Night","No talking, no phones, just an hour of reading together and tea at the end. Chairs go fast — the quiet ones always do."],
+["WED","14","Classics Book Club","This month: Persuasion. Come with one sentence you underlined and one opinion you are ready to defend."],
+["FRI","16","Poetry Open Mic","Five minutes each, any poet living or dead. Read your own, or borrow a voice for the night."],
+["SAT","17","Kids' Story Morning","Picture books on the rug, coffee for the grown-ups, and a treasure hunt between the shelves."],
+["SUN","18","Bring-a-Book Swap","Wrap a book you loved, write three clues on it, trade with a stranger. Blind dates, but make it communal."]];
+const strip=document.getElementById('eventStrip');let ev=0;const rsvped=new Set();
+strip.innerHTML=EVENTS.map((e,i)=>`<button class="day" data-ev="${i}"><span>${e[0]}</span><b>${e[1]}</b><span>${e[2]}</span></button>`).join('');
+function showEvent(i){ev=i;document.querySelectorAll('.day').forEach((d,j)=>d.classList.toggle('on',j===i));
+ document.getElementById('evTitle').textContent=EVENTS[i][2]+' · '+EVENTS[i][0]+' '+EVENTS[i][1];
+ document.getElementById('evDesc').textContent=EVENTS[i][3];
+ const btn=document.getElementById('rsvpBtn');btn.textContent=rsvped.has(i)?'Chair saved ✓':'Save my chair';btn.classList.toggle('done',rsvped.has(i))}
+strip.querySelectorAll('.day').forEach(d=>d.addEventListener('click',()=>showEvent(+d.dataset.ev)));
+document.getElementById('rsvpBtn').addEventListener('click',()=>{rsvped.has(ev)?rsvped.delete(ev):rsvped.add(ev);showEvent(ev)});
+showEvent(0);
+/* basket + drawer + slip */
+const basket=new Map(),drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+function openDrawer(o){drawer.classList.toggle('on',o);scrim.classList.toggle('on',o);if(o)document.getElementById('closeDrawer').focus()}
+document.getElementById('basketBtn').onclick=()=>openDrawer(true);
+document.getElementById('closeDrawer').onclick=()=>openDrawer(false);
+scrim.onclick=()=>openDrawer(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openDrawer(false)});
+function renderBasket(){
+ const items=[...basket.values()];
+ document.getElementById('basketCount').textContent=items.length;
+ document.getElementById('basketItems').innerHTML=items.length?items.map(b=>`<div class="basketItem"><div><strong class="serif" style="font-size:20px">${b.title}</strong><br>${b.author} · $${b.price}</div><button data-remove="${b.id}" aria-label="Remove ${b.title}">Remove</button></div>`).join('')
+  :'<p class="empty">Empty — for now. The shelves are right there.</p>';
+ document.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=()=>{basket.delete(+btn.dataset.remove);renderBasket()});
+}
+function addToBasket(b){basket.set(b.id,b);renderBasket();
+ const btn=document.getElementById('basketBtn');btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');openDrawer(true)}
+document.getElementById('reserveBtn').onclick=()=>addToBasket(current);
+track.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>addToBasket(BOOKS[+btn.dataset.pick]));
+document.getElementById('slipForm').addEventListener('submit',e=>{e.preventDefault();
+ const name=document.getElementById('slipName').value.trim(),when=document.getElementById('slipWhen').value;
+ const stamp=document.getElementById('bigStamp');stamp.classList.remove('hit');void stamp.offsetWidth;stamp.classList.add('hit');
+ document.getElementById('slipMsg').textContent=basket.size
+  ?`Done, ${name}. ${basket.size} book${basket.size>1?'s':''} behind the counter for ${when.toLowerCase()} — ask for the slip with your name on it.`
+  :`Slip stamped, ${name} — but your basket is empty. Pull a spine first, then we will keep it for ${when.toLowerCase()}.`});
+renderShelves(BOOKS,false);pullBook(0);renderBasket();
+/* dust-light in hero */
+const cv=document.getElementById('dust'),ctx=cv.getContext('2d');let motes=[];
+function sizeDust(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
+ motes=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.6,s:Math.random()*.35+.08,ph:Math.random()*6.28}))}
+sizeDust();addEventListener('resize',sizeDust);
+if(!reduced)(function drift(t){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,226,160,.75)';
+ motes.forEach(m=>{m.y-=m.s;m.x+=Math.sin(t/1600+m.ph)*.25;if(m.y<-4){m.y=cv.height+4;m.x=Math.random()*cv.width}
+  ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,6.28);ctx.fill()});requestAnimationFrame(drift)})(0);
+/* scroll reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>

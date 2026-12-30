@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summitline Climbing Co. — The wall is the homepage</title>
+<meta name="description" content="Indoor bouldering, top-rope and lead climbing. Pick a route off the wall, book a belay class, build your day pass. Concept website by Lodixo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--chalk:#F4F1EA;--paper:#FBF9F4;--ink:#191B1E;--ink2:#3A3E44;--orange:#FF4D00;--orange-d:#B33400;--line:#D8D2C4;--rail:76px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--chalk);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,.cond{font-family:Oswald,Archivo,sans-serif;text-transform:uppercase;line-height:.98;letter-spacing:.01em}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* ===== GRADE RAIL — the wall's spine ===== */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--ink);color:var(--chalk);z-index:60;display:flex;flex-direction:column;align-items:center;padding:14px 0}
+.rail .logo{font-family:Oswald;font-weight:700;font-size:22px;color:var(--orange);line-height:1}
+.rail .logo small{display:block;font-size:8px;letter-spacing:.22em;color:var(--chalk);margin-top:3px}
+.rope{position:relative;flex:1;width:100%;margin:18px 0 8px}
+.rope::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#555B63 0 6px,transparent 6px 12px)}
+.rope-fill{position:absolute;left:50%;top:0;width:4px;height:0;transform:translateX(-50%);background:var(--orange);border-radius:2px}
+.climber-dot{position:absolute;left:50%;top:0;width:18px;height:18px;border-radius:50% 50% 50% 4px;background:var(--orange);border:3px solid var(--chalk);transform:translate(-50%,-50%) rotate(-45deg);z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.grades{position:absolute;inset:0;display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:center;padding:2px 0}
+.grades span{font-family:Oswald;font-size:12px;font-weight:600;color:#9AA0A8;background:var(--ink);padding:1px 4px;transition:color .3s,transform .3s}
+.grades span.on{color:var(--orange);transform:scale(1.35)}
+.rail .alt{font-size:10px;letter-spacing:.14em;color:#9AA0A8;writing-mode:vertical-rl}
+main{margin-left:var(--rail)}
+/* ===== TOP BAR ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:18px;padding:12px clamp(16px,4vw,44px)}
+.topbar .brand{font-family:Oswald;font-weight:700;font-size:21px;text-transform:uppercase}
+.topbar .brand b{color:var(--orange-d)}
+.topbar nav{margin-left:auto;display:flex;gap:20px;font-weight:600;font-size:14px}
+.topbar nav a{text-decoration:none;padding:6px 2px;border-bottom:3px solid transparent}
+.topbar nav a:hover{border-color:var(--orange)}
+.btn{display:inline-block;background:var(--ink);color:var(--chalk);border:2px solid var(--ink);padding:13px 24px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.06em;font-size:14px;transition:transform .25s,background .25s,color .25s}
+.btn:hover{background:var(--orange);color:var(--ink);transform:translateY(-3px)}
+.btn.orange{background:var(--orange);color:var(--ink)}
+.btn.orange:hover{background:var(--ink);color:var(--chalk)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--chalk)}
+/* ===== HERO — wall first ===== */
+.hero{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;min-height:calc(100svh - 61px);border-bottom:2px solid var(--ink)}
+.hero-copy{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:22px;position:relative;overflow:hidden}
+.hero-copy h1{font-size:clamp(40px,4.9vw,74px);font-weight:700}
+.hero-copy h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero-copy h1 .org{color:var(--orange-d)}
+.hero-copy p{font-size:18px;color:var(--ink2);max-width:46ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:0;border-top:2px solid var(--ink);margin-top:6px}
+.stats div{flex:1;padding:14px 10px 2px 0}
+.stats b{font-family:Oswald;font-size:38px;display:block;line-height:1}
+.stats span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.hero-photo{position:relative;overflow:hidden;min-height:420px;background:var(--ink)}
+.hero-photo img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;animation:wallpan 14s ease-in-out infinite alternate}
+@keyframes wallpan{from{transform:translateY(0) scale(1.04)}to{transform:translateY(-7%) scale(1.1)}}
+.hold{position:absolute;width:26px;height:26px;border-radius:50%;border:3px solid var(--chalk);background:rgba(255,77,0,.85);animation:pulse 2.2s ease-in-out infinite;z-index:3}
+.hold::after{content:"";position:absolute;inset:-13px;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:ring 2.2s ease-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@keyframes ring{from{transform:scale(.55);opacity:1}to{transform:scale(1.25);opacity:0}}
+.hero-tag{position:absolute;left:18px;bottom:18px;z-index:4;background:var(--ink);color:var(--chalk);padding:12px 16px;max-width:320px}
+.hero-tag b{font-family:Oswald;text-transform:uppercase;font-size:18px;display:block}
+.hero-tag span{font-size:13px;color:#C9CDD3}
+.dust{position:absolute;border-radius:50%;background:#fff;opacity:.55;pointer-events:none;animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(20px)}to{transform:translateY(-46vh)}}
+section{padding:clamp(48px,7vw,96px) clamp(16px,4vw,44px)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(40px,5.4vw,72px);font-weight:700}
+.sec-head h2 .org{color:var(--orange-d)}
+.sec-head p{max-width:44ch;color:var(--ink2);font-size:16px}
+/* reveal (only when JS runs — no-JS stays visible) */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+/* ===== THE WALL ===== */
+.wall-sec{background:var(--ink);color:var(--chalk)}
+.wall-sec .sec-head p{color:#C9CDD3}
+.wall-sec .sec-head h2 .org{color:var(--orange)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chip{background:transparent;color:var(--chalk);border:2px solid #555B63;padding:9px 18px;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;transition:.25s}
+.chip:hover{border-color:var(--chalk);transform:translateY(-2px)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.swatches{display:flex;gap:8px;align-items:center;margin-left:auto}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #555B63;transition:.2s;padding:0}
+.sw:hover{transform:scale(1.18)}
+.sw.on{border-color:var(--chalk);transform:scale(1.18)}
+.gradebar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#22252A;border:1px solid #3A3E44;padding:16px 20px;margin-bottom:26px}
+.gradebar label{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.08em}
+.gradebar output{font-family:Oswald;font-size:30px;color:var(--orange);min-width:118px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:160px;height:8px;background:linear-gradient(90deg,#3FA34D,#F2C230,#FF4D00,#8E2DE2);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--chalk);border:5px solid var(--ink);box-shadow:0 0 0 2px var(--chalk);cursor:grab}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--chalk);border:5px solid var(--ink);cursor:grab}
+.wall-count{font-weight:700}
+.wall-count b{color:var(--orange);font-family:Oswald;font-size:22px}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.route{position:relative;border:0;padding:0;text-align:left;background:#22252A;color:var(--chalk);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.route:hover{transform:translateY(-8px) rotate(-.6deg)}
+.route img{width:100%;height:230px;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.route:hover img{transform:scale(1.09)}
+.route .meta{padding:14px 16px 16px}
+.route h3{font-size:23px}
+.route .sub{font-size:13px;color:#C9CDD3;margin-top:3px}
+.grade-pill{position:absolute;top:12px;left:12px;background:var(--orange);color:var(--ink);font-family:Oswald;font-weight:700;font-size:19px;padding:3px 12px;z-index:2}
+.dot{position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;border:3px solid var(--chalk);z-index:2;animation:pulse 2.6s ease-in-out infinite}
+.route .go{margin-top:10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.route.hide{display:none}
+.route.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.86) translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.empty{display:none;border:2px dashed #555B63;padding:34px;text-align:center;font-size:17px}
+.empty.show{display:block}
+/* ===== DRAWER ===== */
+.scrim{position:fixed;inset:0;background:rgba(15,16,18,.62);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--paper);z-index:90;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.85,.25,1);overflow-y:auto;box-shadow:-18px 0 50px rgba(0,0,0,.35)}
+.drawer.on{transform:none}
+.drawer img{width:100%;height:300px;object-fit:cover}
+.drawer .body{padding:26px}
+.drawer h3{font-size:42px}
+.drawer .facts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.fact{border:2px solid var(--ink);padding:6px 12px;font-weight:700;font-size:13px;text-transform:uppercase}
+.fact.org{background:var(--orange)}
+.beta{counter-reset:step;margin:18px 0;display:grid;gap:12px}
+.beta li{list-style:none;display:flex;gap:14px;align-items:flex-start}
+.beta li::before{counter-increment:step;content:counter(step);font-family:Oswald;font-weight:700;background:var(--ink);color:var(--chalk);width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:50%}
+.drawer .close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--chalk);border:0;font-size:20px;font-weight:800;z-index:2}
+.drawer .close:hover{background:var(--orange);color:var(--ink);transform:rotate(90deg)}
+.drawer .close{transition:.35s}
+/* ===== GRADE LADDER ===== */
+.ladder{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
+.ladder-photo{position:relative;overflow:hidden;border:2px solid var(--ink)}
+.ladder-photo img{width:100%;height:520px;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ladder-photo:hover img{transform:scale(1.06)}
+.ladder-read{background:var(--ink);color:var(--chalk);padding:30px;min-height:250px}
+.ladder-read .big{font-family:Oswald;font-size:76px;line-height:1;color:var(--orange)}
+.ladder-read h3{font-size:30px;margin:8px 0}
+.ladder-read p{color:#C9CDD3}
+.meter{height:14px;background:#33373D;margin-top:20px;overflow:hidden}
+.meter i{display:block;height:100%;width:10%;background:var(--orange);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+/* ===== TIMETABLE ===== */
+.classes-sec{background:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.day{border:2px solid var(--ink);background:transparent;padding:10px 18px;font-family:Oswald;font-weight:600;text-transform:uppercase;font-size:16px;transition:.25s}
+.day:hover{transform:translateY(-3px)}
+.day.on{background:var(--ink);color:var(--chalk)}
+.classlist{display:grid;gap:12px}
+.classrow{display:grid;grid-template-columns:110px 1fr auto auto;gap:18px;align-items:center;border:2px solid var(--ink);background:var(--chalk);padding:18px 20px;text-align:left;width:100%;transition:.3s}
+.classrow:hover{transform:translateX(8px)}
+.classrow.on{background:var(--ink);color:var(--chalk)}
+.classrow .time{font-family:Oswald;font-size:28px;font-weight:700}
+.classrow h3{font-size:24px}
+.classrow .sub{font-size:14px;opacity:.75}
+.spots{width:130px}
+.spots .bar{height:10px;background:#D8D2C4;overflow:hidden}
+.spots .bar i{display:block;height:100%;background:var(--orange);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.spots span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.classrow .pick{font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.07em;border:2px solid currentColor;padding:9px 14px}
+.classrow.on .pick{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.picked-note{margin-top:18px;font-size:17px;font-weight:600}
+.picked-note b{color:var(--orange-d)}
+/* ===== PASS BUILDER ===== */
+.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.builder{background:var(--paper);border:2px solid var(--ink);padding:28px;display:grid;gap:22px}
+.builder h3{font-size:26px}
+.qtyrow{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.qtyrow .who b{display:block;font-size:17px}
+.qtyrow .who span{color:var(--ink2);font-size:14px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border:2px solid var(--ink);background:var(--chalk);font-size:22px;font-weight:800;transition:.2s}
+.stepper button:hover{background:var(--orange);transform:scale(1.1)}
+.stepper output{font-family:Oswald;font-size:30px;min-width:34px;text-align:center}
+.rentals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rental{border:2px solid var(--ink);background:transparent;padding:14px 10px;text-align:center;font-weight:700;transition:.25s}
+.rental span{display:block;font-weight:500;color:var(--ink2);font-size:13px}
+.rental.on{background:var(--ink);color:var(--chalk)}
+.rental.on span{color:#C9CDD3}
+.rental:hover{transform:translateY(-3px)}
+.builder input[type=date]{width:100%;padding:14px;border:2px solid var(--ink);font:inherit;font-weight:600;background:var(--chalk)}
+.total{display:flex;justify-content:space-between;align-items:end;border-top:2px solid var(--ink);padding-top:16px}
+.total b{font-family:Oswald;font-size:52px;line-height:1}
+.passwrap{position:sticky;top:96px}
+.pass{background:var(--ink);color:var(--chalk);padding:30px;position:relative;overflow:hidden;transform:rotate(-1.2deg);transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.pass:hover{transform:rotate(0)}
+.pass::before,.pass::after{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:var(--chalk);top:50%}
+.pass::before{left:-22px}.pass::after{right:-22px}
+.pass h3{font-size:38px}
+.pass h3 b{color:var(--orange)}
+.pass .rows{margin:20px 0;display:grid;gap:9px;font-size:15px}
+.pass .rows div{display:flex;justify-content:space-between;border-bottom:1px dashed #555B63;padding-bottom:8px}
+.pass .rows span{color:#C9CDD3}
+.barcode{height:52px;background:repeating-linear-gradient(90deg,var(--chalk) 0 3px,transparent 3px 7px,var(--chalk) 7px 8px,transparent 8px 14px,var(--chalk) 14px 19px,transparent 19px 23px)}
+.stamp{position:absolute;right:18px;bottom:72px;border:4px solid var(--orange);color:var(--orange);font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:21px;padding:6px 14px;transform:rotate(14deg) scale(2.4);opacity:0;pointer-events:none}
+.stamp.slam{animation:slam .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam{to{transform:rotate(-9deg) scale(1);opacity:1}}
+.session{margin-top:22px;border:2px dashed var(--ink);padding:18px 20px;background:var(--paper)}
+.session h3{font-size:22px;margin-bottom:8px}
+.session li{margin-left:18px}
+.session .none{color:var(--ink2)}
+/* ===== FIRST VISIT + FAQ ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step-card{border:2px solid var(--ink);background:var(--paper);overflow:hidden;transition:transform .35s}
+.step-card:hover{transform:translateY(-8px)}
+.step-card img{width:100%;height:220px;object-fit:cover}
+.step-card .in{padding:20px}
+.step-card .num{font-family:Oswald;font-size:46px;color:var(--orange-d);line-height:1}
+.step-card h3{font-size:26px;margin:6px 0}
+.faq{display:grid;gap:12px;max-width:880px}
+.faq-item{border:2px solid var(--ink);background:var(--paper)}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:20px 22px;font-family:Oswald;font-size:21px;text-transform:uppercase;display:flex;justify-content:space-between;gap:16px}
+.faq-q .x{color:var(--orange-d);font-size:26px;transition:transform .35s}
+.faq-item.open .x{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.faq-a p{padding:0 22px 22px;color:var(--ink2)}
+.finale{background:var(--orange);color:var(--ink);text-align:left}
+.finale h2{font-size:clamp(48px,8vw,110px);font-weight:700}
+.finale p{font-size:19px;font-weight:600;max-width:52ch;margin:16px 0 26px}
+footer{background:var(--ink);color:#C9CDD3;padding:34px clamp(16px,4vw,44px);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+footer b{color:var(--chalk);font-family:Oswald;text-transform:uppercase;font-size:18px}
+@media(max-width:1020px){.wall{grid-template-columns:repeat(2,1fr)}.ladder,.pass-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+:root{--rail:46px}
+.rail .logo{font-size:15px}.rail .logo small{letter-spacing:.08em;font-size:7px}.grades span{font-size:10px}.rail .alt{display:none}
+.topbar nav{display:none}
+.hero{grid-template-columns:1fr;min-height:0}
+.hero-photo{order:-1;min-height:52svh}
+.hero-copy h1{font-size:42px}
+.topbar .brand{font-size:16px}
+.topbar .btn{padding:8px 10px!important;font-size:12px;white-space:nowrap}
+.wall{grid-template-columns:1fr 1fr;gap:10px}
+.route img{height:150px}.route h3{font-size:18px}
+.classrow{grid-template-columns:76px 1fr;gap:10px}
+.classrow .spots{display:none}
+.steps{grid-template-columns:1fr}
+.rentals{grid-template-columns:1fr 1fr 1fr}
+.swatches{margin-left:0}
+.stats b{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<aside class="rail" aria-hidden="true">
+  <div class="logo">S/<small>SUMMIT</small></div>
+  <div class="rope"><div class="rope-fill" id="ropeFill"></div><div class="climber-dot" id="climberDot"></div>
+    <div class="grades" id="railGrades"><span>V0</span><span>V1</span><span>V2</span><span>V3</span><span>V4</span><span>V5</span><span>V6</span><span>V7</span><span>V8</span></div>
+  </div>
+  <div class="alt">GROUND → TOP-OUT</div>
+</aside>
+<main>
+<header class="topbar">
+  <div class="brand">Summit<b>line</b> Climbing Co.</div>
+  <nav><a href="#wall">The Wall</a><a href="#grades">Grades</a><a href="#classes">Belay Classes</a><a href="#pass">Day Pass</a><a href="#faq">FAQ</a></nav>
+  <a class="btn orange" href="#pass" style="padding:10px 18px">Climb today</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-copy" id="heroCopy">
+    <h1>The wall<br><span class="out">is the</span><br><span class="org">homepage.</span></h1>
+    <p>No tour, no brochure. The routes <em>are</em> the navigation — pick a line off the wall below, check its grade, and your first session plans itself.</p>
+    <div class="hero-cta"><a class="btn orange" href="#wall">Pick your route ↓</a><a class="btn ghost" href="#classes">Learn to belay</a></div>
+    <div class="stats">
+      <div><b data-count="12">12</b><span>Routes set</span></div>
+      <div><b data-count="9">9</b><span>Grades V0–V8</span></div>
+      <div><b data-count="3">3</b><span>Walls, one roof</span></div>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="https://images.pexels.com/photos/5383475/pexels-photo-5383475.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Climber moving across a steep indoor bouldering wall covered in colourful holds">
+    <span class="hold" style="left:18%;top:26%"></span>
+    <span class="hold" style="left:56%;top:16%;animation-delay:.6s"></span>
+    <span class="hold" style="left:78%;top:44%;animation-delay:1.1s"></span>
+    <div class="hero-tag"><b>Start where you stand</b><span>Chalk up, follow one colour, top out. That is the whole first lesson.</span></div>
+  </div>
+</div>
+
+<!-- THE WALL -->
+<section class="wall-sec" id="wall">
+  <div class="sec-head rv">
+    <h2>Pick a line<br>off <span class="org">the wall</span></h2>
+    <p>Every card is a real set route: one colour, one grade, one way up. Filter by discipline or colour, cap the grade, then open a route to read its beta.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter routes by discipline">
+    <button class="chip on" data-disc="all">All routes</button>
+    <button class="chip" data-disc="Boulder">Boulder</button>
+    <button class="chip" data-disc="Top-rope">Top-rope</button>
+    <button class="chip" data-disc="Lead">Lead</button>
+    <div class="swatches" role="group" aria-label="Filter by hold colour">
+      <button class="sw on" data-colour="all" title="All colours" style="background:conic-gradient(#3FA34D,#F2C230,#FF4D00,#2E6FDB,#8E2DE2,#3FA34D)"></button>
+      <button class="sw" data-colour="Green" title="Green holds" style="background:#3FA34D"></button>
+      <button class="sw" data-colour="Yellow" title="Yellow holds" style="background:#F2C230"></button>
+      <button class="sw" data-colour="Orange" title="Orange holds" style="background:#FF4D00"></button>
+      <button class="sw" data-colour="Blue" title="Blue holds" style="background:#2E6FDB"></button>
+      <button class="sw" data-colour="Purple" title="Purple holds" style="background:#8E2DE2"></button>
+      <button class="sw" data-colour="Pink" title="Pink holds" style="background:#F06BA8"></button>
+    </div>
+  </div>
+  <div class="gradebar">
+    <label for="gradeRange">Hardest grade I'll try</label>
+    <input type="range" id="gradeRange" min="0" max="8" step="1" value="8" aria-label="Maximum boulder grade">
+    <output id="gradeOut">up to V8</output>
+    <span class="wall-count"><b id="wallCount">12</b> routes on your wall</span>
+  </div>
+  <div class="wall" id="wallGrid"></div>
+  <div class="empty" id="wallEmpty">That combination is off the wall. Loosen the grade cap or clear a colour — the setters forgive you.</div>
+</section>
+
+<!-- GRADE LADDER -->
+<section id="grades">
+  <div class="sec-head rv">
+    <h2>How hard<br>is <span class="org">hard?</span></h2>
+    <p>Drag the ladder. Boulder grades run V0–V8 here; roped routes run 5.6–5.13. Same wall, honest numbers, no sandbagging.</p>
+  </div>
+  <div class="ladder">
+    <div class="ladder-photo rv"><img src="https://images.pexels.com/photos/5383469/pexels-photo-5383469.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Climber starting a route at the base of an indoor wall">
+      <span class="hold" style="left:64%;top:20%"></span></div>
+    <div>
+      <div class="gradebar" style="background:var(--paper);border-color:var(--ink);color:var(--ink)">
+        <label for="ladderRange">Grade</label>
+        <input type="range" id="ladderRange" min="0" max="8" step="1" value="1" aria-label="Explore climbing grades">
+        <output id="ladderOut" style="color:var(--orange-d)">V1 · 5.8</output>
+      </div>
+      <div class="ladder-read" aria-live="polite">
+        <div class="big" id="ladderBig">V1</div>
+        <h3 id="ladderTitle">First real moves</h3>
+        <p id="ladderText">Big holds, small puzzles. You will use your feet on purpose for the first time — and it works.</p>
+        <div class="meter"><i id="ladderMeter"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section class="classes-sec" id="classes">
+  <div class="sec-head rv">
+    <h2>Belay class<br><span class="org">timetable</span></h2>
+    <p>Ropes open the tall walls. Pick a day, tap a class to hold your place in the plan — your pick rides along to the day pass below.</p>
+  </div>
+  <div class="days" id="dayTabs" role="group" aria-label="Choose a day"></div>
+  <div class="classlist" id="classList"></div>
+  <p class="picked-note" id="pickedNote">No class picked yet — tap one above and it joins your pass.</p>
+</section>
+
+<!-- DAY PASS -->
+<section id="pass">
+  <div class="sec-head rv">
+    <h2>Build your<br><span class="org">day pass</span></h2>
+    <p>Climbers, rentals, date. The pass on the right fills in as you build — stamp it when it looks like your day.</p>
+  </div>
+  <div class="pass-grid">
+    <div class="builder">
+      <h3>Who's climbing?</h3>
+      <div class="qtyrow"><div class="who"><b>Adults</b><span>Day pass · $24 each</span></div>
+        <div class="stepper"><button data-q="adult" data-d="-1" aria-label="One fewer adult">−</button><output id="qAdult">1</output><button data-q="adult" data-d="1" aria-label="One more adult">+</button></div></div>
+      <div class="qtyrow"><div class="who"><b>Youth (under 18)</b><span>Day pass · $16 each</span></div>
+        <div class="stepper"><button data-q="youth" data-d="-1" aria-label="One fewer youth">−</button><output id="qYouth">0</output><button data-q="youth" data-d="1" aria-label="One more youth">+</button></div></div>
+      <h3>Rentals</h3>
+      <div class="rentals">
+        <button class="rental on" data-rent="shoes" data-price="6">Shoes<span>+$6 / climber</span></button>
+        <button class="rental" data-rent="harness" data-price="5">Harness<span>+$5 / climber</span></button>
+        <button class="rental" data-rent="chalk" data-price="3">Chalk bag<span>+$3 / climber</span></button>
+      </div>
+      <div><h3 style="margin-bottom:10px">Pick a date</h3><input type="date" id="passDate" aria-label="Day pass date"></div>
+      <div class="total"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.08em">Total at the desk</span><b id="passTotal">$30</b></div>
+      <button class="btn orange" id="stampBtn" style="width:100%">Stamp my pass</button>
+    </div>
+    <div class="passwrap">
+      <div class="pass" id="passCard">
+        <h3>Summit<b>line</b> day pass</h3>
+        <div class="stamp" id="stamp">Ready to climb</div>
+        <div class="rows">
+          <div><span>Date</span><b id="pDate">Pick a date</b></div>
+          <div><span>Climbers</span><b id="pWho">1 adult</b></div>
+          <div><span>Rentals</span><b id="pRent">Shoes</b></div>
+          <div><span>Belay class</span><b id="pClass">None picked</b></div>
+          <div><span>Total</span><b id="pTotal">$30</b></div>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+      <div class="session">
+        <h3>My session list</h3>
+        <ul id="sessionList"><li class="none" style="list-style:none;margin:0">Open a route on the wall and add it here — your warm-up writes itself.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST VISIT -->
+<section style="padding-top:0">
+  <div class="sec-head rv"><h2>First visit,<br><span class="org">three moves</span></h2>
+  <p>Walk in nervous, walk out chalky. This is the whole ritual — nothing hidden, nothing to buy before you try.</p></div>
+  <div class="steps">
+    <article class="step-card rv"><img src="https://images.pexels.com/photos/5383464/pexels-photo-5383464.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Climber pulling on climbing shoes before a session">
+      <div class="in"><div class="num">01</div><h3>Shoes on, chalk up</h3><p>Rentals at the desk, a two-minute safety brief, and a staff member walks you to your first wall. Snug shoes, loose shoulders.</p></div></article>
+    <article class="step-card rv"><img src="https://images.pexels.com/photos/5383470/pexels-photo-5383470.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Hands gripping a large hold on an indoor climbing wall">
+      <div class="in"><div class="num">02</div><h3>Follow one colour</h3><p>Start on a V0 or V1 line. Hands and feet on the same colour, rest whenever you like, fall onto the mat like everyone does.</p></div></article>
+    <article class="step-card rv"><img src="https://images.pexels.com/photos/5383490/pexels-photo-5383490.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Climber resting and smiling between attempts">
+      <div class="in"><div class="num">03</div><h3>Rest, retry, top out</h3><p>Sit, shake out, watch someone else's beta. The second try is where climbing starts — the top-out is just punctuation.</p></div></article>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="sec-head rv"><h2>Before you<br><span class="org">tie in</span></h2></div>
+  <div class="faq" id="faqList"></div>
+</section>
+
+<section class="finale">
+  <h2>Your line<br>is already set.</h2>
+  <p>Twelve routes, three walls, one colour with your name on it. Build the pass, stamp it, and come fall off something friendly.</p>
+  <a class="btn" href="#wall">Back to the wall ↑</a>
+</section>
+<footer>
+  <div><b>Summitline Climbing Co.</b><br>Concept website by Lodixo — a design concept, not a live gym. Routes, classes and prices are illustrative.</div>
+  <div>Photography: Pexels (Allan Mas series), hotlinked from the Pexels CDN.<br>Message “WEBSITE” · fiverr.com/lodixo</div>
+</footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Route details">
+  <button class="close" id="drawerClose" aria-label="Close route details">✕</button>
+  <img id="dImg" src="" alt="">
+  <div class="body">
+    <h3 id="dName">Route</h3>
+    <div class="facts"><span class="fact org" id="dGrade">V0</span><span class="fact" id="dDisc">Boulder</span><span class="fact" id="dColour">Green holds</span><span class="fact" id="dHeight">4 m wall</span></div>
+    <p id="dDesc"></p>
+    <h3 style="font-size:24px;margin-top:20px">The beta</h3>
+    <ol class="beta" id="dBeta"></ol>
+    <button class="btn orange" id="dAdd" style="width:100%">Add to my session</button>
+    <p id="dAdded" style="margin-top:12px;font-weight:700;color:var(--orange-d)"></p>
+  </div>
+</aside>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PX=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+const ROUTES=[
+{id:5383462,name:"Warm-Up Slab",grade:0,rope:"5.6",disc:"Boulder",colour:"Green",hex:"#3FA34D",height:"4 m wall",desc:"A friendly slab where balance beats strength. The perfect first top-out.",beta:["Both hands on the big green jugs, feet low.","Walk your feet up — trust the rubber.","Stand tall at the top and match hands."]},
+{id:5383467,name:"Chalk Garden",grade:1,rope:"5.8",disc:"Boulder",colour:"Yellow",hex:"#F2C230",height:"4 m wall",desc:"Sunny holds, gentle overhang, one cheeky foot swap halfway up.",beta:["Start matched on the yellow rail.","Swap feet on the volume, hips to the wall.","Reach long for the finish jug."]},
+{id:5383471,name:"Sideways Season",grade:2,rope:"5.9",disc:"Boulder",colour:"Blue",hex:"#2E6FDB",height:"4.5 m wall",desc:"A traverse that teaches you climbing is mostly walking, sideways.",beta:["Cross through with the left hand first.","Keep feet quiet on the blue smears.","Bump the right hand to the corner hold."]},
+{id:5383474,name:"Pocket Change",grade:3,rope:"5.10a",disc:"Boulder",colour:"Orange",hex:"#FF4D00",height:"4.5 m wall",desc:"Two-finger pockets and a decision: commit, or sit back down.",beta:["Index and middle finger only — breathe out.","Flag the left foot wide for balance.","Dyno or lock off? Setters accept both."]},
+{id:5383476,name:"Quiet Corner",grade:2,rope:"5.9",disc:"Top-rope",colour:"Purple",hex:"#8E2DE2",height:"11 m wall",desc:"A tall, calm rope line away from the boulder buzz. Learn to rest mid-route.",beta:["Tie in, partner check, climb easy.","Rest on straight arms at the purple ledge.","Lower slowly — enjoy the view down."]},
+{id:5383479,name:"The Long Way",grade:4,rope:"5.10c",disc:"Top-rope",colour:"Green",hex:"#3FA34D",height:"12 m wall",desc:"Endurance in a straight line. Shake out often or pay at the top.",beta:["Pace the first half like a warm-up.","Shake each hand at every third clip height.","Save one deep breath for the headwall."]},
+{id:5383480,name:"Reach Check",grade:5,rope:"5.11a",disc:"Boulder",colour:"Pink",hex:"#F06BA8",height:"4.5 m wall",desc:"Long moves between pink slopers. Short climbers, bring your jump.",beta:["Compress the first sloper, feet high.","Launch, don't reach — momentum is a hold.","Stick the finish with both palms."]},
+{id:5383491,name:"Volume Discount",grade:4,rope:"5.10d",disc:"Lead",colour:"Yellow",hex:"#F2C230",height:"13 m wall",desc:"Big volumes, bigger clips. Lead head required, courage supplied.",beta:["Clip from the volume, not above it.","Stem wide where the wall folds.","Run it out to the chains if you're feeling it."]},
+{id:5383492,name:"Pink Tax",grade:6,rope:"5.11d",disc:"Boulder",colour:"Pink",hex:"#F06BA8",height:"4.5 m wall",desc:"Crimps, a heel hook, and a finish that has ended many sessions.",beta:["Heel hook early, pull with the leg.","Match the crimp rail, core tight.","Top out on the sloper — no dabbing."]},
+{id:5383493,name:"Overhang Overture",grade:6,rope:"5.12a",disc:"Lead",colour:"Blue",hex:"#2E6FDB",height:"13 m wall",desc:"The steep wall's opening statement. Clip, cut feet, clip again.",beta:["Climb fast through the first roof.","Find the knee-bar rest — it exists.","Sprint the headwall before the pump wins."]},
+{id:5383473,name:"Crimptocurrency",grade:7,rope:"5.12c",disc:"Boulder",colour:"Purple",hex:"#8E2DE2",height:"4.5 m wall",desc:"Tiny edges, volatile value. Your fingertips are the wallet.",beta:["Half-crimp, thumb locked, exhale.","Move feet before hands, always.","The last move is a campus — sorry."]},
+{id:5383465,name:"Chalk Dust Finale",grade:8,rope:"5.13a",disc:"Lead",colour:"Orange",hex:"#FF4D00",height:"14 m wall",desc:"The gym's test piece. Setters re-set it, nobody has flashed it in this concept.",beta:["Chalk like you mean it.","Every clip is a crux; rest where you can.","Top chains or glorious failure — both count."]}
+];
+/* wall render + filters */
+let fDisc='all',fColour='all',fGrade=8;
+const grid=$('#wallGrid');
+grid.innerHTML=ROUTES.map((r,i)=>`<button class="route" data-i="${i}" aria-label="Open route ${r.name}, grade V${r.grade}">
+<span class="grade-pill">V${r.grade}</span><span class="dot" style="background:${r.hex}"></span>
+<img src="${PX(r.id)}" alt="${r.name} — ${r.colour.toLowerCase()} holds on the ${r.disc.toLowerCase()} wall" loading="lazy">
+<span class="meta" style="display:block"><h3>${r.name}</h3><span class="sub" style="display:block">${r.disc} · ${r.colour} holds · ${r.height} · roped ${r.rope}</span><span class="go" style="display:block">Read the beta →</span></span></button>`).join('');
+function applyFilter(){
+  let shown=0;
+  $$('.route').forEach((el,i)=>{const r=ROUTES[i];
+    const ok=(fDisc==='all'||r.disc===fDisc)&&(fColour==='all'||r.colour===fColour)&&r.grade<=fGrade;
+    el.classList.toggle('hide',!ok);
+    if(ok){shown++;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');el.style.animationDelay=(shown*45)+'ms';}
+  });
+  $('#wallCount').textContent=shown;
+  $('#wallEmpty').classList.toggle('show',shown===0);
+}
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');fDisc=c.dataset.disc;applyFilter();});
+$$('.sw').forEach(c=>c.onclick=()=>{$$('.sw').forEach(x=>x.classList.remove('on'));c.classList.add('on');fColour=c.dataset.colour;applyFilter();});
+$('#gradeRange').oninput=e=>{fGrade=+e.target.value;$('#gradeOut').textContent='up to V'+fGrade;applyFilter();};
+/* drawer + session */
+const session=[];let current=null;
+function openDrawer(i){current=ROUTES[i];
+  $('#dImg').src=PX(current.id);$('#dImg').alt=current.name+' route photo';
+  $('#dName').textContent=current.name;$('#dGrade').textContent='V'+current.grade+' · '+current.rope;
+  $('#dDisc').textContent=current.disc;$('#dColour').textContent=current.colour+' holds';$('#dHeight').textContent=current.height;
+  $('#dDesc').textContent=current.desc;
+  $('#dBeta').innerHTML=current.beta.map(b=>`<li>${b}</li>`).join('');
+  $('#dAdded').textContent=session.includes(current.name)?'Already on your session list.':'';
+  $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');
+}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');}
+grid.addEventListener('click',e=>{const b=e.target.closest('.route');if(b)openDrawer(+b.dataset.i);});
+$('#drawerClose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+$('#dAdd').onclick=()=>{if(!current)return;
+  if(!session.includes(current.name)){session.push(current.name);
+    $('#sessionList').innerHTML=session.map(n=>{const r=ROUTES.find(x=>x.name===n);return `<li><b>${n}</b> — V${r.grade} ${r.disc.toLowerCase()}, ${r.colour.toLowerCase()} holds</li>`;}).join('');}
+  $('#dAdded').textContent='On your session list. Warm up in grade order.';
+};
+/* grade ladder */
+const LADDER=[
+["V0","5.6","Ladders, but fun","Huge holds, gentle angle. If you can climb a ladder, you can top this out — and grin doing it."],
+["V1","5.8","First real moves","Big holds, small puzzles. You will use your feet on purpose for the first time — and it works."],
+["V2","5.9","Technique arrives","Sideways steps and foot swaps. Strength helps, balance helps more."],
+["V3","5.10a","The honest grade","Smaller holds, steeper wall. Falling becomes part of the process, not a verdict."],
+["V4","5.10c","Project territory","You may not send it today. You will think about it in the shower. That is the point."],
+["V5","5.11a","Power + precision","Long moves, thin feet. Warm up properly; this grade collects fingers."],
+["V6","5.11d","Serious business","Heel hooks, crimps, commitment. Sessions get planned around one route."],
+["V7","5.12c","Fingertip economy","Every hold is a negotiation. Rest days stop being optional."],
+["V8","5.13a","The test piece","Setters' benchmark. Flashing it earns chalk-dust bragging rights for a week."]];
+function setLadder(v){const L=LADDER[v];
+  $('#ladderOut').textContent=L[0]+' · '+L[1];$('#ladderBig').textContent=L[0];
+  $('#ladderTitle').textContent=L[2];$('#ladderText').textContent=L[3];
+  $('#ladderMeter').style.width=((v+1)/9*100)+'%';
+  $$('#railGrades span').forEach((s,i)=>s.classList.toggle('on',i===v));
+}
+$('#ladderRange').oninput=e=>setLadder(+e.target.value);setLadder(1);
+/* timetable */
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const CLASSES={
+Mon:[["07:00","Sunrise Belay Basics","Top-rope intro · 60 min",9,12],["18:30","Lead Foundations","Clip, fall, repeat · 90 min",5,8]],
+Tue:[["12:15","Lunch-Hour Technique","Footwork drills · 45 min",11,14],["19:00","Boulder Social","All levels · 90 min",16,24]],
+Wed:[["07:00","Sunrise Belay Basics","Top-rope intro · 60 min",10,12],["18:30","Youth Squad Taster","Ages 8–15 · 60 min",7,10]],
+Thu:[["12:15","Lunch-Hour Technique","Footwork drills · 45 min",8,14],["19:00","Lead Foundations","Clip, fall, repeat · 90 min",4,8]],
+Fri:[["17:30","First-Timer Friday","Shoes + brief + wall time · 75 min",13,16],["20:00","Headtorch Boulder","Lights low, holds glowing · 90 min",18,24]],
+Sat:[["10:00","Family Belay","Grown-ups learn, kids climb · 90 min",6,10],["14:00","Boulder Social","All levels · 90 min",20,24]],
+Sun:[["11:00","Slow Sunday Ropes","Top-rope mileage · 90 min",9,12],["16:00","Project Clinic","Bring your stuck route · 60 min",5,8]]};
+let pickedClass=null;
+$('#dayTabs').innerHTML=DAYS.map((d,i)=>`<button class="day${i===4?' on':''}" data-day="${d}">${d}</button>`).join('');
+function renderClasses(day){
+  $('#classList').innerHTML=CLASSES[day].map((c,i)=>{const pct=Math.round(c[3]/c[4]*100);
+   return `<button class="classrow" data-day="${day}" data-i="${i}"><span class="time">${c[0]}</span>
+   <span><h3>${c[1]}</h3><span class="sub">${c[2]}</span></span>
+   <span class="spots"><span>${c[3]} of ${c[4]} spots open</span><span class="bar" style="display:block"><i style="width:${pct}%"></i></span></span>
+   <span class="pick">Pick class</span></button>`;}).join('');
+}
+renderClasses('Fri');
+$('#dayTabs').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;
+  $$('.day').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderClasses(b.dataset.day);});
+$('#classList').addEventListener('click',e=>{const b=e.target.closest('.classrow');if(!b)return;
+  $$('.classrow').forEach(x=>{x.classList.remove('on');x.querySelector('.pick').textContent='Pick class';});
+  b.classList.add('on');b.querySelector('.pick').textContent='Picked ✓';
+  const c=CLASSES[b.dataset.day][+b.dataset.i];
+  pickedClass=`${b.dataset.day} ${c[0]} — ${c[1]}`;
+  $('#pickedNote').innerHTML=`Picked: <b>${pickedClass}</b>. It is on your day pass below.`;
+  $('#pClass').textContent=pickedClass;
+});
+/* pass builder */
+let adult=1,youth=0;const rentals=new Set(['shoes']);
+const RENT={shoes:['Shoes',6],harness:['Harness',5],chalk:['Chalk bag',3]};
+function renderPass(){
+  const climbers=adult+youth;
+  const rentPer=[...rentals].reduce((s,k)=>s+RENT[k][1],0);
+  const total=adult*24+youth*16+climbers*rentPer;
+  $('#qAdult').textContent=adult;$('#qYouth').textContent=youth;
+  $('#passTotal').textContent='$'+total;$('#pTotal').textContent='$'+total;
+  $('#pWho').textContent=[adult?adult+' adult'+(adult>1?'s':''):'',youth?youth+' youth':''].filter(Boolean).join(' + ')||'Nobody yet';
+  $('#pRent').textContent=[...rentals].map(k=>RENT[k][0]).join(', ')||'Own gear';
+  const d=$('#passDate').value;
+  $('#pDate').textContent=d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Pick a date';
+}
+$$('.stepper button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.q==='adult')adult=Math.max(0,Math.min(8,adult+ +b.dataset.d));
+  else youth=Math.max(0,Math.min(8,youth+ +b.dataset.d));
+  if(adult+youth===0)adult=1;
+  renderPass();
+});
+$$('.rental').forEach(b=>b.onclick=()=>{const k=b.dataset.rent;
+  rentals.has(k)?rentals.delete(k):rentals.add(k);b.classList.toggle('on');renderPass();});
+$('#passDate').onchange=renderPass;
+const today=new Date();$('#passDate').value=today.toISOString().slice(0,10);
+$('#passDate').min=today.toISOString().slice(0,10);
+renderPass();
+$('#stampBtn').onclick=()=>{const s=$('#stamp');s.classList.remove('slam');void s.offsetWidth;s.classList.add('slam');
+  $('#passCard').animate([{transform:'rotate(-1.2deg) scale(1)'},{transform:'rotate(-2deg) scale(.985)'},{transform:'rotate(-1.2deg) scale(1)'}],{duration:420,easing:'ease-out'});};
+/* FAQ */
+const FAQ=[
+["I've never climbed. Where do I start?","Bouldering needs no partner and no rope: shoes, chalk, a V0 line. Staff give a two-minute safety brief, then the wall is yours. Most first-timers top out within fifteen minutes."],
+["Do I need my own gear?","No. Shoes, harness and chalk bag rent at the desk and are priced per climber in the pass builder above. Bring socks and clothes you can high-step in."],
+["What does V0–V8 actually mean?","Boulder grades: V0 is ladder-friendly, V8 is the setters' test piece. Roped routes use 5.6–5.13. Drag the grade ladder above to feel the steps before you climb them."],
+["Can kids climb?","Yes — youth passes cover under-18s, and Family Belay teaches grown-ups to belay while kids climb. Under-14s climb with a supervising adult in the building."],
+["Is falling safe?","Boulder walls sit over thick mats; roped walls use a belayer and checked systems. You will fall — everyone does — and the brief covers how to fall well."]];
+$('#faqList').innerHTML=FAQ.map(f=>`<div class="faq-item"><button class="faq-q" aria-expanded="false">${f[0]}<span class="x">+</span></button><div class="faq-a"><p>${f[1]}</p></div></div>`).join('');
+$('#faqList').addEventListener('click',e=>{const q=e.target.closest('.faq-q');if(!q)return;
+  const item=q.parentElement,a=item.querySelector('.faq-a'),open=item.classList.toggle('open');
+  q.setAttribute('aria-expanded',open);a.style.maxHeight=open?a.scrollHeight+'px':'0';});
+/* counters, reveal, chalk dust, rope progress */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.18});
+$$('.rv').forEach(el=>io.observe(el));
+$$('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=end)clearInterval(t);},90);});
+for(let i=0;i<16;i++){const d=document.createElement('span');d.className='dust';
+  const s=3+Math.random()*6;d.style.cssText=`left:${Math.random()*96}%;bottom:${Math.random()*30}%;width:${s}px;height:${s}px;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*8}s`;
+  $('#heroCopy').appendChild(d);}
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+  $('#ropeFill').style.height=(p*100)+'%';
+  $('#climberDot').style.top=(100-p*100)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeple &amp; Mug — Board Game Café</title><meta name="description" content="Pick your table, we'll pick your game. A board game café concept with table-first booking, a game finder and snack tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#fff6e5;color:#24201c;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:.98;margin:0}h2{font-size:clamp(2.2rem,6vw,4.2rem)}p{margin:.6em 0}
+a{color:#0e6b6b}button{font:inherit;cursor:pointer}.wrap{width:min(1180px,92vw);margin:auto}
+.checker{height:22px;background:repeating-conic-gradient(#24201c 0 25%,#fff6e5 0 50%) 0 0/44px 44px;animation:slide 14s linear infinite}
+@keyframes slide{to{background-position:440px 0}}
+header{position:sticky;top:0;z-index:50;background:#fff6e5ee;backdrop-filter:blur(8px);border-bottom:3px solid #24201c}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0}.logo{font-family:"Baloo 2";font-size:1.55rem;font-weight:800;color:#24201c;text-decoration:none;display:flex;gap:10px;align-items:center}
+.diceico{width:38px;height:38px;background:#c1272d;border:3px solid #24201c;border-radius:10px;position:relative;transform:rotate(-8deg);animation:wig 3s ease-in-out infinite}
+.diceico i{position:absolute;width:7px;height:7px;background:#fff;border-radius:50%}.diceico i:nth-child(1){left:6px;top:6px}.diceico i:nth-child(2){right:6px;top:6px}.diceico i:nth-child(3){left:13px;top:13px}.diceico i:nth-child(4){left:6px;bottom:6px}.diceico i:nth-child(5){right:6px;bottom:6px}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg) translateY(-2px)}}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.nav nav a{color:#24201c;text-decoration:none;font-weight:900;padding:8px 12px;border-radius:999px}.nav nav a:hover{background:#f2b705}
+.btn{display:inline-block;background:#c1272d;color:#fff;border:3px solid #24201c;border-radius:999px;padding:13px 24px;font-weight:900;text-decoration:none;box-shadow:4px 4px 0 #24201c;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #24201c}.btn.teal{background:#0e6b6b}.btn.yellow{background:#f2b705;color:#24201c}
+.hero{padding:54px 0 64px;position:relative}.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+h1{font-size:clamp(3.1rem,8.5vw,6.4rem);letter-spacing:-.01em}h1 .red{color:#c1272d}h1 .teal{color:#0e6b6b}
+.lede{font-size:1.22rem;font-weight:700;max-width:34rem}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.chip{background:#fff;border:2.5px solid #24201c;border-radius:999px;padding:7px 14px;font-weight:900;box-shadow:3px 3px 0 #24201c}
+.photoStack{position:relative;min-height:520px}.photoStack .main{width:88%;height:460px;object-fit:cover;border:4px solid #24201c;border-radius:28px;box-shadow:10px 10px 0 #0e6b6b;transform:rotate(-2deg)}
+.photoStack .small{position:absolute;right:0;bottom:0;width:52%;height:260px;object-fit:cover;border:4px solid #24201c;border-radius:24px;box-shadow:8px 8px 0 #c1272d;transform:rotate(4deg);animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(2deg) translateY(-10px)}}
+.diceBox{margin-top:26px;background:#fff;border:3px solid #24201c;border-radius:22px;padding:16px;display:flex;gap:16px;align-items:center;box-shadow:6px 6px 0 #f2b705;max-width:520px}
+.bigDice{width:74px;height:74px;flex:0 0 74px;background:#0e6b6b;border:3px solid #24201c;border-radius:16px;display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-size:2.4rem}
+.bigDice.rolling{animation:roll .65s ease-in-out}@keyframes roll{25%{transform:rotate(90deg) scale(.85)}55%{transform:rotate(200deg) scale(1.08)}80%{transform:rotate(320deg)}}
+.marquee{background:#24201c;color:#fff6e5;overflow:hidden;padding:14px 0;font-family:"Baloo 2";font-size:1.35rem;white-space:nowrap}.marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:78px 0}.sub{font-size:1.12rem;font-weight:700;max-width:42rem}
+.floorGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;margin-top:34px;align-items:start}
+.plan{background:#0e6b6b;border:4px solid #24201c;border-radius:30px;padding:22px;box-shadow:9px 9px 0 #24201c;position:relative}
+.planTop{display:flex;justify-content:space-between;color:#fff;font-weight:900;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.room{background:#fdf0d2;border-radius:20px;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.zoneLabel{grid-column:1/-1;font-family:"Baloo 2";color:#8a5a12;font-size:1rem;letter-spacing:.06em}
+.tableBtn{background:#fff;border:3px solid #24201c;border-radius:18px;padding:14px 8px;font-weight:900;position:relative;transition:transform .2s,background .2s;min-height:104px}
+.tableBtn small{display:block;font-weight:800;color:#5b5348}.tableBtn .seats{font-size:1.5rem;font-family:"Baloo 2"}
+.tableBtn:hover{transform:translateY(-4px) rotate(-1deg)}.tableBtn.sel{background:#f2b705;animation:pulse 1.2s ease-in-out infinite}.tableBtn.dim{opacity:.38}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #c1272d55}}
+.tableBtn.taken{background:repeating-linear-gradient(45deg,#e8ddc8 0 10px,#ded0b2 10px 20px);color:#6b5f4c}
+.panel{background:#fff;border:3px solid #24201c;border-radius:26px;padding:26px;box-shadow:7px 7px 0 #c1272d;position:sticky;top:96px}
+.panel h3{font-size:2rem}.kv{display:flex;justify-content:space-between;border-bottom:2px dashed #d8c9a8;padding:10px 0;font-weight:800}
+.stepper{display:flex;align-items:center;gap:14px;margin:16px 0}.stepper button{width:44px;height:44px;border-radius:50%;border:3px solid #24201c;background:#f2b705;font-size:1.4rem;font-weight:900}.stepper b{font-size:1.5rem;min-width:2ch;text-align:center}
+.slotRow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}.slot{border:2.5px solid #24201c;background:#fff;border-radius:999px;padding:8px 14px;font-weight:900}.slot.on{background:#c1272d;color:#fff}
+.finder{background:#24201c;color:#fff6e5}.finder .sub{color:#f3e4c2}
+.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:32px 0}.qcard{background:#fff6e5;color:#24201c;border-radius:24px;padding:22px;border:3px solid #f2b705}
+.qcard h3{font-size:1.45rem;margin-bottom:14px}.opts{display:flex;flex-wrap:wrap;gap:9px}.opt{border:2.5px solid #24201c;background:#fff;border-radius:999px;padding:9px 15px;font-weight:900}.opt.on{background:#0e6b6b;color:#fff;transform:rotate(-2deg) scale(1.05)}
+.dealRow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.gameCards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px;perspective:1200px}
+.gcard{height:360px;cursor:pointer}.ginner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.25,1);transform-style:preserve-3d}
+.gcard.flipped .ginner{transform:rotateY(180deg)}.gcard.dealt{animation:deal .8s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes deal{from{transform:translateY(-70px) rotate(-7deg) scale(.8)}to{transform:none}}
+.gface{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;border:3.5px solid #f2b705;padding:26px;display:flex;flex-direction:column}
+.gfront{background:#c1272d;color:#fff}.gfront:nth-child(1){}.gcard:nth-child(2) .gfront{background:#0e6b6b}.gcard:nth-child(3) .gfront{background:#f2b705;color:#24201c}
+.gback{background:#fff6e5;color:#24201c;transform:rotateY(180deg)}
+.gface .big{font-size:3.2rem}.gface h3{font-size:2.1rem;margin:12px 0}.gface .meta{margin-top:auto;font-weight:900}.tapHint{font-weight:900;text-decoration:underline}
+.leagueGrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center;margin-top:30px}
+.leagueImg{height:520px;width:100%;object-fit:cover;border:4px solid #24201c;border-radius:28px;box-shadow:10px 10px 0 #f2b705;transform:rotate(1.5deg)}
+.board{background:#fff;border:3px solid #24201c;border-radius:26px;padding:26px;box-shadow:7px 7px 0 #0e6b6b}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{border:2.5px solid #24201c;background:#fff6e5;border-radius:999px;padding:9px 16px;font-weight:900}.tab.on{background:#24201c;color:#fff6e5}
+.lrow{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:2px dashed #e2d3ae;font-weight:900}
+.bar{grid-column:2/4;height:14px;background:#f0e2c0;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#c1272d;border-radius:999px;transition:width 1s cubic-bezier(.2,.8,.25,1)}
+.lrow:nth-child(odd) .bar i{background:#0e6b6b}
+.snacks{background:#f7e3b8}.snackGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:32px;align-items:start}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:18px}.item{background:#fff;border:3px solid #24201c;border-radius:22px;overflow:hidden;box-shadow:5px 5px 0 #24201c}
+.item img{height:150px;width:100%;object-fit:cover}.itemBody{padding:16px}.itemBody h3{font-size:1.35rem}
+.qty{display:flex;align-items:center;gap:12px;margin-top:10px}.qty button{width:38px;height:38px;border-radius:50%;border:2.5px solid #24201c;background:#f2b705;font-weight:900;font-size:1.2rem}
+.tabCard{background:#24201c;color:#fff6e5;border-radius:26px;padding:26px;position:sticky;top:96px}.tabCard h3{font-size:1.9rem}
+input[type=range]{width:100%;accent-color:#f2b705;height:34px}.total{font-family:"Baloo 2";font-size:2.6rem;color:#f2b705}
+.trackWrap{margin-top:36px;background:#fff;border:3px solid #24201c;border-radius:26px;padding:28px;box-shadow:7px 7px 0 #f2b705}
+.track{position:relative;height:16px;background:repeating-linear-gradient(90deg,#24201c 0 26px,#fff6e5 26px 52px);border:3px solid #24201c;border-radius:999px;margin:44px 8px 18px}
+.token{position:absolute;top:-24px;left:0;width:44px;height:44px;background:#c1272d;border:3px solid #24201c;border-radius:50% 50% 50% 8px;transform:translateX(-50%) rotate(-45deg);transition:left 1s cubic-bezier(.2,.8,.25,1)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}.steps div{font-weight:800}.steps b{display:block;font-family:"Baloo 2";font-size:1.25rem}
+.ticketGrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;align-items:start}
+form.book{background:#fff;border:3px solid #24201c;border-radius:26px;padding:26px;box-shadow:7px 7px 0 #0e6b6b}
+label{font-weight:900;display:block;margin:14px 0 6px}input[type=text],select{width:100%;padding:13px;border:2.5px solid #24201c;border-radius:14px;font:inherit;font-weight:700;background:#fff6e5}
+.ticket{background:#fff;border:3.5px dashed #24201c;border-radius:8px;padding:30px;position:relative;transform:rotate(-1.2deg);box-shadow:8px 10px 0 #0002}
+.ticket h3{font-size:2.2rem}.stamp{position:absolute;right:22px;top:86px;border:5px solid #c1272d;color:#c1272d;font-family:"Baloo 2";font-size:1.7rem;padding:4px 16px;border-radius:12px;transform:rotate(-14deg) scale(3);opacity:0;pointer-events:none}
+.stamp.hit{animation:stamp .45s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes stamp{to{transform:rotate(-14deg) scale(1);opacity:.92}}
+.visitGrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.visitGrid img{height:440px;width:100%;object-fit:cover;border:4px solid #24201c;border-radius:28px;box-shadow:10px 10px 0 #c1272d}
+details{background:#fff;border:2.5px solid #24201c;border-radius:18px;padding:16px 20px;margin:12px 0;font-weight:700}summary{font-family:"Baloo 2";font-size:1.2rem;cursor:pointer}
+footer{background:#24201c;color:#f3e4c2;padding:44px 0}.reveal{transition:transform .9s cubic-bezier(.2,.8,.25,1)}.js .reveal{transform:translateY(34px)}.js .reveal.in{transform:none}
+@media(max-width:900px){.heroGrid,.floorGrid,.leagueGrid,.snackGrid,.ticketGrid,.visitGrid{grid-template-columns:1fr}.quiz,.gameCards{grid-template-columns:1fr}.photoStack{min-height:420px}.photoStack .main{height:360px}.panel,.tabCard{position:static}.room{grid-template-columns:repeat(3,1fr)}.nav nav{display:none}.steps{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr}}
+@media(max-width:480px){.room{grid-template-columns:repeat(2,1fr);padding:14px}.plan{padding:14px}section{padding:56px 0}.gcard{height:330px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .reveal{transform:none}}
+</style></head><body>
+<div class="checker" aria-hidden="true"></div>
+<header><div class="wrap nav"><a class="logo" href="#top"><span class="diceico"><i></i><i></i><i></i><i></i><i></i></span>Meeple &amp; Mug</a>
+<nav><a href="#tables">Tables</a><a href="#finder">Game finder</a><a href="#league">League</a><a href="#snacks">Snacks</a><a href="#book">Book</a></nav></div></header>
+
+<main id="top">
+<div class="wrap hero"><div class="heroGrid">
+<div><h1>Pick your <span class="red">table.</span><br>We’ll pick your <span class="teal">game.</span></h1>
+<p class="lede">A board game café where booking starts with the seat, not the shelf. Choose where you’ll sit, tell us who’s coming, and our game hosts deal you a night that fits.</p>
+<div class="chips"><span class="chip">400+ games on the wall</span><span class="chip">Hosts teach every game</span><span class="chip">$6 cover, snacks extra</span></div>
+<a class="btn" href="#tables">See tonight’s floor plan ↓</a>
+<div class="diceBox"><div class="bigDice" id="heroDice" aria-live="polite">6</div><div><strong>Can’t decide who goes first?</strong><br><button class="btn yellow" id="rollBtn" type="button">Roll for first player</button> <span id="rollMsg" style="font-weight:900"></span></div></div>
+</div>
+<div class="photoStack"><img class="main" src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=1400&q=80&auto=format&fit=crop" alt="A colourful board game in play on a café table"><img class="small" src="https://images.unsplash.com/photo-1632501641765-e568d28b0015?w=900&q=80&auto=format&fit=crop" alt="Cards, dice and game tokens spread on a board"></div>
+</div></div>
+
+<div class="marquee" aria-hidden="true"><div>ROLL · SIP · SNACK · REMATCH · ROLL · SIP · SNACK · REMATCH · ROLL · SIP · SNACK · REMATCH · ROLL · SIP · SNACK · REMATCH ·&nbsp;</div></div>
+
+<section id="tables"><div class="wrap reveal">
+<h2>Tonight’s floor, from above</h2><p class="sub">This is the actual room, top-down. Tap a table to claim it — window seats go first, the tournament pit gets loud, and the cozy corner is where dates pretend not to be competitive.</p>
+<div class="floorGrid">
+<div class="plan"><div class="planTop"><span>☕ Counter &amp; game wall</span><span>🚪 Door</span><span>🪟 Street windows</span></div>
+<div class="room" id="room"></div>
+<p style="color:#fff;font-weight:800;margin:14px 4px 0">Striped tables are already playing. Your pick pulses until you stamp it below.</p></div>
+<aside class="panel" aria-live="polite"><h3 id="tName">Window 3</h3><p id="tDesc"></p>
+<div class="kv"><span>Seats</span><span id="tSeats"></span></div><div class="kv"><span>Zone</span><span id="tZone"></span></div><div class="kv"><span>Best for</span><span id="tBest"></span></div><div class="kv"><span>Noise level</span><span id="tNoise"></span></div>
+<label>How many players?</label><div class="stepper"><button id="pMinus" aria-label="Fewer players">−</button><b id="pCount">4</b><button id="pPlus" aria-label="More players">+</button><span style="font-weight:800">tables that fit stay bright</span></div>
+<label>Start time</label><div class="slotRow" id="slots"></div>
+<a class="btn teal" href="#finder">Now find our game →</a></aside>
+</div></div></section>
+
+<section class="finder" id="finder"><div class="wrap reveal">
+<h2>Tell us the table. We deal the game.</h2><p class="sub">Three taps, one dice roll, three games dealt face-down. Flip a card to see how long it takes and how we’ll teach it — no 40-page rulebook, ever.</p>
+<div class="quiz">
+<div class="qcard"><h3>Who’s playing?</h3><div class="opts" data-q="players"><button class="opt" data-v="2">Just two</button><button class="opt on" data-v="4">3–5 friends</button><button class="opt" data-v="7">Big crew 6+</button></div></div>
+<div class="qcard"><h3>How long have you got?</h3><div class="opts" data-q="time"><button class="opt" data-v="short">Under 30 min</button><button class="opt on" data-v="mid">About an hour</button><button class="opt" data-v="long">All evening</button></div></div>
+<div class="qcard"><h3>What’s the vibe?</h3><div class="opts" data-q="vibe"><button class="opt on" data-v="laughs">Laughs</button><button class="opt" data-v="brains">Brain-burner</button><button class="opt" data-v="team">Team up</button></div></div>
+</div>
+<div class="dealRow"><button class="btn" id="dealBtn" type="button">🎲 Roll &amp; deal 3 games</button><span id="dealMsg" style="font-weight:900">Your hosts are shuffling…</span></div>
+<div class="gameCards" id="gameCards"></div>
+</div></section>
+
+<section id="league"><div class="wrap reveal">
+<h2>League nights, loud boards</h2><p class="sub">Every week the wall chart fills up. Pick a night to see who’s climbing — points are café league points, earned one rematch at a time.</p>
+<div class="leagueGrid"><img class="leagueImg" src="https://images.unsplash.com/photo-1585504198199-20277593b94f?w=1200&q=80&auto=format&fit=crop" alt="Players around a large map board game">
+<div class="board"><div class="tabs" id="leagueTabs"><button class="tab on" data-night="tue">Tue · Party games</button><button class="tab" data-night="thu">Thu · Strategy</button><button class="tab" data-night="sun">Sun · Family</button></div>
+<div id="leagueRows"></div><p style="font-weight:800">New here? Your first league night is free with a table booking — hosts pair you with a table at your level.</p></div></div>
+</div></section>
+
+<section class="snacks" id="snacks"><div class="wrap reveal">
+<h2>Build your snack tab</h2><p class="sub">Greasy fingers ruin cards, so everything here is one-hand food. Add to the tab, split it fairly, and it lands on your ticket.</p>
+<div class="snackGrid"><div class="menu" id="menu"></div>
+<aside class="tabCard"><h3>Your tab</h3><div id="tabLines"><p>Nothing yet — the dice are hungry.</p></div>
+<div class="total" id="tabTotal">$0</div>
+<label for="split">Split between <span id="splitN">4</span> players</label><input type="range" id="split" min="1" max="8" value="4">
+<p style="font-weight:900" id="perHead">$0 each</p><a class="btn yellow" href="#book">Put it on my ticket ↓</a></aside></div>
+</div></section>
+
+<section><div class="wrap reveal"><h2>How a night runs</h2>
+<div class="trackWrap"><div class="track"><div class="token" id="token"></div></div>
+<div class="steps"><div><b>1 · Claim a table</b>Pick your seat on the floor plan.</div><div><b>2 · Get dealt a game</b>Hosts teach it in five minutes.</div><div><b>3 · Snacks arrive</b>One-hand food, zero card grease.</div><div><b>4 · Rematch or swap</b>New game whenever you’re ready.</div></div>
+<p style="text-align:center;margin-top:22px"><button class="btn teal" id="advanceBtn" type="button">Move my token →</button></p></div>
+<div class="visitGrid" style="margin-top:56px"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1100&q=80&auto=format&fit=crop" alt="Friends laughing together at a café table">
+<div><h2>Hosts, not rulebooks</h2><p class="sub">Every table gets a game host for the first teach. Tell them “something we can learn while the pizza lands” and they’ll bring exactly that — then check back when someone’s winning too easily.</p>
+<details><summary>Do we need to know any games?</summary><p>No. That’s the whole point of table-first booking — you bring the people, we bring a game that fits and teach it at the table.</p></details>
+<details><summary>Can we stay for a second game?</summary><p>Yes. Cover is per person for the evening, and hosts will swap your game as often as you like while your table is yours.</p></details>
+<details><summary>What if our group grows?</summary><p>Tell us before you arrive and we’ll move you to a bigger table if one is free — the floor plan above shows what fits.</p></details>
+</div></div></div></section>
+
+<section id="book" style="background:#fdf0d2"><div class="wrap reveal">
+<h2>Stamp your table</h2><p class="sub">Everything you picked — table, games, snacks — prints onto one ticket. Stamp it and we’ll have the box on your table when you walk in.</p>
+<div class="ticketGrid">
+<form class="book" id="bookForm"><label for="bName">Name for the table</label><input type="text" id="bName" placeholder="e.g. Sam" autocomplete="name">
+<label for="bDay">Day</label><select id="bDay"><option>Tonight</option><option>Tomorrow</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+<label for="bNote">Anything hosts should know?</label><input type="text" id="bNote" placeholder="Birthday, first-timers, rivals…">
+<p style="margin-top:22px"><button class="btn" type="submit">Stamp my table</button></p><p id="bookMsg" style="font-weight:900" aria-live="polite"></p></form>
+<div class="ticket" id="ticket"><h3>Meeple &amp; Mug</h3><p style="font-weight:900">TABLE TICKET · keep for rematch rights</p><div class="stamp" id="stamp">BOOKED!</div>
+<div class="kv"><span>Table</span><span id="kTable">Window 3</span></div><div class="kv"><span>Players</span><span id="kPlayers">4</span></div>
+<div class="kv"><span>When</span><span id="kWhen">Tonight · 7:00 PM</span></div><div class="kv"><span>Games dealt</span><span id="kGames">—</span></div>
+<div class="kv"><span>Snack tab</span><span id="kSnacks">$0</span></div><div class="kv"><span>Name</span><span id="kName">—</span></div>
+<p style="font-weight:800">Show this ticket at the counter. Cover $6 per player, paid at the door.</p></div>
+</div></div></section>
+
+<section><div class="wrap visitGrid reveal"><div><h2>Find the checkerboard door</h2>
+<p class="sub">Open Tue–Sun, 12 PM – 11 PM (Fri &amp; Sat till midnight). Walk-ins take the bar stools; booked tables are held for 15 minutes past your slot.</p>
+<div class="chips"><span class="chip">Tue–Sun from noon</span><span class="chip">Kids welcome till 8 PM</span><span class="chip">Step-free entrance</span></div>
+<a class="btn" href="#tables">Book a table tonight</a></div>
+<img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200&q=80&auto=format&fit=crop" alt="Inside a warm café with long tables"></div></section>
+</main>
+<div class="checker" aria-hidden="true"></div>
+<footer><div class="wrap"><p><strong style="color:#fff6e5;font-family:'Baloo 2';font-size:1.3rem">Meeple &amp; Mug</strong> — pick your table, we’ll pick your game.</p>
+<p>Concept website designed by Lodixo to show what a board game café site can do. Meeple &amp; Mug is a fictional café; game titles shown are descriptive examples, and prices are illustrative.</p></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* reveal (transform only, content never hidden) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+/* hero dice */
+$('#rollBtn').addEventListener('click',()=>{const d=$('#heroDice');d.classList.remove('rolling');void d.offsetWidth;d.classList.add('rolling');
+let n=0;const iv=setInterval(()=>{d.textContent=1+Math.floor(Math.random()*6);if(++n>7){clearInterval(iv);$('#rollMsg').textContent='Highest roll starts — house rules.'}},80)});
+/* floor plan */
+const tables=[
+{n:'Window 1',seats:2,zone:'Window row',best:'Date night duels',noise:'Quiet',d:'Street-light glow, two chairs, zero distractions.'},
+{n:'Window 2',seats:4,zone:'Window row',best:'Friends + coffee',noise:'Gentle buzz',d:'Watch the street, guard your cards.'},
+{n:'Window 3',seats:4,zone:'Window row',best:'First-timers',noise:'Gentle buzz',d:'Close to the game wall, hosts pass often.'},
+{n:'Window 4',seats:6,zone:'Window row',best:'Birthday crews',noise:'Lively',d:'The big window table — photos look great here.'},
+{n:'Long Table A',seats:8,zone:'Long tables',best:'Big party games',noise:'Loud & proud',d:'One long bench, everyone in the shouting.'},
+{n:'Long Table B',seats:8,zone:'Long tables',best:'Team battles',noise:'Loud & proud',d:'Built for 4-vs-4 showdowns.',taken:true},
+{n:'Cozy Corner',seats:3,zone:'Cozy corner',best:'Slow strategy',noise:'Quiet',d:'Armchairs, lamp light, long games.'},
+{n:'Nook',seats:2,zone:'Cozy corner',best:'Two-player epics',noise:'Quiet',d:'A tucked-away duel den.'},
+{n:'Pit 1',seats:6,zone:'Tournament pit',best:'League nights',noise:'Electric',d:'Raised floor, scoreboard view.'},
+{n:'Pit 2',seats:6,zone:'Tournament pit',best:'League nights',noise:'Electric',d:'Right under the league board.',taken:true},
+{n:'Bar Stools',seats:2,zone:'Counter',best:'Walk-ins',noise:'Counter chatter',d:'Two stools, quick card games, best coffee view.'},
+{n:'Stage Table',seats:10,zone:'Stage',best:'Whole-crew finales',noise:'Full send',d:'The finale table. Winners get announced.'}];
+let selTable=tables[2],players=4,slot='7:00 PM';
+const room=$('#room');let lastZone='';
+tables.forEach(t=>{if(t.zone!==lastZone){lastZone=t.zone;const z=document.createElement('div');z.className='zoneLabel';z.textContent=t.zone.toUpperCase();room.appendChild(z)}
+const b=document.createElement('button');b.type='button';b.className='tableBtn'+(t.taken?' taken':'');b.dataset.name=t.n;
+b.innerHTML=`<span class="seats">${t.seats}</span><small>seats</small>${t.n}${t.taken?'<small>playing now</small>':''}`;
+b.disabled=!!t.taken;b.addEventListener('click',()=>{selTable=t;paintTables();syncTicket()});room.appendChild(b)});
+function paintTables(){$$('.tableBtn').forEach(b=>{const t=tables.find(x=>x.n===b.dataset.name);
+b.classList.toggle('sel',t===selTable);b.classList.toggle('dim',!t.taken&&t.seats<players)});
+$('#tName').textContent=selTable.n;$('#tDesc').textContent=selTable.d;$('#tSeats').textContent=selTable.seats;
+$('#tZone').textContent=selTable.zone;$('#tBest').textContent=selTable.best;$('#tNoise').textContent=selTable.noise;$('#pCount').textContent=players}
+$('#pMinus').onclick=()=>{players=Math.max(1,players-1);paintTables();syncTicket()};
+$('#pPlus').onclick=()=>{players=Math.min(10,players+1);paintTables();syncTicket()};
+['5:30 PM','6:30 PM','7:00 PM','8:00 PM','9:00 PM'].forEach(s=>{const b=document.createElement('button');b.type='button';b.className='slot'+(s===slot?' on':'');b.textContent=s;
+b.onclick=()=>{slot=s;$$('.slot').forEach(x=>x.classList.toggle('on',x===b));syncTicket()};$('#slots').appendChild(b)});
+/* game finder */
+const quiz={players:'4',time:'mid',vibe:'laughs'};
+$$('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+g.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===b));quiz[g.dataset.q]=b.dataset.v}));
+const library={
+laughs:[['🍌','Banana Phone Panic','Shout, mime and mishear your way to points.','20 min · teach in 3'],['🎩','Hat of Bad Ideas','Pitch terrible inventions, vote for the worst.','30 min · teach in 4'],['🐙','Octopus Office Party','Eight arms, one photocopier, total chaos.','25 min · teach in 5'],['🚀','Grandma’s Rocket Race','Bluff your fuel, race your grandma.','35 min · teach in 5']],
+brains:[['🏰','Tiny Kingdom, Big Debts','Build a kingdom, owe everyone money.','60 min · teach in 8'],['🧭','Cartographers of the Deep','Chart a sea that rearranges itself.','75 min · teach in 9'],['⚖️','The Alchemist’s Ledger','Every potion has a price. So does every friend.','90 min · teach in 10'],['🌋','Ashes of the Ninth Isle','Draft, build, evacuate before the volcano votes.','80 min · teach in 9']],
+team:[['🛟','Lifeboat Committee','Save the ship together, argue about snacks.','40 min · teach in 6'],['🔦','Lanterns in the Fog','Guide each other home, one clue at a time.','30 min · teach in 4'],['🏴‍☠️','Mutiny? Never Heard of It','Crew the ship, spot the traitor, share the gold.','50 min · teach in 7'],['🎪','One-Tent Circus','Build the show together before doors open.','45 min · teach in 6']]};
+let dealt=[];
+function deal(){const pool=[...library[quiz.vibe]];dealt=[];
+while(dealt.length<3){dealt.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
+const wrap=$('#gameCards');wrap.innerHTML='';
+dealt.forEach((g,i)=>{const c=document.createElement('div');c.className='gcard dealt';c.style.animationDelay=(i*.16)+'s';
+c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Flip card for '+g[1]);
+c.innerHTML=`<div class="ginner"><div class="gface gfront"><div class="big">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p><p class="meta"><span class="tapHint">Tap to flip</span> · for ${quiz.players==='2'?'2 players':quiz.players==='7'?'6+ players':'3–5 players'}</p></div>
+<div class="gface gback"><h3>How it plays</h3><p>${g[2]} Your host teaches the first round at the table, then lets the rivalry run.</p><p class="meta">⏱ ${g[3]} minutes<br>Best with ${quiz.time==='short'?'a quick coffee':quiz.time==='long'?'a full snack tab':'one snack round'}</p></div></div>`;
+const flip=()=>c.classList.toggle('flipped');c.addEventListener('click',flip);
+c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});wrap.appendChild(c)});
+$('#dealMsg').textContent='Dealt for '+selTable.n+' — flip a card, pick a favourite.';syncTicket()}
+$('#dealBtn').addEventListener('click',()=>{const btn=$('#dealBtn');btn.textContent='🎲 Rolling…';
+let n=0;const iv=setInterval(()=>{btn.textContent='🎲 Rolled a '+(1+Math.floor(Math.random()*6))+'…';if(++n>6){clearInterval(iv);btn.textContent='🎲 Roll & deal 3 games';deal()}},90)});
+/* league */
+const leagues={tue:[['The Rematchers',92],['Snack Attack',81],['Dice Goblin Union',74],['Table Flippers (retired)',63],['New Here, Sorry',48]],
+thu:[['Ledger & Ruin',88],['Quiet Calculators',83],['The Long Game',71],['Meeple Mafia',66],['Analysis Paralysis Club',52]],
+sun:[['Grandma’s Table',95],['Tiny Strategists',79],['The Juice Box Crew',70],['Weekend Wizards',61],['Nap-Time Negotiators',44]]};
+function paintLeague(key){const w=$('#leagueRows');w.innerHTML='';
+leagues[key].forEach((r,i)=>{const d=document.createElement('div');d.className='lrow';
+d.innerHTML=`<span>${i+1}.</span><span>${r[0]}</span><span>${r[1]} pts</span><div class="bar"><i data-w="${r[1]}"></i></div>`;w.appendChild(d)});
+requestAnimationFrame(()=>requestAnimationFrame(()=>w.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%')))}
+$('#leagueTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+$$('#leagueTabs .tab').forEach(t=>t.classList.toggle('on',t===b));paintLeague(b.dataset.night)});
+/* snacks */
+const menu=[['Loaded Dice Fries',7,'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700&q=80&auto=format&fit=crop','One-hand, card-safe, dangerously shareable.'],['Checkerboard Pizza',12,'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=80&auto=format&fit=crop','Half red, half teal pesto. Cut for grabbing.'],['Meeple Sundae',6,'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700&q=80&auto=format&fit=crop','A tiny edible meeple on top. He believes in you.'],['Bottomless Filter Coffee',4,'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&q=80&auto=format&fit=crop','Refills until your game ends. Or you do.']];
+const tab=new Map();const menuEl=$('#menu');
+menu.forEach((m,i)=>{const d=document.createElement('div');d.className='item';
+d.innerHTML=`<img src="${m[2]}" alt="${m[0]}"><div class="itemBody"><h3>${m[0]} · $${m[1]}</h3><p>${m[3]}</p>
+<div class="qty"><button aria-label="Remove ${m[0]}">−</button><b>0</b><button aria-label="Add ${m[0]}">+</button></div></div>`;
+const [minus,count,plus]=[d.querySelectorAll('button')[0],d.querySelector('b'),d.querySelectorAll('button')[1]];
+minus.onclick=()=>{tab.set(i,Math.max(0,(tab.get(i)||0)-1));count.textContent=tab.get(i);paintTab()};
+plus.onclick=()=>{tab.set(i,(tab.get(i)||0)+1);count.textContent=tab.get(i);paintTab()};menuEl.appendChild(d)});
+function tabTotal(){let s=0;tab.forEach((q,i)=>s+=q*menu[i][1]);return s}
+function paintTab(){const lines=[];tab.forEach((q,i)=>{if(q)lines.push(`<div class="kv" style="border-color:#5a4d38"><span>${q} × ${menu[i][0]}</span><span>$${q*menu[i][1]}</span></div>`)});
+$('#tabLines').innerHTML=lines.length?lines.join(''):'<p>Nothing yet — the dice are hungry.</p>';
+const t=tabTotal();$('#tabTotal').textContent='$'+t;const n=+$('#split').value;$('#splitN').textContent=n;
+$('#perHead').textContent='$'+(t/n).toFixed(2).replace(/\.00$/,'')+' each';syncTicket()}
+$('#split').addEventListener('input',paintTab);
+/* token track */
+let step=0;const stops=[2,35,68,97];
+$('#advanceBtn').addEventListener('click',()=>{step=(step+1)%4;$('#token').style.left=stops[step]+'%';
+$('#advanceBtn').textContent=step===3?'Back to the start ↺':'Move my token →'});
+$('#token').style.left=stops[0]+'%';
+/* ticket */
+function syncTicket(){$('#kTable').textContent=selTable.n+' ('+selTable.zone+')';$('#kPlayers').textContent=players;
+$('#kWhen').textContent=$('#bDay').value+' · '+slot;$('#kGames').textContent=dealt.length?dealt.map(g=>g[1]).join(', '):'—';
+$('#kSnacks').textContent='$'+tabTotal();$('#kName').textContent=$('#bName').value||'—'}
+$('#bName').addEventListener('input',syncTicket);$('#bDay').addEventListener('change',syncTicket);
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();const st=$('#stamp');st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit');
+$('#bookMsg').textContent='Stamped! '+selTable.n+' is yours '+$('#bDay').value.toLowerCase()+' at '+slot+' — games will be on the table.';syncTicket()});
+paintTables();deal();paintLeague('tue');paintTab();syncTicket();
+</script></body></html>
