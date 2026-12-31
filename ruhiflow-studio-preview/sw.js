@@ -6,9 +6,9 @@ const CACHE = 'ruhiflow-v4'
 const OFFLINE_URL = '/offline'
 // The offline page is public and static, so it is the one page precached.
 // Signed-in pages are never cached (see the fetch handler).
-const SHELL = [OFFLINE_URL, '/icons/icon-192.png', '/icons/icon-512.png', '/icon.svg']
+const SHELL = [OFFLINE_URL, '/icons/icon-192.svg', '/icons/icon-512.svg', '/icon.svg']
 const STATIC_PREFIXES = ['/_next/static/', '/_next/image', '/icons/', '/images/']
-const STATIC_EXTENSIONS = ['.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.woff', '.woff2']
+const STATIC_EXTENSIONS = ['.css', '.js', '.svg', '.jpg', '.jpeg', '.svg', '.svg', '.ico', '.woff', '.woff2']
 
 function isStaticAsset(url) {
   if (url.pathname === '/sw.js') return false
@@ -88,8 +88,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
+      icon: '/icons/icon-192.svg',
+      badge: '/icons/icon-192.svg',
       tag: typeof data.tag === 'string' && data.tag ? data.tag.slice(0, 120) : 'ruhiflow',
       data: { href: safeHref(data.href) },
     }),
