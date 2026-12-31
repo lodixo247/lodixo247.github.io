@@ -3,15 +3,15 @@
    Only static assets are cached — never pages, RSC payloads or API responses,
    so signed-in data cannot linger on a shared device after sign-out. */
 const CACHE = 'ruhiflow-v4'
-const OFFLINE_URL = '/offline'
+const OFFLINE_URL = '/ruhiflow-studio-preview/offline'
 // The offline page is public and static, so it is the one page precached.
 // Signed-in pages are never cached (see the fetch handler).
-const SHELL = [OFFLINE_URL, '/icons/icon-192.svg', '/icons/icon-512.svg', '/icon.svg']
-const STATIC_PREFIXES = ['/_next/static/', '/_next/image', '/icons/', '/images/']
+const SHELL = [OFFLINE_URL, '/ruhiflow-studio-preview/icons/icon-192.svg', '/ruhiflow-studio-preview/icons/icon-512.svg', '/ruhiflow-studio-preview/icon.svg']
+const STATIC_PREFIXES = ['/ruhiflow-studio-preview/_next/static/', '/ruhiflow-studio-preview/_next/image', '/ruhiflow-studio-preview/icons/', '/ruhiflow-studio-preview/images/']
 const STATIC_EXTENSIONS = ['.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.woff', '.woff2']
 
 function isStaticAsset(url) {
-  if (url.pathname === '/sw.js') return false
+  if (url.pathname === '/ruhiflow-studio-preview/sw.js') return false
   if (STATIC_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) return true
   return STATIC_EXTENSIONS.some((extension) => url.pathname.endsWith(extension))
 }
@@ -88,8 +88,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
-      icon: '/icons/icon-192.svg',
-      badge: '/icons/icon-192.svg',
+      icon: '/ruhiflow-studio-preview/icons/icon-192.svg',
+      badge: '/ruhiflow-studio-preview/icons/icon-192.svg',
       tag: typeof data.tag === 'string' && data.tag ? data.tag.slice(0, 120) : 'ruhiflow',
       data: { href: safeHref(data.href) },
     }),
