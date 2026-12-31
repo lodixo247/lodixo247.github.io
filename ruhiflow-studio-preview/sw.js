@@ -8,7 +8,7 @@ const OFFLINE_URL = '/offline'
 // Signed-in pages are never cached (see the fetch handler).
 const SHELL = [OFFLINE_URL, '/icons/icon-192.svg', '/icons/icon-512.svg', '/icon.svg']
 const STATIC_PREFIXES = ['/_next/static/', '/_next/image', '/icons/', '/images/']
-const STATIC_EXTENSIONS = ['.css', '.js', '.svg', '.jpg', '.jpeg', '.svg', '.svg', '.ico', '.woff', '.woff2']
+const STATIC_EXTENSIONS = ['.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.woff', '.woff2']
 
 function isStaticAsset(url) {
   if (url.pathname === '/sw.js') return false
