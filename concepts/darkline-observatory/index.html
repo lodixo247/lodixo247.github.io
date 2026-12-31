@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darkline Observatory — The Sky, On Schedule</title>
+<meta name="description" content="Concept website for a stargazing observatory: scrub tonight's sky clock, filter targets, check cloud cover and build a star pass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#070b18;--panel:#101a33;--panel2:#16233f;--cream:#f4ecd9;--muted:#c9d2e8;--amber:#ffb454;--amber2:#ff8a3d;--line:rgba(244,236,217,.22);--good:#7ee2a8;--bad:#ff7a6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:96px}
+img{max-width:100%;display:block}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{line-height:.98;margin:0;letter-spacing:-.03em}h2{font-size:clamp(2.4rem,7vw,5rem)}p{color:var(--muted)}
+.wrap{width:min(1180px,92vw);margin:auto}.mono{font-family:"IBM Plex Mono",monospace}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#05070f}
+.hero-photo{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translateX(-1.2%)}to{transform:scale(1.1) translateX(1.4%) translateY(-1%)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,24,.55),rgba(7,11,24,.05) 42%,rgba(7,11,24,.88) 88%)}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:22px 4vw;font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.08em}
+.brand{font-weight:600}.brand b{color:var(--amber)} .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);margin-right:7px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+.hero-copy{position:relative;padding:0 4vw 34px;max-width:1180px}
+.hero h1{font-size:clamp(3.4rem,11.5vw,9.5rem);text-transform:uppercase;max-width:10ch}
+.hero h1 .word{display:inline-block;animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.hero h1 .word:nth-child(2){animation-delay:.14s;color:var(--amber)} .hero h1 .word:nth-child(3){animation-delay:.28s}
+@keyframes rise{from{transform:translateY(70px) rotate(2deg);opacity:.15}to{transform:none;opacity:1}}
+.hero-sub{max-width:56ch;font-size:clamp(1.05rem,2.4vw,1.35rem);color:#e8e2cf}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.btn{border:2px solid var(--amber);background:var(--amber);color:#201204;font-weight:700;padding:15px 26px;border-radius:999px;min-height:52px;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)} .btn.ghost{background:rgba(7,11,24,.55);color:var(--cream);border-color:var(--cream)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;max-width:760px}
+.stat{border-top:2px solid var(--line);padding-top:10px}.stat strong{font-size:clamp(1.7rem,4vw,2.6rem);display:block;color:#fff}.stat span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.ticker{position:relative;border-top:1px solid var(--line);background:rgba(7,11,24,.78);overflow:hidden;white-space:nowrap;padding:11px 0;font-family:"IBM Plex Mono",monospace;font-size:.85rem;letter-spacing:.1em}
+.ticker-track{display:inline-block;animation:tick 30s linear infinite}.ticker b{color:var(--amber)}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* DOCK */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;background:rgba(13,20,40,.92);border:1px solid var(--line);border-radius:999px;padding:6px;backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.5);max-width:96vw}
+.dock a{color:var(--muted);text-decoration:none;padding:11px 17px;border-radius:999px;font-weight:600;font-size:.95rem;min-height:44px;display:flex;align-items:center;transition:.25s;white-space:nowrap}
+.dock a.active{background:var(--amber);color:#201204;transform:translateY(-3px)} .dock a:hover{color:#fff}.dock a.active:hover{color:#201204}
+section{padding:96px 0;position:relative}
+.js .reveal{transform:translateY(42px);opacity:.18;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s}
+.js .reveal.in{transform:none;opacity:1}
+.lede{max-width:62ch;font-size:1.15rem}
+/* SKY CLOCK */
+.clock-stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin-top:38px;min-height:520px;background:#0a1122}
+.clock-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .35s}
+.clock-tint{position:absolute;inset:0;background:#ff8a3d;opacity:.34;mix-blend-mode:multiply;transition:background .35s,opacity .35s;pointer-events:none}
+.clock-ui{position:relative;padding:clamp(22px,5vw,52px);display:flex;flex-direction:column;min-height:520px;justify-content:space-between;background:linear-gradient(180deg,rgba(7,11,24,.35),transparent 45%,rgba(7,11,24,.9))}
+.clock-time{font-size:clamp(4.2rem,13vw,9rem);font-weight:700;line-height:.9;letter-spacing:-.05em;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.clock-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:rgba(7,11,24,.72);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+.chip b{color:var(--amber)}
+.clock-targets{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.clock-targets span{background:var(--cream);color:#131a2e;font-weight:700;border-radius:999px;padding:8px 15px;animation:pop .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{transform:scale(.6) translateY(14px)}to{transform:none}}
+.scrub-row{display:flex;gap:16px;align-items:center}
+.play{flex:0 0 auto;width:60px;height:60px;border-radius:50%;border:2px solid var(--amber);background:var(--amber);color:#201204;font-size:1.25rem;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;background:linear-gradient(90deg,#ff8a3d,#2b3a6b 45%,#070b18);border:1px solid var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--cream);border:6px solid var(--amber);cursor:grab;box-shadow:0 6px 22px rgba(0,0,0,.55)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--cream);border:6px solid var(--amber);cursor:grab}
+.scale{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin-top:8px}
+/* TARGETS */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 8px}
+.filter{border:1.5px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:12px 22px;min-height:48px;font-weight:600;transition:.25s}
+.filter[aria-pressed=true]{background:var(--cream);color:#131a2e;transform:rotate(-1.2deg) scale(1.04)}
+.target-count{font-family:"IBM Plex Mono",monospace;color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel);text-align:left;color:inherit;padding:0;transition:transform .35s,border-color .35s;width:100%}
+.card:hover{transform:translateY(-7px) rotate(-.6deg);border-color:var(--amber)}
+.card .ph{display:block;height:190px;overflow:hidden;position:relative}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.card:hover .ph img{transform:scale(1.12) rotate(1deg)}
+.card .tag{position:absolute;top:14px;left:14px;background:var(--amber);color:#201204;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.card-body{padding:22px}.card h3{font-size:1.55rem}.card p{margin:10px 0 0}
+.card .fact{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.16,1,.3,1);color:#ffe1b3}
+.card.open .fact{max-height:150px}.card .hint{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--amber);margin-top:14px;display:block}
+.card.hide{display:none}.card.pop-in{animation:pop .5s cubic-bezier(.16,1,.3,1) both}
+/* GO NO GO */
+.gonogo{background:var(--cream);color:#131a2e;border-radius:36px;padding:clamp(28px,6vw,64px);margin-top:10px}
+.gonogo h2{color:#131a2e}.gonogo p{color:#3d4763}
+.gn-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;margin-top:30px}
+.slider-block{margin-bottom:30px}.slider-block label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.slider-block output{font-family:"IBM Plex Mono",monospace;background:#131a2e;color:var(--amber);padding:3px 12px;border-radius:999px}
+.gonogo input[type=range]{background:linear-gradient(90deg,#b9c6e4,#131a2e)}
+.meter{height:34px;border-radius:999px;background:#d8d2bf;overflow:hidden;border:2px solid #131a2e}
+.meter-fill{height:100%;width:62%;background:repeating-linear-gradient(45deg,var(--amber) 0 14px,var(--amber2) 14px 28px);border-radius:999px;transition:width .7s cubic-bezier(.16,1,.3,1);animation:stripes 1.2s linear infinite}
+@keyframes stripes{to{background-position:40px 0}}
+.verdict{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.02;margin:18px 0 8px;letter-spacing:-.03em}
+.score{font-family:"IBM Plex Mono",monospace;font-size:1rem}
+/* TICKET */
+.ticket-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;margin-top:40px;align-items:start}
+.builder{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,40px)}
+.builder label{font-weight:700;display:block;margin-bottom:10px}
+.builder input[type=date]{width:100%;padding:15px;border-radius:14px;border:1.5px solid var(--line);background:var(--ink);color:var(--cream);font:inherit;min-height:54px;color-scheme:dark}
+.step-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step-row small{display:block;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--amber);background:transparent;color:var(--amber);font-size:1.4rem;font-weight:700;transition:.2s}
+.stepper button:hover{background:var(--amber);color:#201204;transform:scale(1.1)} .stepper output{font-size:1.5rem;font-weight:700;min-width:2ch;text-align:center}
+.addon{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:var(--panel2);color:var(--cream);border:1.5px solid var(--line);border-radius:16px;padding:17px 19px;margin-top:13px;min-height:56px;transition:.25s}
+.addon[aria-pressed=true]{border-color:var(--amber);background:#2a2113;transform:translateX(6px)}
+.addon .state{font-family:"IBM Plex Mono",monospace;color:var(--amber);white-space:nowrap}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 18px}
+.total{font-size:3rem;font-weight:700;color:var(--amber);letter-spacing:-.04em}
+.pass{position:relative;background:var(--cream);color:#131a2e;border-radius:26px;padding:32px;overflow:hidden;transform:rotate(1.4deg);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.pass h3{font-size:2rem}.pass p{color:#3d4763}
+.pass-photo{height:210px;border-radius:16px;overflow:hidden;margin-bottom:22px}.pass-photo img{width:100%;height:100%;object-fit:cover;animation:drift 20s ease-in-out infinite alternate}
+.pass-lines{font-family:"IBM Plex Mono",monospace;font-size:.95rem;line-height:2}
+.barcode{display:flex;gap:3px;align-items:stretch;height:58px;margin-top:20px}
+.barcode i{background:#131a2e;display:block}
+.stamp{position:absolute;right:22px;bottom:96px;border:4px double #c2410c;color:#c2410c;font-family:"IBM Plex Mono",monospace;font-weight:600;padding:8px 14px;border-radius:8px;transform:rotate(-13deg) scale(2.6);opacity:0;letter-spacing:.12em;background:rgba(244,236,217,.75)}
+.stamp.slam{animation:slam .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes slam{0%{transform:rotate(-13deg) scale(2.6);opacity:0}60%{transform:rotate(-13deg) scale(.92);opacity:1}100%{transform:rotate(-13deg) scale(1);opacity:1}}
+/* FAQ + FOOTER */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:var(--cream);text-align:left;padding:24px 4px;font-size:1.2rem;font-weight:700;display:flex;justify-content:space-between;gap:18px;min-height:56px}
+.faq-q .plus{color:var(--amber);font-size:1.6rem;transition:transform .4s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.16,1,.3,1)} .faq-a p{margin:0 0 24px;max-width:68ch}
+footer{padding:70px 0 40px;border-top:1px solid var(--line)}
+footer .big{font-size:clamp(2.2rem,7vw,4.6rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.gn-grid,.ticket-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(3,1fr)}.dock a{padding:10px 12px;font-size:.86rem}section{padding:70px 0}.clock-stage,.clock-ui{min-height:560px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ticker-track{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="tonight">
+  <img class="hero-photo" src="https://images.pexels.com/photos/8495481/pexels-photo-8495481.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A stargazer silhouetted at a telescope under a dense field of stars">
+  <div class="hero-shade"></div><canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-top"><span class="brand">DARKLINE <b>OBSERVATORY</b></span><span><span class="live-dot"></span><span id="liveClock">TONIGHT</span></span></div>
+  <div class="hero-copy">
+    <h1><span class="word">The sky,</span> <span class="word">on</span> <span class="word">schedule.</span></h1>
+    <p class="hero-sub">Planets, nebulae and the Milky Way do not wait for latecomers. Scrub tonight hour by hour, see what rises when, and book the exact dark you want.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#clock" style="text-decoration:none">Scrub tonight&rsquo;s sky</a>
+      <button class="btn ghost" id="wishBtn" type="button">Make a shooting star</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong data-count="8">0</strong><span>Hours of dark</span></div>
+      <div class="stat"><strong data-count="6">0</strong><span>Targets tonight</span></div>
+      <div class="stat"><strong data-count="3">0</strong><span>Ways to look</span></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+</header>
+
+<main>
+<section id="clock"><div class="wrap">
+  <h2 class="reveal">Drag the night<br>forward.</h2>
+  <p class="lede reveal">One slider runs the whole evening — twilight fades, the sky deepens, targets climb into view and the Moon takes its turn. Press play and watch eight hours pass in eight seconds.</p>
+  <div class="clock-stage reveal">
+    <img class="clock-photo" id="clockPhoto" src="https://images.pexels.com/photos/27796994/pexels-photo-27796994.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Observatory domes on a ridge under the Milky Way at twilight">
+    <div class="clock-tint" id="clockTint"></div>
+    <div class="clock-ui">
+      <div>
+        <div class="clock-time" id="clockTime">18:00</div>
+        <div class="clock-meta"><span class="chip">Phase <b id="clockPhase">Twilight</b></span><span class="chip">Moon <b id="clockMoon">Below horizon</b></span><span class="chip">Sky <b id="clockSky">Still bright</b></span></div>
+      </div>
+      <div>
+        <div class="clock-targets" id="clockTargets" aria-live="polite"></div>
+        <div class="scrub-row">
+          <button class="play" id="playBtn" type="button" aria-label="Play the night">▶</button>
+          <div style="flex:1">
+            <input type="range" id="scrub" min="0" max="480" step="5" value="0" aria-label="Time of night, 18:00 to 02:00">
+            <div class="scale"><span>18:00 sunset</span><span>22:00</span><span>02:00 last light</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="targets"><div class="wrap">
+  <h2 class="reveal">Pick your<br>weapon.</h2>
+  <p class="lede reveal">Some targets need the big telescope. Some are better in binoculars. The best one tonight needs nothing but your eyes and patience. Tap a card to open its field notes.</p>
+  <div class="filters reveal" role="group" aria-label="Filter targets by equipment">
+    <button class="filter" data-filter="all" aria-pressed="true" type="button">Everything</button>
+    <button class="filter" data-filter="telescope" aria-pressed="false" type="button">Telescope</button>
+    <button class="filter" data-filter="binoculars" aria-pressed="false" type="button">Binoculars</button>
+    <button class="filter" data-filter="eye" aria-pressed="false" type="button">Naked eye</button>
+    <span class="target-count" id="targetCount">6 targets showing</span>
+  </div>
+  <div class="grid" id="targetGrid"></div>
+</div></section>
+
+<section><div class="wrap"><div class="gonogo reveal">
+  <h2>Will the clouds<br>ruin it?</h2>
+  <p class="lede">Set the forecast you are looking at. We will call it honestly — a washed-out night gets rescheduled, not sold.</p>
+  <div class="gn-grid">
+    <div>
+      <div class="slider-block"><label for="cloudRange">Cloud cover <output id="cloudOut">20%</output></label>
+      <input type="range" id="cloudRange" min="0" max="100" value="20"></div>
+      <div class="slider-block"><label for="moonRange">Moon brightness <output id="moonOut">35%</output></label>
+      <input type="range" id="moonRange" min="0" max="100" value="35"></div>
+    </div>
+    <div>
+      <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="verdict" id="verdict">Go. Dress warm.</div>
+      <div class="score" id="verdictScore">Sky score 77 / 100</div>
+      <p id="verdictNote">Thin cloud drifts through, but the bright targets punch straight through it.</p>
+    </div>
+  </div>
+</div></div></section>
+
+<section id="visit"><div class="wrap">
+  <h2 class="reveal">Build your<br>star pass.</h2>
+  <p class="lede reveal">Adults $24, kids $12. Add a private telescope if you want the eyepiece to yourselves. Your pass updates as you build it — then stamp it.</p>
+  <div class="ticket-grid">
+    <div class="builder reveal">
+      <label for="visitDate">Night of your visit</label>
+      <input type="date" id="visitDate" value="2027-01-09">
+      <div class="step-row"><div><strong>Adults</strong><small>$24 each</small></div>
+        <div class="stepper"><button type="button" data-step="adults:-1" aria-label="Fewer adults">−</button><output id="adultsOut">2</output><button type="button" data-step="adults:1" aria-label="More adults">+</button></div></div>
+      <div class="step-row"><div><strong>Kids</strong><small>$12 each, under 6 free</small></div>
+        <div class="stepper"><button type="button" data-step="kids:-1" aria-label="Fewer kids">−</button><output id="kidsOut">1</output><button type="button" data-step="kids:1" aria-label="More kids">+</button></div></div>
+      <button class="addon" type="button" data-addon="scope" aria-pressed="false"><span><strong>Private telescope</strong><br><small>Your own scope and guide for the night</small></span><span class="state">+$35 · ADD</span></button>
+      <button class="addon" type="button" data-addon="cocoa" aria-pressed="false"><span><strong>Hot drinks flask</strong><br><small>Cocoa, tea and hand warmers</small></span><span class="state">+$8 · ADD</span></button>
+      <button class="addon" type="button" data-addon="print" aria-pressed="false"><span><strong>Astrophoto print</strong><br><small>Take tonight&rsquo;s sky home, printed</small></span><span class="state">+$18 · ADD</span></button>
+      <div class="total-row"><span class="mono">TOTAL</span><span class="total" id="totalOut">$60</span></div>
+      <button class="btn" id="reserveBtn" type="button" style="width:100%">Stamp my star pass</button>
+    </div>
+    <div class="pass reveal" id="pass">
+      <div class="pass-photo"><img src="https://images.pexels.com/photos/8495483/pexels-photo-8495483.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A lone observer at a telescope under a wide starry sky"></div>
+      <h3>Darkline star pass</h3>
+      <p>Arrive 30 minutes before your session. Red torches only beyond the gate — white light ruins everyone&rsquo;s night vision.</p>
+      <div class="pass-lines">
+        <div>DATE&nbsp;&nbsp;<span id="passDate">Sat 9 Jan 2027</span></div>
+        <div>PARTY&nbsp;<span id="passParty">2 adults · 1 kid</span></div>
+        <div>EXTRAS <span id="passExtras">None yet</span></div>
+        <div>TOTAL&nbsp;&nbsp;<span id="passTotal">$60</span></div>
+      </div>
+      <div class="barcode" id="barcode" aria-hidden="true"></div>
+      <div class="stamp" id="stamp">RESERVED</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="reveal">Before you<br>drive out.</h2>
+  <div class="faq reveal" id="faq" style="margin-top:36px">
+    <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What if it clouds over?<span class="plus">+</span></button><div class="faq-a"><p>We call it by 4pm using the same sky-score you played with above. A no-go night moves your pass to any other night, free, no expiry argument.</p></div></div>
+    <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Do I need my own telescope?<span class="plus">+</span></button><div class="faq-a"><p>No. The dome telescope and loaner binoculars are included. Bring your own if you love it — there is a pad with power for astrophotographers.</p></div></div>
+    <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How dark does it really get?<span class="plus">+</span></button><div class="faq-a"><p>On a moonless night the Milky Way casts a faint shadow and roughly two thousand stars are visible to the naked eye. Your eyes need 20 minutes to fully adapt — that is why we ban white torches.</p></div></div>
+    <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Can kids stay up that late?<span class="plus">+</span></button><div class="faq-a"><p>The early session is built for them: bright planets first, hot cocoa at the break, and nobody minds if they fall asleep on the drive home.</p></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="big">Darkline<br>Observatory</div>
+  <p style="margin-top:22px">Concept website by Lodixo — a design concept for a stargazing observatory, not a live booking service. Photography: Pexels.</p>
+</div></footer>
+
+<nav class="dock" aria-label="Sections">
+  <a href="#tonight" class="active">Tonight</a><a href="#clock">Sky clock</a><a href="#targets">Targets</a><a href="#visit">Visit</a>
+</nav>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ticker */
+const tick='SATURN <b>·</b> ORION NEBULA <b>·</b> THE MOON <b>·</b> MILKY WAY CORE <b>·</b> PLEIADES <b>·</b> ANDROMEDA <b>·</b> ';
+document.getElementById('tickerTrack').innerHTML=tick.repeat(4);
+/* live clock */
+const live=document.getElementById('liveClock');
+function tickClock(){const d=new Date();live.textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+tickClock();setInterval(tickClock,1000);
+/* counters */
+document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;if(reduced){el.textContent=end;return;}
+ let n=0;const iv=setInterval(()=>{n++;el.textContent=n;if(n>=end)clearInterval(iv);},160);});
+/* star canvas + shooting stars */
+const cv=document.getElementById('stars'),ctx=cv.getContext('2d');let stars=[],shots=[];
+function sizeCanvas(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
+ stars=Array.from({length:170},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height*.75,r:Math.random()*1.7+.4,p:Math.random()*6.28,s:.6+Math.random()*1.8}));}
+sizeCanvas();addEventListener('resize',sizeCanvas);
+function shoot(){shots.push({x:cv.width*(.15+Math.random()*.6),y:cv.height*(.08+Math.random()*.25),vx:9+Math.random()*5,vy:4.5,life:1});}
+document.getElementById('wishBtn').addEventListener('click',()=>{shoot();setTimeout(shoot,260);});
+if(!reduced)setTimeout(shoot,1800);
+function drawStars(t){ctx.clearRect(0,0,cv.width,cv.height);
+ stars.forEach(s=>{const a=.35+.65*Math.abs(Math.sin(t*.001*s.s+s.p));ctx.globalAlpha=a;ctx.fillStyle='#fff6dd';
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.29);ctx.fill();});
+ ctx.globalAlpha=1;shots=shots.filter(s=>s.life>0);
+ shots.forEach(s=>{const g=ctx.createLinearGradient(s.x,s.y,s.x-s.vx*11,s.y-s.vy*11);
+  g.addColorStop(0,'rgba(255,246,221,'+s.life+')');g.addColorStop(1,'rgba(255,246,221,0)');
+  ctx.strokeStyle=g;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.vx*11,s.y-s.vy*11);ctx.stroke();
+  s.x+=s.vx;s.y+=s.vy;s.life-=.016;});
+ if(!reduced)requestAnimationFrame(drawStars);}
+requestAnimationFrame(drawStars);
+/* reveals + dock */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),4000);
+const dockLinks=[...document.querySelectorAll('.dock a')];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+ dockLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-40% 0px -50% 0px'});
+['tonight','clock','targets','visit'].forEach(id=>secIO.observe(document.getElementById(id)));
+/* SKY CLOCK */
+const bands=[
+ {until:60,phase:'Twilight',moon:'Below horizon',sky:'Still bright',tint:'#ff8a3d',op:.34,bright:.92,targets:['Venus in the west','First stars']},
+ {until:150,phase:'Dusk deepens',moon:'Rising, crescent',sky:'Blue hour fading',tint:'#3b4a8f',op:.3,bright:.78,targets:['Saturn','Pleiades','Milky Way band']},
+ {until:270,phase:'Full dark',moon:'Crescent, low',sky:'Properly dark',tint:'#101a3d',op:.34,bright:.62,targets:['Orion Nebula','Andromeda','Milky Way core','Saturn']},
+ {until:390,phase:'Deep night',moon:'Set — sky is ours',sky:'Darkest hours',tint:'#05070f',op:.42,bright:.5,targets:['Orion Nebula','Andromeda','Double Cluster','Milky Way core']},
+ {until:481,phase:'Last hours',moon:'Long set',sky:'Dark, east pales',tint:'#1c2a52',op:.36,bright:.56,targets:['Jupiter rising','Orion Nebula','Winter Milky Way']}];
+const scrub=document.getElementById('scrub');
+function fmt(mins){let h=18+Math.floor(mins/60);if(h>=24)h-=24;return String(h).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');}
+function setClock(){const v=+scrub.value,b=bands.find(x=>v<x.until);
+ document.getElementById('clockTime').textContent=fmt(v);
+ document.getElementById('clockPhase').textContent=b.phase;
+ document.getElementById('clockMoon').textContent=b.moon;
+ document.getElementById('clockSky').textContent=b.sky;
+ const tint=document.getElementById('clockTint');tint.style.background=b.tint;tint.style.opacity=b.op;
+ document.getElementById('clockPhoto').style.filter='brightness('+b.bright+') saturate(1.1)';
+ document.getElementById('clockTargets').innerHTML=b.targets.map((t,i)=>'<span style="animation-delay:'+(i*70)+'ms">'+t+'</span>').join('');}
+scrub.addEventListener('input',setClock);setClock();
+let playing=null;const playBtn=document.getElementById('playBtn');
+playBtn.addEventListener('click',()=>{if(playing){clearInterval(playing);playing=null;playBtn.textContent='▶';return;}
+ if(+scrub.value>=480)scrub.value=0;playBtn.textContent='❚❚';
+ playing=setInterval(()=>{scrub.value=+scrub.value+5;setClock();
+  if(+scrub.value>=480){clearInterval(playing);playing=null;playBtn.textContent='▶';}},85);});
+/* TARGETS */
+const targets=[
+ {name:'Saturn',gear:'telescope',img:8495472,alt:'An observer at a telescope under a starry sky',blurb:'Rings, tilted toward us, with Titan parked alongside.',fact:'Field note: Saturn is about 1.4 billion km away — its light left over an hour ago. The rings are mostly water ice, some pieces no bigger than a house.'},
+ {name:'Orion Nebula',gear:'telescope',img:35109024,alt:'Red nebulae glowing over observatory domes',blurb:'A star factory glowing pink in Orion\u2019s sword.',fact:'Field note: 1,344 light-years away and 24 light-years wide. Four young stars, the Trapezium, light the whole cloud from inside.'},
+ {name:'The Moon',gear:'binoculars',img:35115055,alt:'Full Moon showing craters and dark maria',blurb:'Craters along the terminator, mountains in shadow.',fact:'Field note: the dark patches are ancient lava plains. Along the day-night line, crater rims throw shadows hundreds of kilometres long.'},
+ {name:'Pleiades',gear:'binoculars',img:110854,alt:'The Milky Way band dense with stars',blurb:'Seven sisters in a blue haze — binoculars beat telescopes here.',fact:'Field note: about 444 light-years away, this cluster is only 100 million years old — a toddler, still wrapped in its birth cloud.'},
+ {name:'Milky Way core',gear:'eye',img:1257860,alt:'The galactic core rising diagonally through a dark sky',blurb:'Our own galaxy, edge-on, with a black hole at its heart.',fact:'Field note: you are looking toward Sagittarius, 26,000 light-years to the centre. The dark lanes are dust clouds silhouetted against starlight.'},
+ {name:'Andromeda Galaxy',gear:'eye',img:26987730,alt:'Milky Way arching over observatory domes',blurb:'A whole galaxy, visible unaided on a dark night.',fact:'Field note: 2.5 million light-years away and the most distant thing your eyes can see. It is coming toward us and will merge with the Milky Way in about 4 billion years.'}];
+const grid=document.getElementById('targetGrid');
+grid.innerHTML=targets.map(t=>'<button class="card" type="button" data-gear="'+t.gear+'" aria-expanded="false">'
+ +'<span class="ph"><img loading="lazy" src="https://images.pexels.com/photos/'+t.img+'/pexels-photo-'+t.img+'.jpeg?auto=compress&cs=tinysrgb&w=900" alt="'+t.alt+'"><span class="tag">'+(t.gear==='eye'?'Naked eye':t.gear)+'</span></span>'
+ +'<span class="card-body" style="display:block"><h3>'+t.name+'</h3><p>'+t.blurb+'</p><p class="fact">'+t.fact+'</p><span class="hint">TAP FOR FIELD NOTES</span></span></button>').join('');
+grid.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
+ const open=c.classList.toggle('open');c.setAttribute('aria-expanded',open);
+ c.querySelector('.hint').textContent=open?'TAP TO CLOSE':'TAP FOR FIELD NOTES';}));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ const f=btn.dataset.filter;let shown=0;
+ grid.querySelectorAll('.card').forEach((c,i)=>{const show=f==='all'||c.dataset.gear===f;
+  c.classList.toggle('hide',!show);if(show){shown++;c.classList.remove('pop-in');void c.offsetWidth;
+  c.style.animationDelay=(shown*70)+'ms';c.classList.add('pop-in');}});
+ document.getElementById('targetCount').textContent=shown+' target'+(shown===1?'':'s')+' showing';}));
+/* GO / NO-GO */
+const cloud=document.getElementById('cloudRange'),moon=document.getElementById('moonRange');
+let shownScore=0,scoreIv=null;
+function setVerdict(){const c=+cloud.value,m=+moon.value;
+ document.getElementById('cloudOut').textContent=c+'%';document.getElementById('moonOut').textContent=m+'%';
+ const score=Math.max(0,Math.round(100-c*.85-m*.32));
+ document.getElementById('meterFill').style.width=score+'%';
+ const v=document.getElementById('verdict'),note=document.getElementById('verdictNote');
+ if(score>=65){v.textContent='Go. Dress warm.';note.textContent=score>=90?'Near-perfect dark. Faint galaxies and the Milky Way core will show everything they have.':'Thin cloud drifts through, but the bright targets punch straight through it.';}
+ else if(score>=40){v.textContent='Worth the drive.';note.textContent='Expect gaps between clouds — we will hunt targets in the clear patches and keep cocoa coming.';}
+ else{v.textContent='No-go. We reschedule.';note.textContent='Too much cloud or moonlight for faint targets. Your pass moves to another night, free.';}
+ const el=document.getElementById('verdictScore');const from=shownScore;shownScore=score;
+ if(reduced){el.textContent='Sky score '+score+' / 100';return;}
+ let step=0;clearInterval(scoreIv);scoreIv=setInterval(()=>{step++;const val=Math.round(from+(score-from)*step/12);
+  el.textContent='Sky score '+val+' / 100';if(step>=12)clearInterval(scoreIv);},35);}
+cloud.addEventListener('input',setVerdict);moon.addEventListener('input',setVerdict);setVerdict();
+/* TICKET */
+const state={adults:2,kids:1,addons:{scope:0,cocoa:0,print:0}};
+const prices={scope:35,cocoa:8,print:18},names={scope:'Private telescope',cocoa:'Hot drinks flask',print:'Astrophoto print'};
+let shownTotal=60,totalIv=null;
+function renderTicket(){const total=state.adults*24+state.kids*12+Object.keys(prices).reduce((s,k)=>s+state.addons[k]*prices[k],0);
+ document.getElementById('adultsOut').textContent=state.adults;
+ document.getElementById('kidsOut').textContent=state.kids;
+ const extras=Object.keys(names).filter(k=>state.addons[k]).map(k=>names[k]);
+ document.getElementById('passExtras').textContent=extras.length?extras.join(' · '):'None yet';
+ document.getElementById('passParty').textContent=state.adults+' adult'+(state.adults===1?'':'s')+' · '+state.kids+' kid'+(state.kids===1?'':'s');
+ document.getElementById('passTotal').textContent='$'+total;
+ const el=document.getElementById('totalOut');const from=shownTotal;shownTotal=total;
+ if(reduced||from===total){el.textContent='$'+total;return;}
+ let step=0;clearInterval(totalIv);totalIv=setInterval(()=>{step++;el.textContent='$'+Math.round(from+(total-from)*step/10);
+  if(step>=10)clearInterval(totalIv);},35);}
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+ const[key,d]=b.dataset.step.split(':');state[key]=Math.min(12,Math.max(key==='adults'?1:0,state[key]+ +d));renderTicket();}));
+document.querySelectorAll('[data-addon]').forEach(b=>b.addEventListener('click',()=>{
+ const k=b.dataset.addon;state.addons[k]=state.addons[k]?0:1;
+ b.setAttribute('aria-pressed',!!state.addons[k]);
+ b.querySelector('.state').textContent='+$'+prices[k]+(state.addons[k]?' · ADDED ✓':' · ADD');renderTicket();}));
+const dateInput=document.getElementById('visitDate');
+function renderDate(){const d=new Date(dateInput.value+'T12:00:00');
+ if(!isNaN(d))document.getElementById('passDate').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+dateInput.addEventListener('change',renderDate);renderDate();renderTicket();
+/* barcode */
+document.getElementById('barcode').innerHTML=Array.from({length:42},(_,i)=>'<i style="width:'+((i*7)%4+1)*2+'px"></i>').join('');
+document.getElementById('reserveBtn').addEventListener('click',()=>{
+ const s=document.getElementById('stamp');s.classList.remove('slam');void s.offsetWidth;s.classList.add('slam');
+ document.getElementById('reserveBtn').textContent='Pass stamped — see you under the stars';});
+/* FAQ */
+document.querySelectorAll('.faq-item').forEach(item=>{
+ const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+ q.addEventListener('click',()=>{const open=item.classList.toggle('open');
+  q.setAttribute('aria-expanded',open);a.style.maxHeight=open?a.scrollHeight+'px':'0';});});
+</script>
+</body>
+</html>

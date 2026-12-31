@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trueflight Archery — Six arrows. No excuses.</title>
+<meta name="description" content="Concept website for an archery range: shoot a six-arrow round, book a lane, choose a bow and build a beginner course.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#13251b;--forest2:#1d3a2a;--cream:#f6efdc;--paper:#fffaf0;--red:#b91f26;--yellow:#f2b705;--ink:#17211a;--mut:#46544a;--line:#d8cdb2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Barlow,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+img{max-width:100%;display:block}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:var(--forest);color:var(--cream)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-size:28px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.logo .mark{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--yellow) 0 18%,var(--red) 19% 38%,#fff 39% 58%,var(--forest2) 59% 78%,#fff 79%);border:2px solid var(--cream);flex:none;animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+nav.links{display:flex;gap:22px}nav.links a{color:var(--cream);text-decoration:none;font-weight:600}
+nav.links a:hover{color:var(--yellow)}
+.bookbtn{background:var(--red);color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
+@media(max-width:760px){nav.links{display:none}.logo{font-size:23px}}
+/* HERO — playable target first */
+.hero{background:var(--forest);color:var(--cream);padding:26px 0 54px;overflow:hidden}
+.heroGrid{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:start}
+.heroPhoto{position:sticky;top:92px;border-radius:22px;overflow:hidden;min-height:760px}
+.heroPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pan 16s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.12) translateX(-2.5%)}to{transform:scale(1.12) translateX(2.5%)}}
+.heroPhoto .cap{position:absolute;left:18px;bottom:18px;background:var(--forest);color:var(--cream);padding:10px 14px;border-radius:12px;font-weight:600;max-width:85%}
+.hero h1{font-size:clamp(56px,7.2vw,104px);line-height:.88;margin:0 0 14px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lede{font-size:19px;line-height:1.5;color:#e9e2cb;max-width:34em;margin:0 0 20px}
+.game{background:var(--paper);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.gameTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gameTop h2{margin:0;font-size:30px}
+.roundTag{background:var(--forest);color:var(--yellow);padding:5px 12px;border-radius:999px;font-weight:700}
+.targetWrap{position:relative;width:min(430px,86vw);aspect-ratio:1;margin:14px auto 6px;touch-action:none;cursor:none}
+.targetWrap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px rgba(19,37,27,.35))}
+.reticle{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid var(--forest);border-radius:50%;pointer-events:none;z-index:5}
+.reticle:before,.reticle:after{content:"";position:absolute;background:var(--forest)}
+.reticle:before{left:50%;top:-12px;width:3px;height:82px;margin-left:-1.5px}
+.reticle:after{top:50%;left:-12px;height:3px;width:82px;margin-top:-1.5px}
+.reticle .dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--red)}
+.arrowHit{position:absolute;z-index:4;width:110px;height:14px;margin:-7px 0 0 -8px;transform-origin:8px 7px;pointer-events:none}
+.arrowHit .shaft{position:absolute;left:0;top:6px;width:92px;height:3px;background:#3a2c1c;border-radius:2px}
+.arrowHit .tip{position:absolute;left:-2px;top:3px;width:10px;height:10px;background:#222;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.arrowHit .fletch{position:absolute;right:0;top:0;width:20px;height:14px;background:var(--red);clip-path:polygon(0 50%,100% 0,82% 50%,100% 100%)}
+.arrowHit.flying{animation:fly .38s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fly{from{transform:translate(120px,90px) scale(2.4) rotate(-24deg);opacity:.2}to{transform:translate(0,0) scale(1) rotate(-24deg);opacity:1}}
+.arrowHit.stuck{animation:wobble .9s ease-out both}
+@keyframes wobble{0%{transform:rotate(-38deg)}35%{transform:rotate(-14deg)}60%{transform:rotate(-30deg)}100%{transform:rotate(-24deg)}}
+.scoreRow{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+.slot{width:46px;height:46px;border:2px dashed #b7a97f;border-radius:12px;display:grid;place-items:center;font-family:"Barlow Condensed";font-size:24px;font-weight:700;color:#8a7c55;background:#fff}
+.slot.filled{border-style:solid;border-color:var(--forest);color:var(--forest);background:#ffe9a8;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.slot.gold{background:var(--yellow)}
+@keyframes pop{0%{transform:scale(.4) rotate(-10deg)}100%{transform:scale(1) rotate(0)}}
+.total{text-align:center;font-family:"Barlow Condensed";font-size:26px;font-weight:700;text-transform:uppercase}
+.total b{color:var(--red);font-size:34px}
+.windRow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:14px 2px}
+.windRow label{font-weight:700}.windVal{font-weight:700;min-width:74px;text-align:right}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.gameBtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:700;background:var(--red);color:#fff}
+.btn:hover{background:#96181e}.btn.ghost{background:transparent;color:var(--forest);border:2px solid var(--forest)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--mut);font-size:15px;margin:10px 2px 0;line-height:1.45}
+.verdict{min-height:28px;text-align:center;font-weight:700;color:var(--forest);margin-top:6px}
+@media(max-width:900px){.heroGrid{grid-template-columns:1fr}.heroPhoto{position:relative;top:auto;min-height:320px;order:2}.hero h1{font-size:64px}}
+/* sections */
+section{padding:72px 0}
+.secHead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.secHead h2{font-size:clamp(42px,5.4vw,68px);line-height:.92;margin:0}
+.secHead p{max-width:38em;color:var(--mut);font-size:18px;line-height:1.55;margin:0}
+.js .rise{opacity:0;transform:translateY(34px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.9,.25,1)}
+/* lanes */
+.laneLayout{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.range{background:var(--forest);border-radius:22px;padding:20px;color:var(--cream)}
+.rangeTop{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.lanes{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.lane{position:relative;border:2px solid #3c5a47;background:#1a3325;border-radius:12px;height:340px;overflow:hidden;color:var(--cream);padding:0;transition:height .9s cubic-bezier(.2,.9,.25,1),border-color .3s,background .3s}
+.lane .face{position:absolute;left:50%;top:14px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle,var(--yellow) 0 20%,var(--red) 21% 42%,#fff 43% 64%,#28436b 65% 84%,#fff 85%);transition:transform .5s}
+.lane .line{position:absolute;left:50%;top:64px;bottom:44px;width:2px;margin-left:-1px;background:repeating-linear-gradient(#8fb59c 0 8px,transparent 8px 16px)}
+.lane .num{position:absolute;left:0;right:0;bottom:10px;font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+.lane:hover{border-color:var(--yellow)}
+.lane.sel{background:#2c4d38;border-color:var(--yellow)}
+.lane.sel .face{transform:scale(1.18)}
+.lane.taken{opacity:.38;cursor:not-allowed}
+.distRow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{border:2px solid var(--forest);background:#fff;color:var(--forest);border-radius:999px;padding:10px 20px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--forest);color:var(--yellow)}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:24px}
+.panel h3{font-size:34px;margin:0 0 10px}
+.panel p{color:var(--mut);line-height:1.55}
+.kv{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0;font-weight:600}
+.kv b{color:var(--red)}
+@media(max-width:900px){.laneLayout{grid-template-columns:1fr}.lane{height:260px}.lane .face{width:32px;height:32px;margin-left:-16px}}
+/* bows */
+.bows{background:var(--forest);color:var(--cream)}
+.bows .secHead p{color:#d9d2ba}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:2px solid #5b7a66;background:transparent;color:var(--cream);border-radius:999px;padding:11px 24px;font-family:"Barlow Condensed";font-size:22px;font-weight:700;text-transform:uppercase}
+.tab[aria-selected=true]{background:var(--yellow);border-color:var(--yellow);color:var(--forest)}
+.bowGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.bowPhoto{border-radius:22px;overflow:hidden;min-height:440px;position:relative}
+.bowPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bowPhoto.swap img{animation:cutIn .65s cubic-bezier(.2,.9,.25,1)}
+@keyframes cutIn{from{transform:translateX(70px) scale(1.06);clip-path:inset(0 0 0 55%)}to{transform:none;clip-path:inset(0)}}
+.specGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.spec{background:#1d3a2a;border:1px solid #3c5a47;border-radius:16px;padding:16px}
+.spec small{display:block;color:#cbbf9d;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.spec strong{font-family:"Barlow Condensed";font-size:30px}
+.bowCopy{font-size:18px;line-height:1.6;color:#e9e2cb}
+@media(max-width:900px){.bowGrid{grid-template-columns:1fr}.bowPhoto{min-height:330px}}
+/* draw weight */
+.drawGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.meter{height:34px;border-radius:999px;background:#e4d9bd;overflow:hidden;border:2px solid var(--forest)}
+.meterFill{height:100%;width:30%;background:var(--red);border-radius:999px;transition:width .35s cubic-bezier(.2,.9,.25,1)}
+.bigLb{font-family:"Barlow Condensed";font-size:96px;line-height:.9;font-weight:700}
+.bigLb span{color:var(--red)}
+.rec{background:var(--forest);color:var(--cream);border-radius:18px;padding:20px;font-size:18px;line-height:1.55}
+.rec b{color:var(--yellow)}
+@media(max-width:900px){.drawGrid{grid-template-columns:1fr}.bigLb{font-size:72px}}
+/* course */
+.course{background:#efe5cb}
+.courseGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.stepRow{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.stepRow h3{margin:0;font-size:26px}.stepRow p{margin:2px 0 0;color:var(--mut)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:2px solid var(--forest);background:#fff;font-size:22px;font-weight:700;color:var(--forest)}
+.stepper output{font-family:"Barlow Condensed";font-size:32px;font-weight:700;min-width:34px;text-align:center}
+.toggle{border:2px solid var(--forest);background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;color:var(--forest)}
+.toggle[aria-pressed=true]{background:var(--forest);color:var(--yellow)}
+.pass{position:relative;background:var(--paper);border:3px dashed #b7a97f;border-radius:22px;padding:26px;overflow:hidden}
+.pass h3{font-size:40px;margin:0}
+.pass .kv b{color:var(--forest)}
+.passTotal{font-family:"Barlow Condensed";font-size:54px;font-weight:700}
+.passTotal span{color:var(--red)}
+.stamp{position:absolute;right:18px;top:70px;border:4px solid var(--red);color:var(--red);font-family:"Barlow Condensed";font-size:34px;font-weight:700;padding:4px 16px;border-radius:10px;transform:rotate(-14deg) scale(3);opacity:0;pointer-events:none;text-transform:uppercase}
+.stamp.slam{animation:slam .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-14deg) scale(3)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+.coursePhoto{border-radius:22px;overflow:hidden;margin-top:16px;min-height:240px;position:relative}
+.coursePhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.courseGrid{grid-template-columns:1fr}.stamp{top:auto;bottom:96px;right:12px;font-size:27px}}
+/* faq + footer */
+details{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+summary{font-family:"Barlow Condensed";font-size:27px;font-weight:700;text-transform:uppercase;cursor:pointer}
+details p{color:var(--mut);line-height:1.6;margin:10px 0 0}
+footer{background:var(--forest);color:var(--cream);padding:44px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot .big{font-family:"Barlow Condensed";font-size:44px;font-weight:700;text-transform:uppercase;line-height:.95}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .heroPhoto img{animation:none}.js .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="mark" aria-hidden="true"></span>Trueflight</a>
+<nav class="links" aria-label="Main">
+<a href="#lanes">Lanes</a><a href="#bows">Bows</a><a href="#draw">Draw weight</a><a href="#course">Beginner course</a><a href="#faq">FAQ</a>
+</nav>
+<a class="bookbtn" href="#course">Book a lane</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap heroGrid">
+<div class="heroPhoto">
+<img src="https://images.pexels.com/photos/6655608/pexels-photo-6655608.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Archer at full draw aiming downrange at target faces">
+<div class="cap">Eight lanes. Three distances. One honest scorecard.</div>
+</div>
+<div>
+<h1>Six arrows.<br><em>No excuses.</em></h1>
+<p class="lede">This is Trueflight Archery. Before you read a word about us, shoot a round: move your aim over the target, mind the wind, and loose six arrows. The scorecard does not flatter anyone.</p>
+<div class="game" aria-label="Playable six-arrow round">
+<div class="gameTop"><h2>Your round</h2><span class="roundTag" id="arrowCount">Arrow 1 of 6</span></div>
+<div class="targetWrap" id="target" role="img" aria-label="Archery target. Move to aim, click or tap to loose an arrow.">
+<svg viewBox="0 0 400 400" aria-hidden="true">
+<circle cx="200" cy="200" r="196" fill="#f8f4e8"/><circle cx="200" cy="200" r="176" fill="#f8f4e8" stroke="#cbbf9d"/>
+<circle cx="200" cy="200" r="156" fill="#20242a"/><circle cx="200" cy="200" r="117" fill="#28436b"/>
+<circle cx="200" cy="200" r="78" fill="#c1272d"/><circle cx="200" cy="200" r="39" fill="#f2b705"/>
+<circle cx="200" cy="200" r="12" fill="#f2b705" stroke="#b91f26" stroke-width="3"/>
+</svg>
+<div class="reticle" id="reticle" aria-hidden="true"><span class="dot"></span></div>
+</div>
+<div class="scoreRow" id="scoreRow" aria-label="Scorecard">
+<span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span>
+</div>
+<div class="total">Total <b id="totalScore">0</b> / 60</div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<div class="windRow">
+<label for="wind">Wind</label>
+<input type="range" id="wind" min="-10" max="10" step="1" value="0" aria-label="Wind speed, negative blows left, positive blows right">
+<span class="windVal" id="windVal">Calm</span>
+</div>
+<div class="gameBtns">
+<button class="btn" id="looseBtn" type="button">Loose arrow</button>
+<button class="btn ghost" id="resetBtn" type="button">Reset round</button>
+</div>
+<p class="hint">Aim with mouse or finger — your hand sways, like a real hold. Click or tap the target to loose, or use the Loose arrow button (keyboard friendly). Wind pushes every arrow sideways, so aim off to compensate.</p>
+</div>
+</div>
+</div></div>
+
+<section id="lanes"><div class="wrap">
+<div class="secHead rise"><h2>Pick your lane.<br>Pick your distance.</h2>
+<p>The range diagram is the booking form. Tap a lane, stretch the distance from 10 to 30 metres, and watch the lane lengthen — longer lanes forgive nothing.</p></div>
+<div class="laneLayout">
+<div class="range rise">
+<div class="rangeTop"><span>Target end</span><span id="rangeDist">18 m</span></div>
+<div class="lanes" id="laneGrid" role="group" aria-label="Choose a lane"></div>
+<div class="distRow" role="group" aria-label="Choose distance">
+<button class="chip dist" type="button" data-d="10" aria-pressed="false">10 m</button>
+<button class="chip dist" type="button" data-d="18" aria-pressed="true">18 m</button>
+<button class="chip dist" type="button" data-d="30" aria-pressed="false">30 m</button>
+</div>
+<p style="margin:0;color:#d9d2ba">Shooting line at the bottom. Lanes 3 and 6 are held for coaching in this concept layout.</p>
+</div>
+<div class="panel rise">
+<h3>Your lane booking</h3>
+<p>Choose on the diagram and this card fills itself in. No account, no phone call, no queue at a desk.</p>
+<div class="kv"><span>Lane</span><b id="bkLane">Lane 5</b></div>
+<div class="kv"><span>Distance</span><b id="bkDist">18 metres</b></div>
+<div class="kv"><span>Session</span><b>60 minutes</b></div>
+<div class="kv"><span>Lane hire</span><b id="bkPrice">$18</b></div>
+<p id="bkNote">18 m is the classic indoor distance — close enough to learn, far enough to humble you.</p>
+<a class="btn" href="#course" style="display:inline-block;text-decoration:none">Continue to course builder</a>
+</div>
+</div>
+</div></section>
+
+<section class="bows" id="bows"><div class="wrap">
+<div class="secHead rise"><h2>Three bows.<br>Three temperaments.</h2>
+<p>Same archer, different argument with physics. Switch bows and compare what each one asks of you before you hire anything.</p></div>
+<div class="tabs rise" role="tablist" aria-label="Bow types">
+<button class="tab" role="tab" type="button" data-bow="recurve" aria-selected="true">Recurve</button>
+<button class="tab" role="tab" type="button" data-bow="compound" aria-selected="false">Compound</button>
+<button class="tab" role="tab" type="button" data-bow="longbow" aria-selected="false">Longbow</button>
+</div>
+<div class="bowGrid">
+<div class="bowPhoto rise" id="bowPhoto"><img id="bowImg" src="https://images.pexels.com/photos/6655627/pexels-photo-6655627.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Archer kneeling with a recurve bow at an outdoor range"></div>
+<div class="rise">
+<h3 class="cond" id="bowName" style="font-size:48px;margin:0">Recurve</h3>
+<p class="bowCopy" id="bowCopy">The Olympic bow. Limbs curve away from you, storing extra energy in a shape you can feel working. Honest feedback on every loose — the best teacher on the rack.</p>
+<div class="specGrid">
+<div class="spec"><small>Draw weight</small><strong id="specDraw">18–38 lb</strong></div>
+<div class="spec"><small>Let-off</small><strong id="specLet">None</strong></div>
+<div class="spec"><small>Sight</small><strong id="specSight">Pin sight</strong></div>
+<div class="spec"><small>Best for</small><strong id="specBest">Learning form</strong></div>
+</div>
+<p class="bowCopy" id="bowTip"><b style="color:var(--yellow)">Range tip:</b> start here. If your groups tighten on a recurve, every other bow gets easier.</p>
+</div>
+</div>
+</div></section>
+
+<section id="draw"><div class="wrap">
+<div class="secHead rise"><h2>How much bow<br>can you hold?</h2>
+<p>Draw weight is measured in pounds. Too much bow ruins form and shoulders; too little feels like a toy. Slide it and feel where the effort turns.</p></div>
+<div class="drawGrid">
+<div class="rise">
+<div class="bigLb"><span id="lbVal">24</span> lb</div>
+<input type="range" id="drawRange" min="14" max="60" step="1" value="24" aria-label="Draw weight in pounds">
+<div class="meter" aria-hidden="true"><div class="meterFill" id="meterFill"></div></div>
+<p style="color:var(--mut);font-weight:600" id="effortLabel">Effort: steady hold, clean loose</p>
+</div>
+<div class="rec rise" id="recBox"><b>Our call:</b> <span id="recText">24 lb is a sensible first bow for most adults. You should hold full draw for ten seconds without shaking — if you cannot, drop 4 lb and shoot better today.</span></div>
+</div>
+</div></section>
+
+<section class="course" id="course"><div class="wrap">
+<div class="secHead rise"><h2>Build your first<br>course. Get stamped in.</h2>
+<p>People, sessions and gear hire — set them like you mean it. Your range pass prices itself, then stamps you in.</p></div>
+<div class="courseGrid">
+<div class="rise">
+<div class="stepRow"><div><h3>Archers</h3><p>$35 per archer, per session</p></div>
+<div class="stepper"><button type="button" id="pMinus" aria-label="Fewer archers">−</button><output id="pOut">2</output><button type="button" id="pPlus" aria-label="More archers">+</button></div></div>
+<div class="stepRow"><div><h3>Sessions</h3><p>Weekly, coached, 90 minutes</p></div>
+<div class="stepper"><button type="button" id="sMinus" aria-label="Fewer sessions">−</button><output id="sOut">4</output><button type="button" id="sPlus" aria-label="More sessions">+</button></div></div>
+<div class="stepRow"><div><h3>Gear hire</h3><p>Bow, arrows, arm guard — $8 each</p></div>
+<button class="toggle" type="button" id="gearToggle" aria-pressed="true">Gear included</button></div>
+<div class="coursePhoto"><img src="https://images.pexels.com/photos/6620736/pexels-photo-6620736.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Archer raising a bow overhead during indoor practice"></div>
+</div>
+<div class="pass rise" aria-label="Range pass">
+<h3>Range pass</h3>
+<p style="color:var(--mut);margin:4px 0 14px">Trueflight beginner course — concept booking summary.</p>
+<div class="kv"><span>Archers</span><b id="passPeople">2</b></div>
+<div class="kv"><span>Sessions</span><b id="passSessions">4</b></div>
+<div class="kv"><span>Gear hire</span><b id="passGear">Included</b></div>
+<div class="kv"><span>Lane</span><b id="passLane">Lane 5 · 18 m</b></div>
+<div class="passTotal">Total <span id="passTotal">$344</span></div>
+<button class="btn" type="button" id="stampBtn">Stamp my pass</button>
+<p class="hint" id="stampHint">Stamping is a concept demo — no payment is taken on this page.</p>
+<div class="stamp" id="stamp">Range ready</div>
+</div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="secHead rise"><h2>Before you<br>step to the line</h2><p>Straight answers, the way a range officer gives them.</p></div>
+<details class="rise"><summary>I have never held a bow. Where do I start?</summary><p>With the beginner course above: a light recurve, a coach beside you, and 10 metres of forgiveness. Most first-timers are grouping arrows by the end of session one.</p></details>
+<details class="rise"><summary>Do I need my own gear?</summary><p>No. Gear hire covers bow, arrows, arm guard and finger tab. Buy your own only after you know your draw weight — the slider above is a good first estimate, a coach confirms it in person.</p></details>
+<details class="rise"><summary>What does the wind actually do to an arrow?</summary><p>It pushes the whole flight sideways, more at longer distances. Try it in the round at the top of this page: set a crosswind, aim at the gold, and watch where the arrow lands. Then aim off and correct.</p></details>
+<details class="rise"><summary>Is this a real range I can book?</summary><p>This page is a concept website by Lodixo, built to show how an archery range could sell lanes and courses online. Prices and lane holds are illustrative.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div><div class="big">Trueflight Archery</div><p style="color:#d9d2ba;margin:8px 0 0">Six arrows. No excuses.</p></div>
+<p style="margin:0;font-weight:600">Concept website by Lodixo</p>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+
+/* ===== GAME ===== */
+const target=document.getElementById('target'),reticle=document.getElementById('reticle');
+const slots=[...document.querySelectorAll('#scoreRow .slot')];
+const totalEl=document.getElementById('totalScore'),countEl=document.getElementById('arrowCount'),verdictEl=document.getElementById('verdict');
+const windEl=document.getElementById('wind'),windVal=document.getElementById('windVal');
+let aim={x:.5,y:.5},pointerIn=false,shot=0,total=0,scores=[],busy=false;
+function wind(){return +windEl.value}
+windEl.addEventListener('input',()=>{const w=wind();windVal.textContent=w===0?'Calm':(w>0?'→ ':'← ')+Math.abs(w)+' mph';});
+function setAimFromEvent(e){const r=target.getBoundingClientRect();aim.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));aim.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));pointerIn=true;}
+target.addEventListener('pointermove',setAimFromEvent);
+target.addEventListener('pointerdown',e=>{setAimFromEvent(e);loose();});
+target.addEventListener('pointerleave',()=>pointerIn=false);
+function sway(t){if(reduced)return{x:0,y:0};const a=.016;return{x:Math.sin(t/620)*a+Math.sin(t/237)*a*.45,y:Math.cos(t/540)*a+Math.sin(t/311)*a*.4};}
+function currentAim(t){const s=sway(t||performance.now());return{x:Math.min(1,Math.max(0,aim.x+s.x)),y:Math.min(1,Math.max(0,aim.y+s.y))};}
+(function loop(t){const a=currentAim(t);reticle.style.left=(a.x*100)+'%';reticle.style.top=(a.y*100)+'%';requestAnimationFrame(loop);})(performance.now());
+function scoreFor(x,y){const d=Math.hypot(x-.5,y-.5);if(d>.49)return 0;return Math.max(1,10-Math.floor(d/.049));}
+function loose(){
+ if(busy||shot>=6)return;busy=true;
+ const a=currentAim();const drift=wind()*0.011;
+ const hx=Math.min(1.02,Math.max(-.02,a.x+drift)),hy=a.y;
+ const arrow=document.createElement('div');arrow.className='arrowHit flying';
+ arrow.innerHTML='<span class="tip"></span><span class="shaft"></span><span class="fletch"></span>';
+ arrow.style.left=(hx*100)+'%';arrow.style.top=(hy*100)+'%';target.appendChild(arrow);
+ const sc=scoreFor(hx,hy);
+ setTimeout(()=>{arrow.classList.remove('flying');arrow.classList.add('stuck');
+   scores.push(sc);total+=sc;
+   const slot=slots[shot];slot.textContent=sc===0?'M':sc;slot.classList.add('filled');if(sc>=9)slot.classList.add('gold');
+   shot++;totalEl.textContent=total;
+   countEl.textContent=shot>=6?'Round complete':'Arrow '+(shot+1)+' of 6';
+   verdictEl.textContent=sc===10?'Gold. Dead centre.':sc>=8?'In the red — strong shot.':sc>=5?'On the face. Group tighter.':sc>0?'Scored, barely. Breathe out, then loose.':'Missed the face. The wind sends its regards.';
+   if(shot>=6){verdictEl.textContent+=' Final: '+total+'/60 — '+(total>=48?'range-team material.':total>=36?'a shooter in the making.':total>=20?'honest start. Coaching fixes this.':'the target remains undefeated. Book the course.');
+     document.getElementById('looseBtn').disabled=true;}
+   busy=false;
+ },reduced?30:380);
+}
+document.getElementById('looseBtn').addEventListener('click',loose);
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ shot=0;total=0;scores=[];busy=false;totalEl.textContent='0';countEl.textContent='Arrow 1 of 6';verdictEl.textContent='';
+ slots.forEach(s=>{s.textContent='–';s.className='slot';});
+ target.querySelectorAll('.arrowHit').forEach(a=>a.remove());
+ document.getElementById('looseBtn').disabled=false;
+});
+
+/* ===== LANES ===== */
+const lanesEl=document.getElementById("laneGrid");let selLane=5,selDist=18;
+const taken=new Set([3,6]);
+for(let i=1;i<=8;i++){const b=document.createElement('button');b.type='button';b.className='lane'+(taken.has(i)?' taken':'')+(i===5?' sel':'');
+ b.dataset.lane=i;b.setAttribute('aria-label','Lane '+i+(taken.has(i)?' (held for coaching)':''));if(taken.has(i))b.disabled=true;
+ b.innerHTML='<span class="face"></span><span class="line"></span><span class="num">'+i+'</span>';
+ b.addEventListener('click',()=>{selLane=i;document.querySelectorAll('.lane').forEach(l=>l.classList.toggle('sel',+l.dataset.lane===i));syncBooking();});
+ lanesEl.appendChild(b);}
+const distNotes={10:'10 m is where beginners find their form — big target, small ego damage.',18:'18 m is the classic indoor distance — close enough to learn, far enough to humble you.',30:'30 m outdoors: wind becomes a second opponent. Bring patience.'};
+const distPrice={10:'$14',18:'$18',30:'$22'};
+function syncBooking(){
+ document.getElementById('bkLane').textContent='Lane '+selLane;
+ document.getElementById('bkDist').textContent=selDist+' metres';
+ document.getElementById('bkPrice').textContent=distPrice[selDist];
+ document.getElementById('bkNote').textContent=distNotes[selDist];
+ document.getElementById('rangeDist').textContent=selDist+' m';
+ document.getElementById('passLane').textContent='Lane '+selLane+' · '+selDist+' m';
+}
+document.querySelectorAll('.dist').forEach(ch=>ch.addEventListener('click',()=>{
+ selDist=+ch.dataset.d;
+ document.querySelectorAll('.dist').forEach(c=>c.setAttribute('aria-pressed',c===ch?'true':'false'));
+ const h={10:230,18:340,30:440}[selDist];
+ document.querySelectorAll('.lane').forEach(l=>l.style.height=(innerWidth<=900?Math.round(h*.76):h)+'px');
+ syncBooking();
+}));
+
+/* ===== BOWS ===== */
+const bows={
+ recurve:{name:'Recurve',img:'https://images.pexels.com/photos/6655627/pexels-photo-6655627.jpeg?auto=compress&cs=tinysrgb&w=1400',alt:'Archer kneeling with a recurve bow at an outdoor range',
+  copy:'The Olympic bow. Limbs curve away from you, storing extra energy in a shape you can feel working. Honest feedback on every loose — the best teacher on the rack.',
+  draw:'18–38 lb',let:'None',sight:'Pin sight',best:'Learning form',tip:'start here. If your groups tighten on a recurve, every other bow gets easier.'},
+ compound:{name:'Compound',img:'https://images.pexels.com/photos/6540721/pexels-photo-6540721.jpeg?auto=compress&cs=tinysrgb&w=1400',alt:'Archer at full draw with a stabilised bow against a blue sky',
+  copy:'Cams and cables do the heavy lifting: at full draw the holding weight drops away, so you can aim longer and steadier. Precision machinery, less romance, smaller groups.',
+  draw:'40–70 lb',let:'Up to 85%',sight:'Scope + peep',best:'Tight groups',tip:'the let-off flatters you. Learn form on a recurve first or the machine hides your faults.'},
+ longbow:{name:'Longbow',img:'https://images.pexels.com/photos/413879/pexels-photo-413879.jpeg?auto=compress&cs=tinysrgb&w=1400',alt:'Archer drawing a wooden longbow in woodland',
+  copy:'One stave of wood, no sight, no let-off, no excuses — the oldest argument in archery. You aim by instinct and experience, and every gold feels earned twice.',
+  draw:'25–50 lb',let:'None',sight:'None — instinct',best:'Traditional feel',tip:'expect wider groups and bigger grins. Wooden arrows only on our longbow lanes.'}
+};
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===tab?'true':'false'));
+ const b=bows[tab.dataset.bow];
+ const photo=document.getElementById('bowPhoto'),img=document.getElementById('bowImg');
+ img.src=b.img;img.alt=b.alt;
+ document.getElementById('bowName').textContent=b.name;
+ document.getElementById('bowCopy').textContent=b.copy;
+ document.getElementById('specDraw').textContent=b.draw;
+ document.getElementById('specLet').textContent=b.let;
+ document.getElementById('specSight').textContent=b.sight;
+ document.getElementById('specBest').textContent=b.best;
+ document.getElementById('bowTip').innerHTML='<b style="color:var(--yellow)">Range tip:</b> '+b.tip;
+ photo.classList.remove('swap');void photo.offsetWidth;photo.classList.add('swap');
+}));
+
+/* ===== DRAW WEIGHT ===== */
+const drawRange=document.getElementById('drawRange');
+function syncDraw(){
+ const lb=+drawRange.value;
+ document.getElementById('lbVal').textContent=lb;
+ document.getElementById('meterFill').style.width=((lb-14)/46*100)+'%';
+ let effort,rec;
+ if(lb<20){effort='Effort: light and forgiving';rec=lb+' lb suits younger archers and anyone rebuilding form. Light bows teach clean releases — nobody ever grouped worse for starting light.';}
+ else if(lb<30){effort='Effort: steady hold, clean loose';rec=lb+' lb is a sensible first bow for most adults. You should hold full draw for ten seconds without shaking — if you cannot, drop 4 lb and shoot better today.';}
+ else if(lb<42){effort='Effort: working for it';rec=lb+' lb is club-archer territory. Fine once your back muscles — not your arms — do the drawing. A coach should check your form before you buy at this weight.';}
+ else{effort='Effort: heavy — form or injury';rec=lb+' lb is hunting-weight. On a target range it mostly buys sore shoulders. Unless you have seasons of form behind you, step down and outshoot the heavy bows.';}
+ document.getElementById('effortLabel').textContent=effort;
+ document.getElementById('recText').textContent=rec;
+}
+drawRange.addEventListener('input',syncDraw);syncDraw();
+
+/* ===== COURSE BUILDER ===== */
+let people=2,sessions=4,gear=true;
+function syncCourse(){
+ document.getElementById('pOut').textContent=people;
+ document.getElementById('sOut').textContent=sessions;
+ document.getElementById('passPeople').textContent=people;
+ document.getElementById('passSessions').textContent=sessions;
+ document.getElementById('passGear').textContent=gear?'Included':'Own gear';
+ const total=people*sessions*35+(gear?people*sessions*8:0);
+ document.getElementById('passTotal').textContent='$'+total;
+}
+document.getElementById('pMinus').addEventListener('click',()=>{people=Math.max(1,people-1);syncCourse();});
+document.getElementById('pPlus').addEventListener('click',()=>{people=Math.min(8,people+1);syncCourse();});
+document.getElementById('sMinus').addEventListener('click',()=>{sessions=Math.max(1,sessions-1);syncCourse();});
+document.getElementById('sPlus').addEventListener('click',()=>{sessions=Math.min(6,sessions+1);syncCourse();});
+const gearToggle=document.getElementById('gearToggle');
+gearToggle.addEventListener('click',()=>{gear=!gear;gearToggle.setAttribute('aria-pressed',gear?'true':'false');gearToggle.textContent=gear?'Gear included':'Bringing own gear';syncCourse();});
+document.getElementById('stampBtn').addEventListener('click',()=>{
+ const stamp=document.getElementById('stamp');
+ stamp.classList.remove('slam');void stamp.offsetWidth;stamp.classList.add('slam');
+ document.getElementById('stampHint').textContent='Stamped in: '+people+' archer'+(people>1?'s':'')+', '+sessions+' sessions, lane '+selLane+' at '+selDist+' m. Concept demo — no payment taken.';
+});
+syncBooking();syncCourse();
+</script>
+</body>
+</html>

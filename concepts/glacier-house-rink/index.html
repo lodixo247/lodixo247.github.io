@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glacier House Rink — Today's Ice, Live</title>
+<meta name="description" content="Glacier House Rink concept website: live session board, skate sizes, group ice pass, first-timer guide and party zones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ice:#F2F7FA; --ice2:#E3EEF4; --navy:#0A1E33; --navy2:#102A45;
+  --cyan:#007A99; --cyan-bright:#19C2E6; --red:#D92B2B; --amber:#B96A00;
+  --ink:#122A3F; --muted:#476174; --line:#C9DCE6; --white:#fff;
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:'Inter',system-ui,sans-serif;background:var(--ice);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan-bright);outline-offset:2px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.55}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+
+/* ===== compact dashboard header ===== */
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:4px solid var(--cyan-bright)}
+.hbar{display:flex;align-items:center;gap:18px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Archivo';font-weight:900;letter-spacing:.02em;font-size:1.05rem;text-transform:uppercase}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:var(--cyan-bright);display:grid;place-items:center;color:var(--navy);font-size:1.1rem;animation:spinSlow 9s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.logo small{display:block;font-family:'JetBrains Mono';font-weight:500;font-size:.58rem;letter-spacing:.28em;color:#9FD8EA;text-transform:uppercase}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#D9EEF6;text-decoration:none;font-weight:600;font-size:.86rem;padding:7px 12px;border-radius:999px;transition:background .25s,color .25s}
+nav a:hover{background:var(--navy2);color:#fff}
+.clock{font-family:'JetBrains Mono';font-size:.82rem;background:var(--navy2);border:1px solid #24506E;padding:7px 12px;border-radius:999px;display:flex;gap:8px;align-items:center}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#2EE66B;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+.snow-btn{background:transparent;border:1px solid #24506E;color:#D9EEF6;border-radius:999px;padding:7px 12px;font-weight:600;font-size:.82rem}
+.snow-btn[aria-pressed="false"]{opacity:.55}
+
+/* ===== hero: live session board ===== */
+.hero{padding:34px 0 10px}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-family:'Archivo';font-weight:900;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.98;letter-spacing:-.02em;color:var(--navy);text-transform:uppercase}
+h1 .thin{display:block;color:var(--cyan)}
+.hero-sub{max-width:420px;color:var(--muted);font-size:1.02rem}
+.day-tabs{display:flex;gap:8px;margin:6px 0 18px;flex-wrap:wrap}
+.day-tab{border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;padding:9px 20px;border-radius:999px;transition:transform .2s,background .2s,color .2s}
+.day-tab:hover{transform:translateY(-2px)}
+.day-tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.board-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:20px;align-items:stretch}
+.board{background:var(--navy);color:#fff;border-radius:24px;padding:22px;box-shadow:0 24px 50px rgba(10,30,51,.22)}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.board-head h2{font-family:'Archivo';font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em}
+.resurface{display:flex;align-items:center;gap:10px;background:var(--navy2);border:1px solid #24506E;border-radius:14px;padding:8px 14px}
+.resurface .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#9FD8EA;font-weight:700}
+#countdown{font-family:'JetBrains Mono';font-size:1.5rem;font-weight:700;color:var(--cyan-bright);min-width:86px;text-align:center}
+#countdown.fresh{color:#2EE66B}
+.session{position:relative;width:100%;text-align:left;background:var(--navy2);border:2px solid #1D425F;color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:12px;overflow:hidden;transition:border-color .25s,transform .25s}
+.session:hover{transform:translateX(4px)}
+.session .sweep{position:absolute;inset:0;background:rgba(25,194,230,.16);transform:translateX(-101%);pointer-events:none}
+.session[aria-checked="true"]{border-color:var(--cyan-bright)}
+.session[aria-checked="true"] .sweep{animation:sweep .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes sweep{to{transform:translateX(0)}}
+.session-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;position:relative;flex-wrap:wrap}
+.session h3{font-family:'Archivo';font-size:1.28rem;text-transform:uppercase}
+.session .time{font-family:'JetBrains Mono';color:#9FD8EA;font-weight:700}
+.session .desc{color:#C4DEE9;font-size:.9rem;margin:4px 0 12px;position:relative;max-width:520px}
+.cap{display:flex;align-items:center;gap:12px;position:relative}
+.cap-track{flex:1;height:12px;background:#0A1E33;border-radius:999px;overflow:hidden;border:1px solid #24506E}
+.cap-fill{height:100%;width:0;border-radius:999px;background:var(--cyan-bright);transition:width 1.1s cubic-bezier(.22,1,.36,1);position:relative}
+.cap-fill::after{content:"";position:absolute;top:0;bottom:0;width:34px;background:rgba(255,255,255,.55);animation:capRun 1.6s linear infinite}
+@keyframes capRun{from{left:-40px}to{left:105%}}
+.cap-fill.hot{background:var(--red)}
+.cap-fill.warm{background:#F59E0B}
+.cap-num{font-family:'JetBrains Mono';font-size:.82rem;font-weight:700;white-space:nowrap}
+.pick-tag{background:var(--cyan-bright);color:var(--navy);font-weight:800;font-size:.7rem;letter-spacing:.1em;padding:4px 10px;border-radius:999px;transform:scale(0) rotate(8deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.session[aria-checked="true"] .pick-tag{transform:scale(1) rotate(-3deg)}
+.session .price{font-family:'Archivo';font-weight:800;color:#fff}
+.hero-photo{position:relative;border-radius:24px;overflow:hidden;min-height:420px;box-shadow:0 24px 50px rgba(10,30,51,.22)}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:heroDrift 14s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.1) translateX(-14px)}}
+#bladeTrail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bladeTrail path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(25,194,230,.9))}
+.photo-chip{position:absolute;left:16px;bottom:16px;background:rgba(10,30,51,.92);color:#fff;border-radius:14px;padding:12px 16px;max-width:82%}
+.photo-chip b{font-family:'Archivo';text-transform:uppercase;letter-spacing:.03em}
+.photo-chip span{display:block;color:#BFE3F0;font-size:.86rem}
+.ice-temp{position:absolute;top:16px;right:16px;background:#fff;color:var(--navy);border-radius:14px;padding:10px 14px;text-align:center;font-family:'JetBrains Mono'}
+.ice-temp b{font-size:1.3rem;display:block;line-height:1}
+.ice-temp span{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* booking strip */
+.book-strip{margin-top:20px;background:#fff;border:2px solid var(--navy);border-radius:20px;padding:18px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.book-strip .locked{font-family:'Archivo';font-weight:900;text-transform:uppercase;color:var(--navy);font-size:1.15rem}
+.book-strip .locked em{color:var(--cyan);font-style:normal}
+.book-strip p{color:var(--muted);font-size:.92rem}
+.btn{display:inline-block;background:var(--red);color:#fff;border:none;font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s;margin-left:auto}
+.btn:hover{transform:translateY(-2px) scale(1.02);background:#B91F1F}
+.btn.cyan{background:var(--cyan)}
+.btn.cyan:hover{background:#005F77}
+
+/* ticker */
+.ticker{margin:34px 0 0;background:var(--cyan-bright);color:var(--navy);overflow:hidden;padding:10px 0;transform:rotate(-.6deg) scale(1.01)}
+.ticker-track{display:flex;gap:0;white-space:nowrap;font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.06em;animation:tick 22s linear infinite;width:max-content}
+.ticker-track span{padding:0 26px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:72px 0 8px}
+h2.big{font-family:'Archivo';font-weight:900;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;color:var(--navy);text-transform:uppercase;letter-spacing:-.01em}
+h2.big .thin{color:var(--cyan)}
+.lede{color:var(--muted);max-width:620px;margin:12px 0 30px;font-size:1.02rem}
+
+/* skate sizes */
+.size-grid-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.size-photo{position:relative;border-radius:24px;overflow:hidden;min-height:380px}
+.size-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .8s cubic-bezier(.22,1,.36,1)}
+.size-photo img.swap{opacity:0;transform:scale(1.07)}
+.size-caption{position:absolute;left:16px;bottom:16px;background:rgba(10,30,51,.92);color:#fff;padding:12px 16px;border-radius:14px}
+.size-caption b{font-family:'Archivo';text-transform:uppercase}
+.size-caption span{display:block;color:#BFE3F0;font-size:.86rem}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start}
+.size-btn{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 6px;text-align:center;font-family:'Archivo';font-weight:800;color:var(--navy);transition:transform .18s,border-color .18s,background .18s}
+.size-btn small{display:block;font-family:'Inter';font-weight:600;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.size-btn:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.size-btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);animation:pop .38s cubic-bezier(.34,1.56,.64,1)}
+.size-btn[aria-pressed="true"] small{color:#9FD8EA}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.09)}100%{transform:scale(1)}}
+.fit-note{grid-column:1/-1;background:var(--ice2);border-radius:14px;padding:16px 18px;color:var(--ink);font-size:.95rem}
+.fit-note b{color:var(--navy)}
+
+/* group builder */
+.builder{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.panel{background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px}
+.step-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.step-row:last-of-type{border-bottom:none}
+.step-row h3{font-family:'Archivo';color:var(--navy);text-transform:uppercase;font-size:1.05rem}
+.step-row p{color:var(--muted);font-size:.88rem}
+.stepper{display:flex;align-items:center;gap:14px}
+.step-btn{width:46px;height:46px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:1.35rem;font-weight:800;line-height:1;transition:transform .15s,background .15s,color .15s}
+.step-btn:hover{background:var(--navy);color:#fff}
+.step-btn:active{transform:scale(.88)}
+.step-num{font-family:'JetBrains Mono';font-size:1.7rem;font-weight:700;min-width:44px;text-align:center;color:var(--navy)}
+.step-num.bump{animation:bump .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{40%{transform:scale(1.35);color:var(--cyan)}}
+.toggle{display:flex;align-items:center;gap:12px;background:none;border:none;font-weight:700;color:var(--navy)}
+.toggle .track{width:62px;height:34px;border-radius:999px;background:var(--line);position:relative;transition:background .3s;flex:none}
+.toggle .knob{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .3s cubic-bezier(.34,1.56,.64,1)}
+.toggle[aria-pressed="true"] .track{background:var(--cyan)}
+.toggle[aria-pressed="true"] .knob{left:32px}
+.pass{position:relative;background:var(--navy);color:#fff;border-radius:24px;padding:28px;overflow:hidden;box-shadow:0 24px 50px rgba(10,30,51,.25)}
+.pass::before,.pass::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--ice);top:62%}
+.pass::before{left:-17px}.pass::after{right:-17px}
+.pass h3{font-family:'Archivo';text-transform:uppercase;font-size:1.4rem}
+.pass .dash{border-top:2px dashed #2A5578;margin:18px 0}
+.pass-line{display:flex;justify-content:space-between;padding:6px 0;color:#C4DEE9;font-size:.95rem}
+.pass-line b{color:#fff;font-family:'JetBrains Mono'}
+.pass-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.pass-total span{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:#9FD8EA;font-weight:700}
+#total{font-family:'Archivo';font-size:2.6rem;font-weight:900;color:var(--cyan-bright)}
+#stamp{position:absolute;right:20px;top:76px;border:4px solid var(--red);color:var(--red);background:rgba(255,255,255,.92);font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:8px 14px;border-radius:10px;transform:rotate(-12deg) scale(3);opacity:0;pointer-events:none;text-align:center;line-height:1.15}
+#stamp.slam{animation:slam .45s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-12deg) scale(3)}60%{opacity:1;transform:rotate(-12deg) scale(.92)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+.pass .btn{width:100%;text-align:center;margin-top:18px}
+
+/* confidence */
+.conf{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.conf-photo{position:relative;border-radius:24px;overflow:hidden;min-height:360px}
+.conf-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.conf-meter{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(10,30,51,.92);color:#fff;border-radius:14px;padding:14px 16px}
+.conf-meter .bar{height:10px;background:#0A1E33;border-radius:999px;overflow:hidden;margin-top:8px}
+#confFill{height:100%;width:25%;background:var(--cyan-bright);border-radius:999px;transition:width .35s cubic-bezier(.22,1,.36,1)}
+input[type=range]{width:100%;accent-color:var(--cyan);height:36px;cursor:pointer}
+.conf-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#confTitle{font-family:'Archivo';font-size:1.7rem;color:var(--navy);text-transform:uppercase;margin:14px 0 6px}
+#confTips{list-style:none;margin:14px 0 20px}
+#confTips li{padding:9px 0 9px 30px;position:relative;border-bottom:1px dashed var(--line);color:var(--ink)}
+#confTips li::before{content:"❄";position:absolute;left:2px;color:var(--cyan);animation:spinSlow 6s linear infinite}
+
+/* party zones */
+.zone-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.rink{position:relative;background:#DCEEF6;border:3px solid var(--navy);border-radius:120px;aspect-ratio:2/1;overflow:hidden}
+.rink .centre-line{position:absolute;left:50%;top:0;bottom:0;width:6px;background:var(--red);opacity:.75;transform:translateX(-50%)}
+.rink .centre-circle{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;border:4px solid var(--cyan);border-radius:50%;transform:translate(-50%,-50%)}
+.rink .goal{position:absolute;top:50%;width:9%;aspect-ratio:1;border:4px solid var(--red);border-radius:50%;transform:translateY(-50%)}
+.zone{position:absolute;border:2px dashed rgba(10,30,51,.45);background:rgba(255,255,255,.72);z-index:2;color:var(--navy);font-family:'Archivo';font-weight:800;text-transform:uppercase;font-size:.78rem;padding:10px;border-radius:16px;transition:background .3s,transform .3s;text-align:center}
+.zone:hover{transform:scale(1.04)}
+.zone[aria-pressed="true"]{background:var(--cyan-bright);border-style:solid;border-color:var(--navy);animation:pop .38s cubic-bezier(.34,1.56,.64,1)}
+#zoneCentre{left:37%;top:32%;width:26%;height:36%}
+#zoneGoal{left:3%;top:30%;width:20%;height:40%}
+#zoneLane{left:27%;bottom:4%;width:46%;height:20%}
+#zoneHalf{right:3%;top:14%;width:30%;height:52%}
+.zone-photo{border-radius:20px;overflow:hidden;margin-bottom:16px}
+.zone-photo img{width:100%;height:210px;object-fit:cover}
+#zoneName{font-family:'Archivo';font-size:1.5rem;color:var(--navy);text-transform:uppercase}
+#zoneDesc{color:var(--muted);margin:8px 0 14px}
+.zone-facts{display:flex;gap:10px;flex-wrap:wrap}
+.zone-facts span{background:var(--ice2);border-radius:999px;padding:7px 14px;font-weight:700;color:var(--navy);font-size:.86rem}
+
+/* faq + footer */
+.faq-item{background:#fff;border:2px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:20px 22px;font-family:'Archivo';font-weight:800;color:var(--navy);font-size:1.02rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-q .plus{font-size:1.5rem;color:var(--cyan);transition:transform .35s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
+.faq-a p{padding:0 22px 20px;color:var(--muted)}
+footer{margin-top:80px;background:var(--navy);color:#fff;padding:54px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+footer .big-cta{font-family:'Archivo';font-weight:900;font-size:clamp(1.8rem,4vw,2.8rem);text-transform:uppercase;line-height:1.05}
+footer .big-cta em{color:var(--cyan-bright);font-style:normal}
+footer p{color:#BFE3F0;max-width:420px;margin-top:10px}
+.concept-line{border-top:1px solid #24506E;margin-top:36px;padding-top:18px;color:#9FD8EA;font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(34px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+
+@media(max-width:900px){
+  .board-grid,.size-grid-wrap,.builder,.conf,.zone-wrap{grid-template-columns:1fr}
+  .hero-photo{min-height:320px}
+  nav{display:none}
+  .hbar{gap:8px}.logo{font-size:.92rem}.clock{font-size:.72rem;padding:6px 9px}.snow-btn{font-size:.72rem;padding:6px 9px}
+  .sizes{grid-template-columns:repeat(4,1fr)}
+  .zone{font-size:.62rem;padding:6px}
+  .btn{margin-left:0}
+  section{padding:52px 0 4px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  #snow{display:none}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap hbar">
+    <div class="logo"><span class="mark" aria-hidden="true">❄</span><span>Glacier House<small>Rink · Est. on ice</small></span></div>
+    <nav aria-label="Main">
+      <a href="#board">Today's ice</a><a href="#sizes">Skate sizes</a><a href="#group">Group pass</a><a href="#first">First time?</a><a href="#party">Parties</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="clock"><span class="live-dot" aria-hidden="true"></span><span id="clock">--:--:--</span></div>
+    <button class="snow-btn" id="snowBtn" aria-pressed="true" type="button">Snow: on</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero" id="board">
+  <div class="hero-top">
+    <h1>Today's ice,<span class="thin">live.</span></h1>
+    <p class="hero-sub">No guessing at the door. Watch the board, see how full each session is, pick your ice — and your pass builds itself below.</p>
+  </div>
+
+  <div class="day-tabs" role="tablist" aria-label="Choose a day">
+    <button class="day-tab" role="tab" aria-selected="true" data-day="today" type="button">Today</button>
+    <button class="day-tab" role="tab" aria-selected="false" data-day="tomorrow" type="button">Tomorrow</button>
+    <button class="day-tab" role="tab" aria-selected="false" data-day="saturday" type="button">Saturday</button>
+  </div>
+
+  <div class="board-grid">
+    <div class="board" role="radiogroup" aria-label="Sessions">
+      <div class="board-head">
+        <h2 id="boardTitle">Session board — today</h2>
+        <div class="resurface"><span class="lbl">Ice resurfaced<br>in</span><span id="countdown">--:--</span></div>
+      </div>
+      <div id="sessions"></div>
+      <p style="color:#9FD8EA;font-size:.84rem;margin-top:6px">Capacity updates as skaters check in. Tap a session to lock it into your pass.</p>
+    </div>
+
+    <figure class="hero-photo">
+      <img src="https://images.pexels.com/photos/6015847/pexels-photo-6015847.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A skater gliding across a wide indoor ice rink" fetchpriority="high">
+      <svg id="bladeTrail" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
+        <path id="trailPath" d="M-20,520 C180,430 260,560 420,470 S660,300 830,360"/>
+        <path id="trailPath2" d="M-20,560 C200,480 300,590 470,505 S680,350 830,405" opacity=".55"/>
+      </svg>
+      <div class="ice-temp"><b id="iceTemp">-4.2°</b><span>Ice temp</span></div>
+      <figcaption class="photo-chip"><b>Fresh ice, every session</b><span>The resurfacer runs before each skate. The countdown is real — watch it hit zero.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="book-strip" aria-live="polite">
+    <div>
+      <div class="locked">Locked in: <em id="lockedName">Public skate</em></div>
+      <p id="lockedMeta">Today · 12:00–14:00 · rentals included</p>
+    </div>
+    <a class="btn" href="#group">Build my ice pass ↓</a>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<section id="sizes"><div class="wrap">
+  <h2 class="big reveal">Pick your size.<span class="thin"> We keep the skates.</span></h2>
+  <p class="lede reveal">Rental skates are included in every session — no extra desk, no extra fee. Tap a size and see what you'll be lacing up.</p>
+  <div class="size-grid-wrap">
+    <figure class="size-photo reveal">
+      <img id="sizeImg" src="https://images.pexels.com/photos/6539406/pexels-photo-6539406.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="White figure skates gliding on clean ice">
+      <figcaption class="size-caption"><b id="sizeCapTitle">Size 8 · Figure fit</b><span id="sizeCapText">Snug heel, room to wiggle toes. Our most-laced size.</span></figcaption>
+    </figure>
+    <div class="sizes reveal" id="sizeGrid" role="group" aria-label="Skate sizes"></div>
+  </div>
+</div></section>
+
+<section id="group"><div class="wrap">
+  <h2 class="big reveal">Bring the crew.<span class="thin"> One pass.</span></h2>
+  <p class="lede reveal">Count heads, add skate aids for the wobbly ones, and watch the total settle. Then stamp the pass.</p>
+  <div class="builder">
+    <div class="panel reveal">
+      <div class="step-row">
+        <div><h3>Adults</h3><p id="adultPriceNote">$14 each · session + rental skates</p></div>
+        <div class="stepper">
+          <button class="step-btn" data-step="adults:-1" type="button" aria-label="Remove an adult">−</button>
+          <span class="step-num" id="adultsNum">2</span>
+          <button class="step-btn" data-step="adults:1" type="button" aria-label="Add an adult">+</button>
+        </div>
+      </div>
+      <div class="step-row">
+        <div><h3>Kids</h3><p>$9 each · helmet included, always</p></div>
+        <div class="stepper">
+          <button class="step-btn" data-step="kids:-1" type="button" aria-label="Remove a kid">−</button>
+          <span class="step-num" id="kidsNum">2</span>
+          <button class="step-btn" data-step="kids:1" type="button" aria-label="Add a kid">+</button>
+        </div>
+      </div>
+      <div class="step-row">
+        <div><h3>Skate aids</h3><p>Penguin pushers for kids · $5 each</p></div>
+        <button class="toggle" id="aidToggle" aria-pressed="true" type="button"><span class="track"><span class="knob"></span></span><span id="aidState">On</span></button>
+      </div>
+      <div class="step-row">
+        <div><h3>Hot chocolate round</h3><p>Waiting at the boards when you come off · $4 a cup</p></div>
+        <button class="toggle" id="cocoaToggle" aria-pressed="false" type="button"><span class="track"><span class="knob"></span></span><span id="cocoaState">Off</span></button>
+      </div>
+    </div>
+
+    <div class="pass reveal" aria-live="polite">
+      <h3>Glacier House ice pass</h3>
+      <div class="dash"></div>
+      <div class="pass-line"><span>Session</span><b id="passSession">Public skate</b></div>
+      <div class="pass-line"><span>When</span><b id="passWhen">Today · 12:00–14:00</b></div>
+      <div class="pass-line"><span>Skate size held</span><b id="passSize">US 8</b></div>
+      <div class="pass-line"><span>Crew</span><b id="passCrew">2 adults · 2 kids</b></div>
+      <div class="pass-line"><span>Extras</span><b id="passExtras">2 skate aids</b></div>
+      <div class="dash"></div>
+      <div class="pass-total"><span>Total at the door</span><span id="total">$56</span></div>
+      <div id="stamp">Ice pass<br>ready ❄</div>
+      <button class="btn" id="stampBtn" type="button">Stamp my pass</button>
+      <p id="stampNote" style="color:#9FD8EA;font-size:.84rem;margin-top:12px;text-align:center">Pay at the door. Change your mind any time before the session.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="first"><div class="wrap">
+  <h2 class="big reveal">First time?<span class="thin"> Slide honest.</span></h2>
+  <p class="lede reveal">Drag to where your confidence really is. We'll point you at the right session — not the bravest one.</p>
+  <div class="conf">
+    <figure class="conf-photo reveal">
+      <img src="https://images.pexels.com/photos/6539427/pexels-photo-6539427.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A skater spraying ice as they stop, another skater behind">
+      <figcaption class="conf-meter"><b id="confMeterLabel">Confidence: finding my feet</b><div class="bar"><div id="confFill"></div></div></figcaption>
+    </figure>
+    <div class="panel reveal">
+      <div class="conf-labels"><span>Never stood on ice</span><span>Basically a pro</span></div>
+      <input type="range" id="confRange" min="0" max="100" value="25" aria-label="Your skating confidence">
+      <div id="confTitle">Start with Learn-to-Skate</div>
+      <p id="confText" style="color:var(--muted)">A coach, a small group, and the whole end of the rink to fall over in peace.</p>
+      <ul id="confTips"></ul>
+      <button class="btn cyan" id="confBtn" type="button" style="margin-left:0">Lock in Learn-to-Skate</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="party"><div class="wrap">
+  <h2 class="big reveal">Parties live<span class="thin"> on the ice.</span></h2>
+  <p class="lede reveal">Tap a zone on the rink. Every party gets skates, a host, and the boards-side table for cake.</p>
+  <div class="zone-wrap">
+    <div class="rink reveal" role="group" aria-label="Rink party zones">
+      <div class="centre-line"></div><div class="centre-circle"></div>
+      <div class="goal" style="left:6%"></div><div class="goal" style="right:6%"></div>
+      <button class="zone" id="zoneGoal" data-zone="goal" aria-pressed="false" type="button">Goal-end<br>lounge</button>
+      <button class="zone" id="zoneCentre" data-zone="centre" aria-pressed="true" type="button">Centre<br>ice</button>
+      <button class="zone" id="zoneHalf" data-zone="half" aria-pressed="false" type="button">Private<br>half-rink</button>
+      <button class="zone" id="zoneLane" data-zone="lane" aria-pressed="false" type="button">Boardside party lane</button>
+    </div>
+    <div class="reveal">
+      <figure class="zone-photo"><img id="zoneImg" src="https://images.pexels.com/photos/6539471/pexels-photo-6539471.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Two skaters celebrating with arms raised on the rink"></figure>
+      <div id="zoneName">Centre ice party</div>
+      <p id="zoneDesc">The full-rink moment: your group takes centre ice for games, photos and the birthday lap while the session skates around you.</p>
+      <div class="zone-facts" id="zoneFacts"><span>Up to 30 skaters</span><span>90 minutes</span><span>From $240</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 class="big reveal">Before you<span class="thin"> lace up</span></h2>
+  <p class="lede reveal">The questions every first-timer asks at the desk — answered before you get here.</p>
+  <div id="faqList"></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="big-cta">See you<br>on the <em>fresh ice.</em></div>
+        <p>Pick a session on the board, stamp your pass, and just show up. Skates, helmets for kids and the resurfacer are on us.</p>
+      </div>
+      <a class="btn" href="#board">Back to today's board ↑</a>
+    </div>
+    <div class="concept-line"><span>Glacier House Rink — concept website by Lodixo</span><span>Photos: Pexels (licensed stock)</span></div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- data ---------- */
+const DAYS = {
+  today:{label:'Today', sessions:[
+    {id:'learn', name:'Learn-to-Skate', time:'10:00–11:00', desc:'Coach-led first steps. Small group, big patience, penguin aids ready.', booked:14, cap:20, adult:16, kid:11},
+    {id:'public', name:'Public Skate', time:'12:00–14:00', desc:'The classic two hours. Music low, ice fresh, all levels circling together.', booked:86, cap:140, adult:14, kid:9},
+    {id:'hockey', name:'Hockey Skills', time:'16:30–17:30', desc:'Edges, stops and stick work with a coach. Helmet and gloves required.', booked:22, cap:24, adult:18, kid:13},
+    {id:'disco', name:'Disco Skate', time:'19:00–21:00', desc:'Lights down, mirror ball up. Requests at the DJ booth by the boards.', booked:118, cap:160, adult:15, kid:10},
+  ]},
+  tomorrow:{label:'Tomorrow', sessions:[
+    {id:'learn', name:'Learn-to-Skate', time:'10:00–11:00', desc:'Coach-led first steps. Small group, big patience, penguin aids ready.', booked:6, cap:20, adult:16, kid:11},
+    {id:'public', name:'Public Skate', time:'12:00–14:00', desc:'The classic two hours. Music low, ice fresh, all levels circling together.', booked:41, cap:140, adult:14, kid:9},
+    {id:'hockey', name:'Hockey Skills', time:'16:30–17:30', desc:'Edges, stops and stick work with a coach. Helmet and gloves required.', booked:9, cap:24, adult:18, kid:13},
+    {id:'disco', name:'Disco Skate', time:'19:00–21:00', desc:'Lights down, mirror ball up. Requests at the DJ booth by the boards.', booked:57, cap:160, adult:15, kid:10},
+  ]},
+  saturday:{label:'Saturday', sessions:[
+    {id:'learn', name:'Learn-to-Skate', time:'09:30–10:30', desc:'Weekend family class. Parents watch from the warm room with coffee.', booked:17, cap:20, adult:16, kid:11},
+    {id:'public', name:'Public Skate', time:'11:00–13:00', desc:'Saturday family skate — the busiest, happiest ice of the week.', booked:121, cap:140, adult:14, kid:9},
+    {id:'hockey', name:'Hockey Skills', time:'15:00–16:00', desc:'Edges, stops and stick work with a coach. Helmet and gloves required.', booked:19, cap:24, adult:18, kid:13},
+    {id:'disco', name:'Disco Skate', time:'19:30–21:30', desc:'Saturday night under the mirror ball. Book the board early.', booked:143, cap:160, adult:15, kid:10},
+  ]},
+};
+const state = {day:'today', sessionId:'public', size:'8', adults:2, kids:2, aids:true, cocoa:false};
+const session = () => DAYS[state.day].sessions.find(s=>s.id===state.sessionId);
+
+/* ---------- session board ---------- */
+function renderSessions(){
+  const box = $('#sessions'); box.innerHTML='';
+  $('#boardTitle').textContent = 'Session board — ' + DAYS[state.day].label.toLowerCase();
+  DAYS[state.day].sessions.forEach(s=>{
+    const pct = Math.round(s.booked/s.cap*100);
+    const left = s.cap - s.booked;
+    const b = document.createElement('button');
+    b.type='button'; b.className='session'; b.dataset.id=s.id;
+    b.setAttribute('role','radio');
+    b.setAttribute('aria-checked', String(s.id===state.sessionId));
+    b.setAttribute('aria-label', `${s.name}, ${s.time}, ${left} spots left`);
+    b.innerHTML = `<span class="sweep"></span><span class="session-row"><h3>${s.name}</h3><span class="pick-tag">ON YOUR PASS ✓</span><span class="time">${s.time}</span><span class="price">$${s.adult} / $${s.kid}</span></span>
+      <span class="desc" style="display:block">${s.desc}</span>
+      <span class="cap"><span class="cap-track"><span class="cap-fill ${pct>=85?'hot':pct>=65?'warm':''}" data-pct="${pct}" style="display:block"></span></span>
+      <span class="cap-num">${left<=10? '⚠ Only '+left+' left' : left+' spots left'}</span></span>`;
+    b.addEventListener('click',()=>selectSession(s.id,true));
+    box.appendChild(b);
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $$('.cap-fill').forEach(f=>f.style.width=f.dataset.pct+'%');
+  }));
+  syncPass();
+}
+function selectSession(id, announce){
+  state.sessionId=id;
+  $$('.session').forEach(el=>el.setAttribute('aria-checked', String(el.dataset.id===id)));
+  syncPass();
+  if(announce){
+    const strip=$('.book-strip');
+    strip.animate([{transform:'scale(1)'},{transform:'scale(1.015)'},{transform:'scale(1)'}],{duration:reduced?1:420,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+}
+$$('.day-tab').forEach(t=>t.addEventListener('click',()=>{
+  $$('.day-tab').forEach(x=>x.setAttribute('aria-selected','false'));
+  t.setAttribute('aria-selected','true');
+  state.day=t.dataset.day;
+  renderSessions();
+}));
+
+/* ---------- clock + resurface countdown ---------- */
+function tickClock(){
+  const d=new Date();
+  $('#clock').textContent=d.toLocaleTimeString('en-GB');
+  // resurfacer runs on the hour: countdown to next :00, demo-friendly
+  const secsLeft = 3600 - (d.getMinutes()*60 + d.getSeconds());
+  const m=String(Math.floor(secsLeft/60)).padStart(2,'0'), s=String(secsLeft%60).padStart(2,'0');
+  const cd=$('#countdown');
+  cd.textContent = m+':'+s;
+  cd.classList.toggle('fresh', secsLeft<=10);
+  if(secsLeft===3600) cd.textContent='FRESH!';
+  // gentle ice-temp wobble
+  $('#iceTemp').textContent = (-4.2 + Math.sin(d.getSeconds()/9)*0.3).toFixed(1)+'°';
+}
+tickClock(); setInterval(tickClock,1000);
+
+/* ---------- blade trail draws with scroll ---------- */
+const trails=[$('#trailPath'),$('#trailPath2')];
+trails.forEach(p=>{const L=p.getTotalLength();p.dataset.len=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=reduced?0:L;});
+function drawTrail(){
+  if(reduced) return;
+  const r=$('.hero-photo').getBoundingClientRect();
+  const prog=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*0.9)));
+  trails.forEach(p=>p.style.strokeDashoffset=p.dataset.len*(1-prog));
+}
+addEventListener('scroll',drawTrail,{passive:true}); drawTrail();
+
+/* ---------- ticker ---------- */
+const tickItems=['Fresh ice every session','Rentals included','Kids helmets free','Disco skate tonight 19:00','Learn-to-skate daily 10:00','Party zones on the ice'];
+const half=tickItems.map(t=>`<span>❄ ${t}</span>`).join('');
+$('#tickerTrack').innerHTML=half+half;
+
+/* ---------- skate sizes ---------- */
+const SIZES=[
+ {n:'J10',label:'Kids',img:6289768,cap:'Junior 10 · First skates',txt:'Soft boot, double-runner feel. Made for very first laps.'},
+ {n:'J13',label:'Kids',img:6539447,cap:'Junior 13 · Group ready',txt:'The birthday-party size. We hold plenty of pairs.'},
+ {n:'4',label:'Youth',img:6539406,cap:'Size 4 · Figure fit',txt:'Snug heel, room to wiggle toes.'},
+ {n:'6',label:'Adult',img:6539424,cap:'Size 6 · Figure fit',txt:'Our learn-to-skate favourite — supportive ankle.'},
+ {n:'8',label:'Adult',img:6539406,cap:'Size 8 · Figure fit',txt:'Snug heel, room to wiggle toes. Our most-laced size.'},
+ {n:'9',label:'Adult',img:6541484,cap:'Size 9 · Close fit',txt:'Freshly sharpened edges, checked every morning.'},
+ {n:'10',label:'Adult',img:6289768,cap:'Size 10 · Hockey option',txt:'Ask for the black hockey boot if you prefer a stiffer feel.'},
+ {n:'12',label:'Adult',img:6539429,cap:'Size 12 · Long blade',txt:'Extended sizes held at the desk — no extra charge.'},
+];
+const sizeGrid=$('#sizeGrid');
+SIZES.forEach(s=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='size-btn';b.dataset.size=s.n;
+  b.setAttribute('aria-pressed',String(s.n===state.size));
+  b.innerHTML=`US ${s.n}<small>${s.label}</small>`;
+  b.addEventListener('click',()=>{
+    state.size=s.n;
+    $$('.size-btn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.size===s.n)));
+    const img=$('#sizeImg');
+    img.classList.add('swap');
+    setTimeout(()=>{
+      img.src=`https://images.pexels.com/photos/${s.img}/pexels-photo-${s.img}.jpeg?auto=compress&cs=tinysrgb&w=1400`;
+      img.alt='Rental ice skates on the rink for size US '+s.n;
+      $('#sizeCapTitle').textContent=s.cap;
+      $('#sizeCapText').textContent=s.txt;
+      img.onload=()=>img.classList.remove('swap');
+      setTimeout(()=>img.classList.remove('swap'),600);
+    },reduced?10:220);
+    syncPass();
+  });
+  sizeGrid.appendChild(b);
+});
+const fit=document.createElement('div');
+fit.className='fit-note';
+fit.innerHTML='<b>Between sizes?</b> Go half a size down from your shoe — skates should feel like a firm handshake, not a slipper. Swap at the desk free, any time.';
+sizeGrid.appendChild(fit);
+
+/* ---------- group builder + pass ---------- */
+function syncPass(){
+  const s=session(); if(!s) return;
+  $('#lockedName').textContent=s.name;
+  $('#lockedMeta').textContent=`${DAYS[state.day].label} · ${s.time} · rentals included · ${s.cap-s.booked} spots left`;
+  $('#adultPriceNote').textContent=`$${s.adult} each · session + rental skates`;
+  $('#passSession').textContent=s.name;
+  $('#passWhen').textContent=`${DAYS[state.day].label} · ${s.time}`;
+  $('#passSize').textContent='US '+state.size;
+  $('#passCrew').textContent=`${state.adults} adult${state.adults!==1?'s':''} · ${state.kids} kid${state.kids!==1?'s':''}`;
+  const extras=[];
+  if(state.aids&&state.kids) extras.push(state.kids+' skate aid'+(state.kids!==1?'s':''));
+  if(state.cocoa) extras.push((state.adults+state.kids)+' hot chocolates');
+  $('#passExtras').textContent=extras.length?extras.join(' · '):'None';
+  const total=state.adults*s.adult + state.kids*s.kid + (state.aids?state.kids*5:0) + (state.cocoa?(state.adults+state.kids)*4:0);
+  const t=$('#total');
+  const from=parseInt(t.textContent.replace('$',''))||0;
+  if(reduced||from===total){t.textContent='$'+total;}
+  else{
+    const t0=performance.now();
+    (function step(now){
+      const p=Math.min(1,(now-t0)/450);
+      t.textContent='$'+Math.round(from+(total-from)*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+  $('#adultsNum').textContent=state.adults;
+  $('#kidsNum').textContent=state.kids;
+}
+$$('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+  const [key,d]=b.dataset.step.split(':');
+  state[key]=Math.min(12,Math.max(key==='adults'?1:0,state[key]+Number(d)));
+  const num=$(key==='adults'?'#adultsNum':'#kidsNum');
+  num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump');
+  unstamp(); syncPass();
+}));
+function wireToggle(id,key,stateId){
+  $(id).addEventListener('click',()=>{
+    state[key]=!state[key];
+    $(id).setAttribute('aria-pressed',String(state[key]));
+    $(stateId).textContent=state[key]?'On':'Off';
+    unstamp(); syncPass();
+  });
+}
+wireToggle('#aidToggle','aids','#aidState');
+wireToggle('#cocoaToggle','cocoa','#cocoaState');
+function unstamp(){
+  $('#stamp').classList.remove('slam');
+  $('#stampBtn').textContent='Stamp my pass';
+  $('#stampNote').textContent='Pay at the door. Change your mind any time before the session.';
+}
+$('#stampBtn').addEventListener('click',()=>{
+  const st=$('#stamp');
+  st.classList.remove('slam'); void st.offsetWidth; st.classList.add('slam');
+  $('#stampBtn').textContent='Pass stamped ✓ — see you at the boards';
+  $('#stampNote').textContent=`Held: ${session().name}, ${DAYS[state.day].label} ${session().time}. Show this screen at the desk.`;
+});
+
+/* ---------- confidence slider ---------- */
+const CONF=[
+ {max:33,label:'finding my feet',title:'Start with Learn-to-Skate',session:'learn',
+  text:'A coach, a small group, and the whole end of the rink to fall over in peace.',
+  tips:['Arrive 20 minutes early — lacing up takes longer than you think','Bend your knees, not your waist. Look where you want to go','Falling is part of it: land on your side, gloves down, get up on one knee']},
+ {max:66,label:'steady-ish',title:'Public Skate, with a skate aid nearby',session:'public',
+  text:'You can circle the rink. Now learn to stop without using the boards as brakes.',
+  tips:['Practise the snowplough stop on the quiet end of the rink','Skate anti-clockwise with the flow — no sudden U-turns','Thin socks beat thick ones: feel the boot, not the padding']},
+ {max:100,label:'ready to fly',title:'Disco Skate or Hockey Skills',session:'disco',
+  text:'Edges under control? Take the lights-down session, or sharpen up with the hockey coach.',
+  tips:['Hockey Skills needs a helmet and gloves — loaners at the desk','Disco Skate fills first on Saturdays; the board above is honest','Ask the desk about sharpening your own blades while you skate']},
+];
+function setConf(v){
+  const c=CONF.find(x=>v<=x.max);
+  $('#confFill').style.width=v+'%';
+  $('#confMeterLabel').textContent='Confidence: '+c.label+' ('+v+'%)';
+  $('#confTitle').textContent=c.title;
+  $('#confText').textContent=c.text;
+  $('#confTips').innerHTML=c.tips.map(t=>`<li>${t}</li>`).join('');
+  const name=DAYS[state.day].sessions.find(s=>s.id===c.session).name;
+  $('#confBtn').textContent='Lock in '+name;
+  $('#confBtn').dataset.session=c.session;
+}
+$('#confRange').addEventListener('input',e=>setConf(Number(e.target.value)));
+$('#confBtn').addEventListener('click',e=>{
+  selectSession(e.currentTarget.dataset.session,true);
+  document.querySelector('#board').scrollIntoView({behavior:reduced?'auto':'smooth'});
+});
+setConf(25);
+
+/* ---------- party zones ---------- */
+const ZONES={
+ centre:{name:'Centre ice party',desc:'The full-rink moment: your group takes centre ice for games, photos and the birthday lap while the session skates around you.',facts:['Up to 30 skaters','90 minutes','From $240'],img:6539471,alt:'Two skaters celebrating with arms raised on the rink'},
+ goal:{name:'Goal-end lounge',desc:'Your own end of the rink with the lounge behind the glass — cake, cocoa and a front-row seat for anyone not skating.',facts:['Up to 20 skaters','2 hours','From $190'],img:6539362,alt:'A skater gliding past the boards with arena seats behind'},
+ half:{name:'Private half-rink',desc:'Half the ice, curtained off, entirely yours. School groups, team socials and serious birthday energy.',facts:['Up to 60 skaters','2 hours','From $420'],img:39910854,alt:'Four friends holding hands and skating together'},
+ lane:{name:'Boardside party lane',desc:'A reserved lane along the boards plus the long party table. Skate, snack, repeat — perfect for younger birthdays.',facts:['Up to 16 skaters','90 minutes','From $150'],img:6539447,alt:'A line of skaters standing together on the ice'},
+};
+$$('.zone').forEach(z=>z.addEventListener('click',()=>{
+  $$('.zone').forEach(x=>x.setAttribute('aria-pressed','false'));
+  z.setAttribute('aria-pressed','true');
+  const d=ZONES[z.dataset.zone];
+  $('#zoneName').textContent=d.name;
+  $('#zoneDesc').textContent=d.desc;
+  $('#zoneFacts').innerHTML=d.facts.map(f=>`<span>${f}</span>`).join('');
+  const img=$('#zoneImg');
+  img.src=`https://images.pexels.com/photos/${d.img}/pexels-photo-${d.img}.jpeg?auto=compress&cs=tinysrgb&w=1400`;
+  img.alt=d.alt;
+  img.animate([{opacity:.25,transform:'scale(1.05)'},{opacity:1,transform:'scale(1)'}],{duration:reduced?1:600,easing:'cubic-bezier(.22,1,.36,1)'});
+}));
+
+/* ---------- FAQ ---------- */
+const FAQS=[
+ ['Do I need to book, or can I just show up?','Just show up — but check the board first. When a session shows only a few spots left, stamp a pass above and we will hold your place until ten minutes before the session.'],
+ ['Are skate rentals really included?','Yes, in every session price. Helmets for kids are free too, and swapping sizes at the desk costs nothing.'],
+ ['What should I wear?','Layers you can move in, thin socks, and gloves — the ice is cold when you land on it. Avoid long scarves and anything that trails.'],
+ ['Can I watch without skating?','Of course. The warm room behind the glass has seating and hot drinks, and spectators are always free.'],
+ ['What if my child has never skated?','Start with Learn-to-Skate and a penguin skate aid. Coaches keep the group small, and parents can watch from the boards.'],
+];
+$('#faqList').innerHTML=FAQS.map(([q,a],i)=>`
+ <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false" data-faq="${i}">${q}<span class="plus">+</span></button>
+ <div class="faq-a"><p>${a}</p></div></div>`).join('');
+$$('.faq-q').forEach(b=>b.addEventListener('click',()=>{
+  const item=b.parentElement, open=item.classList.contains('open');
+  $$('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0';x.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+  if(!open){
+    item.classList.add('open');
+    const a=item.querySelector('.faq-a'); a.style.maxHeight=a.scrollHeight+'px';
+    b.setAttribute('aria-expanded','true');
+  }
+}));
+
+/* ---------- snow canvas ---------- */
+const cv=$('#snow'), ctx=cv.getContext('2d');
+let flakes=[], snowOn=!reduced;
+function sizeSnow(){
+  cv.width=innerWidth; cv.height=innerHeight;
+  flakes=Array.from({length:Math.min(90,innerWidth/14)},()=>({
+    x:Math.random()*cv.width,y:Math.random()*cv.height,
+    r:1+Math.random()*2.4,s:.35+Math.random()*.9,ph:Math.random()*Math.PI*2
+  }));
+}
+sizeSnow(); addEventListener('resize',sizeSnow);
+(function snowLoop(t){
+  if(snowOn){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='rgba(255,255,255,.9)';
+    flakes.forEach(f=>{
+      f.y+=f.s; f.x+=Math.sin(t/1400+f.ph)*.35;
+      if(f.y>cv.height+4){f.y=-4;f.x=Math.random()*cv.width;}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+    });
+  } else ctx.clearRect(0,0,cv.width,cv.height);
+  requestAnimationFrame(snowLoop);
+})(0);
+$('#snowBtn').addEventListener('click',()=>{
+  snowOn=!snowOn;
+  $('#snowBtn').setAttribute('aria-pressed',String(snowOn));
+  $('#snowBtn').textContent='Snow: '+(snowOn?'on':'off');
+});
+if(reduced){$('#snowBtn').setAttribute('aria-pressed','false');$('#snowBtn').textContent='Snow: off';}
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.18});
+$$('.reveal').forEach(el=>io.observe(el));
+
+renderSessions();
+</script>
+</body>
+</html>
