@@ -1,31 +1,49 @@
 1:"$Sreact.fragment"
-2:"/ruhiflow-studio-preview/_next/static/chunks/3qfy96eoyh-ek.js"
-3:I[39756,["$2"],"default"]
-4:I[37457,["$2"],"default"]
-b:I[97367,["$2"],"OutletBoundary"]
-c:"$Sreact.suspense"
-f:"ViewportBoundary"
-10:I[97367,["$2"],"$f"]
-11:"MetadataBoundary"
-12:I[97367,["$2"],"$11"]
-:HL["/ruhiflow-studio-preview/_next/static/chunks/3fmgcxqb58lt6.css","style"]
-6:X
-9:X
-9:C
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$6"}}]]
-7:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ruhiflow-studio-preview/_next/static/chunks/3fmgcxqb58lt6.css","precedence":"next"}],["$","script","script-0",{"src":"/ruhiflow-studio-preview/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"VmBiVq_variable -cJ3ga_variable bg-background","children":["$","body",null,{"className":"min-h-dvh bg-background font-sans text-foreground antialiased","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f7f6f1"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"RuhiFlow — Studio management software at one flat price"}],["$","meta","1",{"name":"description","content":"RuhiFlow is studio management software for gymnastics, dance, ballet, barre, yoga, pilates, spin, boutique fitness and camp studios. One flat $49 a month with unlimited students, 0% platform fee and 2-way SMS with a fair cap."}],["$","meta","2",{"name":"application-name","content":"RuhiFlow"}],["$","meta","3",{"name":"author","content":"RuhiFlow"}],["$","meta","4",{"name":"keywords","content":"studio management software,gymnastics management software,dance studio software,ballet studio software,barre studio software,yoga studio software,pilates studio software,class scheduling software,tuition billing software"}],["$","meta","5",{"name":"creator","content":"RuhiFlow"}],["$","meta","6",{"name":"publisher","content":"RuhiFlow"}],["$","meta","7",{"name":"robots","content":"index, follow"}],["$","meta","8",{"name":"format-detection","content":"telephone=no"}],["$","meta","9",{"property":"og:title","content":"RuhiFlow — Studio management software at one flat price"}],["$","meta","10",{"property":"og:description","content":"RuhiFlow is studio management software for gymnastics, dance, ballet, barre, yoga, pilates, spin, boutique fitness and camp studios. One flat $49 a month with unlimited students, 0% platform fee and 2-way SMS with a fair cap."}],["$","meta","11",{"property":"og:url","content":"https://ruhiflow.com/"}],["$","meta","12",{"property":"og:site_name","content":"RuhiFlow"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"RuhiFlow — Studio management software at one flat price"}],["$","meta","17",{"name":"twitter:description","content":"RuhiFlow is studio management software for gymnastics, dance, ballet, barre, yoga, pilates, spin, boutique fitness and camp studios. One flat $49 a month with unlimited students, 0% platform fee and 2-way SMS with a fair cap."}],"$L13","$L14","$L15"]}]}],null]}],"$L16"]}],"p":"$@17","v":null,"s":"$6"}},"a":"$@18","u":"$@19","b":"LwLnfZVvbFXZjaS3CzOl5"}
-1a:I[27201,["$2"],"IconMark"]
-d:null
-13:["$","link","18",{"rel":"shortcut icon","href":"/ruhiflow-studio-preview/icon.svg"}]
-14:["$","link","19",{"rel":"icon","href":"/ruhiflow-studio-preview/icon.svg","type":"image/svg+xml"}]
-15:["$","$L1a","20",{}]
-16:["$","meta",null,{"name":"next-size-adjust","content":""}]
-6:300
-19:true
-6:C
-18:0
-8:"$undefined"
-5:"$undefined"
-17:"$undefined"
-e:"$undefined"
+2:"/ruhiflow-studio-preview/_next/static/chunks/0br50yocpakjh.js"
+3:I[59309,["$2"],"default"]
+4:"/ruhiflow-studio-preview/_next/static/chunks/3_ue8vtbtmklc.js"
+5:"/ruhiflow-studio-preview/_next/static/chunks/01ij5t0zf0cf9.js"
+6:I[8821,["$4","$5"],"default"]
+7:I[42071,["$2"],"default"]
+8:I[65524,["$4"],""]
+9:I[81888,["$4"],"CookieConsent"]
+a:"ServiceWorkerRegister"
+b:I[76587,["$4"],"$a"]
+12:I[23050,["$2"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[23050,["$2"],"$16"]
+18:"MetadataBoundary"
+19:I[23050,["$2"],"$18"]
+:HL["/ruhiflow-studio-preview/_next/static/chunks/39g-8i1ebecg3.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"flex min-h-dvh flex-col items-center justify-center px-6 text-center","children":[["$","p",null,{"className":"font-display text-6xl font-semibold tracking-[-0.05em] text-primary","children":"404"}],["$","h1",null,{"className":"mt-3 font-display text-4xl font-semibold tracking-[-0.035em] text-foreground","children":"This page missed its cue"}],["$","p",null,{"className":"mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground","children":"The page you were looking for has moved, or never made it to the stage."}],["$","$L8",null,{"href":"/","className":"mt-8 inline-flex min-h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground","children":"Back to home"}]]}],null,["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$d"}}]]
+e:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ruhiflow-studio-preview/_next/static/chunks/39g-8i1ebecg3.css","precedence":"next"}],["$","script","script-0",{"src":"/ruhiflow-studio-preview/_next/static/chunks/3_ue8vtbtmklc.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"VmBiVq_variable -cJ3ga_variable bg-background","children":["$","body",null,{"className":"min-h-dvh bg-background font-sans text-foreground antialiased","children":[["$","$L3",null,{"parallelRouterKey":"children","error":"$6","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/ruhiflow-studio-preview/_next/static/chunks/01ij5t0zf0cf9.js","async":true}]],"template":["$","$L7",null,{}],"notFound":[["$","main",null,{"className":"flex min-h-dvh flex-col items-center justify-center px-6 text-center","children":[["$","p",null,{"className":"font-display text-6xl font-semibold tracking-[-0.05em] text-primary","children":"404"}],["$","h1",null,{"className":"mt-3 font-display text-4xl font-semibold tracking-[-0.035em] text-foreground","children":"This page missed its cue"}],["$","p",null,{"className":"mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground","children":"The page you were looking for has moved, or never made it to the stage."}],["$","$L8",null,{"href":"/","className":"mt-8 inline-flex min-h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground","children":"Back to home"}]]}],[]]}],["$","$L9",null,{}],["$","$Lb",null,{}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f7f6f1"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found | RuhiFlow"}],["$","meta","1",{"name":"description","content":"Studio management software for class scheduling, tuition, attendance and parent messages. $49 a month flat, unlimited students, 0% platform fee."}],["$","meta","2",{"name":"application-name","content":"RuhiFlow"}],["$","meta","3",{"name":"author","content":"RuhiFlow"}],["$","link","4",{"rel":"manifest","href":"/ruhiflow-studio-preview/manifest.webmanifest"}],["$","meta","5",{"name":"keywords","content":"studio management software,gymnastics management software,dance studio software,ballet studio software,barre studio software,yoga studio software,pilates studio software,class scheduling software,tuition billing software"}],["$","meta","6",{"name":"creator","content":"RuhiFlow"}],["$","meta","7",{"name":"publisher","content":"RuhiFlow"}],["$","meta","8",{"name":"robots","content":"noindex, nofollow"}],["$","meta","9",{"name":"format-detection","content":"telephone=no"}],["$","meta","10",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","11",{"name":"apple-mobile-web-app-title","content":"RuhiFlow"}],["$","meta","12",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","13",{"property":"og:title","content":"RuhiFlow — Studio management software at one flat price"}],["$","meta","14",{"property":"og:description","content":"Studio management software for class scheduling, tuition, attendance and parent messages. $49 a month flat, unlimited students, 0% platform fee."}],["$","meta","15",{"property":"og:url","content":"https://ruhiflow.com/"}],["$","meta","16",{"property":"og:site_name","content":"RuhiFlow"}],["$","meta","17",{"property":"og:locale","content":"en_US"}],["$","meta","18",{"property":"og:image","content":"https://ruhiflow.com/opengraph-image?d2a022c8a3a9fe50"}],["$","meta","19",{"property":"og:image:type","content":"image/png"}],["$","meta","20",{"property":"og:image:width","content":"1200"}],["$","meta","21",{"property":"og:image:height","content":"630"}],["$","meta","22",{"property":"og:image:alt","content":"RuhiFlow — studio management software at one flat price"}],["$","meta","23",{"property":"og:type","content":"website"}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}],null]}],"$L28"]}],"p":"$@29","v":null,"s":"$d"}},"a":"$@2a","u":"$@2b","b":"_u6S5lQnCSefpEnb2bTVM"}
+2c:I[49057,["$2"],"IconMark"]
+14:null
+1a:["$","meta","24",{"name":"twitter:card","content":"summary_large_image"}]
+1b:["$","meta","25",{"name":"twitter:title","content":"RuhiFlow — Studio management software at one flat price"}]
+1c:["$","meta","26",{"name":"twitter:description","content":"Studio management software for class scheduling, tuition, attendance and parent messages. $49 a month flat, unlimited students, 0% platform fee."}]
+1d:["$","meta","27",{"name":"twitter:image","content":"https://ruhiflow.com/opengraph-image?d2a022c8a3a9fe50"}]
+1e:["$","meta","28",{"name":"twitter:image:alt","content":"RuhiFlow — studio management software at one flat price"}]
+1f:["$","meta","29",{"name":"twitter:image:type","content":"image/png"}]
+20:["$","meta","30",{"name":"twitter:image:width","content":"1200"}]
+21:["$","meta","31",{"name":"twitter:image:height","content":"630"}]
+22:["$","link","32",{"rel":"shortcut icon","href":"/icon.svg"}]
+23:["$","link","33",{"rel":"icon","href":"/icon.svg","type":"image/svg+xml"}]
+24:["$","link","34",{"rel":"icon","href":"/icons/icon-192.png","sizes":"192x192","type":"image/png"}]
+25:["$","link","35",{"rel":"icon","href":"/icons/icon-512.png","sizes":"512x512","type":"image/png"}]
+26:["$","link","36",{"rel":"apple-touch-icon","href":"/icons/icon-192.png","sizes":"192x192","type":"image/png"}]
+27:["$","$L2c","37",{}]
+28:["$","meta",null,{"name":"next-size-adjust","content":""}]
+d:300
+2b:true
+d:C
+2a:0
+f:"$undefined"
+c:"$undefined"
+29:"$undefined"
+15:"$undefined"
