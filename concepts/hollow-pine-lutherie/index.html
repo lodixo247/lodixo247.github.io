@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow &amp; Pine Lutherie — Handmade Acoustic Guitars, One at a Time</title>
+<meta name="description" content="A concept website for a one-bench acoustic guitar maker: tonewood library, build journal, commission queue and repair clinic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bone:#f5f0e6; --paper:#efe7d8; --ink:#1a140e; --walnut:#5a3a22; --walnut2:#3d2716;
+ --rust:#96451c; --line:#c9b99c; --card:#fbf8f1; --ok:#2e5d33; --warn:#8a5a00; --bad:#8f2d1d;
+ --serif:'Cormorant Garamond',Georgia,serif; --sans:'Archivo',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:var(--sans);cursor:pointer}
+::selection{background:var(--walnut);color:var(--bone)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+
+/* reading string — scroll-linked */
+#readString{position:fixed;top:0;left:0;height:3px;background:var(--rust);width:0;z-index:90}
+#readString::after{content:"";position:absolute;right:-5px;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--rust)}
+
+/* masthead */
+.masthead{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;justify-content:space-between;align-items:center;
+ padding:14px clamp(18px,4vw,44px);background:rgba(245,240,230,.94);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:clamp(21px,3vw,28px);letter-spacing:.01em;text-decoration:none}
+.wordmark em{color:var(--rust);font-style:italic}
+.mast-actions{display:flex;gap:10px;align-items:center}
+.chip-btn{background:transparent;border:1px solid var(--walnut);color:var(--walnut2);border-radius:999px;
+ padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s}
+.chip-btn:hover{background:var(--walnut);color:var(--bone)}
+.chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+
+/* index overlay */
+#indexOverlay{position:fixed;inset:0;z-index:85;background:var(--ink);color:var(--bone);
+ clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1);visibility:hidden}
+#indexOverlay.open{clip-path:inset(0 0 0 0);visibility:visible}
+.index-inner{height:100%;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(22px,7vw,110px) 40px}
+.index-inner ol{list-style:none;counter-reset:idx}
+.index-inner li{border-top:1px solid #4a3a2a;overflow:hidden}
+.index-inner a{display:flex;align-items:baseline;gap:22px;text-decoration:none;padding:clamp(10px,2.2vh,20px) 4px;
+ font-family:var(--serif);font-size:clamp(34px,6.5vw,72px);font-weight:600;line-height:1.05;
+ transform:translateY(110%);transition:transform .8s cubic-bezier(.22,1,.36,1),color .3s}
+#indexOverlay.open a{transform:none}
+.index-inner li:nth-child(2) a{transition-delay:.07s}.index-inner li:nth-child(3) a{transition-delay:.14s}
+.index-inner li:nth-child(4) a{transition-delay:.21s}.index-inner li:nth-child(5) a{transition-delay:.28s}
+.index-inner a:hover{color:#e0a878;font-style:italic}
+.index-num{font-family:var(--sans);font-size:16px;min-width:34px;font-weight:700;letter-spacing:.18em;color:#c9a37e}
+.index-note{margin-top:26px;color:#d8c9ae;font-size:14px;max-width:52ch}
+
+/* hero */
+.hero{padding-top:64px}
+.hero-photo{position:relative;height:min(78svh,820px);min-height:480px;overflow:hidden;background:var(--walnut2)}
+.hero-photo img{width:100%;height:112%;object-fit:cover;object-position:center 38%;will-change:transform}
+.hero-caption{position:absolute;left:clamp(18px,4vw,44px);top:16px;background:rgba(26,20,14,.82);color:var(--bone);
+ padding:8px 14px;font-size:12.5px;letter-spacing:.06em;max-width:min(520px,86vw)}
+.hero-title-wrap{position:relative;padding:0 clamp(18px,4vw,44px)}
+.hero h1{font-family:var(--serif);font-weight:700;line-height:.94;letter-spacing:-.01em;
+ font-size:clamp(56px,11.5vw,168px);margin-top:clamp(-86px,-7vw,-40px);position:relative;z-index:2}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:block;transform:translateY(112%);animation:riseIn 1.05s cubic-bezier(.22,1,.36,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.14s;color:var(--walnut)}
+.hero h1 em{color:var(--rust)}
+@keyframes riseIn{to{transform:none}}
+.hero-sub{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;max-width:1180px;margin:30px 0 8px}
+.hero-sub p{font-size:clamp(17px,2vw,20px);max-width:56ch}
+.hero-facts{list-style:none;border-top:2px solid var(--ink)}
+.hero-facts li{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.hero-facts b{font-family:var(--serif);font-size:21px}
+
+/* string band */
+.string-band{margin:34px clamp(18px,4vw,44px) 0;background:var(--ink);color:var(--bone);padding:26px clamp(18px,3vw,36px) 20px}
+.string-band h2{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:600;line-height:1.05}
+.string-band p{color:#e3d5ba;font-size:15px;margin:6px 0 14px;max-width:62ch}
+#strings{width:100%;height:172px;display:block;touch-action:pan-y}
+.string-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{background:var(--rust);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:13px;font-weight:700;
+ letter-spacing:.14em;text-transform:uppercase;transition:transform .25s,background .25s}
+.btn:hover{background:var(--walnut);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--bone);border:1px solid #8a7358}
+.btn.ghost:hover{background:#2c2117}
+#noteReadout{font-family:var(--serif);font-size:24px;font-style:italic;color:#e8b98a;min-height:34px}
+
+/* ticker */
+.ticker{margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:10px 0}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 46s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{white-space:nowrap;padding:0 26px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--walnut2)}
+.ticker b{color:var(--rust)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(64px,9vw,118px) clamp(18px,4vw,44px)}
+.sec-head{display:flex;align-items:flex-end;gap:26px;max-width:1280px;margin:0 auto 36px}
+.sec-num{font-family:var(--serif);font-size:clamp(64px,9vw,128px);font-weight:700;line-height:.8;color:transparent;
+ -webkit-text-stroke:2px var(--walnut);flex:none}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.4vw,84px);line-height:.98}
+.sec-head h2 em{color:var(--rust)}
+.sec-lede{max-width:1280px;margin:0 auto 40px;font-size:clamp(17px,2vw,20px);max-width:64ch;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+
+/* reveal (JS adds .in; no-JS stays visible) */
+.js .reveal{opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .clip-reveal img{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1),opacity .7s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.js .clip-reveal.in img{clip-path:inset(0 0 0 0)}
+
+/* tonewoods */
+#tonewoods{background:var(--paper)}
+.wood-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:start}
+.wood-photo{position:relative;overflow:hidden;background:var(--walnut2);aspect-ratio:4/3}
+.wood-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);
+ transition:opacity .7s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.wood-photo img.active{opacity:1;transform:none}
+.wood-tag{position:absolute;left:16px;bottom:16px;z-index:2;background:var(--bone);padding:8px 14px;
+ font-family:var(--serif);font-size:22px;font-weight:700}
+.wood-list{display:flex;flex-direction:column}
+.wood-btn{display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-align:left;background:transparent;
+ border:0;border-top:1px solid var(--line);padding:16px 6px;transition:background .3s,padding-left .3s}
+.wood-btn:last-of-type{border-bottom:1px solid var(--line)}
+.wood-btn .w-name{font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1}
+.wood-btn .w-role{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--walnut)}
+.wood-btn:hover{padding-left:16px}
+.wood-btn[aria-pressed="true"]{background:var(--card);padding-left:16px;box-shadow:inset 4px 0 0 var(--rust)}
+.wood-desc{margin:22px 0 6px;font-size:17px;min-height:82px}
+.bars{margin-top:14px;display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:134px 1fr 44px;gap:12px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bar-track{height:10px;background:#ddd0b8;position:relative;overflow:hidden}
+.bar-fill{position:absolute;inset:0;width:0;background:var(--walnut);transition:width 1s cubic-bezier(.22,1,.36,1)}
+.bar-row:nth-child(2) .bar-fill{background:var(--rust)}
+.bar-row:nth-child(3) .bar-fill{background:var(--ink)}
+.bar-val{font-family:var(--serif);font-size:20px;text-align:right}
+.warm-bright{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--walnut);margin-top:16px}
+.wb-track{height:3px;background:var(--line);position:relative;margin-top:8px}
+#wbDot{position:absolute;top:-7px;left:50%;width:17px;height:17px;border-radius:50%;background:var(--rust);
+ border:3px solid var(--bone);box-shadow:0 0 0 1px var(--rust);transition:left 1s cubic-bezier(.22,1,.36,1);transform:translateX(-50%)}
+
+/* journal */
+.journal-grid{display:grid;grid-template-columns:64px 1fr;gap:clamp(18px,4vw,52px)}
+.rail{position:relative}
+.rail-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);transform:translateX(-50%)}
+#railFill{position:absolute;left:50%;top:0;width:2px;height:0;background:var(--rust);transform:translateX(-50%)}
+.rail-dot{position:absolute;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
+ background:var(--bone);border:2px solid var(--walnut);color:var(--walnut2);font-family:var(--serif);font-size:19px;font-weight:700;
+ transition:background .35s,color .35s,transform .35s;z-index:2}
+.rail-dot.active{background:var(--rust);border-color:var(--rust);color:#fff;transform:translate(-50%,-50%) scale(1.14)}
+.chapter{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,54px);align-items:center;padding:clamp(30px,5vw,64px) 0;border-top:1px solid var(--line)}
+.chapter:first-child{border-top:0;padding-top:6px}
+.chapter:nth-child(even) .ch-photo{order:2}
+.ch-photo{overflow:hidden;aspect-ratio:4/3;background:var(--walnut2)}
+.ch-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.chapter:hover .ch-photo img{transform:scale(1.05)}
+.chapter h3{font-family:var(--serif);font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1;margin-bottom:12px}
+.chapter h3 em{color:var(--rust)}
+.chapter p{max-width:52ch}
+.ch-meta{display:flex;gap:26px;margin-top:18px;flex-wrap:wrap}
+.ch-meta div b{display:block;font-family:var(--serif);font-size:30px;line-height:1;color:var(--walnut)}
+.ch-meta div b span{text-transform:none;letter-spacing:0}
+.ch-meta div span{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5c4a33}
+
+/* commission */
+#commission{background:var(--ink);color:var(--bone)}
+#commission .sec-num{-webkit-text-stroke-color:#c9a37e}
+#commission .sec-lede{color:#e3d5ba}
+.builder{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:start}
+.opt-group{margin-bottom:30px}
+.opt-group h3{font-family:var(--serif);font-size:28px;font-weight:600;margin-bottom:12px}
+.opt-group h3 span{color:#e0a878;font-size:20px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{background:transparent;color:var(--bone);border:1px solid #6b563e;border-radius:999px;padding:11px 20px;
+ font-size:14.5px;font-weight:600;transition:all .3s}
+.opt:hover{border-color:#e0a878;transform:translateY(-2px)}
+.opt[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.commission-card{background:var(--card);color:var(--ink);padding:clamp(24px,3vw,38px);position:relative;transform:rotate(-1.2deg);
+ box-shadow:14px 18px 0 rgba(0,0,0,.35)}
+.commission-card h3{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.05}
+.card-lines{list-style:none;margin:18px 0;border-top:2px solid var(--ink)}
+.card-lines li{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:15px}
+.card-lines b{font-family:var(--serif);font-size:20px;text-align:right}
+.queue-meter{height:12px;background:#e4d8bf;position:relative;overflow:hidden;margin:8px 0 6px}
+#queueFill{position:absolute;inset:0;width:30%;background:var(--rust);transition:width 1s cubic-bezier(.22,1,.36,1)}
+.queue-label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--walnut2)}
+#stamp{position:absolute;right:20px;bottom:96px;border:3px solid var(--rust);color:var(--rust);border-radius:6px;
+ padding:8px 14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:14px;
+ transform:rotate(-11deg) scale(2.4);opacity:0;pointer-events:none;background:rgba(251,248,241,.85)}
+#stamp.on{animation:stampIn .45s cubic-bezier(.22,1.4,.36,1) forwards}
+@keyframes stampIn{to{opacity:1;transform:rotate(-11deg) scale(1)}}
+#stampHint{font-size:14px;color:#5c4a33;margin-top:12px;min-height:44px}
+
+/* repair */
+.triage{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,60px);align-items:start}
+.symptom{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;text-align:left;background:transparent;
+ border:0;border-top:1px solid var(--line);padding:17px 6px;font-size:17px;font-weight:600;transition:background .3s,padding-left .3s}
+.symptom:last-child{border-bottom:1px solid var(--line)}
+.symptom:hover{padding-left:16px}
+.symptom[aria-pressed="true"]{background:var(--card);padding-left:16px;box-shadow:inset 4px 0 0 var(--rust)}
+.symptom .arrow{font-family:var(--serif);font-size:26px;color:var(--rust);transition:transform .35s}
+.symptom[aria-pressed="true"] .arrow{transform:rotate(90deg)}
+.verdict{background:var(--card);border:1px solid var(--line);padding:clamp(24px,3vw,38px);position:sticky;top:96px}
+.verdict h3{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);font-weight:700;line-height:1.05}
+.urgency{display:flex;gap:6px;margin:18px 0 8px}
+.urgency i{flex:1;height:12px;background:#e0d3b8;transition:background .5s}
+.urgency i.lit1{background:#7d9b6a}.urgency i.lit2{background:#d9a441}.urgency i.lit3{background:var(--rust)}
+#urgencyLabel{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--walnut2)}
+.verdict p{margin-top:12px}
+.verdict .next{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;font-size:15.5px}
+.verdict .next b{color:var(--rust)}
+
+/* faq + form */
+#faq{background:var(--paper)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;
+ text-align:left;padding:19px 4px;font-family:var(--serif);font-size:clamp(22px,2.6vw,29px);font-weight:600;line-height:1.15}
+.qa .plus{font-family:var(--sans);font-size:26px;color:var(--rust);transition:transform .45s cubic-bezier(.22,1,.36,1);flex:none}
+.qa.open .plus{transform:rotate(45deg)}
+.qa-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+.qa.open .qa-body{grid-template-rows:1fr}
+.qa-body>div{overflow:hidden}
+.qa-body p{padding:0 4px 20px;max-width:54ch}
+form.enquiry{background:var(--card);border:1px solid var(--line);padding:clamp(24px,3vw,38px)}
+form.enquiry h3{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.05;margin-bottom:6px}
+form.enquiry>p{font-size:15px;color:#4d3d29;margin-bottom:18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--walnut2);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;padding:13px 14px;
+ font-family:var(--sans);font-size:16px;color:var(--ink);border-radius:0}
+.field textarea{min-height:104px;resize:vertical}
+.field .err{display:none;color:var(--bad);font-size:13.5px;font-weight:600;margin-top:5px}
+.field.invalid input,.field.invalid textarea{border-color:var(--bad)}
+.field.invalid .err{display:block}
+#formOk{display:none;background:#e7efe2;border:1px solid var(--ok);color:#21401f;padding:16px;margin-top:16px;font-size:15.5px}
+#formOk.show{display:block;animation:riseIn .6s ease}
+
+footer{background:var(--ink);color:var(--bone);padding:clamp(48px,7vw,84px) clamp(18px,4vw,44px) 36px}
+.foot-big{font-family:var(--serif);font-weight:700;font-size:clamp(44px,8.5vw,124px);line-height:.95}
+.foot-big em{color:#e0a878}
+.foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-top:34px;border-top:1px solid #4a3a2a;padding-top:22px;font-size:14px;color:#d8c9ae}
+.foot-grid a{color:var(--bone)}
+
+@media(max-width:860px){
+ .hero-sub,.wood-grid,.builder,.triage,.faq-grid{grid-template-columns:1fr}
+ .chapter{grid-template-columns:1fr}
+ .chapter:nth-child(even) .ch-photo{order:0}
+ .journal-grid{grid-template-columns:44px 1fr;gap:14px}
+ .rail-dot{width:38px;height:38px;font-size:16px}
+ .verdict{position:static}
+ .hero-photo{height:62svh;min-height:420px}
+ .sec-head{gap:16px}
+ .bar-row{grid-template-columns:96px 1fr 38px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .js .reveal{opacity:1;transform:none}
+ .js .clip-reveal img{clip-path:none}
+ .hero h1 .line span{transform:none}
+ .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="readString" aria-hidden="true"></div>
+
+<header class="masthead">
+ <a class="wordmark" href="#top">Hollow <em>&amp;</em> Pine</a>
+ <div class="mast-actions">
+  <button class="chip-btn" id="soundToggle" aria-pressed="false" title="Toggle pluck sound">Sound off</button>
+  <button class="chip-btn" id="indexBtn" aria-expanded="false" aria-controls="indexOverlay">Index</button>
+ </div>
+</header>
+
+<nav id="indexOverlay" aria-label="Site index">
+ <div class="index-inner">
+  <ol>
+   <li><a href="#tonewoods"><span class="index-num">01</span>Tonewood Library</a></li>
+   <li><a href="#journal"><span class="index-num">02</span>The Build Journal</a></li>
+   <li><a href="#commission"><span class="index-num">03</span>Commission Queue</a></li>
+   <li><a href="#repair"><span class="index-num">04</span>Repair Clinic</a></li>
+   <li><a href="#faq"><span class="index-num">05</span>Questions &amp; Enquiry</a></li>
+  </ol>
+  <p class="index-note">One bench, one pair of hands, one guitar at a time. This is a Lodixo concept website — the workshop, queue and prices are illustrative, the craft is real.</p>
+ </div>
+</nav>
+
+<main id="top">
+ <!-- HERO -->
+ <div class="hero">
+  <div class="hero-photo">
+   <img id="heroImg" src="https://images.pexels.com/photos/3811843/pexels-photo-3811843.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="A luthier stringing an acoustic guitar at a cluttered workbench, moulds and tools behind him" fetchpriority="high">
+   <p class="hero-caption">The bench, mid-stringing. Every Hollow &amp; Pine guitar is built, voiced and finished by one maker.</p>
+  </div>
+  <div class="hero-title-wrap">
+   <h1><span class="line"><span>A guitar is</span></span><span class="line"><span><em>hollow</em> wood,</span></span><span class="line"><span>taught to sing.</span></span></h1>
+   <div class="hero-sub">
+    <p>Factory guitars are built to a price. A commissioned guitar is built to a pair of hands — your reach, your attack, the songs you actually play. Hollow &amp; Pine is a one-bench lutherie making steel-string acoustics slowly, in the open, with a journal entry for every stage.</p>
+    <ul class="hero-facts">
+     <li><span>Guitars on the bench at once</span><b>One</b></li>
+     <li><span>Stages journalled per build</span><b>Four</b></li>
+     <li><span>Woods in the library</span><b>Four</b></li>
+     <li><span>Shortcuts taken</span><b>None</b></li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="string-band">
+   <h2>Pluck the bench strings</h2>
+   <p>Run a finger or cursor across the six strings — or strum them all. This is the whole idea of the workshop in one gesture: tension, wood, and a note that decays honestly. Turn sound on if you want to hear it.</p>
+   <canvas id="strings" width="1200" height="172" aria-label="Six pluckable strings" role="img"></canvas>
+   <div class="string-row">
+    <button class="btn" id="strumBtn" type="button">Strum all six</button>
+    <button class="btn ghost" id="chordBtn" type="button">Fingerpick a pattern</button>
+    <span id="noteReadout" aria-live="polite">Low E is waiting…</span>
+   </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+   <span><b>Journal</b> · Bracing carved, top tap-tuned</span><span><b>Library</b> · Cedar sets resting since spring</span>
+   <span><b>Queue</b> · Commissions taken in order, never rushed</span><span><b>Clinic</b> · Crack repairs before winter heating</span>
+   <span><b>Bench rule</b> · If it would not survive a decade, it does not leave</span>
+  </div></div>
+ </div>
+
+ <!-- 01 TONEWOODS -->
+ <section id="tonewoods">
+  <div class="sec-head reveal"><span class="sec-num">01</span><h2>The tonewood <em>library</em></h2></div>
+  <p class="sec-lede reveal">Wood is not decoration — it is the first EQ decision, made before a single brace is cut. Pick a set off the shelf and watch where it sits between warm and bright.</p>
+  <div class="wrap wood-grid">
+   <div class="wood-photo clip-reveal" id="woodPhoto">
+    <img data-wood="spruce" class="active" src="https://images.pexels.com/photos/4018946/pexels-photo-4018946.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Pale, straight-grained spruce boards">
+    <img data-wood="cedar" src="https://images.pexels.com/photos/26756410/pexels-photo-26756410.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Warm reddish cedar planks with visible grain" loading="lazy">
+    <img data-wood="mahogany" src="https://images.pexels.com/photos/168441/pexels-photo-168441.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Rich red-brown mahogany boards" loading="lazy">
+    <img data-wood="rosewood" src="https://images.pexels.com/photos/11555882/pexels-photo-11555882.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dark, streaked rosewood grain" loading="lazy">
+    <span class="wood-tag" id="woodTag">Sitka Spruce</span>
+   </div>
+   <div>
+    <div class="wood-list" role="group" aria-label="Choose a tonewood">
+     <button class="wood-btn" data-wood="spruce" aria-pressed="true"><span class="w-name">Sitka Spruce</span><span class="w-role">Top · Bright</span></button>
+     <button class="wood-btn" data-wood="cedar" aria-pressed="false"><span class="w-name">Western Cedar</span><span class="w-role">Top · Warm</span></button>
+     <button class="wood-btn" data-wood="mahogany" aria-pressed="false"><span class="w-name">Mahogany</span><span class="w-role">Back &amp; sides</span></button>
+     <button class="wood-btn" data-wood="rosewood" aria-pressed="false"><span class="w-name">Indian Rosewood</span><span class="w-role">Back &amp; sides</span></button>
+    </div>
+    <p class="wood-desc" id="woodDesc">The classic soundboard. Stiff for its weight, so it stays clear when you dig in hard — bright, articulate, and it opens up over years of playing. The flatpicker’s top.</p>
+    <div class="bars" aria-label="Tone spectrum">
+     <div class="bar-row"><span>Bass warmth</span><div class="bar-track"><div class="bar-fill" id="barBass"></div></div><span class="bar-val" id="valBass">–</span></div>
+     <div class="bar-row"><span>Mid presence</span><div class="bar-track"><div class="bar-fill" id="barMid"></div></div><span class="bar-val" id="valMid">–</span></div>
+     <div class="bar-row"><span>Treble sparkle</span><div class="bar-track"><div class="bar-fill" id="barTreble"></div></div><span class="bar-val" id="valTreble">–</span></div>
+    </div>
+    <div class="warm-bright"><span>Warm</span><span>Bright</span></div>
+    <div class="wb-track"><div id="wbDot"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 02 JOURNAL -->
+ <section id="journal">
+  <div class="sec-head reveal"><span class="sec-num">02</span><h2>The build <em>journal</em></h2></div>
+  <p class="sec-lede reveal">Four chapters, in order, every time. Scroll the journal — or tap a chapter number on the rail to jump straight to that stage of the build.</p>
+  <div class="wrap journal-grid">
+   <div class="rail" id="rail" aria-label="Chapter rail">
+    <div class="rail-line"></div><div id="railFill"></div>
+   </div>
+   <div id="chapters">
+    <article class="chapter" data-chapter="0">
+     <div class="ch-photo clip-reveal"><img src="https://images.pexels.com/photos/5974247/pexels-photo-5974247.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hands planing a board, thin shavings curling off the blade" loading="lazy"></div>
+     <div><h3>Chapter one — <em>the mould</em></h3>
+      <p>It starts as flat boards and a shape drawn full-size. Sides are bent over heat, the body is closed in a mould, and the top is thicknessed by hand — planed, flexed, tapped, planed again. A top that is a tenth of a millimetre too thick will never open up; too thin and it will not survive string tension.</p>
+      <div class="ch-meta"><div><b>2.6<span style="font-size:16px">mm</span></b><span>Top thickness</span></div><div><b>40+</b><span>Tap tests</span></div><div><b>1</b><span>Mould per shape</span></div></div>
+     </div>
+    </article>
+    <article class="chapter" data-chapter="1">
+     <div class="ch-photo clip-reveal"><img src="https://images.pexels.com/photos/10428448/pexels-photo-10428448.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Close view of an acoustic guitar top, soundhole rosette and bridge" loading="lazy"></div>
+     <div><h3>Chapter two — <em>bracing</em></h3>
+      <p>Under the top sits the real engine: an X-brace and its scalloped companions, glued in a go-bar deck and carved with a chisel. Bracing is where a guitar gets its headroom — how hard you can dig in before the sound compresses — and where a heavy hand can strangle it.</p>
+      <div class="ch-meta"><div><b>X</b><span>Brace pattern</span></div><div><b>24<span style="font-size:16px">h</span></b><span>Glue cure</span></div><div><b>0</b><span>Screws, ever</span></div></div>
+     </div>
+    </article>
+    <article class="chapter" data-chapter="2">
+     <div class="ch-photo clip-reveal"><img src="https://images.pexels.com/photos/3811833/pexels-photo-3811833.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="The luthier playing a newly built guitar at the bench, listening for balance" loading="lazy"></div>
+     <div><h3>Chapter three — <em>voicing</em></h3>
+      <p>Strung up in the white — no finish yet — the guitar is played, listened to, and adjusted. Saddle height, nut slots, a whisper off a brace through the soundhole. Voicing is the chapter no factory can afford: one instrument, tuned to itself, before it is sealed.</p>
+      <div class="ch-meta"><div><b>6</b><span>Strings, first tension</span></div><div><b>3</b><span>Listening sessions</span></div><div><b>0.1<span style="font-size:16px">mm</span></b><span>Saddle shims</span></div></div>
+     </div>
+    </article>
+    <article class="chapter" data-chapter="3">
+     <div class="ch-photo clip-reveal"><img src="https://images.pexels.com/photos/3853215/pexels-photo-3853215.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="The maker holding a finished acoustic guitar in the workshop" loading="lazy"></div>
+     <div><h3>Chapter four — <em>the finish</em></h3>
+      <p>A thin finish, levelled and polished by hand, protects the wood without putting a blanket over it. Then the final setup, a week of settling under tension, and one last play-through. Only then does the journal close and the guitar leave the bench.</p>
+      <div class="ch-meta"><div><b>Thin</b><span>Finish, always</span></div><div><b>7<span style="font-size:16px"> days</span></b><span>Settling under tension</span></div><div><b>1</b><span>Final play-through</span></div></div>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <!-- 03 COMMISSION -->
+ <section id="commission">
+  <div class="sec-head reveal"><span class="sec-num">03</span><h2>The commission <em>queue</em></h2></div>
+  <p class="sec-lede reveal">Build your commission on paper first. Every choice updates the card — and your honest place in the queue, because some woods and finishes take longer to source and cure.</p>
+  <div class="wrap builder">
+   <div>
+    <div class="opt-group" data-group="shape"><h3>Body shape <span>— how it sits, how it projects</span></h3>
+     <div class="opts">
+      <button class="opt" data-val="Parlor" data-months="0" aria-pressed="false">Parlor — intimate</button>
+      <button class="opt" data-val="OM / 000" data-months="0" aria-pressed="true">OM — balanced</button>
+      <button class="opt" data-val="Dreadnought" data-months="1" aria-pressed="false">Dreadnought — loud</button>
+      <button class="opt" data-val="Jumbo" data-months="1" aria-pressed="false">Jumbo — huge</button>
+     </div></div>
+    <div class="opt-group" data-group="wood"><h3>Tonewood pairing <span>— from the library above</span></h3>
+     <div class="opts">
+      <button class="opt" data-val="Spruce + Mahogany" data-months="0" aria-pressed="true">Spruce + Mahogany</button>
+      <button class="opt" data-val="Cedar + Rosewood" data-months="1" aria-pressed="false">Cedar + Rosewood</button>
+      <button class="opt" data-val="Spruce + Rosewood" data-months="1" aria-pressed="false">Spruce + Rosewood</button>
+      <button class="opt" data-val="All Mahogany" data-months="2" aria-pressed="false">All Mahogany</button>
+     </div></div>
+    <div class="opt-group" data-group="finish"><h3>Finish <span>— protection without a blanket</span></h3>
+     <div class="opts">
+      <button class="opt" data-val="Satin, hand-rubbed" data-months="0" aria-pressed="true">Satin</button>
+      <button class="opt" data-val="Gloss, levelled by hand" data-months="1" aria-pressed="false">Gloss</button>
+      <button class="opt" data-val="French polish" data-months="1" aria-pressed="false">French polish</button>
+     </div></div>
+    <div class="opt-group" data-group="inlay"><h3>Inlay <span>— the signature detail</span></h3>
+     <div class="opts">
+      <button class="opt" data-val="Plain dots" data-months="0" aria-pressed="true">Plain dots</button>
+      <button class="opt" data-val="Wood rosette" data-months="0" aria-pressed="false">Wood rosette</button>
+      <button class="opt" data-val="Mother-of-pearl vine" data-months="1" aria-pressed="false">Pearl vine</button>
+     </div></div>
+   </div>
+   <div class="commission-card" id="commissionCard">
+    <h3>Commission card</h3>
+    <ul class="card-lines">
+     <li><span>Body shape</span><b id="cardShape">OM / 000</b></li>
+     <li><span>Tonewoods</span><b id="cardWood">Spruce + Mahogany</b></li>
+     <li><span>Finish</span><b id="cardFinish">Satin, hand-rubbed</b></li>
+     <li><span>Inlay</span><b id="cardInlay">Plain dots</b></li>
+     <li><span>Estimated build</span><b id="cardMonths">—</b></li>
+    </ul>
+    <div class="queue-label"><span>Queue position</span><span id="queueText">—</span></div>
+    <div class="queue-meter"><div id="queueFill"></div></div>
+    <p style="font-size:14px;color:#5c4a33">One guitar on the bench at a time. Longer builds hold the bench longer — the queue estimate is honest, not a sales trick.</p>
+    <div id="stamp">In the queue</div>
+    <button class="btn" id="stampBtn" type="button" style="margin-top:18px">Stamp my commission</button>
+    <p id="stampHint" aria-live="polite">Stamp the card to hold your place in this concept queue.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- 04 REPAIR -->
+ <section id="repair">
+  <div class="sec-head reveal"><span class="sec-num">04</span><h2>The repair <em>clinic</em></h2></div>
+  <p class="sec-lede reveal">Most guitar damage gets worse quietly. Pick the symptom you are seeing and get a straight answer: how urgent it is, and what happens next.</p>
+  <div class="wrap triage">
+   <div role="group" aria-label="Choose a symptom">
+    <button class="symptom" data-sym="crack" aria-pressed="true"><span>A crack in the top or back</span><span class="arrow">→</span></button>
+    <button class="symptom" data-sym="buzz" aria-pressed="false"><span>Buzzing that was not there before</span><span class="arrow">→</span></button>
+    <button class="symptom" data-sym="action" aria-pressed="false"><span>Strings sitting higher every month</span><span class="arrow">→</span></button>
+    <button class="symptom" data-sym="bridge" aria-pressed="false"><span>Bridge lifting at the back edge</span><span class="arrow">→</span></button>
+    <button class="symptom" data-sym="fret" aria-pressed="false"><span>Grooves worn into the frets</span><span class="arrow">→</span></button>
+   </div>
+   <div class="verdict" aria-live="polite">
+    <h3 id="verdictTitle"></h3>
+    <div class="urgency" id="urgencyBars"><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="urgencyLabel"></p>
+    <p id="verdictBody"></p>
+    <p class="next" id="verdictNext"></p>
+   </div>
+  </div>
+ </section>
+
+ <!-- 05 FAQ + ENQUIRY -->
+ <section id="faq">
+  <div class="sec-head reveal"><span class="sec-num">05</span><h2>Questions, <em>answered straight</em></h2></div>
+  <div class="wrap faq-grid">
+   <div>
+    <div class="qa"><button type="button" aria-expanded="false">How long does a commission really take?<span class="plus">+</span></button>
+     <div class="qa-body"><div><p>Months, not weeks — and the queue matters more than the build. The card above estimates both honestly. Anyone promising a handmade guitar in a fortnight is selling you a factory instrument with a story attached.</p></div></div></div>
+    <div class="qa"><button type="button" aria-expanded="false">Can I visit the bench while mine is built?<span class="plus">+</span></button>
+     <div class="qa-body"><div><p>Yes — at chapter boundaries. You get journal photos at mould, bracing, voicing and finish, and one in-person visit at voicing, when your ears can still change the outcome.</p></div></div></div>
+    <div class="qa"><button type="button" aria-expanded="false">What if I do not know which wood I want?<span class="plus">+</span></button>
+     <div class="qa-body"><div><p>That is normal, and it is what the tonewood library is for. Tell the bench how you play — fingerstyle or flatpick, soft or digging in — and the pairing follows from that, not from fashion.</p></div></div></div>
+    <div class="qa"><button type="button" aria-expanded="false">Do you repair guitars you did not build?<span class="plus">+</span></button>
+     <div class="qa-body"><div><p>Yes. The clinic takes in cracks, lifting bridges, fret wear and setup problems on any acoustic. Structural work is quoted after inspection, never from a photo alone.</p></div></div></div>
+    <div class="qa"><button type="button" aria-expanded="false">Is this a real workshop I can order from?<span class="plus">+</span></button>
+     <div class="qa-body"><div><p>Hollow &amp; Pine is a concept website designed by Lodixo to show what a one-bench lutherie could look like online. The craft, stages and repair advice are real; the queue is illustrative.</p></div></div></div>
+   </div>
+   <form class="enquiry" id="enquiryForm" novalidate>
+    <h3>Start an enquiry</h3>
+    <p>Commission, repair, or just wood-curious — write it plainly. In this concept the form validates in your browser and sends nothing anywhere.</p>
+    <div class="field" id="fName"><label for="inName">Your name</label>
+     <input id="inName" name="name" type="text" autocomplete="name" placeholder="e.g. June Alvarez">
+     <span class="err">Please tell the bench your name.</span></div>
+    <div class="field" id="fEmail"><label for="inEmail">Email</label>
+     <input id="inEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+     <span class="err">That email does not look complete — check for an @ and a domain.</span></div>
+    <div class="field"><label for="inKind">I am asking about</label>
+     <select id="inKind" name="kind">
+      <option>A new commission</option><option>A repair</option><option>Tonewood advice</option><option>Something else</option>
+     </select></div>
+    <div class="field" id="fMsg"><label for="inMsg">Your message</label>
+     <textarea id="inMsg" name="message" placeholder="How you play, what you hear in your head, what the guitar is doing…"></textarea>
+     <span class="err">Give the bench a sentence or two to work with (at least 12 characters).</span></div>
+    <button class="btn" type="submit">Send the enquiry</button>
+    <div id="formOk" role="status"></div>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <p class="foot-big">One bench.<br>One guitar.<br><em>Then yours.</em></p>
+ <div class="foot-grid">
+  <span>Hollow &amp; Pine Lutherie — a Lodixo concept website</span>
+  <span>Photography: Pexels (licensed stock)</span>
+  <a href="#top">Back to the bench ↑</a>
+ </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ticker duplicate for seamless loop */
+const track = $('#tickerTrack'); track.innerHTML += track.innerHTML;
+
+/* index overlay */
+const overlay = $('#indexOverlay'), indexBtn = $('#indexBtn');
+function setIndex(open){
+ overlay.classList.toggle('open', open);
+ indexBtn.setAttribute('aria-expanded', open);
+ indexBtn.textContent = open ? 'Close' : 'Index';
+ document.body.style.overflow = open ? 'hidden' : '';
+}
+indexBtn.addEventListener('click', () => setIndex(!overlay.classList.contains('open')));
+overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setIndex(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setIndex(false); });
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => {
+ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .18 });
+$$('.reveal,.clip-reveal').forEach(el => io.observe(el));
+
+/* scroll-linked: reading string, hero parallax, journal rail */
+const heroImg = $('#heroImg'), chapters = $$('.chapter'), rail = $('#rail'), railFill = $('#railFill');
+/* build rail dots at chapter positions */
+const dots = chapters.map((ch, i) => {
+ const b = document.createElement('button');
+ b.className = 'rail-dot'; b.type = 'button'; b.textContent = i + 1;
+ b.setAttribute('aria-label', 'Go to chapter ' + (i + 1));
+ b.addEventListener('click', () => ch.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }));
+ rail.appendChild(b); return b;
+});
+function placeDots(){
+ const railTop = rail.getBoundingClientRect().top + scrollY;
+ chapters.forEach((ch, i) => {
+  const r = ch.getBoundingClientRect();
+  dots[i].style.top = (r.top + scrollY - railTop + Math.min(90, r.height / 2)) + 'px';
+ });
+}
+let ticking = false;
+function onScroll(){
+ if (ticking) return; ticking = true;
+ requestAnimationFrame(() => {
+  ticking = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#readString').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  if (!reduced && scrollY < innerHeight * 1.2)
+   heroImg.style.transform = 'translateY(' + (scrollY * .12) + 'px)';
+  const rr = rail.getBoundingClientRect();
+  const prog = Math.min(1, Math.max(0, (innerHeight * .55 - rr.top) / rr.height));
+  railFill.style.height = (prog * 100) + '%';
+  let active = 0;
+  chapters.forEach((ch, i) => { if (ch.getBoundingClientRect().top < innerHeight * .55) active = i; });
+  dots.forEach((d, i) => d.classList.toggle('active', i === active));
+ });
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { placeDots(); onScroll(); });
+addEventListener('load', () => { placeDots(); onScroll(); });
+placeDots(); onScroll();
+
+/* ---- pluckable strings ---- */
+const canvas = $('#strings'), ctx = canvas.getContext('2d');
+const NOTES = [
+ { name: 'Low E', freq: 82.41 }, { name: 'A', freq: 110 }, { name: 'D', freq: 146.83 },
+ { name: 'G', freq: 196 }, { name: 'B', freq: 246.94 }, { name: 'High E', freq: 329.63 }
+];
+const strings = NOTES.map((n, i) => ({ ...n, amp: 0, phase: Math.random() * 6, t: 0 }));
+let soundOn = false, audioCtx = null;
+const soundToggle = $('#soundToggle');
+soundToggle.addEventListener('click', () => {
+ soundOn = !soundOn;
+ soundToggle.setAttribute('aria-pressed', soundOn);
+ soundToggle.textContent = soundOn ? 'Sound on' : 'Sound off';
+ if (soundOn && !audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+ if (soundOn && audioCtx.state === 'suspended') audioCtx.resume();
+ if (soundOn) pluck(0, .8);
+});
+function tone(freq, vol){
+ if (!soundOn || !audioCtx) return;
+ const t = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+ osc.type = 'triangle'; osc.frequency.value = freq;
+ const osc2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+ osc2.type = 'sine'; osc2.frequency.value = freq * 2;
+ g.gain.setValueAtTime(vol * .28, t); g.gain.exponentialRampToValueAtTime(.0001, t + 2.4);
+ g2.gain.setValueAtTime(vol * .08, t); g2.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+ osc.connect(g).connect(audioCtx.destination); osc2.connect(g2).connect(audioCtx.destination);
+ osc.start(t); osc2.start(t); osc.stop(t + 2.5); osc2.stop(t + 1.2);
+}
+function pluck(i, strength = 1){
+ const s = strings[i]; s.amp = 26 * strength; s.t = 0;
+ $('#noteReadout').textContent = s.name + ' — ' + s.freq.toFixed(1) + ' Hz, ringing…';
+ tone(s.freq, strength);
+}
+function sizeCanvas(){
+ const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+ canvas.width = r.width * dpr; canvas.height = 172 * dpr;
+}
+sizeCanvas(); addEventListener('resize', sizeCanvas);
+let lastPlucked = -1;
+function pointerPluck(e){
+ const r = canvas.getBoundingClientRect();
+ const y = (e.clientY - r.top) / r.height;
+ const i = Math.min(5, Math.max(0, Math.floor(y * 6)));
+ if (i !== lastPlucked) { pluck(i, .9); lastPlucked = i; }
+}
+canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) pointerPluck(e); });
+canvas.addEventListener('pointerdown', e => { lastPlucked = -1; pointerPluck(e); });
+canvas.addEventListener('pointerleave', () => lastPlucked = -1);
+$('#strumBtn').addEventListener('click', () => strings.forEach((s, i) => setTimeout(() => pluck(i, 1), i * 95)));
+$('#chordBtn').addEventListener('click', () => [0, 2, 4, 5, 4, 2, 3, 1].forEach((n, i) => setTimeout(() => pluck(n, .75), i * 210)));
+function drawStrings(now){
+ const W = canvas.width, H = canvas.height, dpr = Math.min(2, devicePixelRatio || 1);
+ ctx.clearRect(0, 0, W, H);
+ strings.forEach((s, i) => {
+  const yBase = H * (i + .5) / 6;
+  s.t += 1 / 60;
+  const decay = Math.exp(-s.t * 1.6);
+  const idle = reduced ? 0 : Math.sin(now / 900 + s.phase) * 1.6;
+  ctx.beginPath();
+  for (let x = 0; x <= W; x += 8) {
+   const u = x / W;
+   const vib = Math.sin(u * Math.PI) * s.amp * dpr * decay * Math.sin(now / (46 - i * 4) + s.phase);
+   const y = yBase + vib + idle * Math.sin(u * Math.PI);
+   x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  const ringing = s.amp * decay > 2;
+  ctx.strokeStyle = ringing ? '#e8b98a' : (i < 3 ? '#a98a64' : '#d8c9ae');
+  ctx.lineWidth = (i < 3 ? 3.2 - i * .5 : 1.6) * dpr;
+  ctx.stroke();
+  ctx.fillStyle = ringing ? '#e8b98a' : '#8a7358';
+  ctx.font = '700 ' + 12 * dpr + 'px Archivo, sans-serif';
+  ctx.fillText(s.name.toUpperCase(), 6 * dpr, yBase - 8 * dpr);
+ });
+ requestAnimationFrame(drawStrings);
+}
+requestAnimationFrame(drawStrings);
+/* welcome strum when the band first appears */
+new IntersectionObserver((es, o) => es.forEach(e => {
+ if (e.isIntersecting) { strings.forEach((s, i) => setTimeout(() => pluck(i, .55), 250 + i * 110)); o.disconnect(); }
+}), { threshold: .4 }).observe(canvas);
+
+/* ---- tonewood library ---- */
+const WOODS = {
+ spruce:   { tag: 'Sitka Spruce', bass: 58, mid: 72, treble: 92, wb: 82,
+  desc: 'The classic soundboard. Stiff for its weight, so it stays clear when you dig in hard — bright, articulate, and it opens up over years of playing. The flatpicker’s top.' },
+ cedar:    { tag: 'Western Cedar', bass: 78, mid: 84, treble: 60, wb: 34,
+  desc: 'Softer and warmer from the first note. Cedar answers a light touch immediately, which is why fingerstyle players love it — and why it dents if you treat it roughly.' },
+ mahogany: { tag: 'Mahogany', bass: 70, mid: 90, treble: 55, wb: 26,
+  desc: 'Dry, woody and mid-forward. Mahogany backs and sides keep the fundamental strong and the overtones polite — the sound of old blues records and honest songwriting.' },
+ rosewood: { tag: 'Indian Rosewood', bass: 94, mid: 62, treble: 86, wb: 64,
+  desc: 'Deep bass, glassy treble, a scooped middle that leaves room for a voice. Rosewood is the grand-piano pairing — lush, reverberant, unmistakable.' }
+};
+function setWood(key){
+ const w = WOODS[key];
+ $$('.wood-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.wood === key));
+ $$('#woodPhoto img').forEach(img => img.classList.toggle('active', img.dataset.wood === key));
+ $('#woodTag').textContent = w.tag;
+ $('#woodDesc').textContent = w.desc;
+ [['Bass', w.bass], ['Mid', w.mid], ['Treble', w.treble]].forEach(([n, v]) => {
+  $('#bar' + n).style.width = v + '%'; $('#val' + n).textContent = v;
+ });
+ $('#wbDot').style.left = w.wb + '%';
+}
+$$('.wood-btn').forEach(b => b.addEventListener('click', () => setWood(b.dataset.wood)));
+setWood('spruce');
+
+/* ---- commission builder ---- */
+const cardFields = { shape: '#cardShape', wood: '#cardWood', finish: '#cardFinish', inlay: '#cardInlay' };
+function updateCard(){
+ let extra = 0;
+ $$('.opt-group').forEach(g => {
+  const sel = g.querySelector('.opt[aria-pressed="true"]');
+  $(cardFields[g.dataset.group]).textContent = sel.dataset.val;
+  extra += +sel.dataset.months;
+ });
+ const months = 3 + extra, queue = 3 + Math.round(extra / 2);
+ $('#cardMonths').textContent = months + '–' + (months + 2) + ' months';
+ $('#queueText').textContent = 'No. ' + queue + ' in line';
+ $('#queueFill').style.width = Math.min(92, 22 + extra * 11) + '%';
+ $('#stamp').classList.remove('on');
+ $('#stampHint').textContent = 'Choices changed — stamp the card again to hold the new place.';
+}
+$$('.opt-group .opt').forEach(btn => btn.addEventListener('click', () => {
+ btn.closest('.opts').querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', o === btn));
+ updateCard();
+}));
+updateCard();
+$('#stampHint').textContent = 'Stamp the card to hold your place in this concept queue.';
+$('#stampBtn').addEventListener('click', () => {
+ const stamp = $('#stamp');
+ stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
+ $('#stampHint').textContent = 'Stamped. ' + $('#queueText').textContent + ' — estimated build ' +
+  $('#cardMonths').textContent + '. The bench will write when your chapter one begins.';
+ pluck(5, .7);
+});
+
+/* ---- repair clinic ---- */
+const SYMPTOMS = {
+ crack: { title: 'A crack is a clock ticking', level: 4, label: 'Urgency 4 of 5 — book it in soon',
+  body: 'Top and back cracks spread with humidity swings, and every week open is a week of dirt working into the glue line. Caught early, most cracks close almost invisibly with cleats inside.',
+  next: '<b>Next step:</b> loosen the strings a step, keep the guitar cased with a humidifier, and bring it in before the next heating season.' },
+ buzz: { title: 'New buzz, new cause', level: 2, label: 'Urgency 2 of 5 — diagnose before adjusting',
+  body: 'A buzz that appeared recently usually means something moved: a fret lifting, the top sinking in dry air, or a loose brace. Raising the saddle to hide it treats the symptom and buries the cause.',
+  next: '<b>Next step:</b> note which strings and frets buzz, check humidity first, then let the bench tap-test the braces.' },
+ action: { title: 'Rising action is geometry talking', level: 3, label: 'Urgency 3 of 5 — measure, do not guess',
+  body: 'Strings creeping higher month by month can be simple humidity swell — or the neck angle slowly losing to string tension. The difference is measured at the 12th fret and the bridge, not felt.',
+  next: '<b>Next step:</b> measure the gap at the 12th fret, photograph a straightedge on the frets to the bridge, and bring both numbers in.' },
+ bridge: { title: 'A lifting bridge will not wait', level: 5, label: 'Urgency 5 of 5 — detune it today',
+  body: 'Once the back edge lifts, string tension is peeling the bridge off a little more every day. Left alone it can tear spruce fibres out of the top when it finally lets go.',
+  next: '<b>Next step:</b> slacken all six strings now, do not glue it yourself, and get it to a bench this week.' },
+ fret: { title: 'Grooves are mileage, not damage', level: 1, label: 'Urgency 1 of 5 — plan it, do not rush it',
+  body: 'Fret wear means the guitar has been played, which is the point. Shallow grooves dress out with a level and crown; deep ones eventually want new wire, ideally before intonation suffers.',
+  next: '<b>Next step:</b> if notes still ring clean, schedule a fret dress at your next setup and keep playing.' }
+};
+function setSymptom(key){
+ const s = SYMPTOMS[key];
+ $$('.symptom').forEach(b => b.setAttribute('aria-pressed', b.dataset.sym === key));
+ $('#verdictTitle').textContent = s.title;
+ $('#urgencyLabel').textContent = s.label;
+ $('#verdictBody').textContent = s.body;
+ $('#verdictNext').innerHTML = s.next;
+ $$('#urgencyBars i').forEach((bar, i) => {
+  bar.className = i < s.level ? 'lit' + (s.level <= 2 ? 1 : s.level === 3 ? 2 : 3) : '';
+ });
+}
+$$('.symptom').forEach(b => b.addEventListener('click', () => setSymptom(b.dataset.sym)));
+setSymptom('crack');
+
+/* ---- FAQ ---- */
+$$('.qa > button').forEach(btn => btn.addEventListener('click', () => {
+ const item = btn.parentElement, open = item.classList.contains('open');
+ $$('.qa').forEach(q => { q.classList.remove('open'); q.querySelector('button').setAttribute('aria-expanded', 'false'); });
+ if (!open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+}));
+
+/* ---- enquiry form ---- */
+$('#enquiryForm').addEventListener('submit', e => {
+ e.preventDefault();
+ const name = $('#inName').value.trim(), email = $('#inEmail').value.trim(), msg = $('#inMsg').value.trim();
+ const checks = [
+  ['#fName', name.length >= 2],
+  ['#fEmail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)],
+  ['#fMsg', msg.length >= 12]
+ ];
+ let firstBad = null;
+ checks.forEach(([sel, ok]) => {
+  $(sel).classList.toggle('invalid', !ok);
+  if (!ok && !firstBad) firstBad = $(sel + ' input, ' + sel + ' textarea');
+ });
+ const okBox = $('#formOk');
+ if (firstBad) { okBox.classList.remove('show'); firstBad.focus(); return; }
+ okBox.textContent = 'Thank you, ' + name.split(' ')[0] + ' — your enquiry (' + $('#inKind').value.toLowerCase() + ') reads clearly. In this concept nothing was sent; on the real bench, a reply would come from the maker, not a mail robot.';
+ okBox.classList.add('show');
+ pluck(3, .7);
+});
+['inName', 'inEmail', 'inMsg'].forEach(id => $('#' + id).addEventListener('input', e =>
+ e.target.closest('.field').classList.remove('invalid')));
+</script>
+</body>
+</html>

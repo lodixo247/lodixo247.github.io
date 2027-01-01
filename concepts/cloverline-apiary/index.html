@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloverline Apiary — Honey by the Flower</title>
+<meta name="description" content="Small-batch raw honey sold by the flower it came from. Shop the shelf, read a hive frame, scrub the seasons, plant for the bees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6E3; --cream2:#F7E9C8; --ink:#24301F; --ink2:#33452B;
+  --amber:#D98A00; --amber-d:#8A5200; --honey:#F2B33D; --paper:#FFFDF6;
+  --line:#E3D2A8; --bad:#B3261E; --ok:#2E6B34;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber-d);outline-offset:2px}
+.hand{font-family:'Caveat',cursive}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+h1,h2{font-weight:900;letter-spacing:-.02em;line-height:.98}
+h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.lede{font-size:1.13rem;max-width:56ch;color:#3C4A34}
+section{padding:96px 0;position:relative}
+.js .rise{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+
+/* ---------- sticky shop bar ---------- */
+.bar{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--cream);box-shadow:0 4px 24px rgba(36,48,31,.25)}
+.bar-in{display:flex;align-items:center;gap:26px;padding:13px 22px;max-width:1240px;margin:0 auto}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo .hand{color:var(--honey);font-size:1.55rem;font-weight:700}
+.bar nav{display:flex;gap:22px;margin-left:auto}
+.bar nav a{text-decoration:none;font-weight:600;font-size:.95rem;opacity:.92;position:relative;padding:4px 0}
+.bar nav a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--honey);transition:width .45s var(--ease)}
+.bar nav a:hover::after{width:100%}
+.cartbtn{margin-left:8px;background:var(--honey);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;font-weight:800;display:flex;gap:9px;align-items:center;transition:transform .3s var(--ease)}
+.cartbtn:hover{transform:translateY(-2px)}
+.cartbtn.bump{animation:bump .55s var(--ease)}
+@keyframes bump{30%{transform:scale(1.14) rotate(-2deg)}60%{transform:scale(.96)}}
+.count{background:var(--ink);color:var(--honey);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 84px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:54px;align-items:center}
+.hero-photo{position:relative;clip-path:polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)}
+.hero-photo img{width:100%;height:620px;object-fit:cover;object-position:62% 50%;transform:scale(1.06);will-change:transform}
+.chip{position:absolute;left:18px;bottom:26px;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.28);transform:rotate(-2deg)}
+.chip .hand{color:var(--amber-d);font-size:1.3rem}
+.pollen{position:absolute;border-radius:50%;background:var(--honey);opacity:.75;pointer-events:none;animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(26px,-44px)}}
+h1{font-size:clamp(3.2rem,7.4vw,6.2rem)}
+h1 .amber{color:var(--amber-d)}
+.hero-copy p{margin:22px 0 30px}
+.meter{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:24px 24px 20px;box-shadow:8px 8px 0 var(--honey)}
+.meter-top{display:flex;align-items:center;gap:16px}
+.drop{width:52px;height:52px;border-radius:50% 50% 50% 6px;transform:rotate(45deg);background:#F6C453;transition:background .6s var(--ease);flex:none;border:2px solid var(--ink)}
+.meter h3{font-size:1.35rem;font-weight:900}
+.meter .hand{color:var(--amber-d);font-size:1.35rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;background:var(--cream2);border:2px solid var(--ink);margin:20px 0 8px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--amber);border:3px solid var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--amber);border:3px solid var(--ink)}
+.scale{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;color:#5A6B4E}
+.meter-read{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.meter-read strong{font-size:1.15rem}
+.meter-read span{color:#4A5A3E}
+.btn{background:var(--ink);color:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:13px 24px;font-weight:800;transition:transform .3s var(--ease),background .3s}
+.btn:hover{transform:translateY(-3px);background:var(--ink2)}
+.btn.amber{background:var(--honey);color:var(--ink)}
+.btn.amber:hover{background:var(--amber-d);color:#fff}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust li{list-style:none;border:2px solid var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:.9rem;background:var(--cream)}
+.trust li b{color:var(--amber-d)}
+
+/* ticker */
+.ticker{background:var(--honey);color:var(--ink);overflow:hidden;padding:13px 0;border-block:2px solid var(--ink)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-weight:900;font-size:1.05rem;white-space:nowrap}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- shop ---------- */
+.shop-head{display:flex;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.filters{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.filters button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:10px 20px;font-weight:800;transition:all .3s var(--ease)}
+.filters button.on{background:var(--ink);color:var(--honey)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(36,48,31,.22)}
+.card.hide{display:none}
+.card .ph{height:250px;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover .ph img{transform:scale(1.09)}
+.price-tag{position:absolute;top:14px;right:14px;background:var(--honey);border:2px solid var(--ink);border-radius:999px;font-weight:900;padding:6px 14px;transform:rotate(3deg)}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-size:1.5rem;font-weight:900}
+.card .notes{color:#4A5A3E}
+.hexrow{display:flex;gap:5px;align-items:center;margin-top:2px}
+.hex{width:19px;height:21px;background:var(--cream2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:background .35s,transform .35s}
+.hex.full{background:var(--amber)}
+.card:hover .hex.full{transform:translateY(-3px)}
+.hexrow small{margin-left:8px;font-weight:700;color:#5A6B4E}
+.buyrow{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px}
+.qty{display:flex;align-items:center;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.qty button{width:38px;height:44px;border:0;background:var(--cream);font-size:1.2rem;font-weight:900}
+.qty button:hover{background:var(--cream2)}
+.qty output{min-width:30px;text-align:center;font-weight:900}
+.add{flex:1;background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:13px 10px;font-weight:800;transition:background .3s,transform .3s var(--ease)}
+.add:hover{background:var(--amber-d);transform:translateY(-2px)}
+.card.wobble{animation:wob .7s var(--ease)}
+@keyframes wob{20%{transform:rotate(-1.6deg)}45%{transform:rotate(1.3deg)}70%{transform:rotate(-.7deg)}}
+.fly{position:fixed;z-index:90;width:74px;height:74px;border-radius:14px;object-fit:cover;border:3px solid var(--honey);pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+
+/* hex seam */
+.seam{display:flex;justify-content:center;gap:7px;padding:6px 0 0;flex-wrap:wrap}
+.seam .hex{width:26px;height:29px;cursor:pointer}
+.seam .hex:hover{background:var(--amber);transform:translateY(-4px) rotate(8deg)}
+
+/* ---------- hive inspector (dark) ---------- */
+.dark{background:var(--ink);color:var(--cream)}
+.dark .lede{color:#CBD8BC}
+.hive-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:54px;align-items:center;margin-top:44px}
+.frame-photo{position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--honey)}
+.frame-photo img{width:100%;height:520px;object-fit:cover;transition:opacity .5s var(--ease),transform 1.2s var(--ease)}
+.frame-photo.swap img{opacity:.15;transform:scale(1.05)}
+.frame-nav{position:absolute;bottom:16px;right:16px;display:flex;gap:10px}
+.frame-nav button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--honey);font-size:1.3rem;font-weight:900;transition:transform .3s var(--ease)}
+.frame-nav button:hover{transform:scale(1.12)}
+.frame-btns{display:grid;gap:14px;margin-bottom:30px}
+.frame-btns button{text-align:left;background:transparent;color:var(--cream);border:2px solid #55664A;border-radius:16px;padding:18px 20px;transition:all .4s var(--ease)}
+.frame-btns button b{font-size:1.2rem;display:block}
+.frame-btns button span{color:#B9C9A6}
+.frame-btns button.on{background:var(--honey);color:var(--ink);border-color:var(--honey);transform:translateX(10px)}
+.frame-btns button.on span{color:#5A4310}
+.stat{margin-bottom:18px}
+.stat label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:7px}
+.track{height:16px;border:2px solid #55664A;border-radius:999px;overflow:hidden;background:#1B2617}
+.fill{height:100%;width:0;background:var(--honey);border-radius:999px;transition:width 1.1s var(--ease)}
+.verdict{font-size:1.25rem;font-weight:700;border-left:6px solid var(--honey);padding-left:18px;margin-top:26px;min-height:3.4em}
+.verdict .hand{color:var(--honey);font-size:1.7rem}
+
+/* ---------- seasons ---------- */
+.season-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:54px;align-items:center;margin-top:44px}
+.wheel-wrap{display:grid;place-items:center;gap:26px}
+.wheel{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);position:relative;background:var(--paper);box-shadow:10px 10px 0 var(--cream2);transition:transform 1.1s var(--ease)}
+.wheel .spoke{position:absolute;inset:0;display:grid;place-items:start center;padding-top:26px;font-weight:900;font-size:1.05rem}
+.wheel .spoke:nth-child(2){transform:rotate(90deg)}
+.wheel .spoke:nth-child(3){transform:rotate(180deg)}
+.wheel .spoke:nth-child(4){transform:rotate(270deg)}
+.wheel .hub{position:absolute;inset:36%;border-radius:50%;background:var(--honey);border:3px solid var(--ink);display:grid;place-items:center;font-size:2rem}
+.wheel-pointer{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:26px solid var(--amber-d);margin-bottom:-14px;z-index:2}
+.season-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.season-btns button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:10px 20px;font-weight:800;transition:all .3s var(--ease)}
+.season-btns button.on{background:var(--honey);color:var(--ink);border-color:var(--amber-d)}
+.season-photo{clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,0 10%);border-radius:0}
+.season-photo img{width:100%;height:460px;object-fit:cover;transition:opacity .5s var(--ease)}
+.season-photo.swap img{opacity:.15}
+.season-copy h3{font-size:2.2rem;font-weight:900;margin:22px 0 10px}
+.season-copy p{max-width:54ch;color:#3C4A34;font-size:1.08rem}
+.season-fact{margin-top:18px;font-weight:800}
+.season-fact .hand{color:var(--amber-d);font-size:1.5rem}
+
+/* ---------- garden ---------- */
+.garden{background:var(--cream2)}
+.plants{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.plant{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--paper);text-align:left;padding:0;transition:transform .4s var(--ease),box-shadow .4s var(--ease);position:relative}
+.plant img{height:170px;width:100%;object-fit:cover;filter:saturate(.55);transition:filter .5s,transform 1s var(--ease)}
+.plant:hover img{transform:scale(1.07)}
+.plant .pbody{padding:16px 18px}
+.plant b{font-size:1.2rem}
+.plant span{display:block;color:#4A5A3E;font-size:.95rem}
+.plant .tick{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;opacity:0;transform:scale(.4);transition:all .4s var(--ease)}
+.plant.on{box-shadow:0 18px 36px rgba(36,48,31,.25);transform:translateY(-6px)}
+.plant.on img{filter:saturate(1.15)}
+.plant.on .tick{opacity:1;transform:scale(1);background:var(--honey)}
+.score{margin-top:40px;background:var(--ink);color:var(--cream);border-radius:20px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.score-num{font-size:4.6rem;font-weight:900;line-height:1;color:var(--honey);min-width:2.2ch;text-align:center}
+.score .track{border-color:#55664A}
+.score p{color:#CBD8BC;margin-top:12px;font-size:1.05rem}
+.score p b{color:var(--cream)}
+
+/* ---------- wholesale ---------- */
+.whole-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:54px;margin-top:44px;align-items:start}
+.whole-photo img{width:100%;height:560px;object-fit:cover;border-radius:20px;border:2px solid var(--ink)}
+.whole-photo figcaption{margin-top:14px;font-weight:700}
+.whole-photo .hand{color:var(--amber-d);font-size:1.45rem}
+form{display:grid;gap:18px}
+.field label{font-weight:800;display:block;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;font:inherit;background:var(--paper);transition:box-shadow .3s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;box-shadow:5px 5px 0 var(--honey)}
+.field .err{display:none;color:var(--bad);font-weight:700;margin-top:6px}
+.field.invalid input,.field.invalid select{border-color:var(--bad)}
+.field.invalid .err{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.success{display:none;background:var(--paper);border:2px solid var(--ok);border-radius:18px;padding:34px;text-align:center;position:relative;overflow:hidden}
+.success.show{display:block}
+.stamp{display:inline-block;border:4px solid var(--ok);color:var(--ok);font-weight:900;font-size:1.6rem;letter-spacing:.08em;padding:10px 26px;border-radius:10px;transform:rotate(-6deg) scale(2.4);opacity:0}
+.success.show .stamp{animation:stampin .55s var(--ease) forwards}
+@keyframes stampin{to{transform:rotate(-6deg) scale(1);opacity:1}}
+.success p{margin-top:20px;color:#3C4A34}
+
+/* footer */
+footer{background:var(--ink);color:#CBD8BC;padding:64px 0 44px}
+.foot{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
+.foot .logo{color:var(--cream)}
+footer nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
+footer a{text-decoration:none;font-weight:600}
+footer a:hover{color:var(--honey)}
+.foot-note{margin-top:36px;border-top:1px solid #44543A;padding-top:22px;font-size:.95rem;max-width:80ch}
+
+/* ---------- cart drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(27,38,23,.55);opacity:0;pointer-events:none;transition:opacity .45s;z-index:70}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--paper);z-index:80;transform:translateX(105%);transition:transform .6s var(--ease);display:flex;flex-direction:column;box-shadow:-18px 0 44px rgba(0,0,0,.3)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px;border-bottom:2px solid var(--line)}
+.drawer-head h3{font-size:1.6rem;font-weight:900}
+.close{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);font-size:1.2rem;font-weight:900}
+.drawer-items{flex:1;overflow:auto;padding:20px 22px;display:grid;gap:16px;align-content:start}
+.empty{text-align:center;color:#5A6B4E;padding:44px 10px;font-weight:600}
+.empty .hand{font-size:1.8rem;color:var(--amber-d);display:block;margin-bottom:8px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px}
+.line img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.line b{display:block}
+.line .unit{color:#5A6B4E;font-size:.9rem}
+.line .qty button{width:30px;height:34px}
+.line .qty output{min-width:24px}
+.remove{border:0;background:none;color:var(--bad);font-weight:800;font-size:.85rem;padding:4px 0}
+.drawer-foot{border-top:2px solid var(--line);padding:22px;display:grid;gap:14px;position:relative}
+.ship{font-weight:700;font-size:.95rem}
+.ship .track{border-color:var(--line);background:var(--cream);height:12px;margin-top:8px}
+.ship .fill{background:var(--amber)}
+.totals{display:grid;gap:6px;font-weight:700}
+.totals .grand{display:flex;justify-content:space-between;font-size:1.35rem;font-weight:900;border-top:2px dashed var(--line);padding-top:10px}
+.totals .row{display:flex;justify-content:space-between;color:#4A5A3E}
+.checkout-stamp{position:absolute;inset:auto 22px 96px auto;border:4px solid var(--ok);color:var(--ok);background:rgba(255,253,246,.92);font-weight:900;font-size:1.35rem;letter-spacing:.06em;padding:8px 20px;border-radius:10px;transform:rotate(-7deg) scale(2.2);opacity:0;pointer-events:none}
+.checkout-stamp.show{animation:stampin2 .55s var(--ease) forwards}
+@keyframes stampin2{to{transform:rotate(-7deg) scale(1);opacity:1}}
+.checkout-note{font-weight:700;color:var(--ok);display:none}
+.checkout-note.show{display:block}
+
+/* bee flight + cursor ring */
+.bee{position:fixed;right:14px;top:0;z-index:65;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.bee .wing{transform-origin:center;animation:flutter .18s ease-in-out infinite alternate}
+@keyframes flutter{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.trail{position:fixed;right:34px;top:0;height:100dvh;width:4px;z-index:64;pointer-events:none}
+.trail .done{width:100%;background:var(--amber);height:0;border-radius:99px}
+.ring{position:fixed;z-index:95;width:34px;height:34px;border:3px solid var(--amber);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),background .3s;display:none}
+@media(pointer:fine){.ring{display:block}}
+.ring.big{width:64px;height:64px;background:rgba(242,179,61,.22)}
+
+@media(max-width:960px){
+  .hero-grid,.hive-grid,.season-grid,.whole-grid{grid-template-columns:1fr}
+  .grid,.plants{grid-template-columns:1fr 1fr}
+  .bar nav{display:none}
+  .hero-photo img{height:420px}
+  .frame-photo img{height:380px}
+  .whole-photo img{height:340px}
+  section{padding:68px 0}
+}
+@media(max-width:600px){
+  .grid,.plants,.form-row{grid-template-columns:1fr}
+  .score{grid-template-columns:1fr;text-align:center}
+  .bee{right:20px;width:36px;height:36px}
+  .trail{right:22px}
+  h1{font-size:3.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .rise{opacity:1;transform:none}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#top">Cloverline <span class="hand">apiary</span></a>
+    <nav aria-label="Shop sections">
+      <a href="#shop">Honey shelf</a><a href="#hive">Hive frames</a><a href="#seasons">Seasons</a><a href="#garden">Bee garden</a><a href="#wholesale">Wholesale</a>
+    </nav>
+    <button class="cartbtn" id="cartBtn" aria-haspopup="dialog">Basket <span class="count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO / flavour meter -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <figure class="hero-photo">
+      <img id="heroImg" src="https://images.pexels.com/photos/5247969/pexels-photo-5247969.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Beekeeper in yellow gloves lifting a frame covered in bees from a hive">
+      <figcaption class="chip">Frame check, harvest morning <span class="hand">— still warm from the hive</span></figcaption>
+    </figure>
+    <div class="hero-copy">
+      <h1>Honey, by<br>the <span class="amber">flower.</span></h1>
+      <p class="lede">Most honey is blended until it tastes of nothing in particular. Ours is jarred by the bloom the bees were working — clover tastes like clover, buckwheat like a dark, malty argument. Slide the meter, find your jar.</p>
+      <div class="meter">
+        <div class="meter-top">
+          <div class="drop" id="drop" aria-hidden="true"></div>
+          <div>
+            <h3>How bold do you take it?</h3>
+            <span class="hand">drag — the jar changes with you</span>
+          </div>
+        </div>
+        <label class="sr" for="flavour" style="font-weight:800;display:block;margin-top:14px">Flavour intensity</label>
+        <input type="range" id="flavour" min="1" max="10" step="1" value="3" aria-describedby="meterRead">
+        <div class="scale"><span>1 · feather-light</span><span>10 · buckwheat-bold</span></div>
+        <div class="meter-read" id="meterRead">
+          <strong id="meterName">White Clover</strong><span id="meterNotes">soft, grassy, a whisper of vanilla</span>
+          <button class="btn amber" id="meterAdd">Add this jar — $14</button>
+        </div>
+      </div>
+      <ul class="trust">
+        <li><b>Raw</b> &amp; unfiltered</li>
+        <li><b>Single-bloom</b> jars</li>
+        <li><b>Never</b> blended away</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="wrap">
+    <div class="shop-head rise">
+      <div>
+        <h2>The honey shelf</h2>
+        <p class="lede" style="margin-top:16px">Six jars, six blooms. Every photo shows where the flavour started. Pick a quantity, add it to the basket, watch it fly.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter jars by intensity">
+        <button class="on" data-filter="all">All six</button>
+        <button data-filter="mild">Mild</button>
+        <button data-filter="bold">Bold</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="seam" id="seam" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- HIVE INSPECTOR -->
+<section class="dark" id="hive">
+  <div class="wrap">
+    <div class="rise">
+      <h2>Read a frame like<br>a beekeeper.</h2>
+      <p class="lede" style="margin-top:18px">Pull three frames from the same hive. One is ready to harvest, one is the nursery, one is the pantry. Tap each frame — the bars tell you what the bees have been doing.</p>
+    </div>
+    <div class="hive-grid">
+      <figure class="frame-photo" id="framePhoto">
+        <img id="frameImg" src="https://images.pexels.com/photos/10725589/pexels-photo-10725589.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Golden capped honeycomb with bees walking across it">
+        <div class="frame-nav">
+          <button id="framePrev" aria-label="Previous frame">←</button>
+          <button id="frameNext" aria-label="Next frame">→</button>
+        </div>
+      </figure>
+      <div>
+        <div class="frame-btns" id="frameBtns"></div>
+        <div class="stat"><label>Capped honey <span id="vHoney">0%</span></label><div class="track"><div class="fill" id="bHoney"></div></div></div>
+        <div class="stat"><label>Brood (baby bees) <span id="vBrood">0%</span></label><div class="track"><div class="fill" id="bBrood"></div></div></div>
+        <div class="stat"><label>Stored pollen <span id="vPollen">0%</span></label><div class="track"><div class="fill" id="bPollen"></div></div></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section id="seasons">
+  <div class="wrap">
+    <div class="rise">
+      <h2>One hive,<br>four seasons.</h2>
+      <p class="lede" style="margin-top:18px">Scrub the year. The wheel turns, the yard changes, and the bees go from spring build-up to a winter cluster holding 35°C in the snow.</p>
+    </div>
+    <div class="season-grid">
+      <div class="wheel-wrap">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div class="wheel" id="wheel" aria-hidden="true">
+          <span class="spoke">SPRING</span><span class="spoke">SUMMER</span><span class="spoke">AUTUMN</span><span class="spoke">WINTER</span>
+          <span class="hub"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><ellipse cx="32" cy="38" rx="19" ry="15" fill="#FFF6E3" stroke="#24301F" stroke-width="3"/><path d="M25 25v26M36 24v28" stroke="#24301F" stroke-width="6"/></svg></span>
+        </div>
+        <label for="seasonRange" style="font-weight:800">Scrub the year</label>
+        <input type="range" id="seasonRange" min="0" max="3" step="1" value="1" style="max-width:380px">
+        <div class="season-btns" id="seasonBtns"></div>
+      </div>
+      <div>
+        <figure class="season-photo" id="seasonPhoto">
+          <img id="seasonImg" src="https://images.pexels.com/photos/5247962/pexels-photo-5247962.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Beekeeper inspecting an open hive full of bees in summer">
+        </figure>
+        <div class="season-copy">
+          <h3 id="seasonName">Summer — the flow</h3>
+          <p id="seasonText"></p>
+          <p class="season-fact" id="seasonFact"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARDEN PLANNER -->
+<section class="garden" id="garden">
+  <div class="wrap">
+    <div class="rise">
+      <h2>Plant for the bees.</h2>
+      <p class="lede" style="margin-top:18px">Tap the plants you'd put in your yard. The score counts bloom coverage across the season — bees need flowers in April <em>and</em> October, not just one big June.</p>
+    </div>
+    <div class="plants" id="plants"></div>
+    <div class="score rise">
+      <div class="score-num" id="scoreNum">0</div>
+      <div>
+        <strong style="font-size:1.25rem">Bee-visit score</strong>
+        <div class="track" style="margin-top:12px"><div class="fill" id="scoreFill"></div></div>
+        <p id="scoreText">Nothing planted yet. <b>Tap a plant above</b> and watch the yard come alive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHOLESALE -->
+<section id="wholesale">
+  <div class="wrap">
+    <div class="rise">
+      <h2>Stock the shelf.</h2>
+      <p class="lede" style="margin-top:18px">Cafés, grocers and gift shops: tell us how many jars a month you move and we'll reply with wholesale pricing and a tasting set.</p>
+    </div>
+    <div class="whole-grid">
+      <figure class="whole-photo rise">
+        <img src="https://images.pexels.com/photos/38179370/pexels-photo-38179370.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Wooden shelves stacked with glass jars of amber honey">
+        <figcaption>Jars graded by colour, darkest at the back. <span class="hand">buckwheat always sells last — then all at once</span></figcaption>
+      </figure>
+      <div>
+        <form id="wholeForm" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="Jordan Ellis"><span class="err">Please tell us your name.</span></div>
+            <div class="field"><label for="fBiz">Business</label><input id="fBiz" name="business" placeholder="Ellis Corner Grocery"><span class="err">Which business is this for?</span></div>
+          </div>
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@shop.com"><span class="err">That email doesn't look complete.</span></div>
+          <div class="field"><label for="fJars">Jars per month</label>
+            <select id="fJars" name="jars"><option value="">Choose a range…</option><option>12–36 jars</option><option>37–120 jars</option><option>121–360 jars</option><option>360+ jars</option></select>
+            <span class="err">Pick a range so we can price it right.</span></div>
+          <div class="field"><label for="fMsg">Anything we should know? (optional)</label><textarea id="fMsg" rows="3" placeholder="We run a tasting table on Saturdays…"></textarea></div>
+          <button class="btn amber" type="submit" style="justify-self:start">Send wholesale enquiry</button>
+        </form>
+        <div class="success" id="success" role="status">
+          <span class="stamp">ENQUIRY LOGGED</span>
+          <p id="successText"></p>
+          <button class="btn" id="againBtn" style="margin-top:22px">Send another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top">Cloverline <span class="hand">apiary</span></a>
+      <nav><a href="#shop">Honey shelf</a><a href="#hive">Hive frames</a><a href="#seasons">Seasons</a><a href="#garden">Bee garden</a><a href="#wholesale">Wholesale</a></nav>
+    </div>
+    <p class="foot-note">Cloverline Apiary is a website concept designed by Lodixo to show how a small apiary could sell honey online — the shop, basket and enquiry form are working demonstrations, and no real orders are taken here. Photography: Pexels. Prices shown are illustrative concept pricing.</p>
+  </div>
+</footer>
+
+<!-- cart -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping basket">
+  <div class="drawer-head"><h3>Your basket</h3><button class="close" id="closeDrawer" aria-label="Close basket">✕</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="ship"><span id="shipText">Free shipping over $45</span><div class="track"><div class="fill" id="shipFill"></div></div></div>
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+      <div class="row"><span>Shipping</span><span id="shipCost">—</span></div>
+      <div class="grand"><span>Total</span><span id="grandTotal">$0.00</span></div>
+    </div>
+    <div class="checkout-stamp" id="checkoutStamp">ORDER NOTED</div>
+    <button class="btn amber" id="checkoutBtn">Checkout</button>
+    <p class="checkout-note" id="checkoutNote">Concept checkout — no payment taken. In the live shop this hands off to secure payment.</p>
+  </div>
+</aside>
+
+<div class="trail" aria-hidden="true"><div class="done" id="trailDone"></div></div>
+<div class="bee" id="bee" aria-hidden="true">
+  <svg viewBox="0 0 64 64" width="44" height="44"><ellipse class="wing" cx="24" cy="18" rx="13" ry="8" fill="#DCEBF5" opacity=".9"/><ellipse class="wing" cx="42" cy="16" rx="12" ry="7" fill="#DCEBF5" opacity=".7"/><ellipse cx="32" cy="38" rx="19" ry="15" fill="#F2B33D" stroke="#24301F" stroke-width="3"/><path d="M25 25v26M36 24v28" stroke="#24301F" stroke-width="6"/><circle cx="50" cy="34" r="3" fill="#24301F"/></svg>
+</div>
+<div class="ring" id="ring" aria-hidden="true"></div>
+
+<script>
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const money = n => '$' + n.toFixed(2);
+const PX = (id,w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+
+/* ---------- catalogue ---------- */
+const JARS = [
+ {id:'clover',   name:'White Clover',   price:14, intensity:3, kind:'mild', img:1549171, alt:'Honeybee on pale clover flowers in golden light', notes:'Soft, grassy, a whisper of vanilla. The jar for people who think they don’t like honey.', colour:'#F6C453'},
+ {id:'lavender', name:'Lavender',       price:18, intensity:4, kind:'mild', img:4254619, alt:'Lavender field stretching to the horizon at dusk', notes:'Floral and calm, made for tea, toast and slow evenings.', colour:'#E9A83B'},
+ {id:'orange',   name:'Orange Blossom', price:17, intensity:5, kind:'mild', img:37016247, alt:'White orange blossom against dark green leaves', notes:'Bright citrus perfume with a clean, sunny finish.', colour:'#EFA02E'},
+ {id:'sunflower',name:'Sunflower',      price:15, intensity:6, kind:'bold', img:5190212, alt:'Bee working the centre of a sunflower', notes:'Warm, pollen-rich and golden. Sets firm — brilliant on warm bread.', colour:'#DE8A1D'},
+ {id:'goldenrod',name:'Goldenrod',      price:16, intensity:8, kind:'bold', img:18120921, alt:'Dense golden-yellow goldenrod flowers', notes:'Butterscotch depth with a wild, late-summer edge.', colour:'#C96F12'},
+ {id:'buckwheat',name:'Buckwheat',      price:19, intensity:10,kind:'bold', img:8805020, alt:'Dark buckwheat honey dripping from a dipper into a jar', notes:'Dark, malty, almost molasses. The boldest jar on the shelf.', colour:'#8A4B12'},
+];
+const byId = Object.fromEntries(JARS.map(j=>[j.id,j]));
+
+/* ticker */
+const tickItems = JARS.map(j=>`${j.name.toUpperCase()} · $${j.price}`).join(' &nbsp;✿&nbsp; ') + ' &nbsp;✿&nbsp; RAW &amp; UNFILTERED &nbsp;✿&nbsp; ';
+$('#ticker').innerHTML = `<span>${tickItems}</span><span>${tickItems}</span>`;
+
+/* pollen dots in hero */
+if(!reduced){
+  const hero = $('.hero-photo');
+  for(let i=0;i<14;i++){
+    const d=document.createElement('span'); d.className='pollen';
+    const s=5+Math.random()*9;
+    d.style.cssText=`width:${s}px;height:${s}px;left:${8+Math.random()*84}%;top:${12+Math.random()*72}%;animation-delay:${-Math.random()*7}s;animation-duration:${5+Math.random()*5}s`;
+    hero.appendChild(d);
+  }
+}
+
+/* ---------- flavour meter ---------- */
+const flavour = $('#flavour');
+function meterJar(v){ return JARS.reduce((a,j)=> Math.abs(j.intensity-v)<Math.abs(a.intensity-v)?j:a); }
+function updateMeter(){
+  const j = meterJar(+flavour.value);
+  $('#meterName').textContent = j.name + ' · intensity ' + j.intensity + '/10';
+  $('#meterNotes').textContent = j.notes.split('.')[0] + '.';
+  $('#drop').style.background = j.colour;
+  const b = $('#meterAdd'); b.textContent = `Add this jar — $${j.price}`; b.dataset.jar = j.id;
+}
+flavour.addEventListener('input', updateMeter); updateMeter();
+
+/* ---------- shop grid ---------- */
+const grid = $('#grid');
+grid.innerHTML = JARS.map(j=>`
+ <article class="card rise" data-kind="${j.kind}" data-id="${j.id}">
+   <div class="ph"><img src="${PX(j.img,800)}" alt="${j.alt}" loading="lazy"><span class="price-tag">$${j.price}</span></div>
+   <div class="card-body">
+     <h3>${j.name}</h3>
+     <p class="notes">${j.notes}</p>
+     <div class="hexrow" aria-label="Intensity ${j.intensity} of 10">${Array.from({length:10},(_,i)=>`<span class="hex ${i<j.intensity?'full':''}"></span>`).join('')}<small>${j.intensity}/10</small></div>
+     <div class="buyrow">
+       <div class="qty"><button data-q="-1" aria-label="One less ${j.name}">−</button><output>1</output><button data-q="1" aria-label="One more ${j.name}">+</button></div>
+       <button class="add" data-add="${j.id}">Add to basket</button>
+     </div>
+   </div>
+ </article>`).join('');
+
+/* hex seam */
+$('#seam').innerHTML = Array.from({length:24},(_,i)=>`<span class="hex ${i%3?'full':''}"></span>`).join('');
+
+/* filters */
+$$('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.card').forEach(c=>{
+    const show = b.dataset.filter==='all' || c.dataset.kind===b.dataset.filter;
+    c.classList.toggle('hide',!show);
+    if(show && !reduced){ c.animate([{transform:'scale(.94)',opacity:.3},{transform:'scale(1)',opacity:1}],{duration:520,easing:'cubic-bezier(.22,.9,.28,1)'}); }
+  });
+}));
+
+/* ---------- cart ---------- */
+const cart = new Map();
+const drawer=$('#drawer'), overlay=$('#overlay');
+function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); $('#closeDrawer').focus(); }
+function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+$('#cartBtn').addEventListener('click',openDrawer);
+$('#closeDrawer').addEventListener('click',closeDrawer);
+overlay.addEventListener('click',closeDrawer);
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+
+function renderCart(){
+  const items=[...cart.entries()];
+  const count=items.reduce((a,[,q])=>a+q,0);
+  const sub=items.reduce((a,[id,q])=>a+byId[id].price*q,0);
+  $('#cartCount').textContent=count;
+  const box=$('#drawerItems');
+  if(!items.length){
+    box.innerHTML=`<div class="empty"><span class="hand">nothing in here yet</span>Add a jar from the shelf and it will fly straight in.</div>`;
+  }else{
+    box.innerHTML=items.map(([id,q])=>{const j=byId[id];return `
+     <div class="line" data-line="${id}">
+       <img src="${PX(j.img,200)}" alt="">
+       <div><b>${j.name}</b><span class="unit">${money(j.price)} · 340g jar</span><br>
+       <button class="remove" data-remove="${id}">Remove</button></div>
+       <div class="qty"><button data-dq="-1" aria-label="One less ${j.name}">−</button><output>${q}</output><button data-dq="1" aria-label="One more ${j.name}">+</button></div>
+     </div>`;}).join('');
+  }
+  const ship = sub===0?0:(sub>=45?0:6.95);
+  $('#subTotal').textContent=money(sub);
+  $('#shipCost').textContent=sub===0?'—':(ship===0?'FREE':money(ship));
+  $('#grandTotal').textContent=money(sub+ship);
+  $('#shipFill').style.width=Math.min(100,sub/45*100)+'%';
+  $('#shipText').textContent = sub>=45 ? 'Free shipping unlocked — nicely done.' :
+    sub>0 ? `${money(45-sub)} away from free shipping` : 'Free shipping over $45';
+  $('#checkoutBtn').disabled = !items.length;
+  $('#checkoutBtn').style.opacity = items.length?1:.45;
+}
+renderCart();
+
+function flyToCart(fromEl, imgSrc){
+  if(reduced || !fromEl) return;
+  const r=fromEl.getBoundingClientRect(), c=$('#cartBtn').getBoundingClientRect();
+  const img=document.createElement('img'); img.src=imgSrc; img.className='fly'; img.alt='';
+  img.style.left=r.left+'px'; img.style.top=r.top+'px';
+  document.body.appendChild(img);
+  img.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+    {transform:`translate(${(c.left-r.left)*.55}px,${(c.top-r.top)-90}px) scale(.72) rotate(-9deg)`,opacity:1,offset:.55},
+    {transform:`translate(${c.left-r.left+8}px,${c.top-r.top}px) scale(.18) rotate(8deg)`,opacity:.25}
+  ],{duration:880,easing:'cubic-bezier(.22,.9,.28,1)'}).onfinish=()=>img.remove();
+}
+function addToCart(id,qty,fromEl){
+  cart.set(id,(cart.get(id)||0)+qty);
+  renderCart();
+  const btn=$('#cartBtn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
+  flyToCart(fromEl, PX(byId[id].img,200));
+}
+grid.addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]');
+  if(q){
+    const out=q.parentElement.querySelector('output');
+    out.textContent=Math.max(1,Math.min(24,+out.textContent + +q.dataset.q));
+    return;
+  }
+  const add=e.target.closest('[data-add]');
+  if(add){
+    const card=add.closest('.card');
+    const qty=+card.querySelector('output').textContent;
+    card.classList.remove('wobble'); void card.offsetWidth; card.classList.add('wobble');
+    addToCart(add.dataset.add,qty,card.querySelector('.ph img'));
+    add.textContent='Added ✓'; setTimeout(()=>add.textContent='Add to basket',1300);
+  }
+});
+$('#meterAdd').addEventListener('click',e=>addToCart(e.currentTarget.dataset.jar,1,$('#drop')));
+$('#drawerItems').addEventListener('click',e=>{
+  const line=e.target.closest('[data-line]'); if(!line) return;
+  const id=line.dataset.line;
+  if(e.target.closest('[data-remove]')){ cart.delete(id); renderCart(); return; }
+  const dq=e.target.closest('[data-dq]');
+  if(dq){
+    const next=(cart.get(id)||0) + +dq.dataset.dq;
+    if(next<=0) cart.delete(id); else cart.set(id,Math.min(24,next));
+    renderCart();
+  }
+});
+$('#checkoutBtn').addEventListener('click',()=>{
+  if(!cart.size) return;
+  const stamp=$('#checkoutStamp'); stamp.classList.remove('show'); void stamp.offsetWidth; stamp.classList.add('show');
+  $('#checkoutNote').classList.add('show');
+});
+
+/* ---------- hive inspector ---------- */
+const FRAMES=[
+ {name:'Frame 1 — Capped honey', sub:'the harvest frame', img:10725589, alt:'Golden capped honeycomb with bees walking across it', honey:86,brood:4,pollen:10,
+  verdict:'<span class="hand">Ready.</span> Wax caps sealed across the comb mean the bees have dried the honey to under 18% water. This frame can be harvested.'},
+ {name:'Frame 2 — Brood nest', sub:'the nursery', img:6561763, alt:'Frame held up, densely covered in bees over brood comb', honey:18,brood:72,pollen:10,
+  verdict:'<span class="hand">Leave it.</span> A solid pattern of capped brood means a healthy, laying queen. This frame goes straight back in.'},
+ {name:'Frame 3 — Pollen stores', sub:'the pantry', img:17027089, alt:'Beekeeper holding a frame with stored pollen and honey', honey:34,brood:12,pollen:54,
+  verdict:'<span class="hand">Food security.</span> Packed pollen cells feed the next generation. We never take the pantry — winter depends on it.'},
+];
+let frameIdx=0;
+$('#frameBtns').innerHTML=FRAMES.map((f,i)=>`<button data-frame="${i}"><b>${f.name}</b><span>${f.sub}</span></button>`).join('');
+function showFrame(i){
+  frameIdx=(i+FRAMES.length)%FRAMES.length;
+  const f=FRAMES[frameIdx], photo=$('#framePhoto'), img=$('#frameImg');
+  $$('#frameBtns button').forEach((b,k)=>b.classList.toggle('on',k===frameIdx));
+  const swap=()=>{ img.src=PX(f.img,1200); img.alt=f.alt; photo.classList.remove('swap'); };
+  if(reduced){ swap(); } else { photo.classList.add('swap'); setTimeout(swap,260); }
+  [['Honey',f.honey],['Brood',f.brood],['Pollen',f.pollen]].forEach(([k,v])=>{
+    $('#b'+k).style.width=v+'%'; $('#v'+k).textContent=v+'%';
+  });
+  $('#verdict').innerHTML=f.verdict;
+}
+$('#frameBtns').addEventListener('click',e=>{const b=e.target.closest('[data-frame]'); if(b) showFrame(+b.dataset.frame);});
+$('#framePrev').addEventListener('click',()=>showFrame(frameIdx-1));
+$('#frameNext').addEventListener('click',()=>showFrame(frameIdx+1));
+showFrame(0);
+
+/* ---------- seasons ---------- */
+const SEASONS=[
+ {name:'Spring — the build-up', img:9547248, alt:'Wildflower meadow in spring bloom',
+  text:'The queen ramps up laying as the first blossom opens. The colony can double in six weeks, and every forager out the door is chasing pollen to feed the nursery.',
+  fact:'<span class="hand">beekeeper’s note:</span> add space early, or they swarm.'},
+ {name:'Summer — the flow', img:5247962, alt:'Beekeeper inspecting an open hive full of bees in summer',
+  text:'Clover, lavender and sunflower open in waves. A strong hive brings in kilos of nectar a day, fanning it down to honey and capping it cell by cell.',
+  fact:'<span class="hand">beekeeper’s note:</span> this is when the shelf is filled.'},
+ {name:'Autumn — the last forage', img:18480009, alt:'Honeybee on a purple autumn aster flower',
+  text:'Goldenrod and aster are the final course. We harvest what the bees can spare, treat for varroa, and make sure every hive goes into winter heavy.',
+  fact:'<span class="hand">beekeeper’s note:</span> never take the pantry frame.'},
+ {name:'Winter — the cluster', img:13726923, alt:'Row of beehives in snow among bare trees',
+  text:'The colony balls up around the queen, shivering flight muscles to hold the cluster near 35°C while snow sits on the roof. We do not open hives now. We wait.',
+  fact:'<span class="hand">beekeeper’s note:</span> heft the hive, don’t open it.'},
+];
+let seasonIdx=1;
+$('#seasonBtns').innerHTML=SEASONS.map((s,i)=>`<button data-season="${i}">${s.name.split(' —')[0]}</button>`).join('');
+function showSeason(i){
+  seasonIdx=i; const s=SEASONS[i];
+  $('#seasonRange').value=i;
+  $('#wheel').style.transform=`rotate(${-i*90}deg)`;
+  $$('#seasonBtns button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  const photo=$('#seasonPhoto'), img=$('#seasonImg');
+  const swap=()=>{ img.src=PX(s.img,1200); img.alt=s.alt; photo.classList.remove('swap'); };
+  if(reduced){ swap(); } else { photo.classList.add('swap'); setTimeout(swap,260); }
+  $('#seasonName').textContent=s.name;
+  $('#seasonText').textContent=s.text;
+  $('#seasonFact').innerHTML=s.fact;
+}
+$('#seasonRange').addEventListener('input',e=>showSeason(+e.target.value));
+$('#seasonBtns').addEventListener('click',e=>{const b=e.target.closest('[data-season]'); if(b) showSeason(+b.dataset.season);});
+showSeason(1);
+
+/* ---------- garden planner ---------- */
+const PLANTS=[
+ {name:'White clover', img:27152220, alt:'Bee on white clover in green foliage', bloom:'May–Sep', pts:22, note:'Long, low, lawn-friendly bloom.'},
+ {name:'Borage', img:27463170, alt:'Vivid blue borage flower', bloom:'Jun–Oct', pts:20, note:'Refills nectar fast — bees queue for it.'},
+ {name:'Sunflower', img:38620866, alt:'Honeybee on a sunflower centre', bloom:'Jul–Sep', pts:16, note:'Pollen by the bucket in high summer.'},
+ {name:'Autumn aster', img:18480009, alt:'Honeybee on a purple aster', bloom:'Sep–Nov', pts:20, note:'The last fuel before winter.'},
+ {name:'Fruit blossom', img:37157205, alt:'Honeybee on pale spring blossom', bloom:'Mar–Apr', pts:12, note:'First food when the nursery wakes.'},
+ {name:'Wildflower mix', img:9547248, alt:'Mixed wildflower meadow', bloom:'May–Aug', pts:10, note:'A rolling buffet, never all at once.'},
+];
+const planted=new Set();
+$('#plants').innerHTML=PLANTS.map((p,i)=>`
+ <button class="plant rise" data-plant="${i}" aria-pressed="false">
+   <img src="${PX(p.img,700)}" alt="${p.alt}" loading="lazy"><span class="tick">✓</span>
+   <span class="pbody"><b>${p.name}</b><span>${p.bloom} · ${p.note}</span></span>
+ </button>`).join('');
+let shownScore=0;
+function renderScore(){
+  const target=[...planted].reduce((a,i)=>a+PLANTS[i].pts,0);
+  $('#scoreFill').style.width=target+'%';
+  const from=shownScore, t0=performance.now();
+  (function step(t){
+    const k=reduced?1:Math.min(1,(t-t0)/800);
+    shownScore=Math.round(from+(target-from)*k);
+    $('#scoreNum').textContent=shownScore;
+    if(k<1) requestAnimationFrame(step);
+  })(t0);
+  const months=[...planted].map(i=>PLANTS[i].bloom);
+  $('#scoreText').innerHTML =
+    target===0 ? 'Nothing planted yet. <b>Tap a plant above</b> and watch the yard come alive.' :
+    target<40 ? `<b>A start.</b> Bloom cover: ${months.join(', ')}. Bees still face hungry gaps — add an early or late flower.` :
+    target<75 ? `<b>A proper bee yard.</b> Bloom cover: ${months.join(', ')}. Foragers will find you within days.` :
+    `<b>A pollinator motorway.</b> Bloom cover: ${months.join(', ')}. Expect queues at the borage.`;
+}
+$('#plants').addEventListener('click',e=>{
+  const b=e.target.closest('[data-plant]'); if(!b) return;
+  const i=+b.dataset.plant;
+  planted.has(i)?planted.delete(i):planted.add(i);
+  b.classList.toggle('on',planted.has(i));
+  b.setAttribute('aria-pressed',planted.has(i));
+  renderScore();
+});
+renderScore();
+
+/* ---------- wholesale form ---------- */
+const form=$('#wholeForm');
+function validateField(input, ok){
+  input.closest('.field').classList.toggle('invalid',!ok);
+  return ok;
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=[
+    validateField($('#fName'), $('#fName').value.trim().length>=2),
+    validateField($('#fBiz'),  $('#fBiz').value.trim().length>=2),
+    validateField($('#fEmail'),/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#fEmail').value.trim())),
+    validateField($('#fJars'), $('#fJars').value!==''),
+  ].every(Boolean);
+  if(!ok){ form.querySelector('.invalid input,.invalid select')?.focus(); return; }
+  $('#successText').textContent=`Thanks, ${$('#fName').value.trim().split(' ')[0]} — wholesale pricing for ${$('#fBiz').value.trim()} (${$('#fJars').value.toLowerCase()}) is on its way to ${$('#fEmail').value.trim()}. Concept form: nothing was actually sent.`;
+  form.style.display='none';
+  $('#success').classList.add('show');
+});
+['fName','fBiz','fEmail','fJars'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',e=>e.target.closest('.field').classList.remove('invalid'));
+});
+$('#againBtn').addEventListener('click',()=>{
+  form.reset(); form.style.display='grid'; $('#success').classList.remove('show');
+});
+
+/* ---------- scroll: bee flight, trail, parallax, reveals ---------- */
+const bee=$('#bee'), trail=$('#trailDone'), heroImg=$('#heroImg');
+let ticking=false;
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?Math.min(1,scrollY/max):0;
+  const y=p*(innerHeight-70)+10;
+  const sway=reduced?0:Math.sin(p*Math.PI*10)*16;
+  bee.style.transform=`translate(${sway}px,${y}px) rotate(${reduced?0:Math.cos(p*Math.PI*10)*14}deg)`;
+  trail.style.height=(p*100)+'%';
+  if(!reduced && scrollY<900) heroImg.style.transform=`scale(1.06) translateY(${scrollY*.06}px)`;
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} },{passive:true});
+onScroll();
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+}),{threshold:.14});
+$$('.rise').forEach(el=>io.observe(el));
+
+/* oversized cursor ring (desktop, pointer-fine only) */
+if(matchMedia('(pointer:fine)').matches && !reduced){
+  const ring=$('#ring'); let mx=-100,my=-100,rx=-100,ry=-100;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){
+    rx+=(mx-rx)*.16; ry+=(my-ry)*.16;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseover',e=>{
+    ring.classList.toggle('big',!!e.target.closest('a,button,input,select,textarea,.hex'));
+  });
+}else{ $('#ring').remove(); }
+</script>
+</body>
+</html>

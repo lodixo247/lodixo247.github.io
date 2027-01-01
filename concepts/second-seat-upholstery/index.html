@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Seat Upholstery — Furniture Restoration Workshop</title>
+<meta name="description" content="Drag the divider: worn chair in, restored chair out. Pick a fabric, estimate your piece, and book a workshop slot. A Lodixo concept website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f6f0e2; --paper:#fdfaf2; --ink:#26281d; --olive:#4c543a; --olive-d:#2e3323;
+  --rust:#a8431f; --rust-d:#8c3717; --sand:#e7dcc3; --line:#d8cdb2;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+
+/* ---------- left rail nav (desktop) / top bar (mobile) ---------- */
+.rail{position:fixed;inset:0 auto 0 0;width:104px;background:var(--olive-d);color:var(--ivory);z-index:60;display:flex;flex-direction:column;align-items:center;padding:22px 10px;gap:26px}
+.rail .brand{font-family:var(--serif);font-weight:900;font-size:16.5px;overflow-wrap:break-word;max-width:92px;line-height:1.05;text-align:center;text-decoration:none}
+.rail .brand span{color:#e8a37c;font-style:italic}
+.rail nav{display:flex;flex-direction:column;gap:6px;width:100%}
+.rail nav a{text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:9px 6px;text-align:center;border-radius:10px;color:#e9e2cd;transition:background .25s,color .25s}
+.rail nav a:hover,.rail nav a.active{background:var(--ivory);color:var(--olive-d)}
+.rail .stitch{flex:1;width:3px;position:relative;background:repeating-linear-gradient(180deg,#8b9274 0 7px,transparent 7px 14px);opacity:.55}
+.rail .stitch i{position:absolute;inset:0 0 auto 0;height:0;background:repeating-linear-gradient(180deg,#e8a37c 0 7px,transparent 7px 14px)}
+.rail .rail-note{writing-mode:vertical-rl;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b9bfa4}
+main{margin-left:104px}
+section{scroll-margin-top:24px;padding:clamp(56px,8vw,110px) clamp(20px,5vw,72px);position:relative}
+h1,h2{font-family:var(--serif);font-weight:900;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.6vw,72px);margin-bottom:14px}
+h2 em{color:var(--rust);font-style:italic}
+.lede{font-size:clamp(16px,1.6vw,19px);max-width:56ch;color:#3d4030}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rust);color:#fff;border:2px solid var(--rust);font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:var(--rust-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--olive-d);border-color:var(--olive)}
+.btn.ghost:hover{background:var(--olive);color:#fff}
+.js .rise{opacity:0;transform:translateY(34px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- hero: transformation first ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(320px,5fr) 7fr;gap:clamp(24px,4vw,56px);align-items:center;padding-top:48px}
+.hero h1{font-size:clamp(52px,7.2vw,104px)}
+.hero h1 em{color:var(--rust);font-style:italic}
+.hero .sub{margin:22px 0 30px;font-size:clamp(17px,1.7vw,20px);max-width:44ch;color:#3d4030}
+.hero .sub b{color:var(--rust-d)}
+.swap{display:inline-block;min-width:5.2ch;font-weight:800;color:var(--olive-d);border-bottom:3px dashed var(--rust)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-facts{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.hero-facts div b{font-family:var(--serif);font-size:34px;display:block;line-height:1;color:var(--olive-d)}
+.hero-facts div span{font-size:13px;color:#55573f;font-weight:600}
+.stage{position:relative;border-radius:26px;overflow:hidden;height:min(78svh,760px);min-height:480px;box-shadow:0 30px 60px rgba(46,51,35,.28);touch-action:none;user-select:none;background:var(--sand)}
+.stage .before-img{object-position:66% 74%}
+.stage .after-img{object-position:50% 62%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.stage .after-img{clip-path:inset(0 0 0 50%)}
+.tag{position:absolute;top:18px;z-index:5;background:var(--olive-d);color:#fff;font-weight:800;letter-spacing:.14em;font-size:13px;padding:8px 16px;border-radius:999px}
+.tag.before{left:18px;background:#3a3527}
+.tag.after{right:18px;background:var(--rust)}
+.divider{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;z-index:6;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.divider .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--rust);color:#fff;border:4px solid #fff;display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.stage-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;background:rgba(38,40,29,.88);color:#fff;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;white-space:nowrap}
+.ba-toggle{display:flex;gap:10px;margin-top:16px;justify-content:center}
+.ba-toggle button{border:2px solid var(--olive);background:transparent;color:var(--olive-d);font-weight:700;padding:9px 20px;border-radius:999px;font-size:14px}
+.ba-toggle button.on{background:var(--olive);color:#fff}
+
+/* fabric-name marquee */
+.strip{background:var(--olive);color:var(--ivory);overflow:hidden;padding:14px 0}
+.strip .track{display:flex;gap:48px;width:max-content;animation:slide 26s linear infinite;font-family:var(--serif);font-size:20px;font-style:italic;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- fabric library ---------- */
+.fabric-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,60px);margin-top:40px;align-items:start}
+.swatch-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.swatch{border:3px solid transparent;border-radius:18px;overflow:hidden;background:var(--paper);text-align:left;padding:0;transition:transform .35s,border-color .25s;transform-style:preserve-3d}
+.swatch img{height:128px;width:100%;object-fit:cover}
+.swatch span{display:block;padding:10px 12px;font-weight:700;font-size:15px}
+.swatch small{display:block;padding:0 12px 12px;color:#5b5d47;font-size:13px}
+.swatch:hover{transform:translateY(-5px) rotate(-.6deg)}
+.swatch.on{border-color:var(--rust)}
+.swatch.flip{animation:flip .65s cubic-bezier(.2,.8,.3,1)}
+@keyframes flip{0%{transform:rotateY(0)}55%{transform:rotateY(88deg) scale(1.04)}100%{transform:rotateY(0)}}
+.preview{position:sticky;top:28px}
+.preview .frame{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 24px 48px rgba(46,51,35,.25)}
+.preview .frame img{width:100%;height:430px;object-fit:cover}
+.tint{position:absolute;inset:0;background:#33523f;mix-blend-mode:multiply;opacity:.34;transition:background .6s,opacity .6s;pointer-events:none}
+.preview .picked{position:absolute;left:16px;bottom:16px;background:var(--paper);border-radius:14px;padding:12px 18px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.preview .picked b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
+.preview .picked span{font-size:13.5px;color:#55573f;font-weight:600}
+.bars{margin-top:22px;display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:12px;font-weight:700;font-size:14.5px}
+.bar{height:14px;background:var(--sand);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--olive);border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar-row:nth-child(2) .bar i{background:var(--rust)}
+.bar-row output{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- quote estimator ---------- */
+#quote{background:var(--olive-d);color:var(--ivory)}
+#quote .lede{color:#d9dcc6}
+#quote h2 em{color:#e8a37c}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:38px 0 34px}
+.piece{border:3px solid #59614a;border-radius:20px;overflow:hidden;background:#39402c;color:var(--ivory);text-align:left;padding:0;transition:transform .3s,border-color .25s}
+.piece img{height:190px;width:100%;object-fit:cover;filter:saturate(.92)}
+.piece .p-body{padding:16px 18px 18px}
+.piece b{font-family:var(--serif);font-size:25px;display:block}
+.piece span{font-size:14px;color:#cfd3b8}
+.piece:hover{transform:translateY(-5px)}
+.piece.on{border-color:#e8a37c;background:#454e35}
+.quote-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,56px);align-items:start}
+.ctl{margin-bottom:30px}
+.ctl>label,.ctl .ctl-label{font-weight:800;font-size:16px;display:flex;justify-content:space-between;margin-bottom:12px}
+.ctl output{color:#e8a37c;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#e8a37c;height:34px;cursor:pointer}
+.range-scale{display:flex;justify-content:space-between;font-size:12.5px;color:#b9bfa4;font-weight:600}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:2px solid #e8a37c;background:transparent;color:#e8a37c;font-size:24px;font-weight:800;line-height:1}
+.stepper b{font-size:26px;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.ticket{background:var(--paper);color:var(--ink);border-radius:22px;padding:30px;position:relative;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.ticket h3{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+.ticket .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:2px dashed var(--line);font-size:15.5px}
+.ticket .row b{font-variant-numeric:tabular-nums}
+.ticket .total{font-family:var(--serif);font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--rust-d);margin-top:16px;line-height:1}
+.ticket p{font-size:13.5px;color:#5b5d47;margin-top:10px}
+
+/* ---------- strip-down journey ---------- */
+.journey{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,4vw,60px);margin-top:40px;align-items:start}
+.layer-stage{position:sticky;top:28px;border-radius:24px;overflow:hidden;box-shadow:0 24px 48px rgba(46,51,35,.25);height:520px;background:var(--sand)}
+.layer-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06) translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.layer-stage img.on{opacity:1;transform:none}
+.layer-badge{position:absolute;left:16px;bottom:16px;z-index:3;background:var(--rust);color:#fff;font-weight:800;padding:9px 18px;border-radius:999px;font-size:14px}
+.layers{position:relative;padding-left:44px}
+.layers::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:4px;background:repeating-linear-gradient(180deg,var(--line) 0 8px,transparent 8px 16px)}
+.layers .thread{position:absolute;left:12px;top:8px;width:4px;height:0;background:repeating-linear-gradient(180deg,var(--rust) 0 8px,transparent 8px 16px)}
+.layer{border:2px solid var(--line);background:var(--paper);border-radius:20px;padding:26px 28px;margin-bottom:20px;text-align:left;width:100%;transition:border-color .3s,transform .3s;position:relative}
+.layer::before{content:attr(data-n);position:absolute;left:-44px;top:24px;width:28px;height:28px;border-radius:50%;background:var(--sand);color:var(--olive-d);font-weight:800;font-size:14px;display:grid;place-items:center;z-index:2}
+.layer.on{border-color:var(--rust);transform:translateX(8px)}
+.layer.on::before{background:var(--rust);color:#fff}
+.layer h3{font-family:var(--serif);font-size:29px;margin-bottom:6px}
+.layer p{color:#43452f;font-size:15.5px;max-width:52ch}
+
+/* ---------- care tabs ---------- */
+#care{background:var(--sand)}
+.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:38px;align-items:start}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:2px solid var(--olive);background:transparent;color:var(--olive-d);font-weight:800;padding:11px 22px;border-radius:999px;font-size:15px;transition:background .25s,color .25s}
+.tab.on{background:var(--olive);color:#fff}
+.care-panel{background:var(--paper);border-radius:22px;padding:30px;min-height:300px}
+.care-panel h3{font-family:var(--serif);font-size:32px;margin-bottom:10px}
+.care-panel ul{list-style:none;display:grid;gap:12px;margin-top:14px}
+.care-panel li{padding-left:30px;position:relative;font-size:16px}
+.care-panel li::before{content:"✂";position:absolute;left:0;color:var(--rust);font-weight:800}
+.care-photo{border-radius:24px;overflow:hidden;box-shadow:0 24px 48px rgba(46,51,35,.25)}
+.care-photo img{width:100%;height:100%;min-height:420px;object-fit:cover;transition:opacity .5s}
+
+/* ---------- booking ---------- */
+.book-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(28px,4vw,56px);margin-top:38px;align-items:start}
+form.book{display:grid;gap:18px;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:32px}
+form.book label{font-weight:700;font-size:15px;display:grid;gap:8px}
+form.book input,form.book select,form.book textarea{font-family:inherit;font-size:16px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+form.book input:focus,form.book select:focus,form.book textarea:focus{border-color:var(--rust);outline:none}
+.form-err{color:var(--rust-d);font-weight:700;font-size:14.5px;min-height:20px}
+.work-ticket{background:var(--olive);color:var(--ivory);border-radius:24px;padding:34px 34px 196px;position:relative;overflow:hidden;min-height:540px}
+.work-ticket h3{font-family:var(--serif);font-size:34px;margin-bottom:14px}
+.work-ticket .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:2px dashed #77805f;font-size:15.5px}
+.work-ticket .row b{text-align:right}
+.work-ticket p{margin-top:16px;color:#e2e5cf;font-size:14.5px}
+.stamp{position:absolute;right:22px;bottom:30px;width:152px;height:152px;border:5px solid #e8a37c;border-radius:50%;display:grid;place-items:center;text-align:center;color:#e8a37c;font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.15;padding:18px;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none}
+.stamp.hit{animation:stampIn .55s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-30deg) scale(2.4)}60%{opacity:1;transform:rotate(-12deg) scale(.94)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{font-family:var(--serif);font-size:21px;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{padding-top:10px;color:#43452f;max-width:58ch}
+footer{background:var(--olive-d);color:#cfd3b8;padding:44px clamp(20px,5vw,72px);font-size:14.5px}
+footer b{font-family:var(--serif);color:var(--ivory);font-size:22px;display:block;margin-bottom:8px}
+
+@media (max-width:900px){
+  .rail{inset:0 0 auto 0;width:auto;height:64px;flex-direction:row;padding:10px 16px;gap:14px}
+  .rail .brand{font-size:14px;text-align:left;max-width:92px;flex:none}
+  section{scroll-margin-top:78px}
+  .hero h1{font-size:48px}
+  .hero .sub{margin:16px 0 20px}
+  .hero-facts{margin-top:24px;gap:18px}
+  .rail nav{flex-direction:row;overflow-x:auto;gap:2px}
+  .rail nav a{padding:8px 6px;white-space:nowrap;font-size:11.5px}
+  .rail .stitch,.rail .rail-note{display:none}
+  main{margin-left:0;padding-top:64px}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:36px}
+  .stage{height:62svh;min-height:420px}
+  .fabric-grid,.quote-cols,.journey,.care-grid,.book-grid{grid-template-columns:1fr}
+  .pieces{grid-template-columns:1fr}
+  .piece img{height:170px}
+  .preview{position:static}
+  .preview .frame img{height:340px}
+  .layer-stage{position:relative;top:0;height:340px}
+  .swatch img{height:96px}
+  .care-photo img{min-height:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .strip .track{animation:none}
+  .js .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="rail">
+  <a class="brand" href="#top">Second<br>Seat <span>Upholstery</span></a>
+  <nav aria-label="Sections">
+    <a href="#fabric">Fabric</a>
+    <a href="#quote">Quote</a>
+    <a href="#layers">Layers</a>
+    <a href="#care">Care</a>
+    <a href="#book">Book</a>
+  </nav>
+  <div class="stitch" aria-hidden="true"><i id="railThread"></i></div>
+  <div class="rail-note">Est. for the love of old chairs</div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Before and after">
+    <div>
+      <h1>Your chair,<br><em>second life.</em></h1>
+      <p class="sub">Drag the seam. On the left, the <span class="swap" id="swapWord">armchair</span> you almost threw away. On the right, the same bones — re-foamed, re-sprung, re-covered by hand. <b>That drag is the whole business.</b></p>
+      <div class="hero-ctas">
+        <a class="btn" href="#quote">Price my piece →</a>
+        <a class="btn ghost" href="#fabric">Touch the fabrics</a>
+      </div>
+      <div class="hero-facts">
+        <div><b data-count="4">4</b><span>layers rebuilt,<br>not just recovered</span></div>
+        <div><b data-count="6">6</b><span>fabrics in the<br>library below</span></div>
+        <div><b data-count="3">3</b><span>piece types<br>priced instantly</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="stage" role="slider" tabindex="0" aria-label="Before and after divider. Use left and right arrow keys." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="before-img" src="https://images.pexels.com/photos/8321162/pexels-photo-8321162.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Worn floral armchair with torn fabric, abandoned outdoors — the before">
+        <img class="after-img" id="afterImg" src="https://images.pexels.com/photos/6957813/pexels-photo-6957813.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Restored dark green velvet armchair in a bright room — the after">
+        <span class="tag before">BEFORE</span>
+        <span class="tag after">AFTER</span>
+        <div class="divider" id="divider"><span class="grip" aria-hidden="true">⇔</span></div>
+        <div class="stage-hint" id="stageHint">← Drag the seam →</div>
+      </div>
+      <div class="ba-toggle" role="group" aria-label="Show before or after">
+        <button type="button" id="showBefore">All before</button>
+        <button type="button" id="showSplit" class="on">Split</button>
+        <button type="button" id="showAfter">All after</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div class="track" id="stripTrack">
+    <span>Forest velvet ✂ Ember velvet ✂ Natural linen ✂ Rust velvet ✂ Rainbow bolts ✂ Stacked cottons ✂ Forest velvet ✂ Ember velvet ✂ Natural linen ✂ Rust velvet ✂ Rainbow bolts ✂ Stacked cottons ✂&nbsp;</span>
+  </div></div>
+
+  <!-- FABRIC LIBRARY -->
+  <section id="fabric">
+    <h2 class="rise">Pick a fabric.<br>Watch the chair <em>change its mind.</em></h2>
+    <p class="lede rise">Tap a swatch and the chair takes on its colour while the scores re-draw — durability for daily sitting, pet resistance for claws, fade resistance for sunny rooms.</p>
+    <div class="fabric-grid">
+      <div class="swatch-wall" id="swatchWall" role="group" aria-label="Fabric swatches"></div>
+      <div class="preview rise">
+        <div class="frame">
+          <img src="https://images.pexels.com/photos/6373660/pexels-photo-6373660.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Barrel armchair preview that changes colour with your fabric pick">
+          <div class="tint" id="tint"></div>
+          <div class="picked"><b id="pickedName">Forest Velvet</b><span id="pickedMeta">Cotton velvet · $58 / yard</span></div>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Durability</span><div class="bar"><i id="barDur"></i></div><output id="outDur">8/10</output></div>
+          <div class="bar-row"><span>Pet-proof</span><div class="bar"><i id="barPet"></i></div><output id="outPet">5/10</output></div>
+          <div class="bar-row"><span>Fade-proof</span><div class="bar"><i id="barFade"></i></div><output id="outFade">7/10</output></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE ESTIMATOR -->
+  <section id="quote">
+    <h2 class="rise">What will your<br>piece <em>actually cost?</em></h2>
+    <p class="lede rise">Pick the piece, slide its condition honestly, count the cushions. The estimate moves as you do — yardage, labour range and bench time, no phone call needed.</p>
+    <div class="pieces" id="pieces" role="group" aria-label="Choose your piece"></div>
+    <div class="quote-cols">
+      <div>
+        <div class="ctl">
+          <label for="condition">How tired is it, honestly? <output id="condOut">Tired</output></label>
+          <input type="range" id="condition" min="0" max="3" step="1" value="1">
+          <div class="range-scale"><span>Sound</span><span>Tired</span><span>Rough</span><span>Frame work</span></div>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label">Loose cushions to redo <output id="cushOut">2</output></span>
+          <div class="stepper">
+            <button type="button" id="cushMinus" aria-label="One fewer cushion">−</button>
+            <b id="cushCount">2</b>
+            <button type="button" id="cushPlus" aria-label="One more cushion">+</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label for="fabricTier">Fabric tier <output id="tierOut">Workshop pick</output></label>
+          <input type="range" id="fabricTier" min="0" max="2" step="1" value="1">
+          <div class="range-scale"><span>Hard-wearing basics</span><span>Workshop pick</span><span>Heirloom grade</span></div>
+        </div>
+      </div>
+      <div class="ticket rise" aria-live="polite">
+        <h3>Your estimate</h3>
+        <div class="row"><span>Piece</span><b id="qPiece">Armchair</b></div>
+        <div class="row"><span>Fabric needed</span><b id="qYards">7 yards</b></div>
+        <div class="row"><span>Bench time</span><b id="qWeeks">2–3 weeks</b></div>
+        <div class="row"><span>Includes</span><b id="qIncludes">New foam + springs checked</b></div>
+        <div class="total" id="qTotal">$930 – $1,287</div>
+        <p>Ballpark for planning, in US dollars. The firm quote comes after we see the frame — if the bones are bad, we tell you before spending a cent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP-DOWN JOURNEY -->
+  <section id="layers">
+    <h2 class="rise">We strip it to<br>the <em>bones.</em></h2>
+    <p class="lede rise">Scroll, and the stitch line sews its way down the four layers every piece passes through. Tap a layer to jump straight to it.</p>
+    <div class="journey">
+      <div class="layer-stage" aria-hidden="true">
+        <img data-layer-img="0" class="on" src="https://images.pexels.com/photos/18359546/pexels-photo-18359546.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="">
+        <img data-layer-img="1" src="https://images.pexels.com/photos/6633537/pexels-photo-6633537.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="">
+        <img data-layer-img="2" src="https://images.pexels.com/photos/11942508/pexels-photo-11942508.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="">
+        <img data-layer-img="3" src="https://images.pexels.com/photos/15016526/pexels-photo-15016526.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="">
+        <span class="layer-badge" id="layerBadge">Layer 1 of 4 — Fabric</span>
+      </div>
+      <div class="layers" id="layerList">
+        <div class="thread" id="thread"></div>
+        <button type="button" class="layer on" data-n="1" data-layer="0">
+          <h3>Fabric comes off</h3>
+          <p>Every staple pulled, every seam unpicked. The old cover becomes the pattern for the new one — that is how the fit stays true to the original maker.</p>
+        </button>
+        <button type="button" class="layer" data-n="2" data-layer="1">
+          <h3>Foam &amp; batting renewed</h3>
+          <p>Crumbled foam is why a chair feels “tired” even when it looks fine. We rebuild seat crowns and wrap fresh batting so cushions sit plump, not pancaked.</p>
+        </button>
+        <button type="button" class="layer" data-n="3" data-layer="2">
+          <h3>Springs re-tied</h3>
+          <p>Eight-way hand-tied springs are the suspension. Loose or snapped coils get re-tied or replaced, so the seat supports you evenly instead of swallowing you.</p>
+        </button>
+        <button type="button" class="layer" data-n="4" data-layer="3">
+          <h3>Frame made honest</h3>
+          <p>Loose joints re-glued and clamped, cracked rails spliced. If a frame is beyond saving we say so at this stage — before you pay for fabric.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARE GUIDE -->
+  <section id="care">
+    <h2 class="rise">Keep it sitting<br><em>pretty.</em></h2>
+    <p class="lede rise">Four materials, four habits. Pick yours — the workshop photo changes with the advice.</p>
+    <div class="care-grid">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Care by material">
+          <button type="button" class="tab on" role="tab" data-care="velvet">Velvet</button>
+          <button type="button" class="tab" role="tab" data-care="leather">Leather</button>
+          <button type="button" class="tab" role="tab" data-care="linen">Linen</button>
+          <button type="button" class="tab" role="tab" data-care="pets">Pet homes</button>
+        </div>
+        <div class="care-panel rise" id="carePanel" aria-live="polite"></div>
+      </div>
+      <div class="care-photo"><img id="careImg" src="https://images.pexels.com/photos/5830687/pexels-photo-5830687.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Upholsterer sewing fabric at an industrial machine"></div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book">
+    <h2 class="rise">Book a bench.<br>Get the <em>ticket.</em></h2>
+    <p class="lede rise">Tell us what is coming in and when. Submit, and your workshop ticket gets stamped — bring the piece, we handle the rest.</p>
+    <div class="book-grid">
+      <form class="book rise" id="bookForm" novalidate>
+        <label>Your name <input id="fName" type="text" autocomplete="name" placeholder="e.g. Jordan Miller"></label>
+        <label>Piece coming in
+          <select id="fPiece">
+            <option>Armchair</option><option>Sofa</option><option>Dining set</option><option>Ottoman / footstool</option><option>Something else</option>
+          </select>
+        </label>
+        <label>Drop-off date <input id="fDate" type="date"></label>
+        <label>Anything we should know? <textarea id="fNotes" rows="3" placeholder="Cat damage on one arm, grandmother's chair, keep the wooden legs…"></textarea></label>
+        <div class="form-err" id="formErr" role="alert"></div>
+        <button class="btn" type="submit">Stamp my ticket →</button>
+      </form>
+      <div>
+        <div class="work-ticket" aria-live="polite">
+          <h3>Workshop ticket</h3>
+          <div class="row"><span>Ticket</span><b id="tNo">Not stamped yet</b></div>
+          <div class="row"><span>Name</span><b id="tName">—</b></div>
+          <div class="row"><span>Piece</span><b id="tPiece">—</b></div>
+          <div class="row"><span>Drop-off</span><b id="tDate">—</b></div>
+          <div class="row"><span>Fabric leaning</span><b id="tFabric">Forest Velvet</b></div>
+          <p id="tNote">Your fabric pick from the library rides along on the ticket, so the bench conversation starts where your taste left off.</p>
+          <div class="stamp" id="stamp">SECOND SEAT<br>BOOKED ✂</div>
+        </div>
+        <div style="margin-top:28px">
+          <details><summary>Is reupholstery worth it vs buying new?</summary><p>If the frame is solid hardwood and the shape suits your room, usually yes — you are paying for labour and fabric, not a new frame, springs and foam of often lesser quality. If the frame is particleboard and wobbling, we will tell you to buy new.</p></details>
+          <details><summary>Do I bring my own fabric?</summary><p>You can. Bring the yardage from the estimator above plus one extra yard for pattern matching, and check the fabric is upholstery weight — dress fabric wears through in a year of daily sitting.</p></details>
+          <details><summary>How long does a piece stay?</summary><p>Most armchairs run two to three weeks on the bench; sofas three to five. The estimate above updates bench time with your piece and condition.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Second Seat Upholstery</b>
+    A concept website by Lodixo, built to show what a restoration workshop's site could feel like. Sample business — estimates are illustrative, photos are licensed stock from Pexels. Message “WEBSITE” to Lodixo for one like it.
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+document.documentElement.classList.add('js');
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* reveal on scroll (content visible without JS) */
+if('IntersectionObserver' in window && !reduced){
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18});
+  $$('.rise').forEach(function(el){io.observe(el)});
+}else{ $$('.rise').forEach(function(el){el.classList.add('in')}); }
+
+/* hero word swap + counters */
+var words=['armchair','sofa','ottoman','dining chair'], wi=0, swapEl=$('#swapWord');
+if(!reduced) setInterval(function(){ wi=(wi+1)%words.length; swapEl.textContent=words[wi]; },2600);
+
+/* ---------- before/after divider ---------- */
+var stage=$('#stage'), afterImg=$('#afterImg'), divider=$('#divider'), hint=$('#stageHint');
+var pos=50, dragging=false, vel=0, springId=null;
+function setPos(p){
+  pos=Math.max(2,Math.min(98,p));
+  afterImg.style.clipPath='inset(0 0 0 '+pos+'%)';
+  divider.style.left=pos+'%';
+  stage.setAttribute('aria-valuenow',Math.round(pos));
+  $$('.ba-toggle button').forEach(function(b){b.classList.remove('on')});
+  if(pos<10)$('#showBefore').classList.add('on'); else if(pos>90)$('#showAfter').classList.add('on'); else if(pos>42&&pos<58)$('#showSplit').classList.add('on');
+}
+function springTo(target){
+  if(reduced){setPos(target);return}
+  cancelAnimationFrame(springId);
+  var v=vel;
+  (function step(){
+    var f=(target-pos)*0.085; v=(v+f)*0.78; setPos(pos+v);
+    if(Math.abs(target-pos)>0.15||Math.abs(v)>0.15) springId=requestAnimationFrame(step); else setPos(target);
+  })();
+}
+function pointerPos(e){var r=stage.getBoundingClientRect();return (e.clientX-r.left)/r.width*100}
+stage.addEventListener('pointerdown',function(e){dragging=true;vel=0;cancelAnimationFrame(springId);stage.setPointerCapture(e.pointerId);setPos(pointerPos(e));hint.textContent='That seam is the whole story';});
+stage.addEventListener('pointermove',function(e){if(!dragging)return;var p=pointerPos(e);vel=p-pos;setPos(p);});
+function endDrag(){if(!dragging)return;dragging=false;springTo(pos<18?6:pos>82?94:50);}
+stage.addEventListener('pointerup',endDrag); stage.addEventListener('pointercancel',endDrag);
+stage.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){springTo(pos-14);e.preventDefault()}
+  if(e.key==='ArrowRight'){springTo(pos+14);e.preventDefault()}
+});
+$('#showBefore').addEventListener('click',function(){springTo(6)});
+$('#showSplit').addEventListener('click',function(){springTo(50)});
+$('#showAfter').addEventListener('click',function(){springTo(94)});
+setPos(50);
+if(!reduced){ setTimeout(function(){springTo(72)},700); setTimeout(function(){springTo(50)},1900); }
+
+/* ---------- fabric library ---------- */
+var FABRICS=[
+ {name:'Forest Velvet',meta:'Cotton velvet · $58 / yard',img:'7717505',tint:'#2f4a38',op:.38,dur:8,pet:5,fade:7},
+ {name:'Rust Velvet',meta:'Cotton velvet · $54 / yard',img:'6843276',tint:'#8a4a2a',op:.36,dur:8,pet:5,fade:6},
+ {name:'Ember Velvet',meta:'Cotton velvet · $56 / yard',img:'6843283',tint:'#8c2620',op:.36,dur:7,pet:4,fade:5},
+ {name:'Natural Linen',meta:'Belgian linen · $42 / yard',img:'15955940',tint:'#c9b489',op:.22,dur:6,pet:3,fade:8},
+ {name:'Rainbow Bolts',meta:'Mixed weaves · from $34 / yard',img:'18359546',tint:'#5a5a72',op:.3,dur:7,pet:6,fade:7},
+ {name:'Stacked Cottons',meta:'Cotton duck · $38 / yard',img:'30243795',tint:'#7a6a3f',op:.3,dur:9,pet:7,fade:6}
+];
+FABRICS[3].tint='#c9b489';
+var wall=$('#swatchWall'), pickedFabric=FABRICS[0];
+FABRICS.forEach(function(f,i){
+  var b=document.createElement('button'); b.type='button'; b.className='swatch'+(i===0?' on':'');
+  b.innerHTML='<img alt="'+f.name+' fabric" src="https://images.pexels.com/photos/'+f.img+'/pexels-photo-'+f.img+'.jpeg?auto=compress&cs=tinysrgb&w=600"><span>'+f.name+'</span><small>'+f.meta+'</small>';
+  b.addEventListener('click',function(){pickFabric(f,b)});
+  wall.appendChild(b);
+});
+function setBar(id,out,v){$(id).style.width=(v*10)+'%';$(out).textContent=v+'/10';}
+function pickFabric(f,btn){
+  pickedFabric=f;
+  $$('.swatch',wall).forEach(function(s){s.classList.remove('on')});
+  btn.classList.add('on');
+  if(!reduced){btn.classList.remove('flip');void btn.offsetWidth;btn.classList.add('flip');}
+  var tint=$('#tint'); tint.style.background=f.tint; tint.style.opacity=f.op;
+  $('#pickedName').textContent=f.name; $('#pickedMeta').textContent=f.meta;
+  setBar('#barDur','#outDur',f.dur); setBar('#barPet','#outPet',f.pet); setBar('#barFade','#outFade',f.fade);
+  $('#tFabric').textContent=f.name;
+}
+setBar('#barDur','#outDur',8); setBar('#barPet','#outPet',5); setBar('#barFade','#outFade',7);
+
+/* ---------- quote estimator ---------- */
+var PIECES=[
+ {name:'Armchair',img:'11112734',yards:6,base:[520,700],weeks:'2–3 weeks',blurb:'Wingbacks, club chairs, barrel chairs'},
+ {name:'Sofa',img:'6312016',yards:14,base:[1250,1700],weeks:'3–5 weeks',blurb:'Two- and three-seaters, tufted or plain'},
+ {name:'Dining set',img:'7760167',yards:5,base:[420,580],weeks:'1–2 weeks',blurb:'Seat pads and backs, set of six'}
+];
+var piece=PIECES[0], cushions=2;
+var piecesEl=$('#pieces');
+PIECES.forEach(function(p,i){
+  var b=document.createElement('button'); b.type='button'; b.className='piece'+(i===0?' on':'');
+  b.innerHTML='<img alt="'+p.name+'" src="https://images.pexels.com/photos/'+p.img+'/pexels-photo-'+p.img+'.jpeg?auto=compress&cs=tinysrgb&w=800"><div class="p-body"><b>'+p.name+'</b><span>'+p.blurb+'</span></div>';
+  b.addEventListener('click',function(){
+    piece=p; $$('.piece',piecesEl).forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+    $('#fPiece').value=p.name; updateQuote();
+  });
+  piecesEl.appendChild(b);
+});
+var CONDS=['Sound','Tired','Rough','Frame work'];
+var COND_ADD=[0,120,300,520], COND_INC=['Recover only, foam sound','New foam + springs checked','New foam, springs re-tied','Frame repair + full rebuild'];
+var TIERS=['Hard-wearing basics','Workshop pick','Heirloom grade'];
+var TIER_PER_YARD=[34,52,88];
+var shownTotal=[0,0], quoteAnim=null;
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function updateQuote(){
+  var cond=+$('#condition').value, tier=+$('#fabricTier').value;
+  $('#condOut').textContent=CONDS[cond]; $('#tierOut').textContent=TIERS[tier];
+  $('#cushOut').textContent=cushions; $('#cushCount').textContent=cushions;
+  var yards=piece.yards + cushions*0.5;
+  var fabricCost=yards*TIER_PER_YARD[tier];
+  var lo=piece.base[0]+COND_ADD[cond]+cushions*45+fabricCost*0.55;
+  var hi=piece.base[1]+COND_ADD[cond]*1.3+cushions*70+fabricCost*0.8;
+  $('#qPiece').textContent=piece.name;
+  $('#qYards').textContent=(yards%1?yards.toFixed(1):yards)+' yards';
+  $('#qWeeks').textContent=piece.weeks;
+  $('#qIncludes').textContent=COND_INC[cond];
+  var from=shownTotal.slice(), to=[lo,hi], t0=null;
+  cancelAnimationFrame(quoteAnim);
+  if(reduced){shownTotal=to;$('#qTotal').textContent=money(lo)+' – '+money(hi);return}
+  (function step(ts){
+    if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/650); k=1-Math.pow(1-k,3);
+    var a=from[0]+(to[0]-from[0])*k, b=from[1]+(to[1]-from[1])*k;
+    $('#qTotal').textContent=money(a)+' – '+money(b);
+    if(k<1)quoteAnim=requestAnimationFrame(step); else shownTotal=to;
+  })(performance.now());
+}
+$('#condition').addEventListener('input',updateQuote);
+$('#fabricTier').addEventListener('input',updateQuote);
+$('#cushMinus').addEventListener('click',function(){cushions=Math.max(0,cushions-1);updateQuote()});
+$('#cushPlus').addEventListener('click',function(){cushions=Math.min(8,cushions+1);updateQuote()});
+updateQuote();
+
+/* ---------- strip-down layers ---------- */
+var layerBtns=$$('.layer'), layerImgs=$$('[data-layer-img]'), activeLayer=0;
+function setLayer(i){
+  activeLayer=i;
+  layerBtns.forEach(function(b,j){b.classList.toggle('on',j===i)});
+  layerImgs.forEach(function(im,j){im.classList.toggle('on',j===i)});
+  $('#layerBadge').textContent='Layer '+(i+1)+' of 4 — '+['Fabric','Foam & batting','Springs','Frame'][i];
+}
+var layerLockUntil=0;
+layerBtns.forEach(function(b){b.addEventListener('click',function(){layerLockUntil=Date.now()+1600;setLayer(+b.dataset.layer)})});
+
+/* ---------- care tabs ---------- */
+var CARE={
+ velvet:{title:'Velvet: brush, don’t scrub',img:'5830687',alt:'Upholsterer sewing at an industrial machine',items:['Brush weekly with a soft clothes brush, always with the pile.','Steam, never iron — steam lifts crushed pile back up.','Blot spills instantly; rubbing drives liquid into the backing.','Rotate cushions monthly so the pile wears evenly.']},
+ leather:{title:'Leather: feed it twice a year',img:'17514601',alt:'Brown leather armchair against a white brick wall',items:['Dust with a dry cloth; grit in the creases acts like sandpaper.','Condition every six months — dry leather cracks, fed leather patinas.','Keep it out of direct sun; UV fades and stiffens the hide.','Blot, never rub, and keep solvents far away.']},
+ linen:{title:'Linen: embrace the crease',img:'3738094',alt:'Hands guiding light fabric under a sewing machine needle',items:['Vacuum on low with an upholstery nozzle, weekly.','Linen creases by nature — that soft rumple is the look, not damage.','Spot-clean with cold water only; heat sets stains in natural fibre.','Slipcovers wash cold and go back on slightly damp for a snug fit.']},
+ pets:{title:'Pet homes: choose tight weaves',img:'4622406',alt:'Tailor holding a measuring tape in the workshop',items:['Tight, flat weaves give claws nothing to hook — skip loose bouclé.','Microfibre and performance velvet release hair with a damp glove.','A washable throw on the favourite seat saves the whole chair.','Trim claws monthly; most “damage” is accidental snagging.']}
+};
+function setCare(key){
+  var c=CARE[key];
+  $$('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.care===key)});
+  $('#carePanel').innerHTML='<h3>'+c.title+'</h3><ul>'+c.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>';
+  var img=$('#careImg'); img.style.opacity=0;
+  setTimeout(function(){img.src='https://images.pexels.com/photos/'+c.img+'/pexels-photo-'+c.img+'.jpeg?auto=compress&cs=tinysrgb&w=1100';img.alt=c.alt;img.onload=function(){img.style.opacity=1};setTimeout(function(){img.style.opacity=1},450)},reduced?0:220);
+}
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){setCare(t.dataset.care)})});
+setCare('velvet');
+
+/* ---------- booking ticket ---------- */
+$('#bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#fName').value.trim(), date=$('#fDate').value, err=$('#formErr');
+  if(!name){err.textContent='We need a name for the ticket — even a first name works.';$('#fName').focus();return}
+  if(!date){err.textContent='Pick a drop-off date so the bench can plan around your piece.';$('#fDate').focus();return}
+  err.textContent='';
+  var no='SS-'+Math.floor(1000+Math.random()*9000);
+  $('#tNo').textContent=no; $('#tName').textContent=name;
+  $('#tPiece').textContent=$('#fPiece').value;
+  $('#tDate').textContent=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  $('#tFabric').textContent=pickedFabric.name;
+  var notes=$('#fNotes').value.trim();
+  $('#tNote').textContent=notes?('Noted for the bench: “'+notes+'”'):'Ticket stamped. Bring the piece as-is — no need to clean it first, we strip it anyway.';
+  var stamp=$('#stamp'); stamp.classList.remove('hit'); void stamp.offsetWidth; stamp.classList.add('hit');
+});
+
+/* ---------- scroll-linked stitch + layer peel + nav ---------- */
+var railThread=$('#railThread'), thread=$('#thread'), layerList=$('#layerList');
+var navLinks=$$('.rail nav a');
+function onScroll(){
+  var doc=document.documentElement;
+  var max=doc.scrollHeight-innerHeight, p=max>0?scrollY/max:0;
+  if(railThread) railThread.style.height=(p*100)+'%';
+  var r=layerList.getBoundingClientRect();
+  var lp=Math.max(0,Math.min(1,(innerHeight*0.62-r.top)/Math.max(1,r.height)));
+  thread.style.height=(lp*100)+'%';
+  var idx=Math.min(3,Math.floor(lp*4));
+  if(Date.now()>layerLockUntil && r.top<innerHeight*0.75 && r.bottom>innerHeight*0.3 && idx!==activeLayer) setLayer(idx);
+  var current='';
+  ['fabric','quote','layers','care','book'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el && el.getBoundingClientRect().top<innerHeight*0.45) current=id;
+  });
+  navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+current)});
+}
+addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});
+onScroll();
+})();
+</script>
+</body>
+</html>

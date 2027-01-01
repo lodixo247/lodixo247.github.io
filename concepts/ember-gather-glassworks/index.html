@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Gather Glassworks — Glassblowing Classes &amp; Hot Shop</title>
+<meta name="description" content="A furnace-first glassblowing studio concept: take a gather, pick your colour rods, choose a bench seat, and make a piece at 1,180°C.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#171310; --char2:#221a14; --cream:#f3e9d7; --cream2:#e9dcc2;
+  --ember:#ff5a1f; --ember-tx:#ff8a4d; --ember-dark:#a83208;
+  --ink:#221a14; --line-d:rgba(243,233,215,.22); --line-l:rgba(34,26,20,.22);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--char);color:var(--cream);overflow-x:hidden;line-height:1.5}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+::selection{background:var(--ember);color:#fff}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:1.4rem;
+  padding:.65rem clamp(1rem,4vw,2.6rem);background:rgba(23,19,16,.92);border-bottom:1px solid var(--line-d);backdrop-filter:blur(8px)}
+.brand{font-weight:900;font-stretch:125%;letter-spacing:.02em;font-size:1.02rem;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--ember-tx)}
+.topnav{display:flex;gap:1.3rem;margin-left:auto}
+.topnav a{text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85;transition:opacity .25s,color .25s}
+.topnav a:hover{opacity:1;color:var(--ember-tx)}
+.ticker{margin-left:auto;display:flex;align-items:center;gap:.55rem;background:var(--char2);color:var(--cream);
+  border:1px solid var(--line-d);border-radius:999px;padding:.42rem .9rem;font-family:'IBM Plex Mono',monospace;font-size:.82rem;white-space:nowrap}
+.topnav + .ticker{margin-left:0}
+.ticker .dot{width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px 3px rgba(255,90,31,.75);animation:pulse 1.6s ease-in-out infinite}
+.ticker strong{color:var(--ember-tx);font-weight:600;min-width:5.2ch;text-align:right}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
+
+/* scroll thermometer (desktop) */
+.thermo{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:55;width:42px;text-align:center;
+  font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--cream);mix-blend-mode:difference}
+.thermo .tube{width:6px;height:38vh;margin:.4rem auto;background:rgba(243,233,215,.28);border-radius:99px;position:relative;overflow:hidden}
+.thermo .fill{position:absolute;left:0;right:0;bottom:0;height:100%;background:var(--ember);border-radius:99px;transition:height .15s linear}
+@media(max-width:900px){.thermo{display:none}.topnav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:rgba(18,12,8,.52)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;
+  padding:7.5rem clamp(1rem,4vw,2.6rem) 2.4rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2.2rem;align-items:end}
+.hero h1{font-size:clamp(3.4rem,9.5vw,8.6rem);line-height:.92;font-weight:900;font-stretch:118%;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .hot{color:var(--ember-tx);display:block}
+.hero .lede{margin-top:1.3rem;font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34rem;font-weight:500}
+.hero .lede b{color:var(--ember-tx)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+.btn{display:inline-block;text-decoration:none;border:2px solid var(--cream);border-radius:999px;
+  padding:.85rem 1.7rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;font-size:.9rem;
+  transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;background:transparent;color:var(--cream)}
+.btn:hover{transform:translateY(-3px)}
+.btn.solid{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn.solid:hover{background:#e64a12}
+.btn.dark{border-color:var(--ink);color:var(--ink)}
+.btn.dark:hover{background:var(--ink);color:var(--cream)}
+
+/* furnace dial card */
+.dial{background:rgba(23,19,16,.88);border:1px solid var(--line-d);border-radius:22px;padding:1.5rem 1.5rem 1.35rem;backdrop-filter:blur(10px)}
+.dial-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.dial-top h2{font-size:1.25rem;font-weight:900;font-stretch:115%;text-transform:uppercase}
+.dial-temp{font-family:'IBM Plex Mono',monospace;font-size:1.7rem;font-weight:600;color:var(--ember-tx);white-space:nowrap}
+.gather-stage{display:flex;align-items:center;gap:0;margin:1.15rem 0 .4rem}
+.pipe{flex:1;height:7px;margin-right:-20px;background:#8a7a68;border-radius:99px;position:relative}
+.pipe::after{content:"";position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:#5c4f40}
+.gather{position:relative;z-index:1;width:92px;height:92px;flex:none;border-radius:50%;background:#ff7a1a;position:relative;
+  box-shadow:0 0 34px 8px rgba(255,110,25,.65),inset -14px -16px 26px rgba(120,30,0,.55),inset 12px 14px 22px rgba(255,235,190,.85);
+  animation:breathe 2.6s ease-in-out infinite;transition:background .35s,box-shadow .35s;will-change:transform}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+.dial input[type=range]{width:100%;accent-color:var(--ember);height:34px;cursor:pointer}
+.dial-scale{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.72rem;opacity:.75}
+.stage-line{margin-top:.85rem;font-size:.98rem;min-height:3.1em}
+.stage-line b{color:var(--ember-tx);text-transform:uppercase;letter-spacing:.05em}
+.blow-row{display:flex;align-items:center;gap:.9rem;margin-top:.6rem}
+.blow-btn{background:var(--cream);color:var(--ink);border:none;border-radius:999px;padding:.7rem 1.4rem;
+  font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;transition:transform .2s,background .25s;user-select:none;-webkit-user-select:none;touch-action:none}
+.blow-btn:active,.blow-btn.blowing{background:var(--ember);color:#fff;transform:scale(.96)}
+.blow-note{font-family:'IBM Plex Mono',monospace;font-size:.76rem;opacity:.8}
+
+/* ---------- sections shared ---------- */
+section{position:relative}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(4.2rem,9vw,7.5rem) clamp(1rem,4vw,2.6rem)}
+.sec-title{font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:.95;font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em}
+.sec-title .hot{color:var(--ember)}
+.on-cream{background:var(--cream);color:var(--ink)}
+.on-cream .sec-title .hot{color:var(--ember-dark)}
+.sec-sub{margin-top:1.1rem;font-size:clamp(1.02rem,1.5vw,1.22rem);max-width:40rem;font-weight:500}
+.js .rise{opacity:0;transform:translateY(46px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+.js .rise.d1{transition-delay:.12s}.js .rise.d2{transition-delay:.24s}
+
+/* ---------- stages scrubber ---------- */
+.stage-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.6rem);margin-top:2.8rem;align-items:center}
+.stage-photo{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--char)}
+.stage-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.stage-photo img.on{opacity:1;transform:scale(1)}
+.stage-badge{position:absolute;left:1rem;bottom:1rem;z-index:2;background:var(--char);color:var(--cream);
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;padding:.45rem .85rem;border-radius:999px}
+.stage-badge b{color:var(--ember-tx)}
+.stage-copy h3{font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:900;font-stretch:115%;text-transform:uppercase;line-height:1.02}
+.stage-copy p{margin-top:.9rem;font-size:1.08rem;max-width:32rem}
+.stage-temp{font-family:'IBM Plex Mono',monospace;font-size:2.4rem;font-weight:600;color:var(--ember-dark);margin-top:1.1rem}
+.scrub{margin-top:2rem}
+.scrub input[type=range]{width:100%;accent-color:var(--ember-dark);height:36px;cursor:pointer}
+.scrub-track{height:8px;border-radius:99px;background:var(--cream2);overflow:hidden;margin-top:.2rem}
+.scrub-fill{height:100%;width:8%;background:var(--ember);border-radius:99px;transition:width .25s var(--ease)}
+.stage-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;
+  padding:.55rem 1.15rem;font-weight:800;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em;transition:all .28s var(--ease)}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--ink);color:var(--cream)}
+.chip.light{border-color:var(--cream);color:var(--cream)}
+.chip.light.on{background:var(--cream);color:var(--ink)}
+
+/* ---------- colour rods ---------- */
+.rod-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.6rem,4vw,3.6rem);margin-top:2.8rem;align-items:center}
+.vessel{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.4;background:#efe6d4}
+.vessel img{width:100%;height:100%;object-fit:cover;transition:filter .7s var(--ease)}
+.vessel .tint{position:absolute;inset:0;background:#2563eb;mix-blend-mode:color;opacity:0;transition:background .6s,opacity .6s;pointer-events:none}
+.vessel .frit{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none;
+  background-image:radial-gradient(circle at 22% 68%,rgba(255,255,255,.9) 0 3px,transparent 4px),
+  radial-gradient(circle at 64% 44%,rgba(255,255,255,.85) 0 2.5px,transparent 3.5px),
+  radial-gradient(circle at 48% 80%,rgba(255,255,255,.9) 0 3.5px,transparent 4.5px),
+  radial-gradient(circle at 78% 72%,rgba(255,255,255,.8) 0 2px,transparent 3px),
+  radial-gradient(circle at 34% 34%,rgba(255,255,255,.85) 0 2.5px,transparent 3.5px)}
+.vessel.frit-on .frit{opacity:1}
+.vessel-cap{position:absolute;left:1rem;bottom:1rem;z-index:2;background:var(--char);color:var(--cream);
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;padding:.45rem .85rem;border-radius:999px}
+.rods{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}
+.rod{border:2px solid var(--line-d);background:var(--char2);border-radius:18px;padding:1rem .9rem;text-align:left;color:var(--cream);
+  transition:transform .3s var(--ease),border-color .3s}
+.rod:hover{transform:translateY(-4px)}
+.rod.on{border-color:var(--ember)}
+.rod .swatch{display:block;height:44px;border-radius:10px;margin-bottom:.65rem;box-shadow:inset 0 -10px 16px rgba(0,0,0,.35),inset 0 8px 12px rgba(255,255,255,.35)}
+.rod b{display:block;font-size:.98rem}
+.rod span{font-family:'IBM Plex Mono',monospace;font-size:.72rem;opacity:.75}
+.palette{margin-top:1.5rem;border:1px solid var(--line-d);border-radius:18px;padding:1.1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center}
+.palette .p-name{font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:1.15rem}
+.palette .p-note{font-family:'IBM Plex Mono',monospace;font-size:.8rem;opacity:.85}
+.frit-row{margin-top:1.1rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.toggle{width:62px;height:34px;border-radius:999px;border:2px solid var(--cream);background:transparent;position:relative;transition:background .3s;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--cream);transition:left .32s var(--ease)}
+.toggle[aria-checked="true"]{background:var(--ember);border-color:var(--ember)}
+.toggle[aria-checked="true"]::after{left:30px;background:#fff}
+
+/* ---------- timetable / seats ---------- */
+.day-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.4rem}
+.class-list{margin-top:1.6rem;border-top:2px solid var(--ink)}
+.class-row{display:grid;grid-template-columns:150px 1fr auto;gap:1.2rem;align-items:center;width:100%;text-align:left;
+  background:transparent;border:none;border-bottom:1px solid var(--line-l);color:var(--ink);padding:1.15rem .4rem;transition:background .3s,padding-left .3s var(--ease)}
+.class-row:hover{background:rgba(255,90,31,.08);padding-left:1rem}
+.class-row.on{background:var(--ink);color:var(--cream)}
+.class-row .when{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.class-row h3{font-size:1.3rem;font-weight:900;font-stretch:112%;text-transform:uppercase}
+.class-row p{font-size:.95rem;opacity:.85;max-width:36rem}
+.class-row .price{font-family:'IBM Plex Mono',monospace;font-size:1.25rem;font-weight:600;white-space:nowrap}
+.seat-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.6rem);margin-top:3rem;align-items:start}
+.bench{background:var(--char);color:var(--cream);border-radius:24px;padding:1.6rem}
+.bench h3{font-size:1.4rem;font-weight:900;font-stretch:115%;text-transform:uppercase}
+.bench .furnace-end{margin:1.2rem 0 .4rem;background:var(--ember);color:#fff;text-align:center;font-family:'IBM Plex Mono',monospace;
+  font-size:.78rem;letter-spacing:.14em;padding:.55rem;border-radius:10px;animation:furnaceGlow 2.2s ease-in-out infinite}
+@keyframes furnaceGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,90,31,.0)}50%{box-shadow:0 0 26px 4px rgba(255,90,31,.55)}}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1rem}
+.seat{aspect-ratio:1;border-radius:16px;border:2px solid var(--line-d);background:var(--char2);color:var(--cream);
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:1rem;transition:all .28s var(--ease)}
+.seat:hover:not(:disabled){transform:translateY(-3px);border-color:var(--ember)}
+.seat.on{background:var(--ember);border-color:var(--ember);color:#fff;transform:scale(1.06)}
+.seat:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.seat-note{font-family:'IBM Plex Mono',monospace;font-size:.78rem;opacity:.8;margin-top:1rem}
+.summary-card{border:2px solid var(--ink);border-radius:24px;padding:1.7rem}
+.summary-card h3{font-size:1.4rem;font-weight:900;font-stretch:115%;text-transform:uppercase}
+.sum-lines{margin-top:1.1rem;display:grid;gap:.55rem;font-family:'IBM Plex Mono',monospace;font-size:.92rem}
+.sum-lines div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line-l);padding-bottom:.5rem}
+.sum-total{font-size:1.5rem;font-weight:600;color:var(--ember-dark)}
+.workshop-photo{border-radius:24px;overflow:hidden;margin-top:1.4rem;aspect-ratio:16/8}
+.workshop-photo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- builder ---------- */
+.build-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.6rem);margin-top:2.8rem;align-items:start}
+.opt-label{font-family:'IBM Plex Mono',monospace;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:1.7rem 0 .7rem}
+.opt-label:first-child{margin-top:0}
+.opt-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.build-grid input[type=range]{width:100%;accent-color:var(--ember);height:36px;cursor:pointer}
+.size-out{font-family:'IBM Plex Mono',monospace;font-size:1.05rem}
+.size-out b{color:var(--ember-tx)}
+.pass{background:var(--cream);color:var(--ink);border-radius:24px;padding:1.8rem;position:relative;overflow:hidden;transform:rotate(-.6deg)}
+.pass h3{font-size:1.55rem;font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:1}
+.pass .pass-lines{margin-top:1.2rem;display:grid;gap:.55rem;font-family:'IBM Plex Mono',monospace;font-size:.92rem}
+.pass .pass-lines div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line-l);padding-bottom:.5rem}
+.pass-total{font-size:2rem;font-weight:900;color:var(--ember-dark)}
+.stamp{position:relative;display:inline-block;margin-top:1rem;min-height:2.6rem;border:4px solid var(--ember-dark);color:var(--ember-dark);border-radius:12px;
+  padding:.35rem .8rem;font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;
+  transform:rotate(-11deg) scale(2.4);opacity:0;pointer-events:none;background:rgba(243,233,215,.55)}
+.stamp.hit{animation:stampIn .5s var(--ease) forwards}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-11deg) scale(2.4)}60%{opacity:1;transform:rotate(-11deg) scale(.94)}100%{opacity:1;transform:rotate(-11deg) scale(1)}}
+.build-photo{border-radius:24px;overflow:hidden;aspect-ratio:16/9;margin-top:1.6rem}
+.build-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.build-photo:hover img{transform:scale(1.05)}
+
+/* ---------- process timeline ---------- */
+.timeline{position:relative;margin-top:3.2rem;padding-left:3.4rem}
+.drip-rail{position:absolute;left:19px;top:0;bottom:0;width:8px;border-radius:99px;background:var(--cream2);overflow:hidden}
+.drip-fill{position:absolute;top:0;left:0;right:0;height:0;background:var(--ember);border-radius:99px}
+.drip-drop{position:absolute;left:23px;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50% 50% 50% 4px;
+  background:var(--ember);box-shadow:0 0 18px 4px rgba(255,90,31,.55);top:0;z-index:2}
+.step{position:relative;padding:1.6rem 0 1.6rem .6rem;opacity:.38;transition:opacity .6s var(--ease),transform .6s var(--ease);transform:translateX(14px)}
+.step.live{opacity:1;transform:none}
+.step::before{content:"";position:absolute;left:-2.72rem;top:2.15rem;width:17px;height:17px;border-radius:50%;
+  background:var(--cream);border:4px solid var(--ink);z-index:3;transition:background .4s,transform .4s}
+.step.live::before{background:var(--ember);transform:scale(1.25)}
+.step .step-temp{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ember-dark)}
+.step h3{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:900;font-stretch:116%;text-transform:uppercase;line-height:1.02;margin:.25rem 0 .5rem}
+.step p{max-width:38rem;font-size:1.05rem}
+.step button{margin-top:.7rem;background:none;border:none;border-bottom:2px solid var(--ember-dark);color:var(--ember-dark);
+  font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.05em;padding:.15rem 0}
+
+/* ---------- FAQ + booking ---------- */
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,4.5vw,4rem);margin-top:2.8rem;align-items:start}
+.faq-item{border-bottom:1px solid var(--line-d)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:none;color:var(--cream);
+  text-align:left;padding:1.25rem .2rem;font-size:1.18rem;font-weight:800;font-stretch:110%}
+.faq-q .plus{font-family:'IBM Plex Mono',monospace;color:var(--ember-tx);font-size:1.5rem;transition:transform .45s var(--ease);flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.faq-a p{padding:0 .2rem 1.3rem;opacity:.88;max-width:34rem}
+.book-card{background:var(--cream);color:var(--ink);border-radius:24px;padding:1.9rem;position:relative;overflow:hidden}
+.book-card h3{font-size:1.7rem;font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:1.02}
+.field{margin-top:1.15rem}
+.field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.field input,.field select,.field textarea{width:100%;border:2px solid var(--line-l);border-radius:14px;background:#fffdf7;color:var(--ink);
+  padding:.85rem 1rem;font:inherit;font-size:1rem;transition:border-color .25s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ember-dark);outline:none}
+.field .err{display:none;color:#b00020;font-size:.86rem;font-weight:700;margin-top:.35rem}
+.field.bad input,.field.bad select{border-color:#b00020}
+.field.bad .err{display:block}
+.book-submit{width:100%;margin-top:1.5rem;background:var(--ember);color:#fff;border:none;border-radius:999px;
+  padding:1.05rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:1rem;transition:transform .3s var(--ease),background .3s}
+.book-submit:hover{transform:translateY(-3px);background:#e64a12}
+.book-ok{display:none;margin-top:1.3rem;border:2px solid var(--ember-dark);border-radius:16px;padding:2.6rem 1.2rem 1.1rem;position:relative}
+.book-ok.show{display:block;animation:okIn .6s var(--ease)}
+@keyframes okIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.book-ok b{color:var(--ember-dark);text-transform:uppercase}
+.book-stamp{position:absolute;right:.9rem;top:.7rem;border:3px solid var(--ember-dark);color:var(--ember-dark);background:var(--cream);
+  border-radius:9px;padding:.2rem .6rem;font-weight:900;text-transform:uppercase;transform:rotate(-8deg) scale(2.2);opacity:0}
+.book-ok.show .book-stamp{animation:stampIn .5s .25s var(--ease) forwards}
+.book-photo{border-radius:24px;overflow:hidden;aspect-ratio:16/10;margin-top:1.8rem}
+.book-photo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-d)}
+.foot-in{max-width:1440px;margin:0 auto;padding:3.2rem clamp(1rem,4vw,2.6rem);display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:space-between;align-items:flex-end}
+.foot-big{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:.98}
+.foot-big .hot{color:var(--ember-tx)}
+.foot-note{font-family:'IBM Plex Mono',monospace;font-size:.78rem;opacity:.75;max-width:26rem}
+
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;align-items:start;padding-top:6.2rem}
+  .stage-grid,.rod-grid,.seat-grid,.build-grid,.book-grid{grid-template-columns:1fr}
+  .vessel{aspect-ratio:4/3.4}
+  .class-row{grid-template-columns:1fr auto}
+  .class-row .when{grid-column:1/-1}
+  .rods{grid-template-columns:repeat(2,1fr)}
+  .timeline{padding-left:2.6rem}
+  .step::before{left:-1.92rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .js .rise{opacity:1;transform:none}
+  .step{opacity:1;transform:none}
+  #embers{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">EMBER <b>&amp;</b> GATHER</a>
+  <nav class="topnav" aria-label="Studio">
+    <a href="#stages">Heat</a><a href="#colour">Colour</a><a href="#classes">Classes</a>
+    <a href="#build">Build</a><a href="#book">Book</a>
+  </nav>
+  <button class="ticker" id="ticker" type="button" aria-label="Furnace temperature, tap to switch units">
+    <span class="dot" aria-hidden="true"></span>FURNACE <strong id="tickerVal">1,180°C</strong>
+  </button>
+</header>
+
+<div class="thermo" aria-hidden="true">
+  <span id="thermoTop">1200°</span>
+  <div class="tube"><div class="fill" id="thermoFill"></div></div>
+  <span>ANNEAL</span>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-label="Ember and Gather Glassworks">
+  <img class="hero-bg" id="heroBg" alt="A glowing vessel turning inside the mouth of a glory hole furnace"
+       src="https://images.pexels.com/photos/29893062/pexels-photo-29893062.jpeg?auto=compress&cs=tinysrgb&w=1800">
+  <div class="hero-shade"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div>
+      <h1 class="rise">Take a<span class="hot">gather.</span></h1>
+      <p class="lede rise d1">Every piece in this hot shop starts as a blob of glass at <b>1,180°C</b> on the end of a blowpipe.
+      You will gather it, blow it, shape it and watch it cool into something solid. No experience, no watching from behind glass — your hands, our furnace.</p>
+      <div class="hero-cta rise d2">
+        <a class="btn solid" href="#classes">Pick a bench seat</a>
+        <a class="btn" href="#build">Build your piece</a>
+      </div>
+    </div>
+    <div class="dial rise d1" aria-label="Interactive furnace temperature dial">
+      <div class="dial-top"><h2>Feel the heat</h2><span class="dial-temp" id="dialTemp">1,100°C</span></div>
+      <div class="gather-stage" aria-hidden="true">
+        <div class="pipe"></div><div class="gather" id="gather"></div>
+      </div>
+      <input type="range" id="tempRange" min="900" max="1200" step="5" value="1100" aria-label="Glass temperature in degrees Celsius">
+      <div class="dial-scale"><span>900° stiff</span><span>1,050° working</span><span>1,200° honey</span></div>
+      <p class="stage-line" id="stageLine" aria-live="polite"><b>Shape</b> — soft enough to blow and stretch, firm enough to hold an edge. This is where vessels are born.</p>
+      <div class="blow-row">
+        <button class="blow-btn" id="blowBtn" type="button">Hold to blow</button>
+        <span class="blow-note" id="blowNote">the gather inflates while you hold</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section class="on-cream" id="stages">
+  <div class="wrap">
+    <h2 class="sec-title rise">Hot, hotter,<br><span class="hot">held.</span></h2>
+    <p class="sec-sub rise d1">Glass is only workable inside a narrow band of heat. Scrub the journey a gather takes — from furnace to bench to the slow cool that stops it cracking.</p>
+    <div class="stage-grid">
+      <div class="stage-photo rise">
+        <img data-stage-img="0" class="on" alt="A glassblower gathering molten glass at the furnace mouth"
+             src="https://images.pexels.com/photos/3098992/pexels-photo-3098992.jpeg?auto=compress&cs=tinysrgb&w=1200">
+        <img data-stage-img="1" alt="Hands shaping a glowing orange vessel with shears at the bench"
+             src="https://images.pexels.com/photos/33013266/pexels-photo-33013266.jpeg?auto=compress&cs=tinysrgb&w=1200">
+        <img data-stage-img="2" alt="Steam rising as a finished amber vessel is cooled after shaping"
+             src="https://images.pexels.com/photos/220990/pexels-photo-220990.jpeg?auto=compress&cs=tinysrgb&w=1200">
+        <span class="stage-badge">STAGE <b id="stageBadge">1 / 3 — GATHER</b></span>
+      </div>
+      <div class="stage-copy rise d1">
+        <h3 id="stageName">Gather</h3>
+        <p id="stageText">The pipe dips into the furnace and winds up a first blob of molten glass, the way you would wind honey on a spoon. Too little and the piece starves; too much and it sags off the pipe.</p>
+        <div class="stage-temp" id="stageTemp">1,180°C</div>
+        <div class="scrub">
+          <input type="range" id="stageRange" min="0" max="100" value="8" aria-label="Scrub through the three heat stages">
+          <div class="scrub-track"><div class="scrub-fill" id="scrubFill"></div></div>
+        </div>
+        <div class="stage-btns" role="group" aria-label="Jump to a stage">
+          <button class="chip on" type="button" data-stage-btn="0">1 · Gather</button>
+          <button class="chip" type="button" data-stage-btn="1">2 · Shape</button>
+          <button class="chip" type="button" data-stage-btn="2">3 · Anneal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOUR RODS -->
+<section id="colour">
+  <div class="wrap">
+    <h2 class="sec-title rise">Colour goes in<br><span class="hot">molten.</span></h2>
+    <p class="sec-sub rise d1">Colour is not painted on afterwards. You roll the hot gather across crushed colour rods and frit, and the furnace melts it into the glass itself. Pick a rod and watch the vessel change.</p>
+    <div class="rod-grid">
+      <div class="vessel rise" id="vessel">
+        <img id="vesselImg" alt="A round hand-blown glass vessel on a gallery plinth"
+             src="https://images.pexels.com/photos/220987/pexels-photo-220987.jpeg?auto=compress&cs=tinysrgb&w=1200">
+        <div class="tint" id="vesselTint"></div>
+        <div class="frit" aria-hidden="true"></div>
+        <span class="vessel-cap" id="vesselCap">ROD: COBALT BLUE</span>
+      </div>
+      <div class="rise d1">
+        <div class="rods" id="rods" role="group" aria-label="Colour rods"></div>
+        <div class="palette" aria-live="polite">
+          <span class="p-name" id="paletteName">Cobalt Blue</span>
+          <span class="p-note" id="paletteNote">deep sea · pairs with clear · reads darkest at the base</span>
+        </div>
+        <div class="frit-row">
+          <button class="toggle" id="fritToggle" type="button" role="switch" aria-checked="false" aria-label="Add white frit speckle"></button>
+          <span><b>Add frit speckle</b> — crushed white glass rolled on before the final blow.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES + SEATS -->
+<section class="on-cream" id="classes">
+  <div class="wrap">
+    <h2 class="sec-title rise">Eight seats.<br><span class="hot">One furnace.</span></h2>
+    <p class="sec-sub rise d1">Classes stay small because the bench is small. Choose a day, choose a class, then claim your seat at the bench — seats nearest the furnace go first.</p>
+    <div class="day-tabs" id="dayTabs" role="group" aria-label="Class days"></div>
+    <div class="class-list" id="classList"></div>
+    <div class="seat-grid">
+      <div class="bench rise">
+        <h3>Pick your bench seat</h3>
+        <div class="furnace-end">▲ FURNACE END — HOTTEST ▲</div>
+        <div class="seats" id="seats" role="group" aria-label="Bench seats"></div>
+        <p class="seat-note" id="seatNote">Crossed seats are already taken for this class. Tap seats to add your group.</p>
+      </div>
+      <div class="rise d1">
+        <div class="summary-card" aria-live="polite">
+          <h3>Your bench</h3>
+          <div class="sum-lines">
+            <div><span>Day</span><b id="sumDay">Saturday</b></div>
+            <div><span>Class</span><b id="sumClass">First Gather</b></div>
+            <div><span>Seats</span><b id="sumSeats">none yet</b></div>
+            <div><span>Per seat</span><b id="sumPer">$85</b></div>
+            <div><span class="sum-total">Total</span><b class="sum-total" id="sumTotal">$0</b></div>
+          </div>
+          <p style="margin-top:1rem">Everything is included: furnace time, colour, tools, safety gear and the annealer overnight. Your piece is ready to collect the next day, once it has cooled slowly enough not to crack.</p>
+          <a class="btn dark" href="#book" style="margin-top:1.2rem">Reserve these seats</a>
+        </div>
+        <div class="workshop-photo">
+          <img alt="A glassblower working at the bench in a traditional hot shop"
+               src="https://images.pexels.com/photos/29487654/pexels-photo-29487654.jpeg?auto=compress&cs=tinysrgb&w=1400">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section id="build">
+  <div class="wrap">
+    <h2 class="sec-title rise">Design it.<br><span class="hot">We fire it.</span></h2>
+    <p class="sec-sub rise d1">Not ready for the bench? Build a piece here and a gaffer blows it to your spec in the next firing. Price updates as you design — no quote forms, no waiting.</p>
+    <div class="build-grid">
+      <div class="rise">
+        <p class="opt-label">1 · Form</p>
+        <div class="opt-row" id="formRow" role="group" aria-label="Piece form"></div>
+        <p class="opt-label">2 · Colour rod</p>
+        <div class="opt-row" id="buildColourRow" role="group" aria-label="Piece colour"></div>
+        <p class="opt-label">3 · Height</p>
+        <input type="range" id="sizeRange" min="10" max="40" step="1" value="20" aria-label="Piece height in centimetres">
+        <p class="size-out"><b id="sizeOut">20 cm</b> tall — <span id="sizeNote">a confident table vase</span></p>
+        <p class="opt-label">4 · Finish</p>
+        <div class="opt-row" id="finishRow" role="group" aria-label="Piece finish"></div>
+        <div class="build-photo">
+          <img alt="Molten glass pouring and stretching from a blowpipe onto a steel table"
+               src="https://images.pexels.com/photos/33013263/pexels-photo-33013263.jpeg?auto=compress&cs=tinysrgb&w=1400">
+        </div>
+      </div>
+      <div class="rise d1">
+        <div class="pass" aria-live="polite">
+          <h3>Firing pass</h3>
+                    <div class="pass-lines">
+            <div><span>Form</span><b id="passForm">Vase</b></div>
+            <div><span>Colour</span><b id="passColour">Cobalt Blue</b></div>
+            <div><span>Height</span><b id="passSize">20 cm</b></div>
+            <div><span>Finish</span><b id="passFinish">Gloss</b></div>
+            <div><span>Firing</span><b id="passFiring">next kiln load</b></div>
+            <div><span>Estimate</span><b class="pass-total" id="passTotal">$118</b></div>
+          </div>
+          <p style="margin-top:1rem">Estimate covers glass, colour, gaffer time and overnight annealing. Final price is confirmed before firing — if it changes, you approve it first.</p>
+          <button class="btn solid" id="stampBtn" type="button" style="margin-top:1.3rem">Stamp my firing pass</button>
+          <div><span class="stamp" id="passStamp">In the queue</span></div>
+          <p class="mono" id="stampHint" style="margin-top:.8rem;font-size:.8rem;opacity:.8">Unstamped passes are just ideas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="on-cream" id="process">
+  <div class="wrap">
+    <h2 class="sec-title rise">From honey<br><span class="hot">to solid.</span></h2>
+    <p class="sec-sub rise d1">Scroll and follow one gather cooling through the shop. The drip on the rail is the glass itself — hottest at the top, solid at the bottom.</p>
+    <div class="timeline" id="timeline">
+      <div class="drip-rail" aria-hidden="true"><div class="drip-fill" id="dripFill"></div></div>
+      <div class="drip-drop" id="dripDrop" aria-hidden="true"></div>
+      <article class="step"><span class="step-temp">1,180°C · FURNACE</span><h3>The gather</h3>
+        <p>The blowpipe winds up molten glass from the crucible. Everything after this moment is a race against cooling — the piece has minutes, not hours.</p>
+        <button type="button" data-goto-stage="0">See it in the heat stages ↑</button></article>
+      <article class="step"><span class="step-temp">1,100°C · COLOUR</span><h3>Roll the colour</h3>
+        <p>The gather rolls across crushed colour rods on the marver table. Heat fuses colour into the surface, then a second gather seals it inside clear glass.</p>
+        <button type="button" data-scrollto="#colour">Pick a colour rod ↑</button></article>
+      <article class="step"><span class="step-temp">1,050°C · BENCH</span><h3>Blow and shape</h3>
+        <p>Short puffs inflate the bubble while wet newspaper, shears and gravity argue about the final form. The pipe never stops turning — stop, and the piece slumps.</p>
+        <button type="button" data-goto-stage="1">See shaping ↑</button></article>
+      <article class="step"><span class="step-temp">950°C · GLORY HOLE</span><h3>Reheat, refine</h3>
+        <p>Back into the glory hole to soften the rim, open the mouth, and fire-polish the surface until it shines like still water.</p>
+        <button type="button" data-scrollto="#build">Design a piece ↑</button></article>
+      <article class="step"><span class="step-temp">510°C → ROOM · ANNEALER</span><h3>The slow cool</h3>
+        <p>Overnight in the annealer, temperature falls degree by degree so stress leaves the glass. Rush this and the piece can crack on the shelf days later. Patience is the last tool.</p>
+        <button type="button" data-goto-stage="2">See annealing ↑</button></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + BOOKING -->
+<section id="book">
+  <div class="wrap">
+    <h2 class="sec-title rise">Before you<br><span class="hot">touch fire.</span></h2>
+    <div class="book-grid">
+      <div class="rise">
+        <div id="faq"></div>
+        <div class="book-photo">
+          <img alt="Flame curling around a glowing gather of glass in a dark hot shop"
+               src="https://images.pexels.com/photos/5845906/pexels-photo-5845906.jpeg?auto=compress&cs=tinysrgb&w=1200">
+        </div>
+      </div>
+      <form class="book-card rise d1" id="bookForm" novalidate>
+        <h3>Book the bench</h3>
+        <div class="field" id="f-name">
+          <label for="inName">Your name</label>
+          <input id="inName" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Ellis">
+          <p class="err">Please tell us your name so the bench list is right.</p>
+        </div>
+        <div class="field" id="f-email">
+          <label for="inEmail">Email</label>
+          <input id="inEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <p class="err">That email does not look complete — check for an @ and a domain.</p>
+        </div>
+        <div class="field" id="f-class">
+          <label for="inClass">Class</label>
+          <select id="inClass" name="class">
+            <option value="">Choose a class…</option>
+            <option>First Gather — beginner taster</option>
+            <option>Vessel Weekend — two-day intensive</option>
+            <option>Date Night at the Furnace — pairs</option>
+            <option>Private bench hire — experienced</option>
+          </select>
+          <p class="err">Choose a class so we can hold the right bench time.</p>
+        </div>
+        <div class="field" id="f-people">
+          <label for="inPeople">How many people?</label>
+          <select id="inPeople" name="people">
+            <option value="">Select…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8 — full bench</option>
+          </select>
+          <p class="err">The bench holds eight — tell us how many seats to hold.</p>
+        </div>
+        <div class="field">
+          <label for="inNotes">Anything we should know? (optional)</label>
+          <textarea id="inNotes" name="notes" rows="3" placeholder="Occasion, colours you love, access needs…"></textarea>
+        </div>
+        <button class="book-submit" type="submit">Request my bench time</button>
+        <div class="book-ok" id="bookOk" role="status">
+          <span class="book-stamp">Bench held</span>
+          <b>Request received.</b>
+          <p id="bookOkText" style="margin-top:.4rem">We will confirm your bench time by email.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-big">Ember <span class="hot">&amp;</span> Gather<br>Glassworks</div>
+    <p class="foot-note">A Lodixo concept website for a glassblowing hot shop. Class names, times and prices are illustrative concept content, shown so a real studio can see exactly how its booking would feel. Photography: Pexels.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* reveal on scroll */
+var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.18}) : null;
+$$('.rise').forEach(function(el){ if(io && !reduced) io.observe(el); else el.classList.add('in'); });
+
+/* ---- furnace ticker: live fluctuation + unit toggle ---- */
+var tickerC = 1180, fahrenheit = false;
+function fmtTemp(c){ return fahrenheit ? Math.round(c*9/5+32).toLocaleString('en-US')+'°F'
+                                      : Math.round(c).toLocaleString('en-US')+'°C'; }
+function paintTicker(){ $('#tickerVal').textContent = fmtTemp(tickerC); }
+paintTicker();
+if(!reduced) setInterval(function(){
+  tickerC += (Math.random()*14-7); tickerC = Math.max(1162, Math.min(1196, tickerC)); paintTicker();
+},1600);
+$('#ticker').addEventListener('click', function(){ fahrenheit = !fahrenheit; paintTicker(); paintDial(); });
+
+/* ---- hero temperature dial ---- */
+var gather = $('#gather'), blowScale = 1;
+var stageInfo = [
+  {max:985, name:'Anneal', text:'Below working heat. The glass holds its shape and slowly gives up its stress in the annealer — rush this and it cracks days later.'},
+  {max:1125, name:'Shape', text:'Soft enough to blow and stretch, firm enough to hold an edge. This is where vessels are born.'},
+  {max:1201, name:'Gather', text:'Honey-hot and running. The pipe winds up fresh glass from the crucible — everything after this is a race against cooling.'}
+];
+function glowFor(t){ /* 900 dull red -> 1200 near-white */
+  var k = (t-900)/300;
+  var r = Math.round(150+105*k), g = Math.round(38+185*k*k), b = Math.round(8+150*k*k*k);
+  return {bg:'rgb('+r+','+g+','+b+')', shadow:'0 0 '+(18+44*k)+'px '+(4+12*k)+'px rgba(255,'+Math.round(70+90*k)+',25,'+(.45+.4*k)+')'};
+}
+function paintDial(){
+  var t = +$('#tempRange').value, g = glowFor(t);
+  gather.style.background = g.bg;
+  gather.style.boxShadow = g.shadow+', inset -14px -16px 26px rgba(120,30,0,.55), inset 12px 14px 22px rgba(255,235,190,.85)';
+  $('#dialTemp').textContent = fmtTemp(t);
+  var s = stageInfo.filter(function(x){return t < x.max})[0] || stageInfo[2];
+  $('#stageLine').innerHTML = '<b>'+s.name+'</b> — '+s.text;
+}
+$('#tempRange').addEventListener('input', paintDial);
+paintDial();
+
+/* hold to blow: gather inflates, cools slightly, then settles */
+var blowing = false, blowTimer = null;
+function blowTick(){
+  if(!blowing) return;
+  blowScale = Math.min(1.65, blowScale + .012);
+  gather.style.transform = 'scale('+blowScale+')';
+  $('#blowNote').textContent = blowScale >= 1.6 ? 'full bubble — release before it pops!' :
+    'bubble growing… '+Math.round((blowScale-1)/.65*100)+'%';
+  blowTimer = requestAnimationFrame(blowTick);
+}
+function blowStart(e){ e.preventDefault(); if(blowing) return; blowing = true;
+  $('#blowBtn').classList.add('blowing'); gather.style.animation = 'none'; blowTick(); }
+function blowEnd(){ if(!blowing) return; blowing = false; cancelAnimationFrame(blowTimer);
+  $('#blowBtn').classList.remove('blowing');
+  $('#blowNote').textContent = blowScale > 1.25 ? 'nice bubble — that is a vessel now.' : 'a short puff. Hold longer for a vessel.';
+  gather.style.transition = 'transform 1.1s cubic-bezier(.22,1,.36,1)';
+  blowScale = 1; gather.style.transform = 'scale(1)';
+  setTimeout(function(){ gather.style.transition=''; gather.style.animation=''; },1150);
+}
+var bb = $('#blowBtn');
+bb.addEventListener('pointerdown', blowStart);
+['pointerup','pointerleave','pointercancel'].forEach(function(ev){ bb.addEventListener(ev, blowEnd); });
+bb.addEventListener('keydown', function(e){ if(e.key===' '||e.key==='Enter') blowStart(e); });
+bb.addEventListener('keyup', blowEnd);
+
+/* ember particles */
+var cv = $('#embers');
+if(!reduced && cv.getContext){
+  var ctx = cv.getContext('2d'), parts = [], W, H;
+  function sizeCv(){ W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+  sizeCv(); window.addEventListener('resize', sizeCv);
+  for(var i=0;i<46;i++) parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,s:.12+Math.random()*.4,drift:Math.random()*6.28});
+  (function loop(t){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(function(p){
+      p.y -= p.s/H*3.2; p.drift += .012;
+      if(p.y < -.02){ p.y = 1.02; p.x = Math.random(); }
+      var x = (p.x + Math.sin(p.drift)*.012)*W, y = p.y*H;
+      ctx.beginPath(); ctx.arc(x,y,p.r,0,6.29);
+      ctx.fillStyle = 'rgba(255,'+Math.round(120+Math.sin(p.drift*3)*60)+',40,.75)'; ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* hero parallax + scroll thermometer */
+var heroBg = $('#heroBg');
+function onScroll(){
+  var y = window.scrollY, doc = document.documentElement;
+  var prog = Math.min(1, y / Math.max(1, doc.scrollHeight - innerHeight));
+  if(!reduced && y < innerHeight*1.2) heroBg.style.transform = 'translateY('+(y*.22)+'px)';
+  $('#thermoFill').style.height = ((1-prog)*100)+'%';
+  $('#thermoTop').textContent = Math.round(1200 - prog*690)+'°';
+  /* process drip */
+  var tl = $('#timeline'), r = tl.getBoundingClientRect();
+  var p = Math.min(1, Math.max(0, (innerHeight*.62 - r.top) / r.height));
+  $('#dripFill').style.height = (p*100)+'%';
+  $('#dripDrop').style.top = (p*100)+'%';
+  $$('.step').forEach(function(st){
+    var sr = st.getBoundingClientRect();
+    st.classList.toggle('live', sr.top < innerHeight*.68);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---- heat stages scrubber ---- */
+var stages = [
+  {name:'Gather', temp:'1,180°C', text:'The pipe dips into the furnace and winds up a first blob of molten glass, the way you would wind honey on a spoon. Too little and the piece starves; too much and it sags off the pipe.'},
+  {name:'Shape', temp:'1,050°C', text:'At the bench the bubble is blown, stretched and sheared while the pipe keeps turning. Wet newspaper pads the glass, gravity pulls it long, and every second counts before it stiffens.'},
+  {name:'Anneal', temp:'510°C → room', text:'The finished piece goes into the annealer, where temperature falls slowly overnight. Internal stress leaves the glass degree by degree — skip this and it can crack on a shelf days later.'}
+];
+var curStage = -1;
+function setStage(i, fromScrub){
+  if(i === curStage) { if(!fromScrub) syncScrub(i); return; }
+  curStage = i;
+  $$('[data-stage-img]').forEach(function(img){ img.classList.toggle('on', +img.dataset.stageImg === i); });
+  $$('[data-stage-btn]').forEach(function(b){ b.classList.toggle('on', +b.dataset.stageBtn === i); });
+  $('#stageName').textContent = stages[i].name;
+  $('#stageText').textContent = stages[i].text;
+  $('#stageTemp').textContent = stages[i].temp;
+  $('#stageBadge').textContent = (i+1)+' / 3 — '+stages[i].name.toUpperCase();
+  if(!fromScrub) syncScrub(i);
+}
+function syncScrub(i){
+  var v = [8,50,94][i];
+  $('#stageRange').value = v; $('#scrubFill').style.width = v+'%';
+}
+$('#stageRange').addEventListener('input', function(){
+  var v = +this.value; $('#scrubFill').style.width = v+'%';
+  setStage(v < 34 ? 0 : (v < 70 ? 1 : 2), true);
+});
+$$('[data-stage-btn]').forEach(function(b){
+  b.addEventListener('click', function(){ setStage(+b.dataset.stageBtn); });
+});
+setStage(0);
+
+/* ---- colour rods ---- */
+var rods = [
+  {name:'Cobalt Blue', hex:'#1d4ed8', note:'deep sea · pairs with clear · reads darkest at the base', hue:0, sat:1},
+  {name:'Emerald', hex:'#047857', note:'bottle green · glows against backlight', hue:-72, sat:1.05},
+  {name:'Amber', hex:'#b45309', note:'warm honey · the classic hot-shop colour', hue:168, sat:1.15},
+  {name:'Ruby', hex:'#be123c', note:'jewel red · a little goes a long way', hue:135, sat:.95},
+  {name:'Violet', hex:'#6d28d9', note:'dusk purple · shifts blue in daylight', hue:42, sat:1},
+  {name:'Teal', hex:'#0f766e', note:'lagoon · calm with white frit', hue:-38, sat:1.02}
+];
+var curRod = 0;
+function paintRod(){
+  var r = rods[curRod];
+  $('#vesselImg').style.filter = 'hue-rotate('+r.hue+'deg) saturate('+r.sat+')';
+  var tint = $('#vesselTint'); tint.style.background = r.hex; tint.style.opacity = curRod === 0 ? 0 : .28;
+  $('#vesselCap').textContent = 'ROD: '+r.name.toUpperCase();
+  $('#paletteName').textContent = r.name;
+  $('#paletteNote').textContent = r.note;
+  $$('#rods .rod').forEach(function(b,i){ b.classList.toggle('on', i === curRod); });
+  $$('#buildColourRow .chip').forEach(function(b,i){ b.classList.toggle('on', i === curRod); });
+  $('#passColour').textContent = r.name;
+  unstamp();
+}
+rods.forEach(function(r,i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'rod'+(i===0?' on':'');
+  b.setAttribute('aria-label','Colour rod '+r.name);
+  b.innerHTML = '<span class="swatch" style="background:'+r.hex+'"></span><b>'+r.name+'</b><span>ROD '+(i+1)+' · 96 COE</span>';
+  b.addEventListener('click', function(){ curRod = i; paintRod(); });
+  $('#rods').appendChild(b);
+  var c = document.createElement('button');
+  c.type = 'button'; c.className = 'chip light'+(i===0?' on':''); c.textContent = r.name;
+  c.addEventListener('click', function(){ curRod = i; paintRod(); });
+  $('#buildColourRow').appendChild(c);
+});
+$('#fritToggle').addEventListener('click', function(){
+  var on = this.getAttribute('aria-checked') !== 'true';
+  this.setAttribute('aria-checked', on);
+  $('#vessel').classList.toggle('frit-on', on);
+});
+
+/* ---- timetable + seats ---- */
+var days = ['Thursday','Friday','Saturday','Sunday'];
+var classesByDay = {
+  Thursday:[['18:00','First Gather','A 90-minute taster: gather, blow and shape a paperweight or small cup with a gaffer beside you.',85],
+            ['20:00','Date Night at the Furnace','Pairs make two pieces together and swap at the bench halfway. Aprons and bragging rights included.',150]],
+  Friday:[['17:30','First Gather','A 90-minute taster: gather, blow and shape a paperweight or small cup with a gaffer beside you.',85],
+          ['19:30','Colour & Frit Night','Layer rods, frit and cane into a vessel that looks like weather. Beginner friendly.',110]],
+  Saturday:[['10:00','First Gather','A 90-minute taster: gather, blow and shape a paperweight or small cup with a gaffer beside you.',85],
+            ['13:00','Vessel Weekend — Day One','Two afternoons on form: cylinders, bowls and your first real vase, start to annealer.',240],
+            ['17:00','Date Night at the Furnace','Pairs make two pieces together and swap at the bench halfway. Aprons and bragging rights included.',150]],
+  Sunday:[['11:00','Family Bench','One adult and one young maker (12+) share a seat and a piece. Slow, safe, unforgettable.',120],
+          ['15:00','Private Bench Hire','Furnace and bench for experienced makers. Bring your own colour, we keep the glory hole hot.',95]]
+};
+var takenByClass = {'Saturday|0':[2,5],'Saturday|1':[1,2,6],'Thursday|0':[4],'Friday|1':[3,7],'Sunday|0':[1]};
+var curDay = 'Saturday', curClass = 0, picked = [];
+function renderDays(){
+  var wrap = $('#dayTabs'); wrap.innerHTML = '';
+  days.forEach(function(d){
+    var b = document.createElement('button');
+    b.type='button'; b.className='chip'+(d===curDay?' on':''); b.textContent=d;
+    b.addEventListener('click', function(){ curDay=d; curClass=0; picked=[]; renderDays(); renderClasses(); renderSeats(); });
+    wrap.appendChild(b);
+  });
+}
+function renderClasses(){
+  var wrap = $('#classList'); wrap.innerHTML = '';
+  classesByDay[curDay].forEach(function(c,i){
+    var b = document.createElement('button');
+    b.type='button'; b.className='class-row'+(i===curClass?' on':'');
+    b.innerHTML = '<span class="when">'+c[0]+'</span><span><h3>'+c[1]+'</h3><p>'+c[2]+'</p></span><span class="price">$'+c[3]+'</span>';
+    b.addEventListener('click', function(){ curClass=i; picked=[]; renderClasses(); renderSeats(); });
+    wrap.appendChild(b);
+  });
+}
+function renderSeats(){
+  var wrap = $('#seats'); wrap.innerHTML = '';
+  var taken = takenByClass[curDay+'|'+curClass] || [];
+  for(var n=1;n<=8;n++){
+    (function(n){
+      var b = document.createElement('button');
+      b.type='button'; b.className='seat'+(picked.indexOf(n)>-1?' on':''); b.textContent='S'+n;
+      b.setAttribute('aria-label','Bench seat '+n+(taken.indexOf(n)>-1?' (taken)':''));
+      if(taken.indexOf(n)>-1) b.disabled = true;
+      b.addEventListener('click', function(){
+        var k = picked.indexOf(n);
+        if(k>-1) picked.splice(k,1); else picked.push(n);
+        picked.sort(); renderSeats();
+      });
+      wrap.appendChild(b);
+    })(n);
+  }
+  paintSummary();
+}
+function paintSummary(){
+  var c = classesByDay[curDay][curClass];
+  $('#sumDay').textContent = curDay+' · '+c[0];
+  $('#sumClass').textContent = c[1];
+  $('#sumSeats').textContent = picked.length ? picked.map(function(n){return 'S'+n}).join(', ') : 'none yet';
+  $('#sumPer').textContent = '$'+c[3];
+  $('#sumTotal').textContent = '$'+(picked.length*c[3]);
+  $('#seatNote').textContent = picked.length
+    ? picked.length+(picked.length===1?' seat':' seats')+' held in your summary — reserve below to lock the bench.'
+    : 'Crossed seats are already taken for this class. Tap seats to add your group.';
+}
+renderDays(); renderClasses(); renderSeats();
+
+/* ---- builder ---- */
+var forms = [['Vase',70],['Bowl',55],['Tumbler set ×2',64],['Pendant lamp',130]];
+var finishes = [['Gloss',0],['Satin etch',14],['Frit speckle',18]];
+var curForm = 0, curFinish = 0, stamped = false;
+function chipRow(id, items, get, set){
+  items.forEach(function(it,i){
+    var b = document.createElement('button');
+    b.type='button'; b.className='chip light'+(i===get()?' on':''); b.textContent=it[0];
+    b.addEventListener('click', function(){
+      set(i);
+      $$('#'+id+' .chip').forEach(function(x,j){ x.classList.toggle('on', j===i); });
+      paintBuild();
+    });
+    document.getElementById(id).appendChild(b);
+  });
+}
+chipRow('formRow', forms, function(){return curForm}, function(i){curForm=i});
+chipRow('finishRow', finishes, function(){return curFinish}, function(i){curFinish=i});
+function sizeNote(cm){
+  return cm<=14?'a bud vase for one stem':cm<=22?'a confident table vase':cm<=30?'a statement piece for a hall table':'floor-vase territory — two gaffers, one gather';
+}
+function paintBuild(){
+  var cm = +$('#sizeRange').value;
+  $('#sizeOut').textContent = cm+' cm';
+  $('#sizeNote').textContent = sizeNote(cm);
+  $('#passForm').textContent = forms[curForm][0];
+  $('#passSize').textContent = cm+' cm';
+  $('#passFinish').textContent = finishes[curFinish][0];
+  var price = Math.round(forms[curForm][1] + cm*1.9 + finishes[curFinish][1] + (curRod===3?12:0));
+  $('#passTotal').textContent = '$'+price;
+  unstamp();
+}
+function unstamp(){
+  if(!stamped) return; stamped = false;
+  $('#passStamp').classList.remove('hit');
+  $('#stampHint').textContent = 'Design changed — stamp again to rejoin the firing queue.';
+}
+$('#sizeRange').addEventListener('input', paintBuild);
+paintBuild(); paintRod();
+$('#stampBtn').addEventListener('click', function(){
+  stamped = true;
+  var s = $('#passStamp'); s.classList.remove('hit'); void s.offsetWidth; s.classList.add('hit');
+  $('#stampHint').textContent = 'Stamped. Your '+forms[curForm][0].toLowerCase()+' joins the next kiln load — we confirm the final price before firing.';
+});
+
+/* process step jump buttons */
+$$('[data-goto-stage]').forEach(function(b){
+  b.addEventListener('click', function(){
+    setStage(+b.dataset.gotoStage);
+    document.getElementById('stages').scrollIntoView({behavior: reduced?'auto':'smooth'});
+  });
+});
+$$('[data-scrollto]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelector(b.dataset.scrollto).scrollIntoView({behavior: reduced?'auto':'smooth'});
+  });
+});
+
+/* ---- FAQ accordion ---- */
+var faqs = [
+  ['I have never touched glass. Can I really do this?','Yes — First Gather is built for absolute beginners. A gaffer stands at your shoulder the whole session, the pipe is balanced for you, and every hot step is talked through before you take it. Most first pieces are paperweights or small cups, and they look genuinely good.'],
+  ['What should I wear, and is it safe?','Closed shoes, natural fibres, hair tied back. We provide safety glasses, aprons and heat sleeves. The furnace is hot — that is the point — but the bench layout, tool handling and cooling steps are all designed so beginners work at a safe distance with an instructor in reach.'],
+  ['When do I get my piece?','The next day, after overnight annealing. Glass that cools too fast carries stress and can crack later, so nobody takes a warm piece home. If you are travelling, we can post it once it is cold.'],
+  ['Can I book the whole bench for a group?','Yes — eight seats is a full bench, which suits birthdays, team nights and family groups. Pick all eight seats above or choose “8 — full bench” in the booking form and we will plan the session around your group.'],
+  ['What if my piece breaks while I make it?','It happens to professionals too. If a piece fails at the bench during a class, you gather again and remake it in the same session where time allows — the learning is in the second gather anyway.']
+];
+var faqWrap = $('#faq');
+faqs.forEach(function(f,i){
+  var item = document.createElement('div'); item.className='faq-item';
+  item.innerHTML = '<button type="button" class="faq-q" aria-expanded="false"><span>'+f[0]+'</span><span class="plus">+</span></button>'+
+                   '<div class="faq-a"><p>'+f[1]+'</p></div>';
+  var q = item.querySelector('.faq-q'), a = item.querySelector('.faq-a');
+  q.addEventListener('click', function(){
+    var open = item.classList.contains('open');
+    $$('.faq-item').forEach(function(x){
+      x.classList.remove('open');
+      x.querySelector('.faq-a').style.maxHeight = '0px';
+      x.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!open){
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight+'px';
+      q.setAttribute('aria-expanded','true');
+    }
+  });
+  faqWrap.appendChild(item);
+});
+
+/* ---- booking form validation ---- */
+$('#bookForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = $('#inName').value.trim(), email = $('#inEmail').value.trim(),
+      cls = $('#inClass').value, people = $('#inPeople').value, ok = true;
+  function mark(id, valid){ document.getElementById(id).classList.toggle('bad', !valid); if(!valid) ok=false; }
+  mark('f-name', name.length >= 2);
+  mark('f-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+  mark('f-class', !!cls);
+  mark('f-people', !!people);
+  var box = $('#bookOk');
+  if(!ok){ box.classList.remove('show'); return; }
+  $('#bookOkText').textContent = 'Thanks, '+name.split(' ')[0]+' — '+people+(people==='1'?' seat':' seats')+
+    ' for “'+cls+'” requested. Confirmation goes to '+email+' once the bench time is locked.';
+  box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+  box.scrollIntoView({behavior: reduced?'auto':'smooth', block:'center'});
+});
+['inName','inEmail','inClass','inPeople'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', function(){
+    this.closest('.field').classList.remove('bad');
+  });
+});
+})();
+</script>
+</body>
+</html>
