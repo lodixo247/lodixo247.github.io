@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rally Point Pickleball Club — Live Courts, Open Play, Leagues</title>
+<meta name="description" content="See which courts are freeing up right now, claim one, find players at your level, and walk in with your pass ready.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F2E4; --cream2:#EFE7D2; --green:#0A3B2C; --green2:#0E4D38;
+  --ink:#12241D; --muted:#3E554B; --ball:#FFC400; --ball-d:#8A6400;
+  --blue:#1746B8; --line:#D8CFB4; --red:#B3261E;
+  --disp:'Anton',Impact,sans-serif; --body:'Archivo',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:1.04;letter-spacing:.01em}
+h2{font-size:clamp(2.6rem,7.5vw,5.2rem)}
+.lede{font-size:1.13rem;color:var(--muted);max-width:56ch}
+section{padding:88px 0;scroll-margin-top:64px}
+.sec-head{margin-bottom:40px}
+.sec-head .lede{margin-top:14px}
+.hl{background:var(--ball);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:var(--green);color:var(--cream)}
+.topbar-in{display:flex;align-items:center;gap:18px;padding:12px 20px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.logo .dot{width:26px;height:26px;border-radius:50%;background:var(--ball);position:relative;flex:none;animation:dotbounce 1.6s cubic-bezier(.28,.84,.42,1) infinite}
+.logo .dot::after{content:"";position:absolute;inset:5px;border:2px dotted rgba(18,36,29,.55);border-radius:50%}
+@keyframes dotbounce{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-7px) scale(.96,1.05)}55%{transform:translateY(1px) scale(1.12,.82)}70%{transform:translateY(-3px) scale(1,1)}}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700;font-size:.92rem;padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--ball);color:var(--ink)}
+.clockchip{font-family:var(--mono);font-size:.85rem;background:rgba(247,242,228,.14);border:1px solid rgba(247,242,228,.35);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.clockchip b{color:var(--ball)}
+@media(max-width:820px){.nav{display:none}.clockchip{margin-left:auto}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ball);color:var(--ink);overflow:hidden;border-bottom:3px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:tick 26s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{font-family:var(--mono);font-weight:700;font-size:.92rem;padding:9px 0;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- hero / live board ---------- */
+.hero{padding:40px 0 72px;background:var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+.hero h1{font-size:clamp(2.9rem,7.4vw,5.4rem);line-height:1.1}
+.hero h1 .w{display:inline-block}
+.js .hero h1 .w{opacity:0;transform:translateY(46px)}
+.js .hero h1.in .w{opacity:1;transform:none;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .01s}
+.hero .lede{margin:20px 0 30px;font-size:1.2rem}
+.hero-photo{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 var(--green)}
+.hero-photo img{width:100%;height:640px;object-fit:cover;object-position:center 22%}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:8px 13px;font-family:var(--mono);font-size:.85rem;font-weight:700}
+.netline{position:relative;height:34px;margin:6px 0 2px}
+.netline::before{content:"";position:absolute;left:0;right:0;top:16px;border-top:3px dashed var(--green)}
+.netball{position:absolute;top:2px;left:0;width:26px;height:26px;border-radius:50%;background:var(--ball);border:2px solid var(--ink);animation:netarc 3.4s ease-in-out infinite}
+.netball::after{content:"";position:absolute;inset:4px;border:2px dotted rgba(18,36,29,.5);border-radius:50%}
+@keyframes netarc{0%{left:0;transform:translateY(10px)}25%{transform:translateY(-12px)}50%{left:calc(100% - 26px);transform:translateY(10px)}75%{transform:translateY(-12px)}100%{left:0;transform:translateY(10px)}}
+
+.board{background:var(--green);color:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:24px;box-shadow:12px 12px 0 rgba(10,59,44,.22)}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.board-top h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--cream)}
+.livepill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:.85rem;background:rgba(247,242,228,.12);border:1px solid rgba(247,242,228,.4);padding:7px 13px;border-radius:999px}
+.livepill i{width:10px;height:10px;border-radius:50%;background:var(--ball);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+.courts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.court{background:var(--green2);border:2px solid rgba(247,242,228,.28);border-radius:14px;padding:16px;position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+.court .cname{font-family:var(--disp);font-size:1.45rem;letter-spacing:.03em;text-transform:uppercase}
+.court .cmeta{font-family:var(--mono);font-size:.83rem;color:#CFE3D6;margin:3px 0 12px;min-height:1.3em}
+.court .bar{height:8px;border-radius:99px;background:rgba(247,242,228,.18);overflow:hidden;margin-bottom:14px}
+.court .bar i{display:block;height:100%;background:var(--ball);border-radius:99px;transition:width 1s linear}
+.court .claim{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--ball);color:var(--ink);font-weight:800;font-size:1rem;transition:transform .15s,background .2s}
+.court .claim:hover:not(:disabled){transform:translateY(-2px)}
+.court .claim:disabled{background:rgba(247,242,228,.16);color:#B9CFC0;border-color:rgba(247,242,228,.3);cursor:default}
+.court.open{border-color:var(--ball);animation:openpulse 1.6s ease-in-out infinite}
+@keyframes openpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.0)}50%{box-shadow:0 0 0 5px rgba(255,196,0,.35)}}
+.court.yours{background:var(--cream);color:var(--ink);border-color:var(--ink)}
+.court.yours .cmeta{color:var(--muted)}
+.court.yours .bar{background:var(--line)}
+.board-note{font-family:var(--mono);font-size:.83rem;color:#CFE3D6;margin-top:16px}
+.board-msg{min-height:1.5em;font-weight:700;color:var(--ball);margin-top:8px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-photo img{height:420px}}
+@media(max-width:520px){.courts{grid-template-columns:1fr}.hero{padding-top:36px}section{padding:64px 0}}
+
+/* reveal (JS only; content visible without JS) */
+.js .rv{opacity:0;transform:translateY(38px)}
+.js .rv.in{opacity:1;transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .5s ease}
+.js .rv.d1.in{transition-delay:.08s}.js .rv.d2.in{transition-delay:.16s}.js .rv.d3.in{transition-delay:.24s}
+
+/* ---------- rally game ---------- */
+.rally-sec{background:var(--green);color:var(--cream)}
+.rally-sec .lede{color:#CFE3D6}
+.rally-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.rally-photo{border:3px solid var(--cream);border-radius:18px;overflow:hidden;box-shadow:-12px 12px 0 rgba(255,196,0,.85)}
+.rally-photo img{width:100%;height:460px;object-fit:cover}
+.score-row{display:flex;gap:14px;margin:26px 0;flex-wrap:wrap}
+.scorebox{background:rgba(247,242,228,.1);border:2px solid rgba(247,242,228,.35);border-radius:14px;padding:14px 20px;min-width:128px}
+.scorebox .num{font-family:var(--disp);font-size:2.6rem;line-height:1;color:var(--ball)}
+.scorebox .lab{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#CFE3D6}
+.court-stage{position:relative;height:300px;border:3px solid var(--cream);border-radius:18px;background:var(--green2);overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.court-stage .kitchen{position:absolute;top:0;bottom:0;left:38%;right:38%;background:rgba(255,196,0,.13);border-left:2px solid rgba(247,242,228,.5);border-right:2px solid rgba(247,242,228,.5)}
+.court-stage .net{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:4px dashed var(--cream)}
+.court-stage .hitzone{position:absolute;top:0;bottom:0;right:0;width:18%;background:rgba(255,196,0,.22);border-left:2px solid var(--ball);opacity:0;transition:opacity .15s}
+.court-stage.armed .hitzone{opacity:1}
+.paddle{position:absolute;top:50%;width:16px;height:96px;border-radius:9px;background:var(--cream);border:2px solid var(--ink);transform:translateY(-50%)}
+.paddle.left{left:26px;background:#9FC5AE}
+.paddle.right{right:26px;background:var(--ball)}
+.paddle.swing{animation:swing .28s ease-out}
+@keyframes swing{0%{transform:translateY(-50%) rotate(0)}40%{transform:translateY(-50%) rotate(-24deg) translateX(-8px)}100%{transform:translateY(-50%) rotate(0)}}
+.gball{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--ball);border:2px solid var(--ink);left:0;top:0;will-change:transform}
+.gball::after{content:"";position:absolute;inset:5px;border:2px dotted rgba(18,36,29,.5);border-radius:50%}
+.rally-msg{position:absolute;inset:auto 0 14px 0;text-align:center;font-family:var(--disp);font-size:1.5rem;letter-spacing:.05em;text-transform:uppercase;color:var(--cream);text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;padding:0 14px}
+.bigbtn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 30px;border:3px solid var(--ink);border-radius:999px;background:var(--ball);color:var(--ink);font-weight:800;font-size:1.05rem;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s;text-decoration:none}
+.bigbtn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.bigbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.bigbtn.ghost{background:transparent;color:inherit;border-color:currentColor;box-shadow:none}
+@media(max-width:980px){.rally-grid{grid-template-columns:1fr}.rally-photo img{height:320px}}
+
+/* ---------- match finder ---------- */
+.match-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.panel{background:#FFFDF4;border:3px solid var(--ink);border-radius:20px;padding:28px;box-shadow:10px 10px 0 var(--line)}
+.rating-read{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.rating-read .big{font-family:var(--disp);font-size:4.6rem;line-height:1;color:var(--green)}
+.rating-read .band{font-weight:800;font-size:1.1rem}
+input[type=range]{width:100%;height:48px;accent-color:var(--green);cursor:pointer}
+.scale-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-top:-6px}
+.gauge{height:16px;border-radius:99px;background:linear-gradient(90deg,#9FC5AE,var(--ball) 55%,var(--red));position:relative;margin:22px 0 8px;border:2px solid var(--ink)}
+.gauge .needle{position:absolute;top:-9px;width:6px;height:30px;background:var(--ink);border-radius:3px;left:33%;transition:left .45s cubic-bezier(.16,1,.3,1)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);font-weight:800;font-size:.98rem;transition:background .2s,transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.match-out{background:var(--green);color:var(--cream);border-radius:16px;padding:22px;margin-top:8px}
+.match-out .sess{font-family:var(--disp);font-size:2rem;text-transform:uppercase;line-height:1.05;color:var(--ball)}
+.match-out p{margin-top:8px;color:#E4EFE6}
+.match-photo{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 var(--ball)}
+.match-photo img{width:100%;height:520px;object-fit:cover}
+@media(max-width:980px){.match-grid{grid-template-columns:1fr}.match-photo img{height:340px}}
+
+/* ---------- timetable ---------- */
+.tt-sec{background:var(--cream2)}
+.tt-grid{display:grid;grid-template-columns:.62fr 1.38fr;gap:44px;align-items:start}
+.tt-photo{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:-10px 10px 0 var(--green)}
+.tt-photo img{width:100%;height:640px;object-fit:cover}
+.daytabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.daytab{min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:#FFFDF4;font-weight:800}
+.daytab[aria-pressed=true]{background:var(--ball)}
+.rows{display:grid;gap:12px;margin-top:20px}
+.row{display:grid;grid-template-columns:118px 1fr auto;gap:16px;align-items:center;background:#FFFDF4;border:2px solid var(--ink);border-radius:14px;padding:16px 18px;transition:opacity .35s,transform .35s}
+.row.hide{display:none}
+.row .time{font-family:var(--mono);font-weight:700;font-size:1rem}
+.row .name{font-weight:800;font-size:1.12rem}
+.row .sub{color:var(--muted);font-size:.94rem}
+.spots{text-align:right;min-width:118px}
+.spots .n{font-family:var(--disp);font-size:1.7rem;color:var(--green);line-height:1}
+.spots .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.spots .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .7s cubic-bezier(.16,1,.3,1)}
+.row.full{opacity:.62}
+.row.full .spots .n{color:var(--red)}
+.tt-empty{font-weight:700;color:var(--muted);padding:18px 2px;display:none}
+@media(max-width:980px){.tt-grid{grid-template-columns:1fr}.tt-photo{order:2}.tt-photo img{height:300px}}
+@media(max-width:560px){.row{grid-template-columns:1fr auto}.row .time{grid-column:1/-1}}
+
+/* ---------- paddles ---------- */
+.paddle-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:34px}
+.pcard{background:#FFFDF4;border:3px solid var(--ink);border-radius:18px;overflow:hidden;text-align:left;padding:0;transition:transform .25s,box-shadow .25s;width:100%}
+.pcard:hover{transform:translateY(-6px) rotate(-.6deg)}
+.pcard img{width:100%;height:230px;object-fit:cover}
+.pcard .pbody{padding:18px}
+.pcard .pname{font-family:var(--disp);font-size:1.6rem;text-transform:uppercase}
+.pcard .pdesc{color:var(--muted);margin:6px 0 10px}
+.pcard .spec{font-family:var(--mono);font-size:.85rem;font-weight:700}
+.pcard[aria-pressed=true]{box-shadow:8px 8px 0 var(--ball);transform:translateY(-6px)}
+.pcard .picktag{display:none;background:var(--ball);border:2px solid var(--ink);border-radius:999px;font-weight:800;font-size:.85rem;padding:4px 12px;margin-top:12px}
+.pcard[aria-pressed=true] .picktag{display:inline-block}
+.weight-row{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;background:var(--green);color:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:28px}
+.weight-row h3{font-family:var(--disp);font-size:1.9rem;text-transform:uppercase;font-weight:400}
+.weight-row .rec{font-size:1.08rem;color:#E4EFE6;margin-top:6px;max-width:52ch}
+.weight-row input[type=range]{accent-color:var(--ball)}
+.weight-read{font-family:var(--mono);font-weight:700;color:var(--ball)}
+@media(max-width:900px){.paddle-cards{grid-template-columns:1fr}.weight-row{grid-template-columns:1fr}}
+
+/* ---------- ladder ---------- */
+.ladder-sec{background:var(--green);color:var(--cream)}
+.ladder-sec .lede{color:#CFE3D6}
+.ladder-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.ladder{list-style:none;display:grid;gap:10px;position:relative}
+.rung{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;background:rgba(247,242,228,.08);border:2px solid rgba(247,242,228,.3);border-radius:14px;padding:14px 18px;will-change:transform}
+.rung .pos{font-family:var(--disp);font-size:1.8rem;color:#9FC5AE}
+.rung .who{font-weight:800;font-size:1.08rem}
+.rung .lvl{font-family:var(--mono);font-size:.83rem;color:#CFE3D6}
+.rung .pts{font-family:var(--mono);font-weight:700;color:var(--ball)}
+.rung.you{background:var(--ball);color:var(--ink);border-color:var(--ink)}
+.rung.you .pos{color:var(--ink)}
+.rung.you .lvl{color:#4A3A00}
+.rung.you .pts{color:var(--ink)}
+.ladder-photo{border:3px solid var(--cream);border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 rgba(255,196,0,.85)}
+.ladder-photo img{width:100%;height:560px;object-fit:cover}
+.ladder-msg{min-height:1.6em;font-weight:800;color:var(--ball);margin-top:16px;font-size:1.08rem}
+@media(max-width:980px){.ladder-grid{grid-template-columns:1fr}.ladder-photo img{height:320px}}
+
+/* ---------- pass finale ---------- */
+.pass-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:center}
+.pass-photo{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:-12px 12px 0 var(--green)}
+.pass-photo img{width:100%;height:560px;object-fit:cover}
+.passcard{background:#FFFDF4;border:3px solid var(--ink);border-radius:22px;padding:30px;position:relative;overflow:hidden;box-shadow:12px 12px 0 var(--line)}
+.passcard h3{font-family:var(--disp);font-size:2.3rem;text-transform:uppercase;font-weight:400}
+.pass-lines{margin:20px 0;display:grid;gap:0}
+.pass-lines div{display:flex;justify-content:space-between;gap:18px;padding:13px 2px;border-bottom:2px dashed var(--line);font-size:1.02rem}
+.pass-lines dt{font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.pass-lines dd{font-weight:800;text-align:right}
+.namefield label{font-weight:800;display:block;margin-bottom:8px}
+.namefield input{width:100%;min-height:56px;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;font-size:1.05rem;font-family:inherit;background:var(--cream)}
+.stamp{position:absolute;right:22px;top:86px;font-family:var(--disp);font-size:1.7rem;letter-spacing:.06em;color:var(--red);border:4px solid var(--red);border-radius:10px;padding:6px 16px;transform:rotate(-11deg) scale(2.4);opacity:0;pointer-events:none;text-transform:uppercase;background:rgba(255,253,244,.75)}
+.stamp.slam{opacity:1;transform:rotate(-11deg) scale(1);transition:transform .32s cubic-bezier(.16,1.4,.3,1),opacity .1s}
+.pass-note{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:16px}
+@media(max-width:980px){.pass-grid{grid-template-columns:1fr}.pass-photo{order:2}.pass-photo img{height:320px}.stamp{top:auto;bottom:120px}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--cream);padding:64px 0 44px}
+footer .big{font-family:var(--disp);font-size:clamp(2.6rem,7vw,4.6rem);text-transform:uppercase;line-height:.98}
+footer .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;margin-top:34px}
+footer p{color:#C9D8CE;max-width:58ch}
+footer a{color:var(--ball);font-weight:700}
+.foot-links{display:grid;gap:10px;align-content:start}
+.foot-links a{color:var(--cream);text-decoration:none;font-weight:700}
+.foot-links a:hover{color:var(--ball)}
+.legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(247,242,228,.25);font-family:var(--mono);font-size:.84rem;color:#A9BFB0}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr}}
+
+.parallax{will-change:transform}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+  .js .rv,.js .hero h1 .w{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>Rally&nbsp;Point</a>
+    <nav class="nav" aria-label="Club sections">
+      <a href="#board">Live courts</a><a href="#rally">Rally</a><a href="#match">Find my level</a>
+      <a href="#timetable">Open play</a><a href="#paddles">Paddles</a><a href="#ladder">Ladder</a><a href="#pass">My pass</a>
+    </nav>
+    <span class="clockchip">Club time <b id="clock">--:--</b></span>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+  <span id="tickerText">&nbsp;COURT 3 OPEN NOW&nbsp;&nbsp;•&nbsp;&nbsp;OPEN PLAY TONIGHT 6–9 PM&nbsp;&nbsp;•&nbsp;&nbsp;FIRST VISIT: PADDLE DEMO INCLUDED&nbsp;&nbsp;•&nbsp;&nbsp;BEGINNERS WELCOME EVERY MORNING&nbsp;&nbsp;•&nbsp;</span>
+</div></div>
+
+<main id="top">
+
+<!-- HERO: LIVE COURT BOARD FIRST -->
+<section class="hero" id="board">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="heroTitle"><span class="w">A</span> <span class="w">court</span> <span class="w">is</span> <span class="w">opening.</span><br><span class="w"><span class="hl">Claim</span></span> <span class="w">it</span> <span class="w">before</span> <span class="w">someone</span> <span class="w">else</span> <span class="w">does.</span></h1>
+      <p class="lede">No more driving over and waiting forty minutes behind a fence. Rally Point shows every court freeing up in real time — claim one here, then just walk in and play.</p>
+      <div class="netline" aria-hidden="true"><span class="netball"></span></div>
+      <div class="board" role="region" aria-label="Live court board">
+        <div class="board-top">
+          <h2>Live court board</h2>
+          <span class="livepill"><i aria-hidden="true"></i><span id="openCount">2 courts open</span></span>
+        </div>
+        <div class="courts" id="courts"></div>
+        <p class="board-msg" id="boardMsg" aria-live="polite"></p>
+        <p class="board-note">Demo board — statuses cycle so you can see how claiming works. A real club board would read from its booking system.</p>
+      </div>
+    </div>
+    <figure class="hero-photo rv">
+      <img class="parallax" data-parallax="0.06" src="https://images.pexels.com/photos/30864598/pexels-photo-30864598.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Pickleball player in ready stance, paddle up, waiting for the serve" width="1200" height="1500" fetchpriority="high">
+      <figcaption>Ready position. Your court is next.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- RALLY GAME -->
+<section class="rally-sec" id="rally">
+  <div class="wrap rally-grid">
+    <div>
+      <div class="sec-head rv">
+        <h2>Keep the<br>rally alive</h2>
+        <p class="lede">This is the whole sport in ten seconds: soft hands, patience, one more ball back. Tap the court — or press space — the instant the ball reaches your paddle. Every return speeds it up.</p>
+      </div>
+      <div class="score-row rv d1">
+        <div class="scorebox"><div class="num" id="rallyCount">0</div><div class="lab">Rally hits</div></div>
+        <div class="scorebox"><div class="num" id="rallyBest">0</div><div class="lab">Your best</div></div>
+        <div class="scorebox"><div class="num" id="rallySpeed">1.0×</div><div class="lab">Ball speed</div></div>
+      </div>
+      <button class="bigbtn rv d2" id="rallyStart" type="button">Serve the first ball</button>
+    </div>
+    <div class="rv d1">
+      <div class="court-stage" id="stage" role="button" tabindex="0" aria-label="Rally court. Tap or press space when the ball reaches your paddle.">
+        <div class="kitchen" aria-hidden="true"></div>
+        <div class="net" aria-hidden="true"></div>
+        <div class="hitzone" aria-hidden="true"></div>
+        <div class="paddle left" id="paddleL" aria-hidden="true"></div>
+        <div class="paddle right" id="paddleR" aria-hidden="true"></div>
+        <div class="gball" id="gball" aria-hidden="true"></div>
+        <p class="rally-msg" id="rallyMsg">Tap “Serve” — then tap when the ball lands in the yellow zone</p>
+      </div>
+      <figure class="rally-photo" style="margin-top:22px">
+        <img class="parallax" data-parallax="0.05" src="https://images.pexels.com/photos/32975182/pexels-photo-32975182.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Woman stretching wide for a pickleball return on an indoor court" width="1600" height="900" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- MATCH FINDER -->
+<section id="match">
+  <div class="wrap match-grid">
+    <div class="panel rv">
+      <div class="sec-head" style="margin-bottom:22px">
+        <h2>Find your<br>level. Fast.</h2>
+        <p class="lede">Games are only fun when the other three players hit like you. Slide to your rating — or your best guess — and we will point you at the right session.</p>
+      </div>
+      <div class="rating-read"><span class="big" id="ratingBig">3.5</span><span class="band" id="ratingBand">Solid intermediate</span></div>
+      <label for="rating" style="font-weight:800">Your skill rating</label>
+      <input type="range" id="rating" min="2" max="5" step="0.25" value="3.5" aria-describedby="ratingBand">
+      <div class="scale-labels"><span>2.0 first games</span><span>3.5 club regular</span><span>5.0 tournament</span></div>
+      <div class="gauge" aria-hidden="true"><span class="needle" id="needle"></span></div>
+      <p style="font-weight:800;margin-top:16px">How do you like to play?</p>
+      <div class="chips" id="styleChips" role="group" aria-label="Playing style">
+        <button class="chip" type="button" data-style="dinker" aria-pressed="true">Patient dinker</button>
+        <button class="chip" type="button" data-style="banger" aria-pressed="false">Power banger</button>
+        <button class="chip" type="button" data-style="allcourt" aria-pressed="false">All-court mover</button>
+      </div>
+      <div class="match-out" aria-live="polite">
+        <div class="sess" id="matchSess">Kitchen Control — 3.5 open play</div>
+        <p id="matchText">Long soft rallies at the net, partners who reset instead of swinging. Expect patient points and plenty of third-shot drops.</p>
+      </div>
+    </div>
+    <figure class="match-photo rv d1">
+      <img class="parallax" data-parallax="0.06" src="https://images.pexels.com/photos/34618472/pexels-photo-34618472.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Smiling pickleball player walking off court after a game" width="1200" height="800" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- TIMETABLE -->
+<section class="tt-sec" id="timetable">
+  <div class="wrap tt-grid">
+    <figure class="tt-photo rv">
+      <img class="parallax" data-parallax="0.05" src="https://images.pexels.com/photos/29820785/pexels-photo-29820785.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Sunlight and net shadows across an empty pickleball court" width="900" height="1350" loading="lazy">
+    </figure>
+    <div>
+      <div class="sec-head rv">
+        <h2>Open play,<br>all week</h2>
+        <p class="lede">Pick a day, filter by level, and see exactly how many spots are left before you leave the house. Sessions and spot counts here are illustrative.</p>
+      </div>
+      <div class="daytabs rv d1" id="dayTabs" role="group" aria-label="Day">
+        <button class="daytab" type="button" data-day="today" aria-pressed="true">Today</button>
+        <button class="daytab" type="button" data-day="tomorrow" aria-pressed="false">Tomorrow</button>
+        <button class="daytab" type="button" data-day="saturday" aria-pressed="false">Saturday</button>
+      </div>
+      <div class="chips rv d1" id="levelChips" role="group" aria-label="Level filter" style="margin:0">
+        <button class="chip" type="button" data-level="all" aria-pressed="true">All levels</button>
+        <button class="chip" type="button" data-level="beginner" aria-pressed="false">Beginner</button>
+        <button class="chip" type="button" data-level="intermediate" aria-pressed="false">Intermediate</button>
+        <button class="chip" type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+      <div class="rows" id="ttRows"></div>
+      <p class="tt-empty" id="ttEmpty">No sessions at that level on this day — try another day, or bring three friends and start one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PADDLES -->
+<section id="paddles">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Try a paddle<br>before you buy one</h2>
+      <p class="lede">Every first visit includes a demo paddle from the wall. Pick the feel you want, set the weight your arm likes, and we will have it waiting at the desk. Demo prices are illustrative.</p>
+    </div>
+    <div class="paddle-cards">
+      <button class="pcard rv" type="button" data-paddle="Control 16mm" aria-pressed="true">
+        <img src="https://images.pexels.com/photos/17299530/pexels-photo-17299530.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Black pickleball paddle leaning on the net beside a yellow ball" width="1200" height="800" loading="lazy">
+        <span class="pbody" style="display:block">
+          <span class="pname">Control 16mm</span>
+          <span class="pdesc" style="display:block">Thick core, soft touch. Drops land where you aim them and resets stop popping up.</span>
+          <span class="spec">16 MM CORE · CARBON FACE · DEMO $5</span><br>
+          <span class="picktag">On your pass</span>
+        </span>
+      </button>
+      <button class="pcard rv d1" type="button" data-paddle="Power 14mm" aria-pressed="false">
+        <img src="https://images.pexels.com/photos/36513707/pexels-photo-36513707.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Colourful pickleball paddles, balls and caps laid out on a sunny court" width="900" height="1125" loading="lazy">
+        <span class="pbody" style="display:block">
+          <span class="pname">Power 14mm</span>
+          <span class="pdesc" style="display:block">Thinner, faster hands, heavier drives. For players who finish points, not prolong them.</span>
+          <span class="spec">14 MM CORE · ELONGATED · DEMO $5</span><br>
+          <span class="picktag">On your pass</span>
+        </span>
+      </button>
+      <button class="pcard rv d2" type="button" data-paddle="All-Court Checker" aria-pressed="false">
+        <img src="https://images.pexels.com/photos/19641925/pexels-photo-19641925.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Four checkered pickleball paddles in blue, orange, black and green with balls" width="900" height="1350" loading="lazy">
+        <span class="pbody" style="display:block">
+          <span class="pname">All-Court Checker</span>
+          <span class="pdesc" style="display:block">The friendly middle: enough pop for drives, enough feel for the kitchen. Most first-timers start here.</span>
+          <span class="spec">15 MM CORE · WIDE BODY · DEMO $5</span><br>
+          <span class="picktag">On your pass</span>
+        </span>
+      </button>
+    </div>
+    <div class="weight-row rv">
+      <div>
+        <h3>How heavy should it feel?</h3>
+        <p class="rec" id="weightRec">At <span class="weight-read" id="weightRead">8.0 oz</span> you get a balanced swing — quick at the net, stable on blocks. A good default for most arms.</p>
+        <label for="weight" style="font-weight:800;display:block;margin-top:14px">Paddle weight</label>
+        <input type="range" id="weight" min="7.3" max="8.5" step="0.1" value="8.0">
+        <div class="scale-labels" style="color:#CFE3D6"><span>7.3 oz feather</span><span>8.5 oz hammer</span></div>
+      </div>
+      <button class="bigbtn" id="reserveDemo" type="button">Reserve this demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- LADDER -->
+<section class="ladder-sec" id="ladder">
+  <div class="wrap ladder-grid">
+    <div>
+      <div class="sec-head rv">
+        <h2>Climb the<br>club ladder</h2>
+        <p class="lede">Win a ladder match, take the spot above you. That is the whole rule — and it keeps every Tuesday honest. Names below are sample players for this concept.</p>
+      </div>
+      <ol class="ladder" id="ladderList"></ol>
+      <p class="ladder-msg" id="ladderMsg" aria-live="polite"></p>
+      <button class="bigbtn" id="winBtn" type="button" style="margin-top:10px">Simulate a ladder win</button>
+    </div>
+    <figure class="ladder-photo rv d1">
+      <img class="parallax" data-parallax="0.05" src="https://images.pexels.com/photos/29821186/pexels-photo-29821186.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Aerial view of blue and green pickleball courts with nets" width="1400" height="933" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- PASS FINALE -->
+<section id="pass">
+  <div class="wrap pass-grid">
+    <figure class="pass-photo rv">
+      <img class="parallax" data-parallax="0.06" src="https://images.pexels.com/photos/17299528/pexels-photo-17299528.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Pickleball paddle and yellow ball resting on a blue court by the white line" width="1400" height="933" loading="lazy">
+    </figure>
+    <div class="passcard rv d1">
+      <h3>Your court pass</h3>
+      <p style="color:var(--muted)">Everything you picked, on one card. Show it at the desk and you are playing in under a minute.</p>
+      <dl class="pass-lines">
+        <div><dt>Player</dt><dd id="passName">Your name</dd></div>
+        <div><dt>Court</dt><dd id="passCourt">Not claimed yet</dd></div>
+        <div><dt>Session</dt><dd id="passSession">Kitchen Control — 3.5 open play</dd></div>
+        <div><dt>Demo paddle</dt><dd id="passPaddle">Control 16mm · 8.0 oz</dd></div>
+        <div><dt>Due at desk</dt><dd id="passPrice">$12 illustrative</dd></div>
+      </dl>
+      <div class="namefield">
+        <label for="playerName">Name for the pass</label>
+        <input id="playerName" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" maxlength="40">
+      </div>
+      <button class="bigbtn" id="stampBtn" type="button" style="margin-top:22px">Stamp my pass</button>
+      <p class="pass-note" id="passNote" aria-live="polite">Claim a court on the live board first, then stamp.</p>
+      <span class="stamp" id="stamp" aria-hidden="true">Court claimed</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">See you at<br>the kitchen line.</p>
+    <div class="cols">
+      <p>Rally Point is built around one idea: you should know a court is yours before you leave home. Live board, level-matched open play, demo paddles and a ladder that keeps Tuesdays honest.</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#board">Live courts</a><a href="#match">Find my level</a><a href="#timetable">Open play</a>
+        <a href="#paddles">Paddle demos</a><a href="#ladder">Club ladder</a><a href="#pass">My pass</a>
+      </nav>
+    </div>
+    <p class="legal">Rally Point Pickleball Club is a website concept by Lodixo — not a real club. Sessions, spot counts, ladder names and prices are illustrative. Photography: Pexels stock.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- clock ---------- */
+function tickClock(){
+  var d=new Date(), h=d.getHours(), m=("0"+d.getMinutes()).slice(-2), ap=h>=12?"PM":"AM";
+  h=h%12||12; $("#clock").textContent=h+":"+m+" "+ap;
+}
+tickClock(); setInterval(tickClock,15000);
+
+/* ---------- ticker duplicate for seamless loop ---------- */
+var track=$("#tickerTrack"); track.appendChild($("#tickerText").cloneNode(true));
+
+/* ---------- shared pass state ---------- */
+var state={court:null,session:"Kitchen Control — 3.5 open play",paddle:"Control 16mm",weight:"8.0",demoReserved:false};
+function renderPass(){
+  $("#passCourt").textContent = state.court ? state.court+" — claimed" : "Not claimed yet";
+  $("#passSession").textContent = state.session;
+  $("#passPaddle").textContent = state.paddle+" · "+state.weight+" oz"+(state.demoReserved?" · reserved":"");
+  $("#passPrice").textContent = (state.demoReserved?"$17":"$12")+" illustrative";
+}
+
+/* ---------- live court board ---------- */
+var courts=[
+  {n:"Court 1",s:"playing",left:14*60+22,total:60*60,note:"Doubles · 3.5"},
+  {n:"Court 2",s:"finishing",left:2*60+41,total:60*60,note:"Singles · 4.0"},
+  {n:"Court 3",s:"open",left:0,total:60*60,note:"Open now"},
+  {n:"Court 4",s:"playing",left:31*60+5,total:60*60,note:"Open play rotation"},
+  {n:"Court 5",s:"finishing",left:5*60+12,total:60*60,note:"Drills · 3.0"},
+  {n:"Court 6",s:"open",left:0,total:60*60,note:"Open now"}
+];
+var courtsEl=$("#courts"), boardMsg=$("#boardMsg");
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function courtCard(c,i){
+  var div=document.createElement("div"); div.className="court"; div.id="court-"+i;
+  div.innerHTML='<div class="cname">'+c.n+'</div><div class="cmeta"></div>'+
+    '<div class="bar"><i></i></div><button class="claim" type="button"></button>';
+  div.querySelector(".claim").addEventListener("click",function(){claim(i)});
+  return div;
+}
+courts.forEach(function(c,i){courtsEl.appendChild(courtCard(c,i))});
+function paintBoard(){
+  var open=0;
+  courts.forEach(function(c,i){
+    var el=$("#court-"+i), meta=el.querySelector(".cmeta"), bar=el.querySelector(".bar i"), btn=el.querySelector(".claim");
+    el.classList.toggle("open",c.s==="open");
+    el.classList.toggle("yours",c.s==="yours");
+    if(c.s==="open"){open++;meta.textContent="Open now — first to claim plays";bar.style.width="100%";btn.disabled=false;btn.textContent="Claim "+c.n;}
+    else if(c.s==="yours"){meta.textContent="Yours — show your pass at the desk";bar.style.width="100%";btn.disabled=true;btn.textContent="Claimed by you ✓";}
+    else{meta.textContent=(c.s==="finishing"?"Finishing up":"In play")+" · "+c.note+" · frees in "+fmt(c.left);
+      bar.style.width=Math.max(4,100-(c.left/c.total*100))+"%";btn.disabled=true;btn.textContent="Frees in "+fmt(c.left);}
+  });
+  $("#openCount").textContent=open+(open===1?" court open":" courts open");
+}
+function claim(i){
+  courts.forEach(function(c){if(c.s==="yours"){c.s="open";c.note="Open now";}});
+  courts[i].s="yours"; state.court=courts[i].n;
+  boardMsg.textContent=courts[i].n+" is yours. It is on your pass at the bottom of the page.";
+  paintBoard(); renderPass();
+}
+paintBoard();
+if(!reduced){
+  setInterval(function(){
+    courts.forEach(function(c){
+      if(c.s==="playing"||c.s==="finishing"){
+        c.left--;
+        if(c.left<=180&&c.s==="playing")c.s="finishing";
+        if(c.left<=0){c.s="open";c.note="Open now";boardMsg.textContent=c.n+" just opened — claim it before it goes.";}
+      }
+    });
+    /* demo cycle: an unclaimed open court occasionally gets taken so the board stays alive */
+    paintBoard();
+  },1000);
+  setInterval(function(){
+    var openIdx=courts.map(function(c,i){return c.s==="open"?i:-1}).filter(function(i){return i>=0});
+    var busyIdx=courts.map(function(c,i){return (c.s==="playing")?i:-1}).filter(function(i){return i>=0});
+    if(openIdx.length>1){var i=openIdx[openIdx.length-1];courts[i].s="playing";courts[i].left=42*60;courts[i].note="Doubles · just claimed";}
+    else if(busyIdx.length){var j=busyIdx[0];courts[j].s="finishing";courts[j].left=90;}
+    paintBoard();
+  },26000);
+}
+
+/* ---------- rally game ---------- */
+var stage=$("#stage"), gball=$("#gball"), paddleR=$("#paddleR"), paddleL=$("#paddleL"),
+    rallyMsg=$("#rallyMsg"), countEl=$("#rallyCount"), bestEl=$("#rallyBest"), speedEl=$("#rallySpeed");
+var game={on:false,x:0.06,dir:1,speed:0.55,hits:0,best:0,last:0,raf:0,phase:0};
+function ballPos(){
+  var w=stage.clientWidth,h=stage.clientHeight;
+  var bx=44+game.x*(w-88-30);
+  var arc=Math.sin(game.x*Math.PI)*-(h*0.34);
+  var by=h*0.62+arc;
+  gball.style.transform="translate("+bx+"px,"+by+"px)";
+  paddleL.style.top=(h*0.62-14+Math.sin(game.phase)*10)+"px";
+  paddleR.style.top=(h*0.62-14+Math.cos(game.phase*1.3)*10)+"px";
+}
+function gameLoop(t){
+  if(!game.on)return;
+  var dt=Math.min(0.05,(t-game.last)/1000||0.016); game.last=t;
+  game.phase+=dt*3;
+  game.x+=game.dir*game.speed*dt;
+  stage.classList.toggle("armed",game.dir>0&&game.x>0.68);
+  if(game.dir<0&&game.x<=0.02){game.x=0.02;game.dir=1;paddleL.classList.remove("swing");void paddleL.offsetWidth;paddleL.classList.add("swing");}
+  if(game.dir>0&&game.x>=1.0){endRally("Too late — the ball is past you.");return;}
+  ballPos();
+  game.raf=requestAnimationFrame(gameLoop);
+}
+function startRally(){
+  game.on=true;game.x=0.06;game.dir=1;game.hits=0;game.speed=reduced?0.4:0.55;game.last=performance.now();
+  countEl.textContent="0";speedEl.textContent="1.0×";
+  rallyMsg.textContent="Ball coming — tap in the yellow zone";
+  $("#rallyStart").textContent="Restart rally";
+  cancelAnimationFrame(game.raf);game.raf=requestAnimationFrame(gameLoop);
+}
+function endRally(why){
+  game.on=false;cancelAnimationFrame(game.raf);stage.classList.remove("armed");
+  if(game.hits>game.best){game.best=game.hits;bestEl.textContent=game.best;}
+  rallyMsg.textContent=why+" Rally of "+game.hits+(game.hits===1?" hit.":" hits.")+" Tap Serve to go again.";
+  $("#rallyStart").textContent="Serve again";
+}
+function swing(){
+  if(!game.on)return;
+  paddleR.classList.remove("swing");void paddleR.offsetWidth;paddleR.classList.add("swing");
+  if(game.dir>0&&game.x>=0.80&&game.x<=1.0){
+    game.hits++;countEl.textContent=game.hits;
+    var quality=game.x>0.93?"Perfect — right off the sweet spot.":(game.x>0.87?"Clean return.":"Early, but it is back.");
+    rallyMsg.textContent=quality+" Rally: "+game.hits;
+    game.dir=-1;game.speed=Math.min(1.7,game.speed*1.07+0.012);
+    speedEl.textContent=(game.speed/0.55).toFixed(1)+"×";
+    stage.classList.remove("armed");
+  }else if(game.dir>0&&game.x>0.55){
+    endRally("Swung too early — wait for the yellow zone.");
+  }
+}
+$("#rallyStart").addEventListener("click",startRally);
+stage.addEventListener("pointerdown",function(e){e.preventDefault();swing();});
+stage.addEventListener("keydown",function(e){if(e.code==="Space"||e.code==="Enter"){e.preventDefault();swing();}});
+ballPos();
+
+/* ---------- match finder ---------- */
+var rating=$("#rating"), style="dinker";
+var bands=[[2.75,"Finding your feet"],[3.25,"Steady improver"],[3.75,"Solid intermediate"],[4.25,"Strong club player"],[5.01,"Tournament level"]];
+var sessions={
+  dinker:["Kitchen Control","Long soft rallies at the net, partners who reset instead of swinging. Expect patient points and plenty of third-shot drops."],
+  banger:["Drive & Crash","Fast hands, heavy drives, points finished in five shots. Bring eye protection and a short memory."],
+  allcourt:["All-Court Rotation","A bit of everything: drops, drives, lobs and resets, with partners who cover the whole court."]
+};
+function paintMatch(){
+  var v=parseFloat(rating.value);
+  $("#ratingBig").textContent=v.toFixed(2).replace(/0$/,"");
+  var band=bands.filter(function(b){return v<b[0]})[0][1];
+  $("#ratingBand").textContent=band;
+  $("#needle").style.left="calc("+((v-2)/3*100)+"% - 3px)";
+  var name=sessions[style][0]+" — "+v.toFixed(2).replace(/0$/,"")+" open play";
+  $("#matchSess").textContent=name;
+  $("#matchText").textContent=sessions[style][1];
+  state.session=name; renderPass();
+}
+rating.addEventListener("input",paintMatch);
+$$("#styleChips .chip").forEach(function(ch){
+  ch.addEventListener("click",function(){
+    $$("#styleChips .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    ch.setAttribute("aria-pressed","true"); style=ch.dataset.style; paintMatch();
+  });
+});
+paintMatch();
+
+/* ---------- timetable ---------- */
+var ttData=[
+  {day:"today",time:"7:00 AM",name:"Sunrise Social",level:"beginner",sub:"Beginner friendly · paddles provided",spots:9,cap:16},
+  {day:"today",time:"10:00 AM",name:"Kitchen Control",level:"intermediate",sub:"3.0–3.5 · soft game focus",spots:4,cap:16},
+  {day:"today",time:"12:30 PM",name:"Lunch Ladder Warm-Up",level:"advanced",sub:"4.0+ · challenge courts",spots:2,cap:12},
+  {day:"today",time:"6:00 PM",name:"Drive & Crash",level:"intermediate",sub:"3.5–4.0 · fast hands",spots:0,cap:16},
+  {day:"today",time:"7:30 PM",name:"First-Timers Night",level:"beginner",sub:"Never played? Start here",spots:11,cap:20},
+  {day:"tomorrow",time:"7:00 AM",name:"Sunrise Social",level:"beginner",sub:"Beginner friendly · paddles provided",spots:13,cap:16},
+  {day:"tomorrow",time:"11:00 AM",name:"All-Court Rotation",level:"intermediate",sub:"3.0–4.0 · mixed doubles",spots:7,cap:16},
+  {day:"tomorrow",time:"5:30 PM",name:"Tournament Prep",level:"advanced",sub:"4.5+ · refereed games",spots:3,cap:12},
+  {day:"tomorrow",time:"7:00 PM",name:"Kitchen Control",level:"intermediate",sub:"3.0–3.5 · soft game focus",spots:6,cap:16},
+  {day:"saturday",time:"9:00 AM",name:"Family Open Play",level:"beginner",sub:"All ages · loaner paddles",spots:15,cap:24},
+  {day:"saturday",time:"11:00 AM",name:"Saturday Shootout",level:"advanced",sub:"4.0+ · round robin",spots:5,cap:16},
+  {day:"saturday",time:"2:00 PM",name:"All-Court Rotation",level:"intermediate",sub:"3.0–4.0 · mixed doubles",spots:8,cap:16},
+  {day:"saturday",time:"4:00 PM",name:"Sunset Social",level:"beginner",sub:"Easy games, then snacks",spots:10,cap:20}
+];
+var ttDay="today", ttLevel="all", rowsEl=$("#ttRows");
+ttData.forEach(function(r){
+  var div=document.createElement("div"); div.className="row"+(r.spots===0?" full":"");
+  div.dataset.day=r.day; div.dataset.level=r.level;
+  div.innerHTML='<div class="time">'+r.time+'</div><div><div class="name">'+r.name+'</div><div class="sub">'+r.sub+'</div></div>'+
+    '<div class="spots"><div class="n">'+(r.spots===0?"Full":r.spots+" left")+'</div><div class="bar"><i style="width:'+(r.spots/r.cap*100)+'%"></i></div></div>';
+  rowsEl.appendChild(div);
+});
+function paintTT(){
+  var shown=0;
+  $$(".row",rowsEl).forEach(function(row){
+    var ok=row.dataset.day===ttDay&&(ttLevel==="all"||row.dataset.level===ttLevel);
+    row.classList.toggle("hide",!ok);
+    if(ok){shown++;row.style.opacity="0";row.style.transform="translateX(26px)";
+      requestAnimationFrame(function(){requestAnimationFrame(function(){row.style.opacity="";row.style.transform="";});});}
+  });
+  $("#ttEmpty").style.display=shown?"none":"block";
+}
+$$("#dayTabs .daytab").forEach(function(t){t.addEventListener("click",function(){
+  $$("#dayTabs .daytab").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  t.setAttribute("aria-pressed","true");ttDay=t.dataset.day;paintTT();});});
+$$("#levelChips .chip").forEach(function(t){t.addEventListener("click",function(){
+  $$("#levelChips .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  t.setAttribute("aria-pressed","true");ttLevel=t.dataset.level;paintTT();});});
+paintTT();
+
+/* ---------- paddles ---------- */
+$$(".pcard").forEach(function(card){card.addEventListener("click",function(){
+  $$(".pcard").forEach(function(c){c.setAttribute("aria-pressed","false")});
+  card.setAttribute("aria-pressed","true");state.paddle=card.dataset.paddle;state.demoReserved=false;
+  $("#reserveDemo").textContent="Reserve this demo";renderPass();});});
+var weight=$("#weight");
+function paintWeight(){
+  var w=parseFloat(weight.value); state.weight=w.toFixed(1);
+  $("#weightRead").textContent=state.weight+" oz";
+  var txt=w<7.7?"Feather-light: lightning hands at the net, kind to sore elbows, less punch on drives.":
+    w<8.2?"A balanced swing — quick at the net, stable on blocks. A good default for most arms.":
+    "Heavy and stable: drives thump, blocks barely move, but fast exchanges ask more of your wrist.";
+  $("#weightRec").innerHTML='At <span class="weight-read" id="weightRead">'+state.weight+' oz</span> '+txt.charAt(0).toLowerCase()+txt.slice(1);
+  renderPass();
+}
+weight.addEventListener("input",paintWeight); paintWeight();
+$("#reserveDemo").addEventListener("click",function(){
+  state.demoReserved=true;this.textContent="Demo reserved ✓";renderPass();
+});
+
+/* ---------- ladder ---------- */
+var ladder=[
+  {who:"Maya R.",lvl:"4.5 · sample player",pts:1240},
+  {who:"Devon K.",lvl:"4.25 · sample player",pts:1185},
+  {who:"Priya S.",lvl:"4.0 · sample player",pts:1120},
+  {who:"Marcus T.",lvl:"3.75 · sample player",pts:1045},
+  {who:"You",lvl:"3.5 · that is you",pts:980,you:true},
+  {who:"Jordan L.",lvl:"3.5 · sample player",pts:940},
+  {who:"Sam W.",lvl:"3.25 · sample player",pts:885}
+];
+var ladderEl=$("#ladderList");
+function paintLadder(){
+  ladderEl.innerHTML="";
+  ladder.forEach(function(p,i){
+    var li=document.createElement("li");li.className="rung"+(p.you?" you":"");
+    li.innerHTML='<span class="pos">'+(i+1)+'</span><span><span class="who">'+p.who+'</span><br><span class="lvl">'+p.lvl+'</span></span><span class="pts">'+p.pts+' pts</span>';
+    ladderEl.appendChild(li);
+  });
+}
+paintLadder();
+$("#winBtn").addEventListener("click",function(){
+  var i=ladder.findIndex(function(p){return p.you});
+  if(i===0){$("#ladderMsg").textContent="Top of the ladder. Now everyone is coming for you.";return;}
+  var before=$$(".rung",ladderEl).map(function(el){return el.getBoundingClientRect().top});
+  var beaten=ladder[i-1];
+  ladder[i].pts+=25; ladder.splice(i-1,0,ladder.splice(i,1)[0]);
+  paintLadder();
+  if(!reduced){
+    $$(".rung",ladderEl).forEach(function(el,j){
+      var dy=before[j]-el.getBoundingClientRect().top;
+      if(dy){el.style.transform="translateY("+dy+"px)";el.style.transition="none";
+        requestAnimationFrame(function(){el.style.transition="transform .65s cubic-bezier(.16,1,.3,1)";el.style.transform="";});}
+    });
+  }
+  $("#ladderMsg").textContent="You beat "+beaten.who+" and took spot "+i+". +25 points.";
+});
+
+/* ---------- pass ---------- */
+$("#playerName").addEventListener("input",function(){
+  $("#passName").textContent=this.value.trim()||"Your name";
+});
+$("#stampBtn").addEventListener("click",function(){
+  var note=$("#passNote"), stamp=$("#stamp");
+  if(!state.court){
+    note.textContent="No court claimed yet — the live board at the top is where that happens.";
+    document.getElementById("board").scrollIntoView({behavior:reduced?"auto":"smooth"});
+    return;
+  }
+  stamp.classList.remove("slam");void stamp.offsetWidth;stamp.classList.add("slam");
+  note.textContent="Stamped. "+state.court+", "+state.session+", "+state.paddle+" — show this pass at the desk.";
+});
+renderPass();
+
+/* ---------- headline waterfall + reveals + parallax ---------- */
+requestAnimationFrame(function(){
+  var h=$("#heroTitle");h.classList.add("in");
+  $$("#heroTitle .w").forEach(function(w,i){w.style.transitionDelay=(i*0.07)+"s"});
+});
+if("IntersectionObserver" in window&&!reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.18});
+  $$(".rv").forEach(function(el){io.observe(el)});
+}else{$$(".rv").forEach(function(el){el.classList.add("in")});}
+if(!reduced){
+  var px=$$("[data-parallax]"), ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var vh=window.innerHeight;
+      px.forEach(function(img){
+        var r=img.parentElement.getBoundingClientRect();
+        if(r.bottom<0||r.top>vh)return;
+        var p=(r.top+r.height/2-vh/2)/vh;
+        img.style.transform="translateY("+(p*parseFloat(img.dataset.parallax)*300)+"px) scale(1.12)";
+      });
+      ticking=false;
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+window.addEventListener("resize",ballPos);
+})();
+</script>
+</body>
+</html>

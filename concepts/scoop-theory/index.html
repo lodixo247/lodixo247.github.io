@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scoop Theory — Ice-Cream Parlour &amp; Flavour Lab (Lodixo concept)</title>
+<meta name="description" content="A Lodixo concept website for an ice-cream parlour and flavour lab: build your scoop stack, watch today's small-batch churn board, take the taste quiz, shop pints and plan a sundae bar.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#fff6e9; --cream2:#ffeeda; --ink:#2b1230; --ink2:#4a2a52;
+ --rasp:#c2185b; --rasp-d:#9c1249; --sun:#f2b705; --mint:#0e7c66;
+ --card:#fffdf8; --line:#e8d5c0; --shadow:0 24px 60px rgba(43,18,48,.18);
+ --r:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+section,.builder{scroll-margin-top:104px}
+body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.5}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:.95;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--rasp);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:16px;min-height:48px;transition:transform .18s ease,background .18s}
+.btn:hover{background:var(--rasp-d);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.chip{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:14px 14px auto;z-index:60;display:flex;align-items:center;gap:18px;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border:2px solid var(--ink);border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(43,18,48,.14)}
+.logo{font-family:"Fraunces",serif;font-weight:900;font-size:22px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo em{color:var(--rasp)}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav .links a:hover{background:var(--cream2)}
+#cartBtn{position:relative;background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:12px 20px;font-weight:700;min-height:48px}
+#cartCount{position:absolute;top:-8px;right:-6px;background:var(--rasp);color:#fff;border:2px solid var(--cream);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;transition:transform .25s}
+#cartCount.pop{transform:scale(1.45) rotate(-10deg)}
+@media(max-width:820px){nav .links{display:none}nav{inset:10px 10px auto}}
+
+/* ---------- hero / builder ---------- */
+.hero{position:relative;padding:118px 0 70px;overflow:hidden}
+.sprinkle{position:absolute;width:9px;height:3px;border-radius:3px;pointer-events:none;animation:fall linear infinite;opacity:.85}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(105vh) rotate(560deg)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;position:relative;z-index:2}
+.hero h1{font-size:clamp(56px,9.5vw,128px);font-weight:900;text-transform:uppercase}
+.hero h1 .ital{font-style:italic;color:var(--rasp);text-transform:none}
+.hero h1 .word{display:inline-block}
+.js .hero h1 .word{transform:translateY(70px) rotate(3deg);opacity:0;animation:wordIn .9s cubic-bezier(.16,1,.3,1) forwards}
+.js .hero h1 .word:nth-child(2){animation-delay:.14s}.js .hero h1 .word:nth-child(3){animation-delay:.28s}
+@keyframes wordIn{to{transform:none;opacity:1}}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:52ch;margin:22px 0 8px}
+.hero-photo{position:relative;border-radius:var(--r);overflow:hidden;border:3px solid var(--ink);box-shadow:var(--shadow);aspect-ratio:4/5;max-height:640px;width:100%}
+.hero-photo img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-weight:700;font-size:14px}
+.spin-badge{position:absolute;top:-26px;right:-14px;width:118px;height:118px;z-index:3;animation:spin 14s linear infinite}
+.spin-badge svg{width:100%;height:100%}
+.spin-badge text{font-family:"Space Grotesk";font-weight:700;font-size:12.5px;letter-spacing:2.5px;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.builder{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin-top:26px;position:relative}
+.builder h2{font-size:clamp(28px,4vw,40px);margin-bottom:4px}
+.builder .sub{color:var(--ink2);font-size:15px;margin-bottom:18px}
+.build-cols{display:grid;grid-template-columns:190px 1fr;gap:22px}
+.stage{position:relative;height:372px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:var(--cream2);border:2px dashed var(--line);border-radius:20px;padding-bottom:16px;overflow:hidden}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.scoop{width:104px;height:104px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;margin-bottom:-38px;position:relative;box-shadow:inset 0 -14px 24px rgba(0,0,0,.18)}
+.stage.tall .scoop{width:80px;height:80px;margin-bottom:-28px}
+.scoop.drop{animation:drop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes drop{0%{transform:translateY(-190px) scale(.7)}60%{transform:translateY(6px) scale(1.08,.86)}100%{transform:none}}
+.vessel{position:relative;z-index:2;margin-top:34px;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.cone{width:0;height:0;border-left:46px solid transparent;border-right:46px solid transparent;border-top:118px solid #c98a3d;filter:drop-shadow(0 8px 10px rgba(43,18,48,.25))}
+.cone::after{content:"";position:absolute;left:-46px;top:-118px;width:92px;height:118px;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(90,50,10,.35) 12px 14px),repeating-linear-gradient(-45deg,transparent 0 12px,rgba(90,50,10,.35) 12px 14px);clip-path:polygon(0 0,100% 0,50% 100%)}
+.cup{width:104px;height:76px;background:var(--rasp);border:3px solid var(--ink);border-radius:8px 8px 26px 26px;display:grid;place-items:center;color:#fff;font-family:"Fraunces",serif;font-weight:900;font-size:15px;text-align:center;line-height:1.05}
+.stage .empty{position:absolute;top:34px;left:0;right:0;text-align:center;color:var(--ink2);font-weight:500;padding:0 14px}
+.topping-dots{position:absolute;inset:0;pointer-events:none}
+.topping-dots i{position:absolute;width:8px;height:8px;border-radius:50%;animation:dotIn .4s cubic-bezier(.2,1.8,.4,1)}
+@keyframes dotIn{from{transform:scale(0)}}
+.flavours{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flav{border:2px solid var(--ink);background:#fff;border-radius:16px;padding:8px;text-align:left;transition:transform .15s,background .15s;min-height:44px}
+.flav img{width:100%;height:52px;object-fit:cover;border-radius:10px;margin-bottom:6px}
+.flav b{display:block;font-size:14px;line-height:1.15}
+.flav span{font-size:13px;color:var(--ink2)}
+.flav:hover{transform:translateY(-3px) rotate(-1deg)}
+.flav:active{transform:scale(.94)}
+.flav:disabled{opacity:.62;filter:grayscale(.5);cursor:not-allowed;transform:none}
+.row-label{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 8px}
+.seg{display:flex;background:var(--cream2);border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;font-weight:700;min-height:44px;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.tops{display:flex;flex-wrap:wrap;gap:8px}
+.top{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 16px;font-weight:500;min-height:44px;transition:all .18s}
+.top[aria-pressed="true"]{background:var(--sun);transform:rotate(-2deg) scale(1.05)}
+.meters{margin-top:18px;display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:64px 1fr 34px;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.meter .bar{height:12px;background:var(--cream2);border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.meter .fill{height:100%;width:0;border-radius:999px;transition:width .7s cubic-bezier(.16,1,.3,1)}
+.fill.sweet{background:var(--rasp)}.fill.tart{background:var(--sun)}.fill.rich{background:var(--mint)}
+.build-foot{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.price{font-family:"Fraunces",serif;font-size:40px;font-weight:900}
+.price small{font-size:13px;font-family:"Space Grotesk";color:var(--ink2);display:block;font-weight:500}
+.linkbtn{background:none;border:0;text-decoration:underline;font-weight:700;color:var(--ink);min-height:44px;padding:6px}
+#stackMsg{font-weight:700;color:var(--rasp-d);min-height:24px;margin-top:8px}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ink);color:var(--cream);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg) scale(1.02)}
+.ticker-track{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:tick 26s linear infinite;font-family:"Fraunces",serif;font-size:24px;font-weight:900}
+.ticker-track span em{color:var(--sun);font-style:italic}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.sec-head h2{font-size:clamp(44px,7.5vw,92px);text-transform:uppercase;font-weight:900}
+.sec-head h2 .ital{font-style:italic;color:var(--rasp);text-transform:none}
+.sec-head p{color:var(--ink2);font-size:18px;max-width:56ch;margin-top:14px}
+.js .rv{opacity:0;transform:translateY(56px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.js .rv.d1.in{transition-delay:.12s}.js .rv.d2.in{transition-delay:.24s}.js .rv.d3.in{transition-delay:.36s}
+
+/* churn board */
+.churn{background:var(--ink);color:var(--cream);border-radius:44px;margin:0 12px}
+.churn .sec-head p{color:#e6d7ea}
+.churn-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.churn-clock{background:var(--rasp);color:#fff;border-radius:18px;padding:14px 20px;font-weight:700;text-align:center}
+.churn-clock b{font-family:"Fraunces",serif;font-size:34px;display:block;line-height:1}
+.board{margin-top:44px;display:grid;gap:14px}
+.batch{display:grid;grid-template-columns:96px 1fr auto;gap:20px;align-items:center;background:#3a1c42;border:2px solid #5a3570;border-radius:22px;padding:16px;transition:transform .25s}
+.batch:hover{transform:translateX(8px)}
+.batch img{width:96px;height:96px;object-fit:cover;border-radius:16px;border:2px solid var(--cream)}
+.batch h3{font-size:clamp(22px,3.4vw,34px)}
+.batch .notes{color:#e6d7ea;font-size:15px;margin:4px 0 10px}
+.remain{display:flex;align-items:center;gap:12px;font-weight:700}
+.remain .bar{flex:1;max-width:340px;height:14px;background:#24102b;border-radius:999px;overflow:hidden;border:1px solid #5a3570}
+.remain .fill{height:100%;background:var(--sun);border-radius:999px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.remain.low .fill{background:var(--rasp)}
+.remain.low .count{color:#ff8fb8;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.count{display:inline-block;font-family:"Fraunces",serif;font-size:26px;min-width:2ch;text-align:center}
+.reserve{background:var(--cream);color:var(--ink);border:0;border-radius:999px;padding:13px 22px;font-weight:700;min-height:48px;transition:transform .15s}
+.reserve:hover{transform:rotate(-2deg) scale(1.05)}
+.reserve:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.batch.gone{opacity:.55}
+.batch.gone h3{text-decoration:line-through}
+
+/* quiz */
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.quiz-card{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:30px;min-height:430px;position:relative;overflow:hidden}
+.quiz-progress{display:flex;gap:8px;margin-bottom:22px}
+.quiz-progress i{flex:1;height:10px;border-radius:999px;background:var(--cream2);border:2px solid var(--ink);transition:background .4s}
+.quiz-progress i.done{background:var(--rasp)}
+.quiz-q{font-family:"Fraunces",serif;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.05;margin-bottom:22px}
+.quiz-opts{display:grid;gap:12px}
+.quiz-opt{text-align:left;border:2px solid var(--ink);background:#fff;border-radius:16px;padding:16px 18px;font-weight:500;font-size:17px;min-height:56px;transition:all .18s}
+.quiz-opt:hover{background:var(--sun);transform:translateX(8px)}
+.slide-in{animation:slideIn .55s cubic-bezier(.16,1,.3,1)}
+@keyframes slideIn{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+.quiz-result img{width:100%;height:230px;object-fit:cover;border-radius:18px;border:3px solid var(--ink)}
+.quiz-result h3{font-size:42px;margin:16px 0 6px}
+.quiz-photo{border-radius:var(--r);overflow:hidden;border:3px solid var(--ink);box-shadow:var(--shadow);aspect-ratio:4/5}
+.quiz-photo img{width:100%;height:112%;object-fit:cover;will-change:transform}
+
+/* pints */
+.pints{background:var(--cream2);border-radius:44px;margin:0 12px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 4px 18px;scrollbar-width:thin}
+.pint{flex:0 0 300px;scroll-snap-align:start;background:var(--card);border:3px solid var(--ink);border-radius:24px;overflow:hidden;transition:transform .25s}
+.pint:hover{transform:translateY(-8px) rotate(-1deg)}
+.pint img{height:210px;width:100%;object-fit:cover}
+.pint .body{padding:18px}
+.pint h3{font-size:26px}
+.pint p{color:var(--ink2);font-size:14.5px;margin:6px 0 14px}
+.pint .buy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pint .amt{font-family:"Fraunces",serif;font-size:28px;font-weight:900}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:20px;font-weight:700}
+.qty b{min-width:22px;text-align:center;font-size:18px}
+.addpint{margin-top:14px;width:100%}
+.rail-hint{font-weight:700;color:var(--ink2)}
+
+/* party */
+.party-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.party-photo{border-radius:var(--r);overflow:hidden;border:3px solid var(--ink);box-shadow:var(--shadow)}
+.party-photo img{height:100%;min-height:420px;width:100%;object-fit:cover}
+.slider-row{margin:26px 0}
+.slider-row label{font-weight:700;display:flex;justify-content:space-between;font-size:17px;margin-bottom:10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--rasp);cursor:pointer}
+.guest-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-height:34px}
+.guest-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--cream2);transition:background .3s,transform .3s}
+.guest-dots i.on{background:var(--rasp);transform:scale(1.15)}
+.stations{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.station{border:2px solid var(--ink);background:#fff;border-radius:16px;padding:14px;text-align:left;min-height:64px;transition:all .18s}
+.station b{display:block}
+.station span{color:var(--ink2);font-size:13.5px}
+.station[aria-pressed="true"]{background:var(--ink);color:var(--cream);transform:rotate(-1deg)}
+.station[aria-pressed="true"] span{color:#e6d7ea}
+.party-total{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:20px;margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.party-total .amt{font-family:"Fraunces",serif;font-size:44px;font-weight:900}
+.party-total small{color:var(--ink2);display:block}
+
+/* ticket finale */
+.finale{background:var(--rasp);color:#fff;border-radius:44px;margin:0 12px 12px;position:relative;overflow:hidden}
+.finale h2{color:#fff}.finale h2 .ital{color:var(--sun)}
+.finale .sec-head p{color:#ffd9e8}
+.ticket{background:var(--cream);color:var(--ink);border-radius:24px;padding:30px;max-width:640px;margin:44px auto 0;position:relative;box-shadow:var(--shadow)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:36px;height:36px;background:var(--rasp);border-radius:50%;transform:translateY(-50%)}
+.ticket::before{left:-18px}.ticket::after{right:-18px}
+.ticket h3{font-size:34px;text-align:center}
+.ticket .lines{margin:20px 0;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);padding:16px 0;display:grid;gap:8px;font-size:16px}
+.ticket .lines div{display:flex;justify-content:space-between;gap:16px}
+.ticket .lines .none{color:var(--ink2)}
+.ticket .grand{font-family:"Fraunces",serif;font-size:32px;font-weight:900;display:flex;justify-content:space-between}
+.ticket label{font-weight:700;display:block;margin:18px 0 8px}
+.ticket input{width:100%;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;font:inherit;font-size:16px;background:#fff}
+.ticket .btn{width:100%;justify-content:center;margin-top:18px;font-size:18px}
+.stamp{position:absolute;right:22px;top:64px;border:4px solid var(--mint);color:var(--mint);font-family:"Fraunces",serif;font-weight:900;font-size:30px;padding:6px 18px;border-radius:12px;transform:rotate(14deg) scale(3);opacity:0;pointer-events:none;letter-spacing:.08em}
+.stamp.hit{animation:stampIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stampIn{0%{opacity:0;transform:rotate(14deg) scale(3)}60%{opacity:1;transform:rotate(-9deg) scale(.92)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+#ticketMsg{text-align:center;font-weight:700;margin-top:14px;min-height:26px;color:var(--rasp-d)}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(43,18,48,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--cream);z-index:90;transform:translateX(105%);transition:transform .5s cubic-bezier(.16,1,.3,1);padding:26px;display:flex;flex-direction:column;border-left:3px solid var(--ink)}
+.drawer.open{transform:none}
+.drawer h2{font-size:38px}
+.drawer .close{align-self:flex-end;background:var(--ink);color:var(--cream);border:0;width:48px;height:48px;border-radius:50%;font-size:20px}
+#cartItems{flex:1;overflow-y:auto;display:grid;gap:12px;align-content:start;margin:20px 0}
+.cart-item{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px;animation:slideIn .4s cubic-bezier(.16,1,.3,1)}
+.cart-item img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.cart-item b{display:block;line-height:1.15}
+.cart-item span{color:var(--ink2);font-size:14px}
+.cart-item .rm{margin-left:auto;background:none;border:0;font-size:20px;width:44px;height:44px;color:var(--rasp-d)}
+.drawer .grand{display:flex;justify-content:space-between;font-family:"Fraunces",serif;font-size:30px;font-weight:900;border-top:2px dashed var(--line);padding-top:16px}
+.drawer .btn{width:100%;justify-content:center;margin-top:16px}
+.empty-cart{color:var(--ink2);font-size:17px}
+
+footer{padding:56px 0 70px}
+footer .cols{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer p{color:var(--ink2);max-width:60ch}
+.foot-logo{font-family:"Fraunces",serif;font-size:44px;font-weight:900}
+.foot-logo em{color:var(--rasp)}
+
+@media(max-width:960px){
+ .hero-grid,.quiz-grid,.party-grid{grid-template-columns:1fr}
+ .hero{padding-top:104px}
+ .hero-photo{aspect-ratio:4/3;order:-1}
+ .spin-badge{width:92px;height:92px;top:-18px;right:8px}
+ section{padding:64px 0}
+ .batch{grid-template-columns:72px 1fr}
+ .batch img{width:72px;height:72px}
+ .batch .reserve{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .build-cols{grid-template-columns:1fr}
+ .stage{height:300px}
+ .flavours{grid-template-columns:repeat(2,1fr)}
+ .stations{grid-template-columns:1fr}
+ .pint{flex-basis:262px}
+ .hero h1{font-size:60px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}
+ .js .rv,.js .hero h1 .word{opacity:1;transform:none}
+ .sprinkle{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <a class="logo" href="#top">Scoop<em>Theory</em></a>
+ <div class="links">
+  <a href="#build">Build</a><a href="#churn">Today's churn</a><a href="#quiz">Taste quiz</a><a href="#pints">Pints</a><a href="#party">Sundae bar</a>
+ </div>
+ <button id="cartBtn" aria-haspopup="dialog">Basket <span id="cartCount" aria-label="items in basket">0</span></button>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap hero-grid">
+  <div>
+   <h1><span class="word">Stack</span> <span class="word">your</span> <span class="word ital">theory.</span></h1>
+   <p class="lede">Every great scoop is a hypothesis. Pick a vessel, stack up to four small-batch flavours, watch the balance meter argue with you — then eat the evidence.</p>
+   <div class="builder" id="build">
+    <h2>The flavour lab</h2>
+    <p class="sub">Tap a flavour to drop a scoop on the stack. Prices are illustrative for this concept.</p>
+    <div class="build-cols">
+     <div class="stage" aria-live="polite">
+      <p class="empty" id="stageEmpty">Your stack appears here.<br>First scoop, please.</p>
+      <div class="stack" id="stack"></div>
+      <div class="vessel" id="vessel"><div class="cone" aria-hidden="true"></div></div>
+     </div>
+     <div>
+      <p class="row-label" id="vesselLabel">1 · Vessel</p>
+      <div class="seg" role="group" aria-labelledby="vesselLabel">
+       <button id="vCone" aria-pressed="true">Waffle cone · $1</button>
+       <button id="vCup" aria-pressed="false">Cup · free</button>
+      </div>
+      <p class="row-label">2 · Scoops — $4.50 each, max four</p>
+      <div class="flavours" id="flavours"></div>
+      <p class="row-label">3 · Toppings — $0.75 each</p>
+      <div class="tops" id="tops"></div>
+     </div>
+    </div>
+    <div class="meters" aria-label="Flavour balance meter">
+     <div class="meter"><span>Sweet</span><div class="bar"><div class="fill sweet" id="mSweet"></div></div><span id="mSweetV">0%</span></div>
+     <div class="meter"><span>Tart</span><div class="bar"><div class="fill tart" id="mTart"></div></div><span id="mTartV">0%</span></div>
+     <div class="meter"><span>Rich</span><div class="bar"><div class="fill rich" id="mRich"></div></div><span id="mRichV">0%</span></div>
+    </div>
+    <p id="stackMsg" role="status"></p>
+    <div class="build-foot">
+     <div class="price"><span id="buildPrice">$1.00</span><small>illustrative total</small></div>
+     <button class="btn" id="addStack">Add stack to ticket</button>
+     <button class="linkbtn" id="undoScoop">Undo scoop</button>
+     <button class="linkbtn" id="clearStack">Clear</button>
+    </div>
+   </div>
+  </div>
+  <div style="position:relative">
+   <div class="spin-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="58" fill="#f2b705"/><circle cx="60" cy="60" r="30" fill="#fff6e9"/><text><textPath href="#circ">SMALL BATCH · CHURNED DAILY · </textPath></text><text x="60" y="68" text-anchor="middle" font-size="24" fill="#c2185b">✦</text></svg></div>
+   <figure class="hero-photo">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=1100&q=80&auto=format&fit=crop" alt="A hand holding a pink strawberry scoop on a waffle cone against a yellow wall" fetchpriority="high">
+    <figcaption>Strawberry cloud, two scoops deep</figcaption>
+   </figure>
+  </div>
+ </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<section class="churn" id="churn">
+ <div class="wrap">
+  <div class="churn-top sec-head">
+   <div>
+    <h2 class="rv">Today's <span class="ital">churn board</span></h2>
+    <p class="rv d1">Four batches, churned this morning, gone when they're gone. The counters below tick down as scoops are claimed — reserve yours before the tub scrapes empty.</p>
+   </div>
+   <div class="churn-clock rv d2"><span>Next churn in</span><b id="churnTimer">--:--</b><span>small batches only</span></div>
+  </div>
+  <div class="board" id="board"></div>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="wrap quiz-grid">
+  <div class="sec-head">
+   <h2 class="rv">Three questions. <span class="ital">One flavour.</span></h2>
+   <p class="rv d1">Decision paralysis at the counter is a solvable problem. Answer honestly — the lab will match you with the scoop your taste buds were already voting for.</p>
+   <div class="quiz-card rv d2" style="margin-top:30px">
+    <div class="quiz-progress" id="quizProgress" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="quizBody"></div>
+   </div>
+  </div>
+  <figure class="quiz-photo rv d1">
+   <img id="quizImg" src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=1000&q=80&auto=format&fit=crop" alt="A flat-lay of many colourful ice-cream cones with berries and flowers" loading="lazy">
+  </figure>
+ </div>
+</section>
+
+<section class="pints" id="pints">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 class="rv">Pints for <span class="ital">the freezer</span></h2>
+   <p class="rv d1">The lab's best theories, packed to take home. Slide the rail, set your quantity, and the basket keeps score. Illustrative prices.</p>
+  </div>
+  <div class="rail" id="rail" aria-label="Pint flavours, scroll sideways"></div>
+  <p class="rail-hint">← Slide for more flavours →</p>
+ </div>
+</section>
+
+<section id="party">
+ <div class="wrap party-grid">
+  <div class="sec-head">
+   <h2 class="rv">The sundae bar <span class="ital">comes to you</span></h2>
+   <p class="rv d1">Weddings, birthdays, office Fridays that need rescuing. Tell us the headcount, pick your stations, and watch the estimate build itself.</p>
+   <div class="slider-row rv d1">
+    <label for="guests">Guests <span><b id="guestCount">60</b> people</span></label>
+    <input type="range" id="guests" min="10" max="200" step="5" value="60">
+    <div class="guest-dots" id="guestDots" aria-hidden="true"></div>
+   </div>
+   <p class="row-label rv d2">Stations</p>
+   <div class="stations rv d2" id="stations"></div>
+   <div class="party-total rv d3">
+    <div><small>Illustrative estimate · 2 scoops per guest</small><span class="amt" id="partyAmt">$0</span></div>
+    <button class="btn" id="addParty">Add sundae bar to ticket</button>
+   </div>
+  </div>
+  <figure class="party-photo rv d1">
+   <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=1000&q=80&auto=format&fit=crop" alt="A tall sundae glass layered with chocolate sauce and scoops" loading="lazy">
+  </figure>
+ </div>
+</section>
+
+<section class="finale" id="ticket">
+ <div class="wrap">
+  <div class="sec-head" style="text-align:center">
+   <h2 class="rv">Your order <span class="ital">ticket</span></h2>
+   <p class="rv d1" style="margin-inline:auto">Everything you built, reserved and packed — on one ticket. Put a name on it and we'll call it out at the counter.</p>
+  </div>
+  <div class="ticket rv d1">
+   <h3>Scoop Theory</h3>
+   <div class="stamp" id="stamp">SCOOPED</div>
+   <div class="lines" id="ticketLines"></div>
+   <div class="grand"><span>Total</span><span id="ticketTotal">$0.00</span></div>
+   <label for="ticketName">Name for the counter call</label>
+   <input id="ticketName" type="text" placeholder="e.g. Maya" autocomplete="name">
+   <button class="btn" id="printTicket">Print my ticket</button>
+   <p id="ticketMsg" role="status"></p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap cols">
+  <div>
+   <p class="foot-logo">Scoop<em>Theory</em></p>
+   <p>An ice-cream parlour and flavour lab that exists, so far, only as an idea — and a very good stack of scoops.</p>
+  </div>
+  <p><strong>Honest concept note:</strong> Scoop Theory is a concept website designed by <strong>Lodixo</strong> to show what a flavour-lab parlour site can do. It is not a real shop; flavours, batches and prices are illustrative, and no reviews or results are claimed. Photography: licensed stock via Unsplash.</p>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+ <button class="close" id="closeDrawer" aria-label="Close basket">✕</button>
+ <h2 id="drawerTitle">Your basket</h2>
+ <div id="cartItems"></div>
+ <div class="grand"><span>Total</span><span id="cartTotal">$0.00</span></div>
+ <button class="btn" id="checkoutBtn">Put it on my ticket</button>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toFixed(2);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const U=id=>`https://images.unsplash.com/photo-${id}?w=700&q=75&auto=format&fit=crop`;
+
+/* ---------- data ---------- */
+const FLAVOURS=[
+ {id:'strawberry',name:'Strawberry Cloud',img:'1497034825429-c343d7c6a68f',pos:'50% 12%',sweet:80,tart:45,rich:30,note:'pink, bright, a little dramatic'},
+ {id:'ube',name:'Ube Velvet',img:'1516559828984-fb3b99548b21',sweet:65,tart:10,rich:70,note:'purple yam, soft as a secret'},
+ {id:'choc',name:'Midnight Chocolate',img:'1580915411954-282cb1b0d780',sweet:55,tart:5,rich:95,note:'dark, dense, unapologetic'},
+ {id:'peach',name:'Peach Sorbet',img:'1570197788417-0e82375c9371',sweet:70,tart:60,rich:15,note:'summer, scooped'},
+ {id:'sprinkle',name:'Birthday Sprinkle',img:'1560008581-09826d1de69e',sweet:95,tart:10,rich:50,note:'confetti you can eat'},
+ {id:'caramel',name:'Salted Caramel Pour',img:'1551024506-0bccd828d307',sweet:85,tart:5,rich:85,note:'warm sauce, cold scoop'},
+];
+const TOPPINGS=[
+ {id:'sprinkles',name:'Rainbow sprinkles',color:'#c2185b'},
+ {id:'fudge',name:'Hot fudge',color:'#4a2410'},
+ {id:'berries',name:'Macerated berries',color:'#7b1e4f'},
+ {id:'crumble',name:'Cookie crumble',color:'#8a5a2b'},
+ {id:'cherry',name:'Cherry on top',color:'#d90429'},
+];
+const BATCHES=[
+ {name:'Strawberry Cloud',img:'1497034825429-c343d7c6a68f',notes:'Roasted berries folded through sweet cream.',left:34,total:60},
+ {name:'Ube Velvet',img:'1516559828984-fb3b99548b21',notes:'Purple yam, coconut milk, a whisper of vanilla.',left:18,total:50},
+ {name:'Blackberry Pop',img:'1488900128323-21503983a07e',notes:'Tart blackberry bars, churned extra cold.',left:9,total:40},
+ {name:'Waffle-Cone Crunch',img:'1576506295286-5cda18df43e7',notes:'Broken cone pieces in brown-butter cream.',left:42,total:70},
+];
+const PINTS=[
+ {name:'Strawberry Cloud',img:'1497034825429-c343d7c6a68f',desc:'The hero flavour, freezer edition.',price:9},
+ {name:'Midnight Chocolate',img:'1580915411954-282cb1b0d780',desc:'For the spoon-straight-from-the-tub crowd.',price:9.5},
+ {name:'Birthday Sprinkle',img:'1560008581-09826d1de69e',desc:'Confetti included. Excuses not required.',price:8.5},
+ {name:'Salted Caramel Pour',img:'1551024506-0bccd828d307',desc:'Caramel ribbons in every spoonful.',price:10},
+ {name:'Peach Sorbet',img:'1570197788417-0e82375c9371',desc:'Dairy-free, sunshine-heavy.',price:8.5},
+ {name:'Sundae Glass Special',img:'1563805042-7684c019e1cb',desc:'Layers of fudge, cream and crunch.',price:11},
+];
+const STATIONS=[
+ {id:'classic',name:'Classic scoops',desc:'4 flavours, cones & cups',per:3.2,base:180},
+ {id:'sundae',name:'Sundae station',desc:'Sauces, crumble, cherries',per:2.1,base:120},
+ {id:'float',name:'Float bar',desc:'Soda + scoop, old-school',per:1.8,base:95},
+ {id:'sorbet',name:'Sorbet cart',desc:'Dairy-free fruit ices',per:1.6,base:85},
+];
+const QUIZ=[
+ {q:'It is 4pm. Your energy is…',opts:[['Running on fumes — wake me up','peach'],['Fine, but bored','ube'],['Celebrating something, obviously','sprinkle'],['Quietly plotting a treat','choc']]},
+ {q:'Pick a texture:',opts:[['Bright and icy','peach'],['Silky and strange','ube'],['Crunchy confetti chaos','sprinkle'],['Dense enough to bend a spoon','choc']]},
+ {q:'Your ideal evening ends with…',opts:[['Sunset on a rooftop','strawberry'],['A film nobody else has seen','ube'],['Dancing in the kitchen','sprinkle'],['A blanket and zero notifications','caramel']]},
+];
+
+/* ---------- state ---------- */
+let vessel='cone', stack=[], tops=new Set(), cart=[], ticketExtra=[];
+const flavById=id=>FLAVOURS.find(f=>f.id===id);
+
+/* sprinkles */
+if(!reduced){
+ const hero=$('.hero'),cols=['#c2185b','#f2b705','#0e7c66','#7b1e4f','#ff7aa8'];
+ for(let i=0;i<26;i++){const s=document.createElement('i');s.className='sprinkle';
+  s.style.left=Math.random()*100+'%';s.style.top='-20px';s.style.background=cols[i%cols.length];
+  s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';
+  hero.appendChild(s);}
+}
+
+/* ticker */
+const tickItems=['Strawberry Cloud','Ube Velvet','Midnight Chocolate','Peach Sorbet','Birthday Sprinkle','Salted Caramel Pour'];
+$('#ticker').innerHTML=[0,1].map(()=>tickItems.map((t,i)=>`<span>${i%2?`<em>${t}</em>`:t} ✦</span>`).join('')).join('');
+
+/* ---------- builder ---------- */
+$('#flavours').innerHTML=FLAVOURS.map(f=>
+ `<button class="flav" data-flav="${f.id}" aria-label="Add a scoop of ${f.name}"><img src="${U(f.img)}" alt="" loading="lazy"><b>${f.name}</b><span>${f.note}</span></button>`).join('');
+$('#tops').innerHTML=TOPPINGS.map(t=>
+ `<button class="top" data-top="${t.id}" aria-pressed="false">${t.name} · $0.75</button>`).join('');
+
+function buildTotal(){return (vessel==='cone'?1:0)+stack.length*4.5+tops.size*0.75}
+function renderStack(animateLast){
+ const el=$('#stack');
+ el.innerHTML=stack.map((id,i)=>{
+  const f=flavById(id);
+  const dots=(i===stack.length-1&&tops.size)?`<span class="topping-dots">${[...tops].flatMap(tid=>{
+    const t=TOPPINGS.find(x=>x.id===tid);
+    return Array.from({length:7},(_,k)=>`<i style="background:${t.color};left:${14+((k*37+tid.length*13)%72)}%;top:${10+((k*29)%55)}%"></i>`);
+   }).join('')}</span>`:'';
+  return `<span style="position:relative;display:block"><img class="scoop ${animateLast&&i===stack.length-1?'drop':''}" style="object-position:${f.pos||'50% 50%'}" src="${U(f.img)}" alt="${f.name} scoop">${dots}</span>`;
+ }).join('');
+ $('#stageEmpty').style.display=stack.length?'none':'block';
+ document.querySelector('.stage').classList.toggle('tall',stack.length>=4);
+ $('#vessel').innerHTML=vessel==='cone'?'<div class="cone" aria-hidden="true"></div>':'<div class="cup">SCOOP<br>THEORY</div>';
+ const n=stack.length||1;
+ const avg=k=>Math.round(stack.reduce((a,id)=>a+flavById(id)[k],0)/n);
+ [['Sweet','sweet'],['Tart','tart'],['Rich','rich']].forEach(([label,k])=>{
+  const v=stack.length?avg(k):0;
+  $('#m'+label).style.width=v+'%';$('#m'+label+'V').textContent=v+'%';
+ });
+ $('#buildPrice').textContent=money(buildTotal());
+ $$('#flavours .flav').forEach(b=>b.disabled=stack.length>=4);
+ const msg=$('#stackMsg');
+ if(stack.length===4)msg.textContent='Four high. Any taller and we need a permit.';
+ else if(stack.length===3)msg.textContent='A triple. Bold architecture.';
+ else if(stack.length===2)msg.textContent='Two scoops — the classic argument.';
+ else if(stack.length===1)msg.textContent='One scoop. A hypothesis, not yet a theory.';
+ else msg.textContent='';
+}
+$('#flavours').addEventListener('click',e=>{
+ const b=e.target.closest('[data-flav]');if(!b||stack.length>=4)return;
+ stack.push(b.dataset.flav);renderStack(true);
+});
+$('#tops').addEventListener('click',e=>{
+ const b=e.target.closest('[data-top]');if(!b)return;
+ const id=b.dataset.top;
+ tops.has(id)?tops.delete(id):tops.add(id);
+ b.setAttribute('aria-pressed',tops.has(id));renderStack(false);
+});
+function setVessel(v){vessel=v;$('#vCone').setAttribute('aria-pressed',v==='cone');$('#vCup').setAttribute('aria-pressed',v==='cup');renderStack(false)}
+$('#vCone').onclick=()=>setVessel('cone');
+$('#vCup').onclick=()=>setVessel('cup');
+$('#undoScoop').onclick=()=>{stack.pop();renderStack(false)};
+$('#clearStack').onclick=()=>{stack=[];tops.clear();$$('#tops .top').forEach(b=>b.setAttribute('aria-pressed','false'));renderStack(false)};
+$('#addStack').onclick=()=>{
+ if(!stack.length){$('#stackMsg').textContent='Add at least one scoop first — the lab insists.';return}
+ const names=stack.map(id=>flavById(id).name).join(' + ');
+ ticketExtra.push({label:`Stack (${vessel}): ${names}${tops.size?' · '+[...tops].map(id=>TOPPINGS.find(t=>t.id===id).name).join(', '):''}`,amt:buildTotal()});
+ renderTicket();$('#stackMsg').textContent='On the ticket. Scroll to the finale to see it stamped.';
+ document.querySelector('#ticket').scrollIntoView({behavior:reduced?'auto':'smooth'});
+};
+renderStack(false);
+
+/* ---------- churn board ---------- */
+$('#board').innerHTML=BATCHES.map((b,i)=>`
+ <article class="batch rv d${i%3}" data-batch="${i}">
+  <img src="${U(b.img)}" alt="${b.name}" loading="lazy">
+  <div><h3>${b.name}</h3><p class="notes">${b.notes}</p>
+   <div class="remain" data-remain><span class="count" data-count>${b.left}</span><span>scoops left</span>
+   <div class="bar"><div class="fill" data-fill style="width:${b.left/b.total*100}%"></div></div></div></div>
+  <button class="reserve" data-reserve="${i}">Reserve a scoop · $4.50</button>
+ </article>`).join('');
+function renderBatch(i){
+ const b=BATCHES[i],row=$(`[data-batch="${i}"]`);
+ row.querySelector('[data-count]').textContent=b.left;
+ row.querySelector('[data-fill]').style.width=(b.left/b.total*100)+'%';
+ row.querySelector('[data-remain]').classList.toggle('low',b.left<=10&&b.left>0);
+ const btn=row.querySelector('[data-reserve]');
+ if(b.left<=0){btn.disabled=true;btn.textContent='Tub scraped empty';row.classList.add('gone')}
+}
+BATCHES.forEach((_,i)=>renderBatch(i));
+$('#board').addEventListener('click',e=>{
+ const b=e.target.closest('[data-reserve]');if(!b)return;
+ const i=+b.dataset.reserve;if(BATCHES[i].left<=0)return;
+ BATCHES[i].left--;renderBatch(i);
+ ticketExtra.push({label:`Reserved scoop: ${BATCHES[i].name}`,amt:4.5});renderTicket();
+ b.textContent='Reserved ✓';setTimeout(()=>{if(BATCHES[i].left>0)b.textContent='Reserve a scoop · $4.50'},1400);
+});
+/* ambient claims + churn countdown */
+if(!reduced)setInterval(()=>{
+ const open=BATCHES.map((b,i)=>i).filter(i=>BATCHES[i].left>3);
+ if(!open.length)return;
+ const i=open[Math.floor(Math.random()*open.length)];
+ BATCHES[i].left--;renderBatch(i);
+},9000);
+let churnSecs=42*60+18;
+setInterval(()=>{churnSecs=churnSecs>0?churnSecs-1:45*60;
+ $('#churnTimer').textContent=String(Math.floor(churnSecs/60)).padStart(2,'0')+':'+String(churnSecs%60).padStart(2,'0');
+},1000);
+
+/* ---------- quiz ---------- */
+let quizStep=0,quizScore={};
+function renderQuiz(){
+ const body=$('#quizBody');
+ $$('#quizProgress i').forEach((el,i)=>el.classList.toggle('done',i<quizStep));
+ if(quizStep<QUIZ.length){
+  const q=QUIZ[quizStep];
+  body.innerHTML=`<div class="slide-in"><p class="quiz-q">${q.q}</p><div class="quiz-opts">
+   ${q.opts.map(([label,id])=>`<button class="quiz-opt" data-quiz="${id}">${label}</button>`).join('')}</div></div>`;
+ }else{
+  const win=Object.entries(quizScore).sort((a,b)=>b[1]-a[1])[0][0];
+  const f=flavById(win);
+  body.innerHTML=`<div class="quiz-result slide-in">
+   <img src="${U(f.img)}" alt="${f.name}">
+   <h3>${f.name}</h3><p style="color:var(--ink2)">${f.note.charAt(0).toUpperCase()+f.note.slice(1)} — the lab has spoken. Sweet ${f.sweet}% · Tart ${f.tart}% · Rich ${f.rich}%.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+    <button class="btn" id="quizAdd">Stack it for me</button>
+    <button class="btn ghost" id="quizAgain">Retake</button></div></div>`;
+  $('#quizAdd').onclick=()=>{
+   if(stack.length<4){stack.push(win);renderStack(true)}
+   document.querySelector('#build').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  };
+  $('#quizAgain').onclick=()=>{quizStep=0;quizScore={};renderQuiz()};
+ }
+}
+$('#quizBody').addEventListener('click',e=>{
+ const b=e.target.closest('[data-quiz]');if(!b)return;
+ quizScore[b.dataset.quiz]=(quizScore[b.dataset.quiz]||0)+1;
+ quizStep++;renderQuiz();
+});
+renderQuiz();
+
+/* ---------- pints + cart ---------- */
+const pintQty=PINTS.map(()=>1);
+$('#rail').innerHTML=PINTS.map((p,i)=>`
+ <article class="pint rv d${i%3}">
+  <img src="${U(p.img)}" alt="${p.name} pint" loading="lazy">
+  <div class="body"><h3>${p.name}</h3><p>${p.desc}</p>
+   <div class="buy"><span class="amt">${money(p.price)}</span>
+    <div class="qty"><button data-dec="${i}" aria-label="Fewer ${p.name}">−</button><b data-qty="${i}">1</b><button data-inc="${i}" aria-label="More ${p.name}">+</button></div></div>
+   <button class="btn addpint" data-addpint="${i}">Add pint to basket</button>
+  </div></article>`).join('');
+$('#rail').addEventListener('click',e=>{
+ const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),add=e.target.closest('[data-addpint]');
+ if(inc){const i=+inc.dataset.inc;pintQty[i]=Math.min(12,pintQty[i]+1);$(`[data-qty="${i}"]`).textContent=pintQty[i]}
+ if(dec){const i=+dec.dataset.dec;pintQty[i]=Math.max(1,pintQty[i]-1);$(`[data-qty="${i}"]`).textContent=pintQty[i]}
+ if(add){const i=+add.dataset.addpint;
+  const found=cart.find(c=>c.name===PINTS[i].name+' pint');
+  if(found)found.qty+=pintQty[i];else cart.push({name:PINTS[i].name+' pint',price:PINTS[i].price,qty:pintQty[i],img:PINTS[i].img});
+  renderCart(true);add.textContent='In the basket ✓';setTimeout(()=>add.textContent='Add pint to basket',1400);
+ }
+});
+function cartCountTotal(){return cart.reduce((a,c)=>a+c.qty,0)}
+function cartTotal(){return cart.reduce((a,c)=>a+c.price*c.qty,0)}
+function renderCart(pop){
+ const cc=$('#cartCount');cc.textContent=cartCountTotal();
+ if(pop){cc.classList.add('pop');setTimeout(()=>cc.classList.remove('pop'),300)}
+ $('#cartItems').innerHTML=cart.length?cart.map((c,i)=>`
+  <div class="cart-item"><img src="${U(c.img)}" alt=""><div><b>${c.name}</b><span>${c.qty} × ${money(c.price)} = ${money(c.qty*c.price)}</span></div>
+  <button class="rm" data-rm="${i}" aria-label="Remove ${c.name}">✕</button></div>`).join('')
+  :'<p class="empty-cart">Nothing here yet. The freezer is patient, but not forever.</p>';
+ $('#cartTotal').textContent=money(cartTotal());
+ renderTicket();
+}
+$('#cartItems').addEventListener('click',e=>{
+ const b=e.target.closest('[data-rm]');if(!b)return;
+ cart.splice(+b.dataset.rm,1);renderCart(false);
+});
+function openDrawer(o){
+ $('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('open',o);
+ $('#drawer').setAttribute('aria-hidden',!o);
+ if(o)$('#closeDrawer').focus();
+}
+$('#cartBtn').onclick=()=>openDrawer(true);
+$('#closeDrawer').onclick=()=>openDrawer(false);
+$('#scrim').onclick=()=>openDrawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openDrawer(false)});
+$('#checkoutBtn').onclick=()=>{
+ openDrawer(false);
+ document.querySelector('#ticket').scrollIntoView({behavior:reduced?'auto':'smooth'});
+};
+
+/* ---------- party ---------- */
+const chosenStations=new Set(['classic','sundae']);
+$('#stations').innerHTML=STATIONS.map(s=>`
+ <button class="station" data-station="${s.id}" aria-pressed="${chosenStations.has(s.id)}">
+  <b>${s.name}</b><span>${s.desc} · $${s.base} + $${s.per.toFixed(2)}/guest</span></button>`).join('');
+$('#guestDots').innerHTML=Array.from({length:40},()=>'<i></i>').join('');
+let shownParty=0;
+function partyTotal(){
+ const g=+$('#guests').value;
+ return STATIONS.filter(s=>chosenStations.has(s.id)).reduce((a,s)=>a+s.base+s.per*g,0);
+}
+function renderParty(){
+ const g=+$('#guests').value;
+ $('#guestCount').textContent=g;
+ $$('#guestDots i').forEach((d,i)=>d.classList.toggle('on',i<Math.round(g/200*40)));
+ const target=partyTotal(),from=shownParty,t0=performance.now();
+ if(reduced){shownParty=target;$('#partyAmt').textContent=money(target);return}
+ (function step(t){const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);
+  shownParty=from+(target-from)*e;$('#partyAmt').textContent=money(Math.round(shownParty));
+  if(k<1)requestAnimationFrame(step)})(t0);
+}
+$('#guests').addEventListener('input',renderParty);
+$('#stations').addEventListener('click',e=>{
+ const b=e.target.closest('[data-station]');if(!b)return;
+ const id=b.dataset.station;
+ chosenStations.has(id)?chosenStations.delete(id):chosenStations.add(id);
+ b.setAttribute('aria-pressed',chosenStations.has(id));renderParty();
+});
+$('#addParty').onclick=()=>{
+ if(!chosenStations.size){$('#partyAmt').textContent='Pick a station first';return}
+ const g=+$('#guests').value;
+ const names=STATIONS.filter(s=>chosenStations.has(s.id)).map(s=>s.name).join(' + ');
+ ticketExtra.push({label:`Sundae bar for ${g} guests: ${names}`,amt:partyTotal()});
+ renderTicket();
+ document.querySelector('#ticket').scrollIntoView({behavior:reduced?'auto':'smooth'});
+};
+renderParty();
+
+/* ---------- ticket ---------- */
+function renderTicket(){
+ const lines=[...ticketExtra];
+ cart.forEach(c=>lines.push({label:`${c.qty} × ${c.name}`,amt:c.qty*c.price}));
+ $('#ticketLines').innerHTML=lines.length
+  ?lines.map(l=>`<div><span>${l.label}</span><b>${money(l.amt)}</b></div>`).join('')
+  :'<div class="none"><span>Nothing on the ticket yet — build a stack above.</span></div>';
+ $('#ticketTotal').textContent=money(lines.reduce((a,l)=>a+l.amt,0));
+}
+renderCart(false);renderTicket();
+$('#printTicket').onclick=()=>{
+ const name=$('#ticketName').value.trim();
+ const lines=ticketExtra.length+cart.length;
+ if(!lines){$('#ticketMsg').textContent='The ticket is blank — add a stack, a scoop or a pint first.';return}
+ const stamp=$('#stamp');stamp.classList.remove('hit');void stamp.offsetWidth;stamp.classList.add('hit');
+ const no='ST-'+Math.floor(1000+Math.random()*9000);
+ $('#ticketMsg').textContent=`Ticket ${no} printed${name?` for ${name}`:''}. ${name?name+', ':''}we'll call your name when the scoops land. (Concept demo — no real order placed.)`;
+};
+
+/* ---------- scroll motion ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+}),{threshold:.18});
+$$('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),3500); /* never leave content hidden */
+
+if(!reduced){
+ let ticking=false;
+ addEventListener('scroll',()=>{
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+   const y=scrollY;
+   const hi=$('#heroImg');if(hi&&y<1200)hi.style.transform=`translateY(${y*-0.06}px) scale(1.06)`;
+   const qi=$('#quizImg'),qr=qi.getBoundingClientRect();
+   if(qr.top<innerHeight&&qr.bottom>0)qi.style.transform=`translateY(${(qr.top-innerHeight/2)*-0.05}px) scale(1.06)`;
+   ticking=false;
+  });
+ },{passive:true});
+}
+</script>
+</body>
+</html>

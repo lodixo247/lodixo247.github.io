@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Sky Observatory — Night Tours | Lodixo Concept</title>
+<meta name="description" content="A tonight-first observatory concept: scrub the Moon, find constellations, pick a telescope and book the darkest night.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050914;--panel:#0e1730;--panel2:#142040;--ink:#eef2ff;--mut:#b9c4e6;--acc:#ffb454;--accink:#241300;--line:#2a3a66;--red:#ff5a3c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}html,body{overflow-x:clip}body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+body.red{--bg:#160404;--panel:#2a0805;--panel2:#3a0d08;--ink:#ffd9d0;--mut:#f0a894;--acc:#ff5a3c;--accink:#fff;--line:#6e2318}
+body.red img{filter:sepia(.7) hue-rotate(-35deg) saturate(1.6) brightness(.75)}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:900;line-height:.92;letter-spacing:-.02em}
+h1{font-size:clamp(3.4rem,13vw,9.5rem)}h2{font-size:clamp(2.6rem,9vw,6.2rem)}h2 em,h1 em{font-style:italic;font-weight:600;color:var(--acc)}
+.wrap{width:min(1240px,92vw);margin:auto}section{padding:clamp(70px,11vw,140px) 0;position:relative}
+.lede{color:var(--mut);max-width:58ch;font-size:1.12rem;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accink);border:0;border-radius:999px;padding:16px 28px;font-weight:700;min-height:54px;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* night bar nav */
+nav{position:fixed;inset:auto 12px 12px 12px;z-index:50;background:rgba(10,16,36,.92);border:1px solid var(--line);border-radius:999px;padding:8px 10px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(10px)}
+nav .brand{font-family:Fraunces,serif;font-weight:900;padding:6px 12px;white-space:nowrap}
+nav a{padding:10px 13px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+nav a:hover{background:var(--panel2)}nav .sp{flex:1}
+#redBtn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px}
+#orbit{position:fixed;top:0;left:0;height:4px;background:var(--acc);width:0;z-index:60}
+@media(max-width:760px){nav a.hide{display:none}nav .brand{font-size:.95rem}}
+@media(max-width:560px){nav .brand{display:none}nav a,nav button{padding:10px 12px;font-size:.9rem}nav{justify-content:space-between}}
+/* hero tonight-first */
+.hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;overflow:hidden}
+.hero .ph{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero .scrim{position:absolute;inset:0;background:rgba(3,6,18,.42)}
+#skyBright{position:absolute;inset:0;background:#cfe0ff;opacity:0;pointer-events:none;transition:opacity .3s}
+.stars{position:absolute;inset:0;pointer-events:none}.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
+.hero-in{position:relative;z-index:2;width:min(1240px,92vw);margin:auto;padding:110px 0 120px}
+.hero p.sub{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:52ch;margin:20px 0 28px;color:#e6ecff}
+.tonight{margin-top:38px;background:rgba(8,13,30,.9);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px);display:grid;gap:26px}
+@media(min-width:900px){.tonight{grid-template-columns:230px 1fr 1fr;align-items:center}}
+.moonwrap{text-align:center}.moon{width:170px;height:170px;border-radius:50%;margin:auto;position:relative;overflow:hidden;background:#0a1128;border:2px solid var(--line)}
+.moon img{width:100%;height:100%;object-fit:cover;transform:scale(1.55)}
+#moonShadow{position:absolute;top:-4%;height:108%;width:104%;border-radius:50%;background:rgba(4,7,18,.94);left:-104%;transition:left .15s linear}
+.moonwrap b{display:block;font-size:1.25rem;margin-top:14px}.moonwrap span{color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.meter{height:18px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--acc);width:80%;transition:width .35s cubic-bezier(.2,.9,.2,1)}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}.kv span{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.92rem;background:var(--panel)}
+.chip.off{opacity:.38;text-decoration:line-through}
+/* constellation finder */
+.finder{display:grid;gap:26px;margin-top:44px}@media(min-width:900px){.finder{grid-template-columns:1.5fr 1fr}}
+.skybox{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:420px}
+.skybox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.skybox svg{position:absolute;inset:0;width:100%;height:100%}
+.skybox .dot{fill:#fff;opacity:.35;transition:.3s}.skybox .dot.on{opacity:1;fill:var(--acc)}
+.skybox polyline{fill:none;stroke:var(--acc);stroke-width:.55;stroke-dasharray:2.2 1.4;opacity:0;transition:opacity .4s}
+.skybox polyline.on{opacity:1}
+.ccards{display:grid;gap:12px}.ccard{text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-height:64px;transition:transform .25s,border-color .25s}
+.ccard:hover{transform:translateX(6px)}.ccard[aria-pressed=true]{border-color:var(--acc);background:var(--panel2)}
+.ccard b{font-family:Fraunces,serif;font-size:1.35rem;display:block}.ccard span{color:var(--mut);font-size:.95rem}
+#constInfo{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+/* city vs dark */
+.compare{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin-top:44px;aspect-ratio:16/9;min-height:320px}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .city{filter:brightness(1.55) saturate(.35) contrast(.8)}
+.compare .darkclip{position:absolute;inset:0;clip-path:inset(0 0 0 55%)}
+.compare .tag{position:absolute;top:16px;background:rgba(5,9,20,.88);padding:8px 14px;border-radius:999px;font-weight:700;z-index:3}
+.compare .handle{position:absolute;top:0;bottom:0;width:4px;background:var(--acc);left:55%;z-index:3}
+.compare input{position:absolute;inset:auto 0 8px 0;z-index:4}
+/* telescopes */
+.scopes{display:grid;gap:18px;margin-top:44px}@media(min-width:900px){.scopes{grid-template-columns:repeat(3,1fr)}}
+.scope{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-align:left;color:var(--ink);padding:0;transition:transform .3s,border-color .3s}
+.scope:hover{transform:translateY(-8px)}.scope[aria-pressed=true]{border-color:var(--acc)}
+.scope img{height:230px;width:100%;object-fit:cover}.scope .in{padding:22px}
+.scope h3{font-family:Fraunces,serif;font-size:1.7rem}.scope p{color:var(--mut);margin:8px 0 14px}
+.price{font-size:1.5rem;font-weight:700;color:var(--acc)}.price small{color:var(--mut);font-size:.85rem;font-weight:400}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:40px}
+.day{min-width:0;padding:2px}.day small{white-space:normal;text-align:center;line-height:1.25}
+.compare,.skybox,.panel,.pass{max-width:100%;min-width:0}
+.day{aspect-ratio:.92;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;transition:transform .2s}
+.day small{font-weight:400;color:var(--mut);font-size:.72rem}.day:hover{transform:scale(1.06)}
+.day.d3{background:#1d2c5c}.day.d4{background:#0d1738}.day.d5{background:#04081a;border-color:var(--acc)}
+.day[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.bookrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:26px}
+.stepper{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:0;background:var(--panel2);color:var(--ink);font-size:1.4rem}
+/* checklist + pass */
+.split{display:grid;gap:26px;margin-top:44px}@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,36px)}
+.check{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:16px 4px;min-height:58px;font-size:1.05rem}
+.check .box{width:30px;height:30px;flex:none;border:2px solid var(--mut);border-radius:9px;display:grid;place-items:center;color:var(--accink);font-weight:900;transition:.25s}
+.check[aria-pressed=true] .box{background:var(--acc);border-color:var(--acc)}
+.check[aria-pressed=true] span{text-decoration:line-through;color:var(--mut)}
+.pass{border:2px dashed var(--acc);border-radius:26px;padding:26px;position:relative;overflow:hidden;background:var(--panel2)}
+.pass h3{font-family:Fraunces,serif;font-size:2.2rem;line-height:1}
+.pass input{width:100%;margin:16px 0;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1.05rem}
+.finale{position:relative;overflow:hidden}.finale .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68}
+.finale .wrap{position:relative;z-index:2;text-align:center}.finale .lede{margin-inline:auto}
+details{border-bottom:1px solid var(--line);padding:20px 4px}summary{font-family:Fraunces,serif;font-size:1.4rem;cursor:pointer;min-height:44px}
+details p{color:var(--mut);margin-top:10px;max-width:65ch}
+footer{padding:60px 0 130px;color:var(--mut);border-top:1px solid var(--line)}
+.reveal{opacity:1}.js .reveal{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.16,.84,.24,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style></head><body>
+<div id="orbit" aria-hidden="true"></div>
+<nav aria-label="Main"><span class="brand">Dark Sky Observatory</span><span class="sp"></span>
+<a class="hide" href="#tonight">Tonight</a><a class="hide" href="#finder">Find</a><a class="hide" href="#scopes">Telescopes</a>
+<button id="redBtn" aria-pressed="false">🔴 Red-light mode</button><a href="#book" style="background:var(--acc);color:var(--accink);font-weight:700">Book a night</a></nav>
+
+<header class="hero" id="tonight">
+<img class="ph" id="heroPh" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1800&q=80&auto=format&fit=crop" alt="The Milky Way arching over snow-capped mountains at night">
+<div class="scrim"></div><div id="skyBright"></div><div class="stars" id="stars" aria-hidden="true"></div>
+<div class="hero-in">
+<h1>The sky is<br><em>on tonight.</em></h1>
+<p class="sub">Most observatory sites sell you a ticket and hope for clear skies. Ours starts with tonight itself — scrub the Moon through the month and watch the sky answer back.</p>
+<a class="btn" href="#book">Pick your darkest night ↓</a>
+<div class="tonight" aria-label="Tonight panel">
+ <div class="moonwrap"><div class="moon"><img src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?w=600&q=80&auto=format&fit=crop" alt="The full Moon"><div id="moonShadow"></div></div>
+ <b id="phaseName">Full Moon</b><span id="phaseDay">Night 15 of the cycle</span></div>
+ <div><label for="moonRange" style="font-weight:700">Scrub the Moon through the month</label>
+ <input type="range" id="moonRange" min="0" max="29" value="15" aria-describedby="moonNote">
+ <p id="moonNote" style="color:var(--mut)">A bright Moon washes out faint galaxies — but lights up lunar craters beautifully. Every phase has a show; the trick is matching the night to it.</p>
+ <div class="kv"><span>Moonlight</span><b id="moonPct">100%</b></div>
+ <div class="kv"><span>Darkness score</span><b id="darkScore">2 / 10</b></div></div>
+ <div><b>Darkness meter</b><div class="meter" style="margin:12px 0"><i id="darkBar"></i></div>
+ <b>What you will see</b><div class="chips" id="visibleChips">
+ <span class="chip" data-need="0">Moon craters</span><span class="chip" data-need="0">Bright planets</span>
+ <span class="chip" data-need="4">Star clusters</span><span class="chip" data-need="7">Milky Way core</span>
+ <span class="chip" data-need="8">Andromeda Galaxy</span><span class="chip" data-need="9">Faint nebulae</span></div></div>
+</div></div></header>
+
+<section id="finder"><div class="wrap reveal">
+<h2>Find it <em>yourself,</em><br>then look up.</h2>
+<p class="lede">Tap a constellation. We draw it over a real star field the way your guide will draw it with a laser pointer — then you find the same shape in the actual sky.</p>
+<div class="finder">
+ <div class="skybox"><img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1400&q=80&auto=format&fit=crop" alt="A dense field of stars in the Milky Way">
+ <svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true" id="skySvg"></svg></div>
+ <div><div class="ccards" id="ccards"></div><div id="constInfo" aria-live="polite"></div></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>City sky,<br><em>dark sky.</em></h2>
+<p class="lede">Drag the handle. On the left, the same sky under streetlights — a few dozen stars. On the right, a genuinely dark site, where thousands appear and the Milky Way casts a shadow on bright nights. That difference is the whole product.</p>
+<div class="compare" id="compare">
+<img class="city" src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1600&q=80&auto=format&fit=crop" alt="A lone stargazer silhouetted under the Milky Way">
+<div class="darkclip" id="darkClip"><img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1600&q=80&auto=format&fit=crop" alt=""></div>
+<span class="tag" style="left:16px">Under streetlights</span><span class="tag" style="right:16px">Dark-sky site</span>
+<div class="handle" id="cmpHandle"></div>
+<input type="range" id="cmpRange" min="5" max="95" value="55" aria-label="Reveal dark sky">
+</div></div></section>
+
+<section id="scopes"><div class="wrap reveal">
+<h2>Choose your<br><em>window.</em></h2>
+<p class="lede">Three ways to look, from first telescope to deep-sky hunting. Prices are illustrative for this concept — the real point is matching the instrument to the night you picked above.</p>
+<div class="scopes" id="scopeGrid"></div>
+<p class="lede" id="scopeNote" aria-live="polite"></p>
+</div></section>
+
+<section id="book"><div class="wrap reveal">
+<h2>Book the<br><em>darkness,</em> not a date.</h2>
+<p class="lede">Nights are coloured by how dark they will actually be. The darkest nights sell first for a reason — faint galaxies need a Moon that stays out of the way.</p>
+<div class="cal" id="cal" role="group" aria-label="Choose a night"></div>
+<div class="bookrow">
+ <div class="stepper"><button id="gMinus" aria-label="Fewer guests">−</button><b id="guests">2 guests</b><button id="gPlus" aria-label="More guests">+</button></div>
+ <p id="bookSummary" aria-live="polite" style="font-weight:700"></p>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Come ready<br>for <em>the cold.</em></h2>
+<p class="lede">Stargazing is standing still outdoors at midnight. Tick these off and the night is yours — most first-timers underdress by exactly one layer.</p>
+<div class="split">
+ <div class="panel"><div id="checklist"></div>
+ <b style="display:block;margin-top:20px">Night-ready meter</b>
+ <div class="meter" style="margin-top:10px"><i id="readyBar" style="width:0%"></i></div>
+ <p id="readyNote" style="color:var(--mut);margin-top:10px">Nothing ticked yet.</p></div>
+ <div class="pass"><h3>Star-party pass</h3>
+ <input id="passName" type="text" placeholder="Your name for the pass" autocomplete="name" aria-label="Your name for the pass">
+ <div class="kv"><span>Guest</span><b id="passGuest">—</b></div>
+ <div class="kv"><span>Night</span><b id="passNight">Pick a night above</b></div>
+ <div class="kv"><span>Telescope</span><b id="passScope">—</b></div>
+ <div class="kv"><span>Illustrative total</span><b id="passTotal">—</b></div>
+ <button class="btn" id="reserveBtn" style="margin-top:20px">Reserve this night</button>
+ <p id="reserveNote" style="color:var(--mut);margin-top:12px" aria-live="polite"></p></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Honest answers,<br><em>before midnight.</em></h2>
+<details><summary>What if it is cloudy?</summary><p>Clouds are the one thing no observatory controls. A sensible policy — and the one this concept is built around — is a free move to another night when the sky closes in, decided before you travel.</p></details>
+<details><summary>Do I need to know astronomy?</summary><p>No. The guide starts with the naked-eye sky — constellations, planets, the Milky Way — and only then moves to telescopes, so nothing you see is unexplained.</p></details>
+<details><summary>Why the red-light mode?</summary><p>White light ruins night vision for up to half an hour. Astronomers use dim red torches because eyes stay dark-adapted under red. Try the button in the bar below — that is the colour of a real observing field.</p></details>
+<details><summary>When is the Milky Way best?</summary><p>On moonless nights away from city lights, when its bright core is high. That is exactly what the darkness calendar above is for: pick a dark night and the core is the headline act.</p></details>
+</div></section>
+
+<section class="finale"><img class="bg" src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1800&q=80&auto=format&fit=crop" alt="The Andromeda Galaxy">
+<div class="wrap reveal"><h2>2.5 million years<br><em>of light,</em> arriving tonight.</h2>
+<p class="lede">That is how long Andromeda's light has travelled to reach your eye. On a dark night it is visible with no telescope at all — a faint smudge older than our species. Come and stand under it.</p>
+<a class="btn" href="#book" style="margin-top:28px">Book the darkest night</a></div></section>
+
+<footer><div class="wrap"><b style="color:var(--ink);font-family:Fraunces,serif;font-size:1.4rem">Dark Sky Observatory</b>
+<p style="margin-top:12px;max-width:70ch">An honest Lodixo design concept — not a real observatory. Prices shown are illustrative, astronomy notes are general, and no reviews, locations or results are claimed. Photography: licensed stock via Unsplash.</p></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* twinkling overlay stars over real photo */
+const stars=$('#stars');for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=(Math.random()*2.6)+'s';stars.appendChild(s)}
+/* moon scrub: phase, sky brightness, darkness, visible chips */
+const phases=[[1,'New Moon'],[4,'Waxing Crescent'],[7,'First Quarter'],[11,'Waxing Gibbous'],[15,'Full Moon'],[19,'Waning Gibbous'],[23,'Last Quarter'],[27,'Waning Crescent'],[30,'New Moon']];
+function moon(d){const illum=Math.round(50-50*Math.cos(2*Math.PI*d/29.5));const dark=Math.max(1,Math.round(10-illum/11));
+ $('#phaseName').textContent=phases.find(p=>d<=p[0])[1];$('#phaseDay').textContent='Night '+(d+1)+' of the cycle';
+ $('#moonPct').textContent=illum+'%';$('#darkScore').textContent=dark+' / 10';$('#darkBar').style.width=(dark*10)+'%';
+ $('#skyBright').style.opacity=(illum/100*.16).toFixed(2);
+ const wax=d<=15;const off=wax?(-(illum/100)*104):(-104+(1-illum/100)*104);
+ $('#moonShadow').style.left=off+'%';
+ $$('#visibleChips .chip').forEach(c=>c.classList.toggle('off',dark<+c.dataset.need));
+ $('#moonNote').textContent=dark>=8?'Nearly moonless — the faintest galaxies and nebulae come out. These are the nights to book.':dark>=5?'A middling Moon: clusters and bright nebulae shine, faint galaxies wait for darker nights.':'A bright Moon washes out faint galaxies — but lights up lunar craters beautifully. Every phase has a show; the trick is matching the night to it.';
+ return dark}
+$('#moonRange').addEventListener('input',e=>moon(+e.target.value));moon(15);
+/* constellations */
+const CONS=[
+ {n:'Orion',s:'The hunter — winter’s signpost',pts:[[30,14],[38,20],[34,32],[37,34],[40,36],[28,48],[46,50]],info:'Three stars in a row make Orion’s Belt — the easiest pattern in the sky to find. Below it hangs the Orion Nebula, a stellar nursery visible as a fuzzy patch, about 1,300 light-years away.'},
+ {n:'Cassiopeia',s:'The W — visible all year in the north',pts:[[18,30],[30,18],[44,28],[58,16],[72,26]],info:'Five bright stars in a W (or M, depending on the hour). Cassiopeia circles the north pole, so from northern latitudes it never sets — a reliable compass on any clear night.'},
+ {n:'Ursa Major',s:'The Plough / Big Dipper',pts:[[16,38],[28,34],[40,36],[50,30],[62,22],[76,20],[86,28]],info:'The seven stars of the Plough point the way to Polaris, the North Star: follow the two stars at the end of the bowl and they aim straight at it. Sailors navigated by this for centuries.'},
+ {n:'Cygnus',s:'The Swan — flying down the Milky Way',pts:[[50,8],[50,24],[50,40],[50,54],[34,30],[66,30]],info:'A cross of stars riding the Milky Way itself. Its brightest star, Deneb, is one of the most luminous stars known — shining from roughly 2,600 light-years away.'}];
+const svg=$('#skySvg');let dots=[],lines=[];
+CONS.forEach((c,ci)=>{const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+ pl.setAttribute('points',c.pts.map(p=>p.join(',')).join(' '));svg.appendChild(pl);lines.push(pl);
+ c.pts.forEach(p=>{const d=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  d.setAttribute('cx',p[0]);d.setAttribute('cy',p[1]);d.setAttribute('r',1.15);d.setAttribute('class','dot');d.dataset.c=ci;svg.appendChild(d);dots.push(d)})});
+function pickConst(i){$$('.ccard').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ lines.forEach((l,j)=>l.classList.toggle('on',j===i));
+ dots.forEach(d=>d.classList.toggle('on',+d.dataset.c===i));
+ $('#constInfo').innerHTML='<b style="font-family:Fraunces,serif;font-size:1.3rem">'+CONS[i].n+'</b><p style="color:var(--mut);margin-top:8px">'+CONS[i].info+'</p>'}
+CONS.forEach((c,i)=>{const b=document.createElement('button');b.className='ccard';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<b>'+c.n+'</b><span>'+c.s+'</span>';b.onclick=()=>pickConst(i);$('#ccards').appendChild(b)});
+pickConst(0);
+/* city vs dark compare */
+$('#cmpRange').addEventListener('input',e=>{const v=e.target.value;$('#darkClip').style.clipPath='inset(0 0 0 '+v+'%)';$('#cmpHandle').style.left=v+'%'});
+/* telescopes */
+const SCOPES=[
+ {n:'First Light',img:'photo-1419242902214-272b3f66ee7a',alt:'A purple twilight sky full of stars over dark hills',p:35,d:'A guided naked-eye tour plus a friendly starter telescope. Moon, planets and the brightest clusters — perfect first night.',note:'First Light suits bright-Moon nights: craters and planets do not care about moonlight.'},
+ {n:'Deep Sky',img:'photo-1462331940025-496dfbfc7564',alt:'A glowing nebula bubble in deep space',p:65,d:'A large Dobsonian telescope hunting galaxies and nebulae millions of light-years away. Best on the darkest nights.',note:'Deep Sky earns its keep near New Moon — pair it with a darkness 9–10 night from the calendar.'},
+ {n:'Astrophoto',img:'photo-1502134249126-9f3755a50d78',alt:'A spiral galaxy glowing against a star field',p:95,d:'A tracking mount and camera rig: you leave with your own long-exposure image of a nebula or galaxy.',note:'Astrophoto needs the darkest, steadiest nights — the calendar’s darkest cells are made for it.'}];
+let scope=1,guests=2,night=null;
+SCOPES.forEach((s,i)=>{const b=document.createElement('button');b.className='scope';b.setAttribute('aria-pressed',i===scope);
+ b.innerHTML='<img src="https://images.unsplash.com/'+s.img+'?w=900&q=80&auto=format&fit=crop" alt="'+s.alt+'"><div class="in"><h3>'+s.n+'</h3><p>'+s.d+'</p><span class="price">$'+s.p+' <small>per guest · illustrative</small></span></div>';
+ b.onclick=()=>{scope=i;$$('.scope').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));sync()};$('#scopeGrid').appendChild(b)});
+/* darkness calendar: 28 nights, darkness from moon cycle */
+const cal=$('#cal');const start=new Date();start.setDate(start.getDate()+1);
+for(let i=0;i<28;i++){const d=new Date(start);d.setDate(start.getDate()+i);
+ const cyc=(i+8)%29.5,illum=50-50*Math.cos(2*Math.PI*cyc/29.5),dark=Math.max(1,Math.round(10-illum/11));
+ const b=document.createElement('button');b.className='day d'+Math.min(5,Math.ceil(dark/2));b.setAttribute('aria-pressed','false');
+ b.innerHTML=d.getDate()+'<small>'+d.toLocaleDateString('en-GB',{month:'short'})+' · dark '+dark+'</small>';
+ b.setAttribute('aria-label',d.toDateString()+', darkness '+dark+' of 10');
+ b.onclick=()=>{night={date:d,dark};$$('.day').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+  $('#moonRange').value=Math.round(cyc);moon(Math.round(cyc));sync()};cal.appendChild(b)}
+function sync(){const s=SCOPES[scope];$('#scopeNote').textContent=s.note;$('#guests').textContent=guests+(guests===1?' guest':' guests');
+ $('#passScope').textContent=s.n;$('#passGuest').textContent=$('#passName').value.trim()||'—';
+ if(night){const total=s.p*guests;$('#passNight').textContent=night.date.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · darkness '+night.dark+'/10';
+  $('#passTotal').textContent='$'+total+' illustrative';
+  $('#bookSummary').textContent=night.date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' — darkness '+night.dark+'/10, '+s.n+', '+guests+' guests = $'+total+' illustrative.';
+ }else{$('#bookSummary').textContent='Choose a night — the darkest cells are the galaxy nights.'}}
+$('#gPlus').onclick=()=>{guests=Math.min(12,guests+1);sync()};
+$('#gMinus').onclick=()=>{guests=Math.max(1,guests-1);sync()};
+$('#passName').addEventListener('input',sync);
+$('#reserveBtn').onclick=()=>{$('#reserveNote').textContent=night?('Reserved in this concept demo: '+$('#passNight').textContent+'. A real observatory would confirm by email and hold the night against clouds.'):'Pick a night on the darkness calendar first — that is the whole point.'};
+sync();
+/* checklist */
+const ITEMS=['Warm layers — one more than you think','Hat and gloves (standing still gets cold)','Red torch, or phone on red mode','Water and a hot drink','Reclining chair or blanket','Patience — eyes need 20 minutes to adapt'];
+let done=0;ITEMS.forEach(t=>{const b=document.createElement('button');b.className='check';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<span class="box"></span><span>'+t+'</span>';
+ b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+  b.querySelector('.box').textContent=on?'✓':'';done+=on?1:-1;
+  $('#readyBar').style.width=(done/ITEMS.length*100)+'%';
+  $('#readyNote').textContent=done===ITEMS.length?'Fully night-ready. See you under the Milky Way.':done+' of '+ITEMS.length+' packed.'};
+ $('#checklist').appendChild(b)});
+/* red-light mode */
+$('#redBtn').onclick=e=>{const on=document.body.classList.toggle('red');e.currentTarget.setAttribute('aria-pressed',on);
+ e.currentTarget.textContent=on?'⚪ White-light mode':'🔴 Red-light mode'};
+/* scroll: orbit progress + hero parallax + reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+ $('#orbit').style.width=(p*100)+'%';$('#heroPh').style.transform='translateY('+(h.scrollTop*.22)+'px)'},{passive:true});
+</script></body></html>

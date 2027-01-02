@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyline Locksmiths — Locked out? Watch your van roll in.</title>
+<meta name="description" content="Keyline Locksmiths concept: emergency dispatch first. Tap what's locked, track the van, cut spare keys, pick a smart lock.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#f3eee3; --paper2:#eae2d0; --ink:#171a1f; --ink2:#3c4149; --amber:#ffb300; --orange:#c2410c; --orange-bright:#ff6b1a;
+ --teal:#0d4f4a; --line:#171a1f; --card:#fbf8f0; --ok:#146c43;
+ --disp:"Barlow Condensed",sans-serif; --body:"Barlow",sans-serif; --mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+::selection{background:var(--amber);color:var(--ink)}
+/* scroll key rail */
+#rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px}
+#rail .track{width:3px;height:38vh;background:rgba(23,26,31,.18);position:relative;overflow:hidden;border-radius:2px}
+#rail .fill{position:absolute;top:0;left:0;width:100%;height:0;background:var(--orange)}
+#railKey{width:26px;height:26px;transition:none}
+@media(max-width:760px){#rail{display:none}}
+/* cursor ring (desktop, native cursor kept) */
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;border:2px solid var(--orange);border-radius:50%;pointer-events:none;z-index:90;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;opacity:0}
+#ring.big{width:58px;height:58px;background:rgba(255,179,0,.18)}
+@media(pointer:coarse){#ring{display:none}}
+/* dispatch bar */
+.bar{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:10px clamp(16px,4vw,44px);flex-wrap:wrap}
+.logo{font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.logo b{color:var(--amber)}
+.bar nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 2px;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--amber)}
+.live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;background:#37d67a;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(55,214,122,.55)}70%{box-shadow:0 0 0 9px rgba(55,214,122,0)}100%{box-shadow:0 0 0 0 rgba(55,214,122,0)}}
+#clock{color:var(--amber)}
+section{scroll-margin-top:76px;padding:clamp(56px,9vw,110px) clamp(16px,5vw,64px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:var(--disp);text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+h2{font-size:clamp(46px,7.5vw,92px);font-weight:700}
+h2 .hl{color:var(--orange)}
+.lede{font-size:clamp(18px,2.2vw,22px);max-width:56ch;color:var(--ink2);margin-top:14px}
+/* reveal: clip wipe + rise, only when JS on */
+.js .rv{opacity:0;transform:translateY(52px) rotate(-1.2deg);transform-origin:0 100%}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.js .rv.d1.in{transition-delay:.12s}.js .rv.d2.in{transition-delay:.24s}
+/* HERO */
+.hero{padding-top:clamp(28px,4vw,52px)}
+.heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);align-items:start}
+h1{font-size:clamp(76px,13.5vw,190px);font-weight:700}
+h1 .out{color:var(--orange);display:inline-block}
+h1 .q{display:inline-block;color:var(--orange);animation:qswing 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes qswing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.heroSub{font-size:clamp(19px,2.4vw,24px);max-width:34ch;margin:18px 0 26px;color:var(--ink2)}
+.heroSub b{color:var(--ink)}
+.triage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px}
+.triage button{background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:16px 10px 13px;text-align:center;font-family:var(--disp);font-size:27px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;transition:transform .18s,background .18s,box-shadow .18s;box-shadow:0 4px 0 var(--ink)}
+.triage button small{display:block;font-family:var(--body);font-size:13.5px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink2);margin-top:2px}
+.triage button:hover{transform:translateY(-3px) rotate(-.6deg)}
+.triage button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.triage button[aria-pressed="true"]{background:var(--amber)}
+.urgency{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.urgency span{font-weight:700}
+.seg{display:inline-flex;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:9px 18px;font-weight:700;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--amber)}
+.heroPhoto{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);min-height:420px}
+.heroPhoto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transform:scale(1.12)}
+.heroPhoto .tag{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:13px;padding:8px 12px;border-radius:8px;z-index:2}
+.heroPhoto .tag b{color:var(--amber)}
+/* dispatch tracker */
+.dispatch{margin-top:clamp(26px,4vw,44px);background:var(--ink);color:var(--paper);border-radius:20px;padding:clamp(20px,3.5vw,36px);border:3px solid var(--ink);box-shadow:10px 10px 0 rgba(23,26,31,.25)}
+.dispatchTop{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between}
+.dispatchTop h3{font-family:var(--disp);font-size:clamp(30px,4vw,44px);text-transform:uppercase;line-height:1}
+.dispatchTop h3 b{color:var(--amber)}
+.eta{font-family:var(--mono);text-align:right}
+.eta .big{font-size:clamp(34px,5vw,54px);color:var(--amber);line-height:1;font-weight:600}
+.eta small{color:#c9cdd4}
+.route{position:relative;height:120px;margin:14px 0 6px;background:#20242c;border-radius:14px;overflow:hidden}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.route .road{fill:none;stroke:#454c58;stroke-width:14;stroke-linecap:round}
+.route .dash{fill:none;stroke:var(--paper);stroke-width:2.5;stroke-dasharray:10 12;animation:dashmove 1.1s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-22}}
+.route .done{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round}
+.pin{position:absolute;transform:translate(-50%,-100%);font-family:var(--mono);font-size:11.5px;background:var(--paper);color:var(--ink);padding:3px 8px;border-radius:6px;font-weight:600;white-space:nowrap}
+#van{position:absolute;width:64px;height:40px;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+#van .body{animation:vanbob .5s ease-in-out infinite alternate}
+@keyframes vanbob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.step{border:2px solid #454c58;border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;color:#aeb4bf;transition:all .4s}
+.step small{display:block;font-family:var(--mono);font-weight:400;font-size:12px}
+.step.on{border-color:var(--amber);color:var(--paper);background:#262b34;transform:translateY(-3px)}
+.step.doneS{border-color:#37d67a;color:var(--paper)}
+.dispatchNote{margin-top:14px;font-size:14.5px;color:#c9cdd4}
+.dispatchNote b{color:var(--amber)}
+/* ticker */
+.ticker{background:var(--amber);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;padding:10px 0}
+.ticker .belt{display:flex;gap:0;width:max-content;animation:belt 26s linear infinite;font-family:var(--disp);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.ticker:hover .belt{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.ticker span{padding:0 22px}
+.ticker i{font-style:normal;color:var(--orange)}
+/* generic two-col */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4.5vw,64px);align-items:start}
+.photoCard{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);position:relative}
+.photoCard img{width:100%;height:100%;object-fit:cover}
+.photoCard.tall{aspect-ratio:4/5}.photoCard.wide{aspect-ratio:4/3}
+.chipRow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{border:3px solid var(--ink);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:700;transition:all .18s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--amber)}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:clamp(20px,3vw,30px);box-shadow:8px 8px 0 var(--ink)}
+.priceRow{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed rgba(23,26,31,.35);padding:12px 0;font-size:16px}
+.priceRow.total{font-size:20px;font-weight:700}
+.priceRow .amt{font-family:var(--mono);font-weight:600}
+.priceRow.total .amt{font-size:32px;color:var(--orange)}
+.qty{display:inline-flex;align-items:center;gap:14px;border:3px solid var(--ink);border-radius:999px;padding:4px 8px;background:var(--paper)}
+.qty button{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:var(--amber);font-size:22px;font-weight:700;line-height:1}
+.qty output{font-family:var(--mono);font-size:20px;font-weight:600;min-width:26px;text-align:center}
+.swatches{display:flex;gap:12px;align-items:center}
+.sw{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);position:relative;transition:transform .18s}
+.sw:hover{transform:scale(1.12) rotate(-6deg)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--orange)}
+.sw.brass{background:#c9973f}.sw.nickel{background:#c8ccd2}.sw.black{background:#26292f}
+.bigBtn{display:inline-block;background:var(--orange-bright);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:15px 28px;font-family:var(--disp);font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 5px 0 var(--ink);transition:transform .15s,box-shadow .15s;text-decoration:none}
+.bigBtn:hover{transform:translateY(-2px) rotate(-.5deg)}
+.bigBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.miniNote{font-size:13.5px;color:var(--ink2);margin-top:10px}
+.cutBar{height:16px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper2);margin-top:16px;display:none}
+.cutBar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--amber) 0 14px,var(--orange-bright) 14px 28px)}
+#cutMsg{font-family:var(--mono);font-size:14px;margin-top:10px;min-height:22px}
+/* pin tumbler */
+.pinSec{background:var(--teal);color:#eef7f2}
+.pinSec .lede{color:#cfe6dd}
+.pinSec h2 .hl{color:var(--amber)}
+.lockStage{background:#0a3f3b;border:3px solid #062e2b;border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:10px 10px 0 rgba(0,0,0,.35)}
+.lockStage svg{width:100%;height:auto;display:block}
+.pinCtl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:200px;height:14px;border-radius:999px;background:#062e2b;border:2px solid #2a7a70}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--amber);border:3px solid var(--ink);cursor:grab}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--amber);border:3px solid var(--ink);cursor:grab}
+#pinMsg{font-family:var(--mono);font-size:15px;min-height:24px;margin-top:12px;color:var(--amber)}
+.toggleBtn{background:transparent;color:#eef7f2;border:3px solid #eef7f2;border-radius:999px;padding:10px 20px;font-weight:700}
+.toggleBtn[aria-pressed="true"]{background:#eef7f2;color:var(--teal)}
+/* quiz */
+.quizQ{margin-top:26px}
+.quizQ h3{font-family:var(--disp);font-size:30px;text-transform:uppercase;margin-bottom:10px}
+.quizQ h3 b{color:var(--orange)}
+.matchMeter{height:20px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper2)}
+.matchMeter i{display:block;height:100%;width:0;background:var(--ok);transition:width 1s cubic-bezier(.16,1,.3,1)}
+#quizResult h3{font-family:var(--disp);font-size:38px;text-transform:uppercase;line-height:1;margin:14px 0 8px}
+/* menu */
+.menuRow{border:3px solid var(--ink);border-radius:16px;background:var(--card);margin-top:14px;overflow:hidden;transition:box-shadow .2s}
+.menuRow.open{box-shadow:8px 8px 0 var(--ink)}
+.menuHead{width:100%;display:flex;align-items:center;gap:16px;background:none;border:0;padding:18px 20px;text-align:left}
+.menuHead .nm{font-family:var(--disp);font-size:clamp(26px,3.4vw,36px);font-weight:700;text-transform:uppercase;line-height:1;flex:1}
+.menuHead .win{font-family:var(--mono);font-size:13px;background:var(--paper2);border:2px solid var(--ink);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.menuHead .plus{font-size:30px;font-weight:700;transition:transform .35s;color:var(--orange)}
+.menuRow.open .plus{transform:rotate(45deg)}
+.menuBody{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.16,1,.3,1)}
+.menuBody .inner{padding:0 20px 20px;display:grid;grid-template-columns:180px 1fr;gap:20px}
+.menuBody img{width:180px;height:140px;object-fit:cover;border:3px solid var(--ink);border-radius:12px}
+.slotRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.slot{border:2.5px solid var(--ink);background:var(--paper);border-radius:10px;padding:8px 14px;font-family:var(--mono);font-size:14px;font-weight:600}
+.slot[aria-pressed="true"]{background:var(--amber)}
+#slotSummary{margin-top:22px;font-family:var(--mono);font-size:15px;background:var(--ink);color:var(--paper);border-radius:12px;padding:16px 18px}
+#slotSummary b{color:var(--amber)}
+/* how */
+.howGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;position:relative}
+.howCard{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.howCard .num{font-family:var(--disp);font-size:64px;font-weight:700;line-height:.9;color:var(--orange)}
+.howCard h3{font-family:var(--disp);font-size:30px;text-transform:uppercase;margin:8px 0 6px}
+/* booking */
+.bookSec{background:var(--ink);color:var(--paper)}
+.bookSec h2 .hl{color:var(--amber)}
+.bookSec .lede{color:#c9cdd4}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+label{font-weight:700;font-size:15px;display:block}
+label span{display:block;margin-bottom:7px}
+input[type=text],input[type=tel],select{width:100%;padding:14px 16px;border:3px solid var(--paper);border-radius:12px;background:#20242c;color:var(--paper);font:inherit;font-size:16px}
+input::placeholder{color:#8b919c}
+.err{color:#ff9d7a;font-size:14px;min-height:20px;margin-top:5px;font-weight:600}
+.ticket{margin-top:28px;background:var(--paper);color:var(--ink);border-radius:16px;padding:26px;position:relative;display:none;overflow:hidden}
+.ticket.show{display:block}
+.ticket h3{font-family:var(--disp);font-size:36px;text-transform:uppercase}
+.ticket .ref{font-family:var(--mono);font-size:15px;margin-top:6px}
+.stamp{position:absolute;right:18px;top:16px;border:4px solid var(--orange);color:var(--orange);font-family:var(--disp);font-weight:700;font-size:34px;text-transform:uppercase;padding:2px 16px;border-radius:10px;transform:rotate(9deg) scale(2.4);opacity:0}
+.ticket.show .stamp{animation:slam .55s cubic-bezier(.16,1,.3,1) .25s forwards}
+@keyframes slam{0%{transform:rotate(9deg) scale(2.4);opacity:0}60%{transform:rotate(9deg) scale(.94);opacity:1}100%{transform:rotate(9deg) scale(1);opacity:1}}
+footer{background:var(--ink);color:#aeb4bf;padding:34px clamp(16px,5vw,64px) 44px;border-top:1px solid #333943;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer b{color:var(--paper)}
+@media(max-width:900px){
+ .heroGrid,.split{grid-template-columns:1fr}
+ .heroPhoto{min-height:340px;order:-1}
+ .howGrid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ form{grid-template-columns:1fr}
+ .menuBody .inner{grid-template-columns:1fr}
+ .menuBody img{width:100%;height:170px}
+ .bar nav{display:none}
+ h1{font-size:clamp(70px,19vw,110px)}
+}
+@media(max-width:480px){.stamp{font-size:25px;top:auto;bottom:14px}.ticket{padding-bottom:74px}.triage{grid-template-columns:1fr 1fr 1fr;gap:8px}.triage button{font-size:21px;padding:13px 4px 10px}.triage button small{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}
+ .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="ring" aria-hidden="true"></div>
+<div id="rail" aria-hidden="true">
+ <svg id="railKey" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.2"><circle cx="8" cy="8" r="5"/><path d="M11.5 11.5 21 21M17 17l3-3M14.5 14.5l2.5-2.5"/></svg>
+ <div class="track"><div class="fill" id="railFill"></div></div>
+</div>
+
+<header class="bar">
+ <div class="logo">Key<b>line</b></div>
+ <div class="live"><span class="dot" aria-hidden="true"></span> DISPATCH OPEN · <span id="clock">--:--:--</span></div>
+ <nav aria-label="Sections">
+  <a href="#dispatch">Dispatch</a><a href="#keys">Spare keys</a><a href="#howkey">Your key</a>
+  <a href="#smart">Smart locks</a><a href="#menu">Services</a><a href="#book">Book</a>
+ </nav>
+</header>
+
+<main>
+<!-- HERO / DISPATCH -->
+<section class="hero" id="dispatch">
+ <div class="wrap">
+  <div class="heroGrid">
+   <div>
+    <h1>Locked<br><span class="out">out</span><span class="q">?</span></h1>
+    <p class="heroSub">Don't sit on the step. <b>Tap what's locked</b> and watch your van roll to you — live, on this page.</p>
+    <div class="triage" role="group" aria-label="What is locked?">
+     <button type="button" data-triage="home" aria-pressed="true">Home<small>front door, flat, gate</small></button>
+     <button type="button" data-triage="car" aria-pressed="false">Car<small>keys inside, lost fob</small></button>
+     <button type="button" data-triage="safe" aria-pressed="false">Safe<small>won't open, code gone</small></button>
+    </div>
+    <div class="urgency">
+     <span>How fast?</span>
+     <div class="seg" role="group" aria-label="Urgency">
+      <button type="button" data-urg="now" aria-pressed="true">Right now</button>
+      <button type="button" data-urg="tonight" aria-pressed="false">Tonight</button>
+      <button type="button" data-urg="tomorrow" aria-pressed="false">Tomorrow</button>
+     </div>
+    </div>
+   </div>
+   <figure class="heroPhoto">
+    <img id="heroImg" src="https://images.pexels.com/photos/12748725/pexels-photo-12748725.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A front door glowing warm at night, seen from the dark street" fetchpriority="high">
+    <figcaption class="tag">YOUR DOOR · <b id="heroTag">VAN ROLLING</b></figcaption>
+   </figure>
+  </div>
+
+  <div class="dispatch" aria-live="polite">
+   <div class="dispatchTop">
+    <h3 id="dispatchTitle">Van to your <b>home</b></h3>
+    <div class="eta"><div class="big" id="etaBig">24:00</div><small id="etaSmall">estimated arrival · illustrative demo</small></div>
+   </div>
+   <div class="route" id="routeBox">
+    <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+     <path class="road" d="M40,88 C240,20 420,104 600,52 C740,12 880,66 960,44"/>
+     <path class="dash" d="M40,88 C240,20 420,104 600,52 C740,12 880,66 960,44"/>
+     <path class="done" id="donePath" d="M40,88 C240,20 420,104 600,52 C740,12 880,66 960,44"/>
+    </svg>
+    <div class="pin" style="left:10px;top:10px;transform:none">KEYLINE BASE</div>
+    <div class="pin" id="destPin" style="right:10px;top:10px;transform:none">YOU</div>
+    <svg id="van" viewBox="0 0 64 40" aria-hidden="true"><g class="body">
+     <rect x="2" y="8" width="38" height="20" rx="4" fill="#ffb300"/>
+     <path d="M40 14h10l9 8v6H40z" fill="#f3eee3"/>
+     <rect x="44" y="16" width="7" height="6" fill="#171a1f"/>
+     <circle cx="14" cy="30" r="5.5" fill="#171a1f"/><circle cx="14" cy="30" r="2.2" fill="#f3eee3"/>
+     <circle cx="48" cy="30" r="5.5" fill="#171a1f"/><circle cx="48" cy="30" r="2.2" fill="#f3eee3"/>
+     <circle cx="21" cy="18" r="5" fill="none" stroke="#171a1f" stroke-width="2.6"/><path d="M25 21l7 5M29 23l2.6-2.6" stroke="#171a1f" stroke-width="2.6"/>
+    </g></svg>
+   </div>
+   <div class="steps" id="steps">
+    <div class="step on">Call received<small id="st0">just now</small></div>
+    <div class="step">Van rolling<small>tools loaded</small></div>
+    <div class="step">Near your street<small>we text you</small></div>
+    <div class="step">At your door<small>ID shown first</small></div>
+   </div>
+   <p class="dispatchNote" id="dispatchNote">Price agreed <b>before</b> we touch the lock. No-drill entry first, every time. This tracker is a working demo with illustrative timings.</p>
+  </div>
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="belt" id="belt"></div></div>
+
+<!-- KEY CUTTING -->
+<section id="keys">
+ <div class="wrap split">
+  <div>
+   <h2 class="rv">Spare keys,<br><span class="hl">cut while</span><br>you watch</h2>
+   <p class="lede rv d1">Pick the blank, choose a finish, set how many. The price builds itself — no “call for a quote” games.</p>
+   <div class="chipRow rv d2" role="group" aria-label="Key type">
+    <button type="button" class="chip" data-key="house" aria-pressed="true">House key</button>
+    <button type="button" class="chip" data-key="secure" aria-pressed="false">High-security</button>
+    <button type="button" class="chip" data-key="fob" aria-pressed="false">Car fob</button>
+    <button type="button" class="chip" data-key="padlock" aria-pressed="false">Padlock key</button>
+   </div>
+   <figure class="photoCard wide rv">
+    <img src="https://images.pexels.com/photos/3822859/pexels-photo-3822859.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A workshop wall of hand tools above a bench" loading="lazy">
+   </figure>
+  </div>
+  <div class="panel rv d1">
+   <h3 style="font-family:var(--disp);font-size:34px;text-transform:uppercase">Build your spares</h3>
+   <div class="priceRow"><span>Finish</span>
+    <span class="swatches" role="group" aria-label="Key finish">
+     <button type="button" class="sw brass" data-finish="Brass" aria-pressed="true" aria-label="Brass finish"></button>
+     <button type="button" class="sw nickel" data-finish="Nickel" aria-pressed="false" aria-label="Nickel finish"></button>
+     <button type="button" class="sw black" data-finish="Matte black" aria-pressed="false" aria-label="Matte black finish"></button>
+    </span>
+   </div>
+   <div class="priceRow"><span>How many?</span>
+    <span class="qty"><button type="button" id="qtyMinus" aria-label="One fewer key">−</button><output id="qtyOut">2</output><button type="button" id="qtyPlus" aria-label="One more key">+</button></span>
+   </div>
+   <div class="priceRow"><span><label style="font-weight:600"><input type="checkbox" id="ringAdd" style="width:20px;height:20px;vertical-align:-4px;accent-color:#c2410c"> Add a split ring</label></span><span class="amt">$2</span></div>
+   <div class="priceRow"><span id="unitLine">House key · Brass × 2</span><span class="amt" id="unitAmt">$12</span></div>
+   <div class="priceRow total"><span>Total</span><span class="amt" id="totalAmt">$12</span></div>
+   <button type="button" class="bigBtn" id="cutBtn" style="margin-top:18px">Cut my keys</button>
+   <div class="cutBar" id="cutBar"><i id="cutFill"></i></div>
+   <p id="cutMsg" aria-live="polite"></p>
+   <p class="miniNote">Illustrative concept prices. Every spare is tested in your lock before we leave — a key that doesn't turn is a key we re-cut free.</p>
+   <figure style="margin-top:18px;border:3px solid var(--ink);border-radius:14px;overflow:hidden">
+    <img src="https://images.pexels.com/photos/842528/pexels-photo-842528.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="House keys and a car fob on a white surface" loading="lazy" style="width:100%;height:190px;object-fit:cover">
+   </figure>
+  </div>
+ </div>
+</section>
+
+<!-- PIN TUMBLER -->
+<section class="pinSec" id="howkey">
+ <div class="wrap">
+  <h2 class="rv">Your key is<br>a <span class="hl">tiny staircase</span></h2>
+  <p class="lede rv d1">Drag the key in. Each cut lifts a pin stack until every gap lines up at the shear line — then the plug can turn. That's the whole trick, and it's yours.</p>
+  <div class="lockStage rv d2" style="margin-top:34px">
+   <svg id="lockSvg" viewBox="0 0 900 360" role="img" aria-label="Diagram of a pin tumbler lock: a key sliding in lifts five pin stacks to the shear line">
+    <!-- housing -->
+    <rect x="120" y="40" width="640" height="150" rx="14" fill="#0d4f4a" stroke="#2a7a70" stroke-width="3"/>
+    <text x="140" y="70" fill="#cfe6dd" font-family="IBM Plex Mono" font-size="15">LOCK HOUSING (stays still)</text><rect x="520" y="54" width="16" height="16" rx="4" fill="#c8ccd2"/><text x="544" y="68" fill="#cfe6dd" font-family="IBM Plex Mono" font-size="14">driver pin</text><rect x="650" y="54" width="16" height="16" rx="4" fill="#ff6b1a"/><text x="674" y="68" fill="#cfe6dd" font-family="IBM Plex Mono" font-size="14">key pin</text>
+    <!-- shear line -->
+    <line x1="120" y1="190" x2="760" y2="190" stroke="#ffb300" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="772" y="196" fill="#ffb300" font-family="IBM Plex Mono" font-size="16" font-weight="600">SHEAR</text><text x="772" y="216" fill="#ffb300" font-family="IBM Plex Mono" font-size="16" font-weight="600">LINE</text>
+    <!-- plug -->
+    <g id="plug">
+     <rect x="120" y="190" width="640" height="110" rx="14" fill="#12806f" stroke="#2a7a70" stroke-width="3"/>
+     <text x="140" y="222" fill="#eef7f2" font-family="IBM Plex Mono" font-size="15">PLUG — turns</text>
+     <rect x="120" y="262" width="640" height="26" fill="#062e2b"/>
+    </g>
+    <g id="pins"></g>
+    <!-- key -->
+    <g id="keyG">
+     <circle cx="70" cy="275" r="34" fill="none" stroke="#ffb300" stroke-width="13"/>
+     <path id="keyBlade" fill="#ffb300" d=""/>
+    </g>
+    <text id="lockState" x="450" y="345" text-anchor="middle" fill="#ffb300" font-family="Barlow Condensed" font-weight="700" font-size="34" letter-spacing="2">LOCKED</text>
+   </svg>
+   <div class="pinCtl">
+    <label for="keyRange" style="font-weight:700">Slide your key in</label>
+    <input type="range" id="keyRange" min="0" max="100" value="0" aria-label="Slide your key into the lock">
+    <button type="button" class="toggleBtn" id="wrongBtn" aria-pressed="false">Try the wrong key</button>
+    <button type="button" class="bigBtn" id="turnBtn">Turn it</button>
+   </div>
+   <p id="pinMsg" aria-live="polite">Pins are blocking the plug. Slide the key all the way in.</p>
+  </div>
+  <p class="miniNote" style="color:#cfe6dd;margin-top:16px">An educational look at how your own key works. If your key stops turning smoothly, the cuts are wearing — that's a re-cut, not a new lock.</p>
+ </div>
+</section>
+
+<!-- SMART LOCK QUIZ -->
+<section id="smart">
+ <div class="wrap split">
+  <div>
+   <h2 class="rv">Which smart<br>lock <span class="hl">fits you?</span></h2>
+   <p class="lede rv d1">Three honest questions. No “best lock of 2027” listicle — just the one that matches your door and your life.</p>
+   <div class="quizQ rv">
+    <h3><b>1.</b> Who comes and goes?</h3>
+    <div class="chipRow" data-q="who">
+     <button type="button" class="chip" data-v="family" aria-pressed="false">Just us</button>
+     <button type="button" class="chip" data-v="guests" aria-pressed="false">Guests &amp; sitters</button>
+     <button type="button" class="chip" data-v="renters" aria-pressed="false">Renters</button>
+    </div>
+   </div>
+   <div class="quizQ rv">
+    <h3><b>2.</b> Phone in hand, always?</h3>
+    <div class="chipRow" data-q="phone">
+     <button type="button" class="chip" data-v="always" aria-pressed="false">Always</button>
+     <button type="button" class="chip" data-v="sometimes" aria-pressed="false">Sometimes</button>
+     <button type="button" class="chip" data-v="never" aria-pressed="false">Leave me alone</button>
+    </div>
+   </div>
+   <div class="quizQ rv">
+    <h3><b>3.</b> Your front door?</h3>
+    <div class="chipRow" data-q="door">
+     <button type="button" class="chip" data-v="wood" aria-pressed="false">Wood</button>
+     <button type="button" class="chip" data-v="metal" aria-pressed="false">Metal / uPVC</button>
+     <button type="button" class="chip" data-v="unsure" aria-pressed="false">No idea</button>
+    </div>
+   </div>
+  </div>
+  <div>
+   <div class="panel rv d2" id="quizResult" style="margin-bottom:20px" aria-live="polite">
+    <div class="matchMeter"><i id="matchFill"></i></div>
+    <h3 id="quizTitle">Answer all three</h3>
+    <p id="quizText">Your match appears here — with the reason, not just a product name.</p>
+    <button type="button" class="chip" id="quizReset" style="margin-top:14px">Start again</button>
+   </div>
+   <figure class="photoCard wide rv d1">
+    <img src="https://images.pexels.com/photos/7522609/pexels-photo-7522609.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="A hand touching a fingerprint smart lock handle on a wooden door" loading="lazy">
+   </figure>
+  </div>
+ </div>
+</section>
+
+<!-- SERVICE MENU -->
+<section id="menu" style="background:var(--paper2)">
+ <div class="wrap">
+  <h2 class="rv">The menu,<br><span class="hl">with arrival windows</span></h2>
+  <p class="lede rv d1">Open a service, pick a window. The summary at the bottom keeps your picks — that's exactly what dispatch sees.</p>
+  <div id="menuList" style="margin-top:30px"></div>
+  <div id="slotSummary" aria-live="polite">No window picked yet — open a service above and choose one.</div>
+ </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+ <div class="wrap">
+  <h2 class="rv">Before we<br><span class="hl">touch anything</span></h2>
+  <div class="howGrid">
+   <article class="howCard rv"><div class="num">01</div><h3>ID at the door</h3><p>Photo ID and a named technician texted to you before arrival. If the face doesn't match, don't open up — call dispatch.</p></article>
+   <article class="howCard rv d1"><div class="num">02</div><h3>Price before work</h3><p>The full price, agreed on the step, before a tool comes out. If the job changes, we stop and re-agree. No surprises on the invoice.</p></article>
+   <article class="howCard rv d2"><div class="num">03</div><h3>No-drill first</h3><p>Entry that leaves your lock working is always attempt one. Drilling is the last resort, and only with your say-so.</p></article>
+  </div>
+  <figure class="photoCard wide rv" style="margin-top:34px">
+   <img src="https://images.pexels.com/photos/16955319/pexels-photo-16955319.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A hand holding keys at a door lever in teal evening light" loading="lazy" style="aspect-ratio:21/9">
+  </figure>
+ </div>
+</section>
+
+<!-- BOOKING -->
+<section class="bookSec" id="book">
+ <div class="wrap split">
+  <div>
+   <h2 class="rv">Get the<br><span class="hl">van rolling</span></h2>
+   <p class="lede rv d1">Thirty seconds. Dispatch confirms by text with your technician's name and a live arrival window.</p>
+   <figure class="photoCard tall rv d2" style="margin-top:28px;box-shadow:10px 10px 0 rgba(255,179,0,.85)">
+    <img src="https://images.pexels.com/photos/7641991/pexels-photo-7641991.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Keys hanging in a freshly fitted white door lock" loading="lazy">
+   </figure>
+  </div>
+  <div>
+   <form id="bookForm" novalidate>
+    <label><span>Your name</span><input type="text" id="fName" autocomplete="name" placeholder="e.g. Sam Carter"><div class="err" id="eName"></div></label>
+    <label><span>Mobile number</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="e.g. 555 010 2233"><div class="err" id="ePhone"></div></label>
+    <label><span>What do you need?</span>
+     <select id="fService">
+      <option>Emergency entry — home</option><option>Emergency entry — car</option><option>Safe opening</option>
+      <option>Rekey after a move</option><option>Smart lock fitting</option><option>Spare keys cut</option>
+     </select><div class="err"></div></label>
+    <label><span>Arrival window</span>
+     <select id="fWindow"><option>As soon as possible</option><option>Within 2 hours</option><option>Tonight</option><option>Tomorrow morning</option></select><div class="err"></div></label>
+    <div style="grid-column:1/-1"><button type="submit" class="bigBtn">Dispatch my van</button>
+    <p class="miniNote" style="color:#aeb4bf">Concept demo — this form doesn't send anything anywhere.</p></div>
+   </form>
+   <div class="ticket" id="ticket" aria-live="polite">
+    <div class="stamp">Dispatched</div>
+    <h3 id="ticketTitle">You're on the board</h3>
+    <p id="ticketBody"></p>
+    <p class="ref" id="ticketRef"></p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>Keyline Locksmiths</b> — an honest Lodixo design concept. Not a real business; no real reviews, prices or arrival times are claimed. Prices and ETAs shown are illustrative.</div>
+  <div>Photos: Pexels (licensed stock)</div>
+ </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* clock */
+const clock=$('#clock');
+setInterval(()=>{clock.textContent=new Date().toLocaleTimeString('en-GB')},1000);
+clock.textContent=new Date().toLocaleTimeString('en-GB');
+
+/* ticker */
+const items=['Emergency entry','Rekey after a move','Smart locks fitted','Car keys replaced','Safes opened','Spare keys cut','No-drill first','Price before work'];
+const beltHTML=items.map(t=>`<span>${t} <i>✦</i></span>`).join('');
+$('#belt').innerHTML=beltHTML+beltHTML;
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* scroll: rail fill, key rotation, hero parallax */
+const railFill=$('#railFill'),railKey=$('#railKey'),heroImg=$('#heroImg');
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+ const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ railFill.style.height=(p*100)+'%';
+ railKey.style.transform=`rotate(${p*540}deg)`;
+ if(!reduced&&h.scrollTop<innerHeight)heroImg.style.transform=`scale(1.12) translateY(${h.scrollTop*.09}px)`;
+ ticking=false})},{passive:true});
+
+/* cursor ring */
+const ring=$('#ring');
+addEventListener('pointermove',e=>{ring.style.opacity=1;ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+ ring.classList.toggle('big',!!e.target.closest('button,a,input,select,.chip'))},{passive:true});
+
+/* ---------- DISPATCH ---------- */
+const JOBS={
+ home:{title:'Van to your <b>home</b>',dest:'YOU · FRONT DOOR',eta:{now:24,tonight:55,tomorrow:95},
+   note:'Price agreed <b>before</b> we touch the lock. No-drill entry first, every time. This tracker is a working demo with illustrative timings.'},
+ car:{title:'Van to your <b>car</b>',dest:'YOU · THE CAR',eta:{now:31,tonight:65,tomorrow:110},
+   note:'Keys locked inside or fob lost — we open the car <b>without damage</b> and can cut a replacement on the spot. Illustrative demo timings.'},
+ safe:{title:'Safe tech to <b>you</b>',dest:'YOU · THE SAFE',eta:{now:48,tonight:90,tomorrow:150},
+   note:'Non-destructive opening first; drilling only with your say-so. Proof it\'s your safe, please. Illustrative demo timings.'}
+};
+let job='home',urg='now',dispatchStart=Date.now(),etaMins=24;
+const van=$('#van'),routeBox=$('#routeBox'),donePath=$('#donePath');
+const pathLen=donePath.getTotalLength();
+donePath.style.strokeDasharray=pathLen;donePath.style.strokeDashoffset=pathLen;
+function setPressed(sel,btn){$$(sel).forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))}
+function startDispatch(){
+ const j=JOBS[job];etaMins=j.eta[urg];dispatchStart=Date.now();
+ $('#dispatchTitle').innerHTML=j.title;
+ $('#destPin').textContent=j.dest;
+ $('#dispatchNote').innerHTML=j.note;
+ $('#heroTag').textContent=urg==='now'?'VAN ROLLING':urg==='tonight'?'BOOKED · TONIGHT':'BOOKED · TOMORROW';
+ $('#etaSmall').textContent=(urg==='now'?'estimated arrival':'arrival window')+' · illustrative demo';
+ updateDispatch();
+}
+function updateDispatch(){
+ const total=etaMins*60,elapsed=(Date.now()-dispatchStart)/1000;
+ /* demo speed: full route in ~75s so visitors see it arrive */
+ const p=Math.min(1,elapsed/75);
+ const remain=Math.max(0,total*(1-p));
+ const mm=Math.floor(remain/60),ss=Math.floor(remain%60);
+ $('#etaBig').textContent=p>=1?'ARRIVED':String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ const pt=donePath.getPointAtLength(pathLen*p);
+ const box=routeBox.getBoundingClientRect();
+ van.style.left=(pt.x/1000*box.width)+'px';
+ van.style.top=(pt.y/120*box.height)+'px';
+ donePath.style.strokeDashoffset=pathLen*(1-p);
+ const stage=p>=1?3:p>.62?2:p>.04?1:0;
+ $$('#steps .step').forEach((s,i)=>{s.className='step'+(i<stage?' doneS':i===stage?' on':'')});
+ if(p>=1)$('#heroTag').textContent='AT YOUR DOOR';
+}
+setInterval(updateDispatch,250);
+$$('[data-triage]').forEach(b=>b.addEventListener('click',()=>{setPressed('[data-triage]',b);job=b.dataset.triage;startDispatch()}));
+$$('[data-urg]').forEach(b=>b.addEventListener('click',()=>{setPressed('[data-urg]',b);urg=b.dataset.urg;startDispatch()}));
+addEventListener('resize',updateDispatch);
+startDispatch();
+
+/* ---------- KEY CUTTING ---------- */
+const KEYS={house:{name:'House key',price:6},secure:{name:'High-security key',price:18},fob:{name:'Car fob',price:85},padlock:{name:'Padlock key',price:4}};
+let keyType='house',finish='Brass',qty=2;
+function keyPrice(){
+ const unit=KEYS[keyType].price,ringAdd=$('#ringAdd').checked?2:0;
+ $('#qtyOut').textContent=qty;
+ $('#unitLine').textContent=`${KEYS[keyType].name} · ${finish} × ${qty}`;
+ $('#unitAmt').textContent='$'+(unit*qty);
+ $('#totalAmt').textContent='$'+(unit*qty+ringAdd);
+}
+$$('[data-key]').forEach(b=>b.addEventListener('click',()=>{setPressed('[data-key]',b);keyType=b.dataset.key;keyPrice()}));
+$$('[data-finish]').forEach(b=>b.addEventListener('click',()=>{setPressed('[data-finish]',b);finish=b.dataset.finish;keyPrice()}));
+$('#qtyPlus').addEventListener('click',()=>{qty=Math.min(10,qty+1);keyPrice()});
+$('#qtyMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);keyPrice()});
+$('#ringAdd').addEventListener('change',keyPrice);
+keyPrice();
+let cutting=false;
+$('#cutBtn').addEventListener('click',()=>{
+ if(cutting)return;cutting=true;
+ const bar=$('#cutBar'),fill=$('#cutFill'),msg=$('#cutMsg');
+ bar.style.display='block';fill.style.width='0';
+ const stages=['Clamping the blank…','Tracing your original…','Cutting the staircase…','Polishing the edges…','Testing the turn…'];
+ let i=0;msg.textContent=stages[0];
+ const iv=setInterval(()=>{i++;
+   fill.style.width=Math.min(100,i*22)+'%';
+   if(i<stages.length)msg.textContent=stages[i];
+   else{clearInterval(iv);fill.style.width='100%';
+     msg.textContent=`✓ ${qty} × ${KEYS[keyType].name} (${finish}) on the bench — ${$('#totalAmt').textContent} illustrative total.`;
+     cutting=false;}
+ },reduced?60:520);
+});
+
+/* ---------- PIN TUMBLER ---------- */
+const pinX=[300,390,480,570,660];
+const cuts=[26,44,18,52,34];            /* correct key cut depths */
+const wrongCuts=[48,20,50,22,46];       /* wrong key */
+let wrong=false,inserted=0,turned=false;
+const pinsG=$('#pins');
+pinX.forEach((x,i)=>{
+ pinsG.insertAdjacentHTML('beforeend',
+  `<rect id="drv${i}" x="${x-13}" y="96" width="26" height="58" rx="6" fill="#c8ccd2"/>
+   <rect id="keypin${i}" x="${x-13}" y="214" width="26" height="${92-cuts[i]}" rx="6" fill="#ff6b1a"/>
+   <path d="M${x-9} 52 q9 12 18 0 q-9 12 -18 0" fill="none" stroke="#7fc7ba" stroke-width="3"/>`);
+});
+function bladePath(depths){
+ /* blade from x=104 to 730 at rest; top edge steps at each pin */
+ let d='M104 262 L730 262 L730 288 L104 288 Z';
+ return d;
+}
+function drawKey(){
+ const depths=wrong?wrongCuts:cuts;
+ let pts='M104 288 L104 264 ';
+ pinX.forEach((x,i)=>{
+   pts+=`L${x-26} 264 L${x-13} ${282-depths[i]} L${x+13} ${282-depths[i]} L${x+26} 264 `;});
+ pts+='L730 264 L746 275 L730 288 Z';
+ $('#keyBlade').setAttribute('d',pts);
+ $('#keyG').setAttribute('transform',`translate(${-560+560*inserted} 0)`);
+ pinX.forEach((x,i)=>{
+   const reach=Math.max(0,Math.min(1,inserted*1.6-(i*0.12)));
+   const finalTop=190+(wrong?(cuts[i]-wrongCuts[i]):0);
+   const top=214+(finalTop-214)*reach;
+   const kp=$('#keypin'+i),drv=$('#drv'+i);
+   kp.setAttribute('y',top); kp.setAttribute('height',92-cuts[i]);
+   drv.setAttribute('y',top-54); drv.setAttribute('height',54);
+ });
+}
+function pinStatus(){
+ const aligned=inserted>=1&&!wrong;
+ $('#lockState').textContent=turned?'OPEN ✓':aligned?'PINS LINED UP — TURN IT':'LOCKED';
+ $('#lockState').setAttribute('fill',turned?'#37d67a':'#ffb300');
+ $('#pinMsg').textContent=turned?'Click. That sound is five gaps agreeing at once.'
+  :aligned?'Every gap sits on the shear line. Now turn it.'
+  :inserted>=1&&wrong?'Fully in — but the gaps don\'t line up. Wrong staircase, no turn.'
+  :inserted>0?'Keep sliding… each cut is lifting its pin stack.'
+  :'Pins are blocking the plug. Slide the key all the way in.';
+}
+$('#keyRange').addEventListener('input',e=>{inserted=e.target.value/100;turned=false;$('#plug').setAttribute('transform','');drawKey();pinStatus()});
+$('#wrongBtn').addEventListener('click',e=>{
+ wrong=!wrong;e.currentTarget.setAttribute('aria-pressed',wrong);turned=false;
+ $('#plug').setAttribute('transform','');
+ e.currentTarget.textContent=wrong?'Use my real key':'Try the wrong key';
+ drawKey();pinStatus();
+});
+$('#turnBtn').addEventListener('click',()=>{
+ if(inserted>=1&&!wrong){turned=true;
+   $('#plug').setAttribute('transform','rotate(7 440 245)');
+ }else{
+   const svg=$('#lockSvg');svg.animate(
+     [{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],
+     {duration:reduced?1:320,iterations:2});
+   $('#pinMsg').textContent=inserted<1?'It won\'t turn yet — the key isn\'t fully in.':'It refuses. The pin gaps aren\'t on the shear line.';
+   return;
+ }
+ pinStatus();
+});
+drawKey();pinStatus();
+
+/* ---------- QUIZ ---------- */
+const answers={};
+const RECS={
+ 'guests':{t:'Keypad deadbolt',x:'Guests and sitters get a code, not a copy of your key. Delete the code when they leave — no rekey, no awkward ask.'},
+ 'renters':{t:'Keypad + auto-lock',x:'A fresh code per tenant and auto-lock behind them. Your master code stays yours; theirs expires with the lease.'},
+ 'family-never':{t:'Fingerprint lever',x:'No phone, no code to remember — your finger is the key. A physical key still hides underneath for flat batteries.'},
+ 'family':{t:'Fingerprint + keypad',x:'Fingers for the family, a code for the one time hands are full of shopping. Simple, and nothing to lose.'}
+};
+function quizEval(){
+ const done=['who','phone','door'].every(q=>answers[q]);
+ if(!done){$('#quizTitle').textContent='Answer all three';$('#matchFill').style.width=(Object.keys(answers).length/3*60)+'%';return}
+ let rec=RECS[answers.who]||RECS.family;
+ if(answers.who==='family'&&answers.phone==='never')rec=RECS['family-never'];
+ let note=answers.door==='metal'?' Your metal/uPVC door needs the slim-body version — we measure before ordering.'
+   :answers.door==='unsure'?' Not sure about the door? We check the fitting free before quoting.'
+   :' A wood door takes the standard body — fitted in one visit.';
+ $('#quizTitle').textContent=rec.t;
+ $('#quizText').textContent=rec.x+note;
+ $('#matchFill').style.width='100%';
+}
+$$('.quizQ .chip').forEach(b=>b.addEventListener('click',()=>{
+ const q=b.parentElement.dataset.q;
+ [...b.parentElement.children].forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));
+ answers[q]=b.dataset.v;quizEval();
+}));
+$('#quizReset').addEventListener('click',()=>{
+ Object.keys(answers).forEach(k=>delete answers[k]);
+ $$('.quizQ .chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+ $('#quizText').textContent='Your match appears here — with the reason, not just a product name.';
+ quizEval();
+});
+
+/* ---------- SERVICE MENU ---------- */
+const MENU=[
+ {name:'Emergency entry',win:'24/7 · ~30 min',price:'from $65 illustrative',img:12748725,alt:'Front door glowing at night',
+  desc:'Home or car, no-drill first, price agreed on the step. ID shown before anything opens.'},
+ {name:'Rekey after a move',win:'Same week',price:'from $19/lock illustrative',img:7641991,alt:'Keys in a new white door lock',
+  desc:'New home, old keys floating around? We re-pin every lock so only your keys work — same hardware, new staircase.'},
+ {name:'Smart lock fitting',win:'2-hour window',price:'from $95 illustrative',img:7522609,alt:'Fingerprint smart lock handle',
+  desc:'Keypad, fingerprint or app — measured, fitted and set up with your codes before we leave.'},
+ {name:'Car key replacement',win:'Same day',price:'from $120 illustrative',img:842528,alt:'Car fob and keys',
+  desc:'Lost fob or snapped blade: cut and programmed at the car, tested in the ignition and the doors.'},
+ {name:'Safe opening',win:'Booked visit',price:'quoted on inspection',img:14866072,alt:'A large vault door',
+  desc:'Code forgotten or mechanism failed. Non-destructive first; proof of ownership required, always.'}
+];
+const picks={};
+$('#menuList').innerHTML=MENU.map((m,i)=>`
+ <div class="menuRow" id="row${i}">
+  <button type="button" class="menuHead" aria-expanded="false" data-row="${i}">
+   <span class="nm">${m.name}</span><span class="win">${m.win}</span><span class="plus" aria-hidden="true">+</span>
+  </button>
+  <div class="menuBody"><div class="inner">
+   <img src="https://images.pexels.com/photos/${m.img}/pexels-photo-${m.img}.jpeg?auto=compress&cs=tinysrgb&w=600" alt="${m.alt}" loading="lazy">
+   <div><p>${m.desc}</p><p style="margin-top:8px"><b>${m.price}</b></p>
+   <div class="slotRow" role="group" aria-label="Arrival windows for ${m.name}">
+    ${['ASAP','In 2 hours','Tonight','Tomorrow 9–11'].map(s=>`<button type="button" class="slot" data-svc="${m.name}" data-slot="${s}" aria-pressed="false">${s}</button>`).join('')}
+   </div></div>
+  </div></div>
+ </div>`).join('');
+$$('.menuHead').forEach(h=>h.addEventListener('click',()=>{
+ const row=$('#row'+h.dataset.row),body=row.querySelector('.menuBody'),open=row.classList.toggle('open');
+ h.setAttribute('aria-expanded',open);
+ body.style.maxHeight=open?body.scrollHeight+'px':'0';
+}));
+$$('.slot').forEach(s=>s.addEventListener('click',()=>{
+ $$(`.slot[data-svc="${s.dataset.svc}"]`).forEach(x=>x.setAttribute('aria-pressed',x===s?'true':'false'));
+ picks[s.dataset.svc]=s.dataset.slot;
+ $('#slotSummary').innerHTML='Dispatch board: '+Object.entries(picks).map(([k,v])=>`<b>${k}</b> → ${v}`).join(' · ');
+ /* mirror first pick into booking form */
+ const map={'Emergency entry':'Emergency entry — home','Rekey after a move':'Rekey after a move','Smart lock fitting':'Smart lock fitting','Car key replacement':'Spare keys cut','Safe opening':'Safe opening'};
+ if(map[s.dataset.svc])$('#fService').value=map[s.dataset.svc];
+}));
+
+/* ---------- BOOKING ---------- */
+$('#bookForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim();
+ let ok=true;
+ $('#eName').textContent=name.length>=2?'':'Tell us your name so the tech can ask for you.';
+ if(name.length<2)ok=false;
+ const digits=phone.replace(/\D/g,'');
+ $('#ePhone').textContent=digits.length>=7?'':'A mobile number dispatch can text.';
+ if(digits.length<7)ok=false;
+ if(!ok)return;
+ const ref='KL-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ $('#ticketBody').textContent=`${name.split(' ')[0]}, your van is on the board: ${$('#fService').value}, window “${$('#fWindow').value}”. Dispatch texts ${phone} with your technician's name and photo ID.`;
+ $('#ticketRef').textContent='JOB REF '+ref+' · concept demo — nothing was sent';
+ const t=$('#ticket');t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
+ t.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
